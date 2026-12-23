@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { fetchCityBackground } from './fetch_city_bg.mjs';
+import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 
 const CONFIG = {
   goirUrl: 'https://goir.ap.gov.in/',
@@ -171,7 +171,8 @@ async function analyzePdfWithGemini(pdfBuffer, rowText, apiKey) {
     '- If this order does NOT sanction, release, allocate, or reimburse public funds/expenditure, set "is_spending_order" to false and "amount_display" to "".',
     '- Return ONLY valid JSON matching these exact keys:',
     '  is_spending_order (boolean),',
-    '  city (string, English name of the city, town, or district mentioned in this GO for photo lookup, e.g. "Kurnool", "Vijayawada", "Visakhapatnam", "Tirupati", or "Amaravati"),',
+    '  city (string, English name of the specific city, town, or district mentioned in this GO, e.g. "Kurnool", "Vijayawada", "Visakhapatnam", "Tirupati", or "Amaravati", or "" if none — do NOT put "Andhra Pradesh"),',
+    '  bg_queries (array of 2-4 concise English Wikipedia article titles/search terms for a strictly RELEVANT background photo of the exact project, landmark, infrastructure, building, or place in this GO, ordered MOST specific first. NEVER include "Andhra Pradesh" alone, and NEVER suggest Tirumala Temple unless the GO is actually about Tirumala/TTD),',
     '  hook_te (string, short engaging neutral Telugu hook question like "మీకు తెలుసా?" or "ఇది మీకు తెలుసా?"),',
     '  badge (string, Telugu badge e.g. "ఏపీ ప్రభుత్వం • G.O.Rt." or "ఏపీ ప్రభుత్వం • G.O.Ms."),',
     '  date (string, Telugu date e.g. "23 డిసెంబర్ 2026"),',
@@ -340,20 +341,32 @@ async function main() {
       return;
     }
 
+    // Prefer free strictly relevant, copyright-safe photo from Wikimedia Commons; fall back to Gemini image generation
+    const bgMeta = await fetchRelevantBackground(
+      {
+        queries: summary.bg_queries,
+        city: summary.city,
+        context: `${match.text} ${summary.background_prompt || ''}`
+      },
+      path.resolve('data/bg_image.jpg')
+    );
+    if (!bgMeta) {
+      await generateBackgroundImage(summary.background_prompt, apiKey);
+    }
+
     const outputData = {
       ...summary,
+      bg_checked: true,
+      bg_credit: bgMeta?.credit || '',
+      bg_license: bgMeta?.license || '',
+      bg_author: bgMeta?.author || '',
+      bg_source_url: bgMeta?.sourceUrl || '',
       source: 'goir.ap.gov.in',
       source_url: sourceUrl
     };
 
     fs.mkdirSync(path.dirname(CONFIG.latestGoPath), { recursive: true });
     fs.writeFileSync(CONFIG.latestGoPath, JSON.stringify(outputData, null, 2));
-
-    // Prefer free city/town photo from Wikipedia/Wikimedia; fall back to Gemini image generation
-    const cityBg = await fetchCityBackground(summary.city || 'Andhra Pradesh', path.resolve('data/bg_image.jpg'));
-    if (!cityBg) {
-      await generateBackgroundImage(summary.background_prompt, apiKey);
-    }
 
     seenGos.add(match.href || match.text);
     saveSeenGos(seenGos);

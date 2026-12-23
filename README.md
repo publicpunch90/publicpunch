@@ -35,7 +35,9 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
    • Deduplicates via tracked data/seen_gos.json
    • Verifies rupee amount & generates Telugu hook JSON via Gemini
      (fallback chain: gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-3.5-flash)
-   • Downloads real city/town photo via scripts/fetch_city_bg.mjs (Wikipedia API)
+   • Downloads strictly relevant, copyright-safe photo via scripts/fetch_city_bg.mjs
+     (Wikipedia search + Wikimedia Commons license check: CC0/PD/CC BY/CC BY-SA/GODL-India/Attribution;
+     never falls back to "Andhra Pradesh" / Tirumala Temple)
    • Clears stale artifacts first; exits non-zero on error/empty feed
         │
         ▼
@@ -73,7 +75,7 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | --- | --- |
 | `scripts/fetch_ap_funds_feed.mjs` | **Default cloud fetcher (`npm run fetch`).** Pulls AP spending/MPLADS news via Google News RSS, verifies with Gemini (retry + model fallback), fetches city photo, writes `data/latest_go.json`, updates `data/seen_gos.json`. |
 | `scripts/fetch_ap_goir.mjs` | **Optional Indian-IP fetcher (`npm run fetch:goir`).** Scrapes `goir.ap.gov.in` directly (`#startupPopup`, `#BtnSearch`, `javascript:downloadFile`) when run from an Indian IP. |
-| `scripts/fetch_city_bg.mjs` | Free ($0/month, no API key) city/town/landmark photo fetcher using Wikipedia's `pageimages` API. |
+| `scripts/fetch_city_bg.mjs` | Free ($0/month, no API key) strictly relevant, copyright-safe photo fetcher using Wikipedia + Wikimedia Commons license verification (`CC0`/`PD`/`CC BY`/`CC BY-SA`/`GODL-India`/`Attribution`, with attribution metadata and no generic `"Andhra Pradesh"`/Tirumala fallback). |
 | `scripts/render_card.mjs` | Deletes stale `output/card.png`, renders `templates/go_card.html` at `1080×1350` from `data/latest_go.json` (or `sample_data.json` only with `--sample`). |
 | `scripts/render_reel.mjs` | Deletes stale `output/reel.mp4`, renders 4 vertical `1080×1920` slides, generates natural male Telugu narration (Gemini TTS `Charon` → `edge-tts` fallback), stitches MP4 via FFmpeg. |
 | `scripts/publish.mjs` | Publishes card + Reel to Telegram (no captions) and Instagram (`imgbb` for PNG, rolling GitHub Release `latest-reel` for MP4). Skips cleanly if `data/latest_go.json` is missing. |

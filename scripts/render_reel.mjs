@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
-import { fetchCityBackground } from './fetch_city_bg.mjs';
+import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -189,8 +189,20 @@ let activeBgPath = fs.existsSync(bgPngPath)
     ? bgJpgPath
     : null;
 
-if (!activeBgPath && cardData.city) {
-  activeBgPath = await fetchCityBackground(cardData.city, bgJpgPath);
+let bgCredit = cardData.bg_credit || '';
+if (!activeBgPath && !cardData.bg_checked && (cardData.bg_queries?.length || cardData.city)) {
+  const bgMeta = await fetchRelevantBackground(
+    {
+      queries: cardData.bg_queries,
+      city: cardData.city,
+      context: `${cardData.headline_en || ''} ${cardData.department || ''}`
+    },
+    bgJpgPath
+  );
+  if (bgMeta) {
+    activeBgPath = bgMeta.path;
+    bgCredit = bgMeta.credit || '';
+  }
 }
 
 const bgMime = activeBgPath?.endsWith('.png') ? 'image/png' : 'image/jpeg';
@@ -211,7 +223,7 @@ try {
   await page.setContent(htmlContent, { waitUntil: 'networkidle' });
 
   await page.evaluate(
-    ({ data, bgUri }) => {
+    ({ data, bgUri, credit }) => {
       const setText = (id, value, hideIfEmpty = false) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -234,6 +246,7 @@ try {
       setText('summary_te', data.summary_te || data.summary_en, true);
       setText('source', data.source);
       setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
+      setText('bg_credit', bgUri ? credit : '', true);
 
       const bgLayer = document.getElementById('bg-layer');
       if (bgLayer && bgUri) {
@@ -241,7 +254,7 @@ try {
       }
       return document.fonts.ready;
     },
-    { data: cardData, bgUri: bgDataUri }
+    { data: cardData, bgUri: bgDataUri, credit: bgCredit }
   );
 
   for (let i = 1; i <= 4; i++) {

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fetchCityBackground } from './fetch_city_bg.mjs';
+import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 
 const CONFIG = {
   rssQueries: [
@@ -114,7 +114,8 @@ async function summarizeWithGemini(item, apiKey) {
     '- If the item does NOT state a clear rupee amount related to Andhra Pradesh public funds/projects/allocations, set "is_spending_order" to false and "amount_display" to "".',
     '- Return ONLY valid JSON with these exact keys:',
     '  is_spending_order (boolean),',
-    '  city (string, English name of the specific AP city/town/district mentioned for photo lookup, e.g. "Visakhapatnam", "Kurnool", "Vijayawada", "Tirupati", "Amaravati", or "Andhra Pradesh"),',
+    '  city (string, English name of the specific AP city/town/district mentioned, e.g. "Visakhapatnam", "Kurnool", "Vijayawada", "Tirupati", "Amaravati", or "" if none specified — do NOT put "Andhra Pradesh"),',
+    '  bg_queries (array of 2-4 concise English Wikipedia article titles/search terms for a strictly RELEVANT background photo of the exact project, landmark, infrastructure, building, or place in this news item, ordered MOST specific first. Examples: Polavaram story -> ["Polavaram Project", "Polavaram Dam"]; Bhogapuram airport -> ["Alluri Sitarama Raju International Airport", "Bhogapuram"]; Amaravati capital -> ["Andhra Pradesh Secretariat", "Amaravati"]; Visakhapatnam port -> ["Visakhapatnam Port", "Visakhapatnam"]; Tirumala/TTD story ONLY -> ["Venkateswara Temple, Tirumala", "Tirupati"]. NEVER include "Andhra Pradesh" alone. NEVER suggest Tirumala Temple unless the item is actually about Tirumala/TTD. Avoid politicians, logos, maps, or abstract words like "budget" or "funds"),',
     '  hook_te (string, short engaging neutral Telugu hook like "మీకు తెలుసా? 🤔" or "ఇది మీకు తెలుసా?"),',
     '  badge (string, concise Telugu badge e.g. "ఏపీ నిధులు" or "MPLADS నిధులు"),',
     '  date (string, Telugu date from pubDate e.g. "23 డిసెంబర్ 2026"),',
@@ -228,16 +229,28 @@ async function main() {
         continue;
       }
 
+      const bgMeta = await fetchRelevantBackground(
+        {
+          queries: summary.bg_queries,
+          city: summary.city,
+          context: `${candidate.title} ${candidate.description}`
+        },
+        CONFIG.bgImageJpgPath
+      );
+
       const outputData = {
         ...summary,
+        bg_checked: true,
+        bg_credit: bgMeta?.credit || '',
+        bg_license: bgMeta?.license || '',
+        bg_author: bgMeta?.author || '',
+        bg_source_url: bgMeta?.sourceUrl || '',
         source: candidate.source || 'Google News (AP)',
         source_url: candidate.link
       };
 
       fs.mkdirSync(path.dirname(CONFIG.latestGoPath), { recursive: true });
       fs.writeFileSync(CONFIG.latestGoPath, JSON.stringify(outputData, null, 2));
-
-      await fetchCityBackground(summary.city || 'Andhra Pradesh', CONFIG.bgImageJpgPath);
 
       seenGos.add(key);
       saveSeenGos(seenGos);

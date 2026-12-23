@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { fetchCityBackground } from './fetch_city_bg.mjs';
+import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -30,8 +30,20 @@ let activeBgPath = fs.existsSync(bgPngPath)
     ? bgJpgPath
     : null;
 
-if (!activeBgPath && cardData.city) {
-  activeBgPath = await fetchCityBackground(cardData.city, bgJpgPath);
+let bgCredit = cardData.bg_credit || '';
+if (!activeBgPath && !cardData.bg_checked && (cardData.bg_queries?.length || cardData.city)) {
+  const bgMeta = await fetchRelevantBackground(
+    {
+      queries: cardData.bg_queries,
+      city: cardData.city,
+      context: `${cardData.headline_en || ''} ${cardData.department || ''}`
+    },
+    bgJpgPath
+  );
+  if (bgMeta) {
+    activeBgPath = bgMeta.path;
+    bgCredit = bgMeta.credit || '';
+  }
 }
 
 const bgMime = activeBgPath?.endsWith('.png') ? 'image/png' : 'image/jpeg';
@@ -50,7 +62,7 @@ const page = await browser.newPage({
 await page.setContent(htmlContent, { waitUntil: 'networkidle' });
 
 await page.evaluate(
-  ({ data, bgUri }) => {
+  ({ data, bgUri, credit }) => {
     const setText = (id, value, hideIfEmpty = false) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -73,6 +85,7 @@ await page.evaluate(
     setText('summary_te', data.summary_te || data.summary_en, true);
     setText('source', data.source);
     setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
+    setText('bg_credit', bgUri ? credit : '', true);
 
     const bgLayer = document.getElementById('bg-layer');
     if (bgLayer && bgUri) {
@@ -80,7 +93,7 @@ await page.evaluate(
     }
     return document.fonts.ready;
   },
-  { data: cardData, bgUri: bgDataUri }
+  { data: cardData, bgUri: bgDataUri, credit: bgCredit }
 );
 
 await page.screenshot({ path: outputPath, type: 'png' });
