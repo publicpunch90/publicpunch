@@ -181,6 +181,46 @@ node scripts/fetch_city_bg.mjs "Kurnool"
 
 ---
 
+## Week 1 Roadmap — Kurnool District Series (కర్నూలు జిల్లా సిరీస్)
+
+### Strategy & Feed Rules
+- **AP District Series Only (No GO Mixing):** Pause the daily GO/news cron (`fetch_ap_funds_feed.mjs` / `fetch_ap_goir.mjs` kept for manual runs only) so the Instagram, Telegram, and YouTube Shorts feeds stay 100% cohesive.
+- **1 District = 1 Week:** Cover Kurnool's **1 Lok Sabha MP + 7 Assembly MLAs (8 episodes total)** in 7 days (2 posts on Day 1: MP in the morning, Kurnool HQ MLA in the evening; then 1 MLA per day for Days 2–7).
+- **Strictly Neutral & Objective:** No comparisons, no synthetic ratings/scores, and equal factual treatment across all parties (TDP, YSRCP, BJP).
+- **Safe Visuals:** Use license-checked Wikimedia Commons portraits (CC BY-SA / GODL-India with credit) and fall back automatically to the constituency/city landmark photo (`fetch_city_bg.mjs`) if no openly licensed portrait is available.
+
+### Week 1 Episode Schedule (Kurnool District)
+
+| Day | Episode | Slot (IST) | Constituency | Representative | Party | Primary Public Data Sources |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Day 1 (Mon)** | Ep 1/8 | 8:30 AM | Kurnool (Lok Sabha MP) | Bastipati Nagaraju Panchalingala | TDP | eSAKSHI (`mplads.gov.in`), Sansad (`sansad.in`), PRS, ECI/MyNeta |
+| **Day 1 (Mon)** | Ep 2/8 | 8:00 PM | Kurnool (137) | T. G. Bharath | TDP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 2 (Tue)** | Ep 3/8 | 8:00 PM | Pattikonda (142) | K. E. Shyam Kumar | TDP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 3 (Wed)** | Ep 4/8 | 8:00 PM | Kodumur – SC (143) | Boggula Dastagiri | TDP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 4 (Thu)** | Ep 5/8 | 8:00 PM | Yemmiganur (144) | B. V. Jaya Nageswara Reddy | TDP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 5 (Fri)** | Ep 6/8 | 8:00 PM | Mantralayam (145) | Y. Balanagi Reddy | YSRCP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 6 (Sat)** | Ep 7/8 | 8:00 PM | Adoni (146) | Dr. P. V. Parthasarathi | BJP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+| **Day 7 (Sun)** | Ep 8/8 | 8:00 PM | Alur (147) | Busine Virupakshi | YSRCP | ECI/MyNeta Affidavit, AP Legislature, verified constituency news/GOs |
+
+### 4-Slide Telugu Reel & Card Structure
+- **Top Badge:** `కర్నూలు జిల్లా సిరీస్ • Ep X/8`
+- **Slide 1 (Intro & Identity):** *"కర్నూలు జిల్లా సిరీస్‌లో భాగంగా, ఈరోజు మనం [నియోజకవర్గం] [ఎంపీ/ఎమ్మెల్యే] గురించి తెలుసుకుందాం."* + Name, Party, Constituency, Terms Elected.
+- **Slide 2 (Official Background):** Previous terms/roles + ECI affidavit summary (education, declared assets & liabilities — attributed to ECI).
+- **Slide 3 (Funds & Track Record):**
+  - *MP Episode:* Official **eSAKSHI / MPLADS** funds allocated, sanctioned, works completed + **Sansad / PRS** attendance & questions.
+  - *MLA Episodes:* Verified constituency allocations/updates (transparently noting if live work-by-work MLA CDF data is not published online — never guessing figures).
+- **Slide 4 (Neutral Engagement CTA):**
+  *"మీ నియోజకవర్గంలో పనులు ఎలా జరుగుతున్నాయి? ఆయన పనితీరుకు మద్దతు ఇస్తే లైక్ చేయండి — ఏదైనా సూచన లేదా సమస్య ఉంటే కామెంట్ చేయండి 👇"*
+
+### Week 1 Technical Implementation Checklist
+- [ ] Add `data/kurnool_queue.json` (8 entries above) and `data/series_cursor.json` (starts at `0`, auto-committed by GitHub Actions after each run).
+- [ ] Add license-checked Wikimedia portrait lookup with fallback to `fetch_city_bg.mjs`.
+- [ ] Update `templates/go_card.html` and `templates/go_reel.html` for the District Series badge and 4-slide profile layout.
+- [ ] Switch `.github/workflows/generate_cards.yml` cron to run the District Series queue (keep daily GO fetchers as manual `workflow_dispatch` only).
+- [ ] (Optional) Add YouTube Data API v3 upload step to post `output/reel.mp4` as a YouTube Short alongside Instagram Reels & Telegram.
+
+---
+
 ## Completed Milestones & Backlog
 - [x] Isolated local Git config (`publicpunch90`) separate from global Git account.
 - [x] Production bug fixes (no sample fallback, fail loud on fetch errors, track `data/seen_gos.json`).
