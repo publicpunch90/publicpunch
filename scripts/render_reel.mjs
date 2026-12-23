@@ -94,7 +94,7 @@ async function generateGeminiVoiceover(scriptText) {
   const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
   const prompt =
-    'Speak the following Telugu script in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic:\n\n' +
+    'Speak the following Telugu script in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
     scriptText;
 
   for (const model of models) {
