@@ -72,12 +72,23 @@ function pcmToWav(pcmBuffer, sampleRate = 24000) {
   return Buffer.concat([header, pcmBuffer]);
 }
 
-/** Build a natural, conversational Telugu narration script (no robotic labels or '...'). */
+/** Build a natural, conversational Telugu narration script without repeating sentences. */
 function buildNarrationScript(data) {
+  // Preserve \p{M} (Unicode combining marks) so Telugu vowel signs like ీ, ు, ె, ా are never stripped!
+  const cleanHook = (data.hook_te || 'ఇది మీకు తెలుసా?')
+    .replace(/[^\p{L}\p{M}\p{N}\p{P}\s]/gu, '')
+    .replace(/మాకు\s+తెలుసా/g, 'మీకు తెలుసా')
+    .trim();
+
+  const headline = (data.headline_te || data.headline_en || '').trim();
+  const summary = (data.summary_te || '').trim();
+
+  // Avoid speaking both headline and summary when they repeat the same fact
+  const body = summary || headline;
+
   const parts = [
-    (data.hook_te || 'మీకు తెలుసా?').replace(/[^\p{L}\p{N}\p{P}\s]/gu, '').trim(),
-    data.headline_te || data.headline_en || '',
-    data.summary_te || '',
+    cleanHook,
+    body,
     'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
   ];
   return parts
