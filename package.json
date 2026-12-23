@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "render": "node scripts/render_card.mjs"
+    "fetch": "node scripts/fetch_ap_goir.mjs",
+    "render": "node scripts/render_card.mjs",
+    "publish": "node scripts/publish.mjs",
+    "pipeline": "node scripts/fetch_ap_goir.mjs && node scripts/render_card.mjs && node scripts/publish.mjs",
+    "demo": "node scripts/render_card.mjs && node scripts/publish.mjs"
   },
   "dependencies": {
     "playwright": "^1.49.0"

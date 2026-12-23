@@ -1,0 +1,337 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const CONFIG = {
+  goirUrl: 'https://goir.ap.gov.in/',
+  userAgent:
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  timeoutMs: 45000,
+  selectors: {
+    startupPopup: '#startupPopup',
+    searchButton: '#BtnSearch',
+    tableRows: 'table tr',
+    pdfLinks:
+      'a[href*="downloadFile" i], a[href$=".pdf" i], a[href*="download" i], a[href*="pdf" i], a[onclick*="pdf" i], a[onclick*="download" i]'
+  },
+  goTextRegex: /(?:G\.O\.\s*\(?(?:Rt|Ms)\)?|\b(?:RT|MS)-\d+\b)/i,
+  spendingKeywords: [
+    'sanction',
+    'budget release',
+    'bro',
+    'additional funds',
+    'release of funds',
+    'expenditure',
+    'protocol',
+    'reimbursement',
+    'grant-in-aid',
+    'advance',
+    'rs.',
+    'lakh',
+    'lakhs',
+    'crore',
+    'crores',
+    'rupees'
+  ],
+  geminiModel: 'gemini-3.5-flash-lite',
+  geminiImageModel: process.env.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-lite-image',
+  latestGoPath: path.resolve('data/latest_go.json'),
+  bgImagePath: path.resolve('data/bg_image.png'),
+  seenGosPath: path.resolve('data/seen_gos.json')
+};
+
+/** Load previously processed GO identifiers from disk. */
+function loadSeenGos() {
+  try {
+    if (!fs.existsSync(CONFIG.seenGosPath)) {
+      return new Set();
+    }
+    const raw = JSON.parse(fs.readFileSync(CONFIG.seenGosPath, 'utf-8'));
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/** Persist processed GO identifiers to disk. */
+function saveSeenGos(seenSet) {
+  fs.mkdirSync(path.dirname(CONFIG.seenGosPath), { recursive: true });
+  fs.writeFileSync(CONFIG.seenGosPath, JSON.stringify([...seenSet], null, 2));
+}
+
+/** Check whether row text contains any configured spending keyword. */
+function hasSpendingKeyword(text) {
+  const lower = text.toLowerCase();
+  return CONFIG.spendingKeywords.some((kw) => lower.includes(kw));
+}
+
+/** Dismiss startup modal if present and submit the default search form. */
+async function loadSearchResults(page) {
+  await page.evaluate((popupSelector) => {
+    const pop = document.querySelector(popupSelector);
+    if (pop) pop.style.display = 'none';
+    document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
+  }, CONFIG.selectors.startupPopup);
+
+  const searchBtn = page.locator(CONFIG.selectors.searchButton);
+  if ((await searchBtn.count()) > 0) {
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}),
+      searchBtn.click()
+    ]);
+    await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+  }
+}
+
+/** Scrape candidate GO rows that contain a PDF/download link or G.O.(Rt|Ms) text. */
+async function collectCandidateRows(page) {
+  const rawRows = await page.evaluate(
+    ({ tableRowsSelector, pdfLinksSelector }) => {
+      const rows = Array.from(document.querySelectorAll(tableRowsSelector));
+      return rows
+        .map((row, index) => {
+          // Skip outer layout/form rows that contain nested tables
+          if (row.querySelector('table')) return null;
+          const text = (row.innerText || row.textContent || '').replace(/\s+/g, ' ').trim();
+          const linkEl = row.querySelector(pdfLinksSelector) || row.querySelector('a[href]');
+          const href = linkEl ? linkEl.getAttribute('href') || linkEl.href || '' : '';
+          return { index, text, href };
+        })
+        .filter((item) => item && item.text.length > 0 && item.href.length > 0);
+    },
+    {
+      tableRowsSelector: CONFIG.selectors.tableRows,
+      pdfLinksSelector: CONFIG.selectors.pdfLinks
+    }
+  );
+
+  return rawRows.filter((row) => {
+    const hasPdfLink = /downloadFile|\.pdf(\?|$)|download|pdf/i.test(row.href);
+    const hasGoText = CONFIG.goTextRegex.test(row.text);
+    return hasPdfLink || hasGoText;
+  });
+}
+
+/** Download PDF either via direct HTTP request or Playwright download event (for javascript:downloadFile). */
+async function fetchCandidatePdf(page, context, match) {
+  if (/^https?:/i.test(match.href)) {
+    const pdfResponse = await context.request.get(match.href, {
+      timeout: CONFIG.timeoutMs
+    });
+    if (!pdfResponse.ok()) {
+      throw new Error(`HTTP ${pdfResponse.status()}`);
+    }
+    return { buffer: await pdfResponse.body(), sourceUrl: match.href };
+  }
+
+  const tempPdfPath = path.resolve(`data/temp_${Date.now()}.pdf`);
+  try {
+    const [download] = await Promise.all([
+      page.waitForEvent('download', { timeout: CONFIG.timeoutMs }),
+      page.evaluate(
+        ({ tableRowsSelector, pdfLinksSelector, rowIndex }) => {
+          const rows = Array.from(document.querySelectorAll(tableRowsSelector));
+          const row = rows[rowIndex];
+          const linkEl = row?.querySelector(pdfLinksSelector) || row?.querySelector('a[href]');
+          if (!linkEl) throw new Error('Download link element not found.');
+          linkEl.click();
+        },
+        {
+          tableRowsSelector: CONFIG.selectors.tableRows,
+          pdfLinksSelector: CONFIG.selectors.pdfLinks,
+          rowIndex: match.index
+        }
+      )
+    ]);
+
+    await download.saveAs(tempPdfPath);
+    const buffer = fs.readFileSync(tempPdfPath);
+    const dlUrl = download.url();
+    const sourceUrl = /^https?:/i.test(dlUrl) ? dlUrl : CONFIG.goirUrl;
+    return { buffer, sourceUrl };
+  } finally {
+    if (fs.existsSync(tempPdfPath)) {
+      fs.unlinkSync(tempPdfPath);
+    }
+  }
+}
+
+/** Send PDF bytes inline to Gemini 2.5 Flash and request strict JSON output. */
+async function analyzePdfWithGemini(pdfBuffer, rowText, apiKey) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.geminiModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const prompt = [
+    'You are a strictly neutral, non-partisan public finance analyst.',
+    'Read the attached Andhra Pradesh Government Order (GO) PDF (digital or scanned) and extract structured data.',
+    'Rules:',
+    '- Strictly neutral and factual tone. Never editorialize or take a political stance.',
+    '- Never invent, estimate, or alter any numbers, dates, GO numbers, or department names.',
+    '- If this order does NOT sanction, release, allocate, or reimburse public funds/expenditure, set "is_spending_order" to false and "amount_display" to "".',
+    '- Return ONLY valid JSON matching these exact keys:',
+    '  is_spending_order (boolean),',
+    '  badge (string, e.g. "AP GOVT • G.O.Rt." or "AP GOVT • G.O.Ms."),',
+    '  date (string, e.g. "14 Dec 2026"),',
+    '  go_number (string, e.g. "G.O.Rt.No. 1042"),',
+    '  department (string),',
+    '  amount_display (string, e.g. "₹52.22 Lakh" or "₹12.50 Crore", empty string if none),',
+    '  order_type (string, e.g. "Budget Release / Sanction"),',
+    '  headline_en (string, concise 1-sentence neutral headline),',
+    '  summary_en (string, 1-2 neutral sentences explaining what was sanctioned and why),',
+    '  summary_te (string, accurate neutral Telugu translation of summary_en),',
+    '  disclaimer (string, e.g. "Sanctioned/released amount; not necessarily same-day cash outflow."),',
+    '  background_prompt (string, short editorial photo prompt depicting the city, town, or civic sector mentioned in this GO, e.g. "Wide atmospheric photograph of a coastal Andhra Pradesh fishing harbor and town at golden hour, no text, no watermarks")',
+    '',
+    `Table row context: ${rowText}`
+  ].join('\n');
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [
+        {
+          parts: [
+            { text: prompt },
+            {
+              inlineData: {
+                mimeType: 'application/pdf',
+                data: pdfBuffer.toString('base64')
+              }
+            }
+          ]
+        }
+      ],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.1
+      }
+    })
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Gemini API HTTP ${response.status}: ${errText}`);
+  }
+
+  const payload = await response.json();
+  const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawText) {
+    throw new Error('Gemini API returned an empty response.');
+  }
+
+  return JSON.parse(rawText);
+}
+
+/** Generate an optional city/town background PNG using Gemini image generation. */
+async function generateBackgroundImage(prompt, apiKey) {
+  if (!prompt?.trim()) return;
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.geminiImageModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ['IMAGE'] }
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.log(
+        `Skipping background image (${CONFIG.geminiImageModel} HTTP ${response.status}): ${errText.slice(0, 180)}`
+      );
+      return;
+    }
+
+    const payload = await response.json();
+    const imgPart = payload?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (!imgPart?.inlineData?.data) {
+      console.log('Skipping background image: response did not include inline image data.');
+      return;
+    }
+
+    fs.mkdirSync(path.dirname(CONFIG.bgImagePath), { recursive: true });
+    fs.writeFileSync(CONFIG.bgImagePath, Buffer.from(imgPart.inlineData.data, 'base64'));
+    console.log(`Saved background image to ${CONFIG.bgImagePath}`);
+  } catch (error) {
+    console.log(`Skipping background image due to error: ${error.message}`);
+  }
+}
+
+async function main() {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    console.log('Skipping fetch: GEMINI_API_KEY is not set.');
+    return;
+  }
+
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext({ userAgent: CONFIG.userAgent });
+    const page = await context.newPage();
+
+    console.log(`Opening ${CONFIG.goirUrl}...`);
+    await page.goto(CONFIG.goirUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: CONFIG.timeoutMs
+    });
+    await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    await loadSearchResults(page);
+
+    const candidates = await collectCandidateRows(page);
+    const seenGos = loadSeenGos();
+
+    const match = candidates.find((row) => {
+      const key = row.href || row.text;
+      return !seenGos.has(key) && hasSpendingKeyword(row.text);
+    });
+
+    if (!match) {
+      console.log('No new spending GO candidate found. Exiting cleanly.');
+      return;
+    }
+
+    console.log(`Downloading candidate PDF (${match.href})...`);
+    const { buffer: pdfBuffer, sourceUrl } = await fetchCandidatePdf(page, context, match);
+    if (!pdfBuffer || pdfBuffer.length === 0) {
+      console.log('Downloaded PDF is empty. Exiting cleanly.');
+      return;
+    }
+
+    console.log(`Summarizing PDF with ${CONFIG.geminiModel}...`);
+    const summary = await analyzePdfWithGemini(pdfBuffer, match.text, apiKey);
+
+    if (!summary.is_spending_order || !summary.amount_display?.trim()) {
+      console.log('Order is not a spending GO or has no amount_display. Skipping.');
+      seenGos.add(match.href || match.text);
+      saveSeenGos(seenGos);
+      return;
+    }
+
+    const outputData = {
+      ...summary,
+      source: 'goir.ap.gov.in',
+      source_url: sourceUrl
+    };
+
+    fs.mkdirSync(path.dirname(CONFIG.latestGoPath), { recursive: true });
+    fs.writeFileSync(CONFIG.latestGoPath, JSON.stringify(outputData, null, 2));
+
+    await generateBackgroundImage(summary.background_prompt, apiKey);
+
+    seenGos.add(match.href || match.text);
+    saveSeenGos(seenGos);
+
+    console.log(`Saved latest spending GO to ${CONFIG.latestGoPath}`);
+  } catch (error) {
+    console.log(`Fetch skipped due to error: ${error.message}`);
+  } finally {
+    if (browser) {
+      await browser.close().catch(() => {});
+    }
+  }
+}
+
+await main();

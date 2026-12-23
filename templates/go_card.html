@@ -14,6 +14,7 @@
       padding: 0;
     }
     body {
+      position: relative;
       width: 1080px;
       height: 1350px;
       background-color: #F7F7F5;
@@ -24,6 +25,28 @@
       justify-content: space-between;
       padding: 64px;
       overflow: hidden;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(247, 247, 245, 0.88) 0%, rgba(247, 247, 245, 0.72) 50%, rgba(247, 247, 245, 0.92) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .top-bar,
+    .main-content,
+    .footer {
+      position: relative;
+      z-index: 1;
     }
     .top-bar {
       display: flex;
@@ -47,11 +70,12 @@
       color: #3F444A;
     }
     .main-content {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 36px;
-      margin-top: 40px;
-      margin-bottom: auto;
+      justify-content: center;
+      gap: 44px;
+      padding: 36px 0;
     }
     .meta-row {
       display: flex;
@@ -61,33 +85,33 @@
     .meta-chip {
       border: 2px solid #111315;
       background-color: #FFFFFF;
-      padding: 10px 18px;
-      font-size: 22px;
+      padding: 12px 20px;
+      font-size: 23px;
       font-weight: 600;
       color: #111315;
     }
     .amount-box {
       background-color: #E8F0EB;
       border-left: 10px solid #0F5C3A;
-      padding: 36px 40px;
+      padding: 40px 44px;
     }
     .amount-caption {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #0F5C3A;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .amount-value {
-      font-size: 84px;
+      font-size: 90px;
       font-weight: 800;
       line-height: 1.05;
       color: #111315;
       letter-spacing: -0.02em;
     }
     .headline-en {
-      font-size: 40px;
+      font-size: 44px;
       font-weight: 700;
       line-height: 1.25;
       color: #111315;
@@ -95,13 +119,13 @@
     .summary-block {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 28px;
       background-color: #FFFFFF;
       border: 2px solid #D5D8DC;
-      padding: 36px;
+      padding: 40px;
     }
     .summary-en {
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1.45;
       color: #2B3035;
       font-weight: 400;
@@ -113,7 +137,7 @@
     }
     .summary-te {
       font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
-      font-size: 28px;
+      font-size: 30px;
       line-height: 1.55;
       color: #111315;
       font-weight: 600;
@@ -147,6 +171,8 @@
   </style>
 </head>
 <body>
+  <div class="bg-layer" id="bg-layer"></div>
+  <div class="bg-scrim" id="bg-scrim"></div>
   <div class="top-bar">
     <div class="badge" id="badge">AP GOVT • G.O.Rt.</div>
     <div class="date-label" id="date">14 Dec 2026</div>
@@ -177,7 +203,7 @@
       <div class="source-text">Source: <span id="source">goir.ap.gov.in</span></div>
       <div class="disclaimer-text" id="disclaimer">Sanctioned/released amount; not necessarily same-day cash outflow.</div>
     </div>
-    <div class="brand-mark">PUBLIC LEDGER</div>
+    <div class="brand-mark">PUBLIC PUNCH</div>
   </div>
 </body>
 </html>

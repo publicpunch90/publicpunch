@@ -1,0 +1,8 @@
+node_modules/
+output/
+.env
+.env.local
+data/latest_go.json
+data/seen_gos.json
+data/bg_image.png
+data/temp_*.pdf
