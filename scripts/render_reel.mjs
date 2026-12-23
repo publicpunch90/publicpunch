@@ -267,21 +267,30 @@ if (!hasMp4) {
 const audioFile = await generateVoiceover(cardData);
 const totalSeconds = Math.max(12, getDurationSeconds(ffmpegBin, audioFile));
 const perSlide = (totalSeconds / slidePaths.length).toFixed(2);
-const fadeDur = 0.4;
+const fadeDur = 0.45;
 const step = Number(perSlide) - fadeDur;
+const slideFrames = Math.ceil(Number(perSlide) * 30);
+const reelDuration = (step * 3 + Number(perSlide)).toFixed(2);
 
 const ffmpegArgs = ['-y'];
 for (const sp of slidePaths) {
-  ffmpegArgs.push('-loop', '1', '-t', perSlide, '-i', sp);
+  ffmpegArgs.push('-i', sp);
 }
 if (audioFile) {
   ffmpegArgs.push('-i', audioFile);
 }
 
+// Cinematic Option 1 motion: gentle Ken Burns zoom + dynamic slide transitions + animated progress bar
 const filterParts = [
-  `[0:v][1:v]xfade=transition=fade:duration=${fadeDur}:offset=${step.toFixed(2)}[v1]`,
-  `[v1][2:v]xfade=transition=fade:duration=${fadeDur}:offset=${(step * 2).toFixed(2)}[v2]`,
-  `[v2][3:v]xfade=transition=fade:duration=${fadeDur}:offset=${(step * 3).toFixed(2)},format=yuv420p[vout]`
+  `[0:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s0]`,
+  `[1:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s1]`,
+  `[2:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s2]`,
+  `[3:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s3]`,
+  `[s0][s1]xfade=transition=smoothleft:duration=${fadeDur}:offset=${step.toFixed(2)}[v1]`,
+  `[v1][s2]xfade=transition=wipeleft:duration=${fadeDur}:offset=${(step * 2).toFixed(2)}[v2]`,
+  `[v2][s3]xfade=transition=smoothright:duration=${fadeDur}:offset=${(step * 3).toFixed(2)}[vbase]`,
+  `color=c=#FFD166:s=1080x10:r=30:d=${reelDuration}[bar]`,
+  `[vbase][bar]overlay=x='-w+(w*min(t/${reelDuration},1))':y=0:shortest=1,format=yuv420p[vout]`
 ];
 
 ffmpegArgs.push('-filter_complex', filterParts.join(';'), '-map', '[vout]');
