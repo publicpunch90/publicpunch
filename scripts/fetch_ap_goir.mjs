@@ -169,6 +169,7 @@ async function analyzePdfWithGemini(pdfBuffer, rowText, apiKey) {
     '- Strictly neutral and factual tone. Never editorialize or take a political stance.',
     '- Never invent, estimate, or alter any numbers, dates, GO numbers, or department names.',
     '- If this order does NOT sanction, release, allocate, or reimburse public funds/expenditure, set "is_spending_order" to false and "amount_display" to "".',
+    '- Use 100% PURE Telugu script (Unicode U+0C00–U+0C7F) for all Telugu text fields. NEVER mix in Hindi/Devanagari (e.g. प्रस्ताव), Tamil, Kannada, Malayalam, or any other Indian script characters.',
     '- Return ONLY valid JSON matching these exact keys:',
     '  is_spending_order (boolean),',
     '  city (string, English name of the specific city, town, or district mentioned in this GO, e.g. "Kurnool", "Vijayawada", "Visakhapatnam", "Tirupati", or "Amaravati", or "" if none — do NOT put "Andhra Pradesh"),',

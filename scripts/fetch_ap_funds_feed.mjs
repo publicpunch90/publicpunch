@@ -112,6 +112,7 @@ async function summarizeWithGemini(item, apiKey) {
     '- Strictly neutral, factual tone. Zero political opinion or praise/criticism.',
     '- NEVER invent, estimate, or change any numbers, dates, cities, or department names.',
     '- If the item does NOT state a clear rupee amount related to Andhra Pradesh public funds/projects/allocations, set "is_spending_order" to false and "amount_display" to "".',
+    '- Use 100% PURE Telugu script (Unicode U+0C00–U+0C7F) for all Telugu text fields. NEVER mix in Hindi/Devanagari (e.g. प्रस्ताव), Tamil, Kannada, Malayalam, or any other Indian script characters. Digits (0-9), ₹, punctuation, and minimal proper nouns are allowed.',
     '- Return ONLY valid JSON with these exact keys:',
     '  is_spending_order (boolean),',
     '  city (string, English name of the specific AP city/town/district mentioned, e.g. "Visakhapatnam", "Kurnool", "Vijayawada", "Tirupati", "Amaravati", or "" if none specified — do NOT put "Andhra Pradesh"),',
@@ -175,6 +176,68 @@ async function summarizeWithGemini(item, apiKey) {
   throw lastError;
 }
 
+const NON_TELUGU_INDIC_RE = /[\u0900-\u0BFF\u0C80-\u0DFF\u0F00-\u109F]/u;
+const TELUGU_FIELDS = [
+  'hook_te',
+  'badge',
+  'date',
+  'go_number',
+  'department',
+  'order_type',
+  'amount_display',
+  'sub_stat_te',
+  'headline_te',
+  'summary_te',
+  'disclaimer'
+];
+
+/** Return field names that contain non-Telugu Indic characters (e.g. Devanagari/Hindi) which render as boxes. */
+function findForeignScriptFields(summary) {
+  return TELUGU_FIELDS.filter((key) => NON_TELUGU_INDIC_RE.test(String(summary?.[key] || '')));
+}
+
+/** Ask Gemini to rewrite leaked foreign-script words into 100% pure Telugu script. */
+async function fixForeignScriptWithGemini(summary, badFields, apiKey) {
+  const payload = Object.fromEntries(badFields.map((k) => [k, summary[k]]));
+  const prompt = [
+    'Fix these JSON field values so they use ONLY 100% pure Telugu script (Unicode U+0C00-U+0C7F), digits, ₹, and punctuation.',
+    'There are stray non-Telugu characters (such as Hindi/Devanagari like प्रस्ताव). Translate/transliterate those words accurately into natural Telugu (for example, प्रस्तावాలకు -> ప్రతిపాదనలకు).',
+    'Do NOT change any numbers, dates, or factual meaning. Return ONLY valid JSON with the exact same keys:',
+    JSON.stringify(payload, null, 2)
+  ].join('\n');
+
+  const body = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+  });
+
+  for (const model of CONFIG.geminiModels) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) continue;
+      const fixed = JSON.parse(rawText);
+      const merged = { ...summary };
+      for (const k of badFields) {
+        if (typeof fixed[k] === 'string' && fixed[k].trim()) {
+          merged[k] = fixed[k].trim();
+        }
+      }
+      return merged;
+    } catch {
+      // Try next fallback model
+    }
+  }
+  return summary;
+}
+
 async function main() {
   // Always clear stale artifacts before starting a fresh fetch
   fs.rmSync(CONFIG.latestGoPath, { force: true });
@@ -220,13 +283,24 @@ async function main() {
     for (const candidate of candidates.slice(0, 3)) {
       const key = candidate.guid || candidate.link || candidate.title;
       console.log(`Evaluating: ${candidate.title}`);
-      const summary = await summarizeWithGemini(candidate, apiKey);
+      let summary = await summarizeWithGemini(candidate, apiKey);
 
       if (!summary.is_spending_order || !summary.amount_display?.trim()) {
         console.log('Skipping non-spending item or missing rupee amount.');
         seenGos.add(key);
         saveSeenGos(seenGos);
         continue;
+      }
+
+      const badFields = findForeignScriptFields(summary);
+      if (badFields.length > 0) {
+        console.log(`Detected non-Telugu Indic script in [${badFields.join(', ')}]; auto-fixing via Gemini...`);
+        summary = await fixForeignScriptWithGemini(summary, badFields, apiKey);
+        const remainingBad = findForeignScriptFields(summary);
+        if (remainingBad.length > 0) {
+          console.log(`Skipping item: non-Telugu script still present in [${remainingBad.join(', ')}].`);
+          continue;
+        }
       }
 
       const bgMeta = await fetchRelevantBackground(
