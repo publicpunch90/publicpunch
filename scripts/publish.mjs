@@ -122,6 +122,21 @@ async function publishToInstagram(caption) {
     throw new Error('Instagram media container response missing id.');
   }
 
+  // Wait for Meta to finish processing larger images before publishing
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const statusRes = await fetch(
+      `https://graph.facebook.com/v21.0/${creationId}?fields=status_code&access_token=${encodeURIComponent(igAccessToken)}`
+    );
+    if (statusRes.ok) {
+      const statusJson = await statusRes.json();
+      if (statusJson.status_code === 'FINISHED') break;
+      if (statusJson.status_code === 'ERROR') {
+        throw new Error('Instagram media container processing failed.');
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+  }
+
   const publishParams = new URLSearchParams({
     creation_id: creationId,
     access_token: igAccessToken
