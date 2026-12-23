@@ -8,7 +8,7 @@ const CONFIG = {
     'Andhra Pradesh government GO funds crore lakh budget when:7d'
   ],
   userAgent: 'PublicPunchCivicBot/1.0 (https://github.com/publicpunch90/publicpunch)',
-  geminiModel: 'gemini-3.5-flash-lite',
+  geminiModels: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'],
   latestGoPath: path.resolve('data/latest_go.json'),
   bgImagePngPath: path.resolve('data/bg_image.png'),
   bgImageJpgPath: path.resolve('data/bg_image.jpg'),
@@ -106,8 +106,6 @@ function isCandidateItem(item) {
 
 /** Ask Gemini to verify and convert the news item into strictly neutral Telugu JSON. */
 async function summarizeWithGemini(item, apiKey) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.geminiModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
   const prompt = [
     'You are a strictly neutral, non-partisan public finance analyst for Andhra Pradesh.',
     'Analyze this news item about public funds, sanctions, budget allocations, grants, or MPLADS spending.',
@@ -136,30 +134,45 @@ async function summarizeWithGemini(item, apiKey) {
     `Description: ${item.description}`
   ].join('\n');
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.1
-      }
-    })
+  const body = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.1
+    }
   });
 
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini API HTTP ${response.status}: ${errText}`);
+  let lastError;
+  for (const model of CONFIG.geminiModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body
+      });
+
+      if (response.ok) {
+        const payload = await response.json();
+        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) {
+          throw new Error(`Gemini API (${model}) returned an empty response.`);
+        }
+        return JSON.parse(rawText);
+      }
+
+      const errText = await response.text();
+      lastError = new Error(`Gemini API (${model}) HTTP ${response.status}: ${errText}`);
+      if ([429, 500, 503].includes(response.status)) {
+        console.log(`Retrying after transient error on ${model} (HTTP ${response.status}, attempt ${attempt}/2)...`);
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+        continue;
+      }
+      throw lastError;
+    }
   }
 
-  const payload = await response.json();
-  const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    throw new Error('Gemini API returned an empty response.');
-  }
-
-  return JSON.parse(rawText);
+  throw lastError;
 }
 
 async function main() {
