@@ -12,11 +12,13 @@ const bgJpgPath = path.resolve('data/bg_image.jpg');
 const templatePath = path.resolve('templates/go_reel.html');
 const outputDir = path.resolve('output');
 const outputVideoPath = path.join(outputDir, 'reel.mp4');
-const voicePath = path.join(outputDir, 'reel_voice.mp3');
+const voiceWavPath = path.join(outputDir, 'reel_voice.wav');
+const voiceMp3Path = path.join(outputDir, 'reel_voice.mp3');
 
 fs.mkdirSync(outputDir, { recursive: true });
 fs.rmSync(outputVideoPath, { force: true });
-fs.rmSync(voicePath, { force: true });
+fs.rmSync(voiceWavPath, { force: true });
+fs.rmSync(voiceMp3Path, { force: true });
 
 const dataPath = useSample ? samplePath : latestPath;
 if (!fs.existsSync(dataPath)) {
@@ -51,36 +53,113 @@ function findFfmpeg() {
   return null;
 }
 
-/** Generate optional Telugu voiceover via edge-tts if installed on PATH. */
-function generateVoiceover(data) {
+/** Wrap raw 24kHz 16-bit mono PCM bytes in a standard WAV header. */
+function pcmToWav(pcmBuffer, sampleRate = 24000) {
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcmBuffer.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(sampleRate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcmBuffer.length, 40);
+  return Buffer.concat([header, pcmBuffer]);
+}
+
+/** Build a natural, conversational Telugu narration script (no robotic labels or '...'). */
+function buildNarrationScript(data) {
+  const parts = [
+    (data.hook_te || 'మీకు తెలుసా?').replace(/[^\p{L}\p{N}\p{P}\s]/gu, '').trim(),
+    data.headline_te || data.headline_en || '',
+    data.summary_te || '',
+    'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
+  ];
+  return parts
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** Generate studio-quality natural Telugu male voiceover via Gemini native TTS. */
+async function generateGeminiVoiceover(scriptText) {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
+  const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+  const prompt =
+    'Speak the following Telugu script in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic:\n\n' +
+    scriptText;
+
+  for (const model of models) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName }
+              }
+            }
+          }
+        })
+      });
+
+      if (!res.ok) {
+        console.log(`Gemini TTS (${model}) HTTP ${res.status}; trying next.`);
+        continue;
+      }
+
+      const data = await res.json();
+      const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+      if (!audioPart) continue;
+
+      const raw = Buffer.from(audioPart.inlineData.data, 'base64');
+      const mime = audioPart.inlineData.mimeType || '';
+      const wavBuffer = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
+      fs.writeFileSync(voiceWavPath, wavBuffer);
+      console.log(`Generated natural Telugu male voiceover via ${model} (voice: ${voiceName}).`);
+      return voiceWavPath;
+    } catch (err) {
+      console.log(`Gemini TTS (${model}) error: ${err.message}`);
+    }
+  }
+
+  return null;
+}
+
+/** Generate natural Telugu male voiceover: Gemini TTS first, clean edge-tts fallback. */
+async function generateVoiceover(data) {
+  const scriptText = buildNarrationScript(data);
+
+  const geminiAudio = await generateGeminiVoiceover(scriptText);
+  if (geminiAudio) return geminiAudio;
+
   const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
   if (probe.status !== 0) {
-    console.log('edge-tts not found; rendering silent reel video.');
+    console.log('No TTS engine available; rendering silent reel video.');
     return null;
   }
 
-  const scriptText = [
-    data.hook_te || 'మీకు తెలుసా?',
-    data.headline_te || data.headline_en || '',
-    data.amount_display
-      ? `మొత్తం విలువ ${data.amount_display}.`
-      : '',
-    data.summary_te || '',
-    'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
-  ]
-    .filter(Boolean)
-    .join(' ... ');
-
   const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
-  const pitch = process.env.REEL_PITCH || '-10Hz';
-  const rate = process.env.REEL_RATE || '-5%';
   const result = spawnSync(
     'edge-tts',
-    ['--voice', voice, `--pitch=${pitch}`, `--rate=${rate}`, '--text', scriptText, '--write-media', voicePath],
+    ['--voice', voice, '--text', scriptText, '--write-media', voiceMp3Path],
     { stdio: 'inherit' }
   );
 
-  return result.status === 0 && fs.existsSync(voicePath) ? voicePath : null;
+  return result.status === 0 && fs.existsSync(voiceMp3Path) ? voiceMp3Path : null;
 }
 
 /** Read audio duration in seconds using ffmpeg stderr output if available. */
@@ -185,7 +264,7 @@ if (!hasMp4) {
   process.exit(0);
 }
 
-const audioFile = generateVoiceover(cardData);
+const audioFile = await generateVoiceover(cardData);
 const totalSeconds = Math.max(12, getDurationSeconds(ffmpegBin, audioFile));
 const perSlide = (totalSeconds / slidePaths.length).toFixed(2);
 const fadeDur = 0.4;
@@ -211,11 +290,11 @@ if (audioFile) {
     '-map',
     '4:a',
     '-af',
-    'equalizer=f=120:width_type=o:width=1.5:g=5,acompressor=threshold=-16dB:ratio=2.5:makeup=2dB',
+    'loudnorm=I=-16:TP=-1.5:LRA=11',
     '-c:a',
     'aac',
     '-b:a',
-    '128k',
+    '192k',
     '-shortest'
   );
 }

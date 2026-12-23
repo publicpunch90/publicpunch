@@ -46,6 +46,8 @@ jobs:
         run: npm run render
 
       - name: Render Telugu Reel MP4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run reel
 
       - name: Publish card to Telegram / Instagram
