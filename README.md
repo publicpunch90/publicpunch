@@ -20,6 +20,7 @@ Government spending records in India (daily Government Orders, budget proposals,
   - *Never Publish Sample Data:* `render_card.mjs`, `render_reel.mjs`, and `publish.mjs` **never** fall back to `data/sample_data.json` (sample data requires an explicit `--sample` flag via `npm run demo` / `npm run reel:demo`).
   - *Fail Loudly on Fetch Errors:* `fetch` exits non-zero on missing `GEMINI_API_KEY`, empty feeds, or API errors so downstream steps never run with stale data.
   - *No Duplicate Reposts:* `data/seen_gos.json` is tracked in Git and auto-committed back by GitHub Actions after every successful publish (using `git pull --rebase` to prevent push conflicts).
+  - *Voice Lock (Do Not Modify):* Do **not** modify any voice/TTS settings, model names, prompts, narration script formatting, or audio filters in `scripts/render_reel.mjs` during future changes unless explicitly requested.
 
 ---
 
