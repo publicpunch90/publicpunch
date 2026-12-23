@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { fetchCityBackground } from './fetch_city_bg.mjs';
 
 const CONFIG = {
   goirUrl: 'https://goir.ap.gov.in/',
@@ -169,17 +170,18 @@ async function analyzePdfWithGemini(pdfBuffer, rowText, apiKey) {
     '- If this order does NOT sanction, release, allocate, or reimburse public funds/expenditure, set "is_spending_order" to false and "amount_display" to "".',
     '- Return ONLY valid JSON matching these exact keys:',
     '  is_spending_order (boolean),',
-    '  badge (string, e.g. "AP GOVT • G.O.Rt." or "AP GOVT • G.O.Ms."),',
-    '  date (string, e.g. "14 Dec 2026"),',
-    '  go_number (string, e.g. "G.O.Rt.No. 1042"),',
-    '  department (string),',
-    '  amount_display (string, e.g. "₹52.22 Lakh" or "₹12.50 Crore", empty string if none),',
-    '  order_type (string, e.g. "Budget Release / Sanction"),',
-    '  headline_en (string, concise 1-sentence neutral headline),',
-    '  summary_en (string, 1-2 neutral sentences explaining what was sanctioned and why),',
-    '  summary_te (string, accurate neutral Telugu translation of summary_en),',
-    '  disclaimer (string, e.g. "Sanctioned/released amount; not necessarily same-day cash outflow."),',
-    '  background_prompt (string, short editorial photo prompt depicting the city, town, or civic sector mentioned in this GO, e.g. "Wide atmospheric photograph of a coastal Andhra Pradesh fishing harbor and town at golden hour, no text, no watermarks")',
+    '  city (string, English name of the city, town, or district mentioned in this GO for photo lookup, e.g. "Kurnool", "Vijayawada", "Visakhapatnam", "Tirupati", or "Amaravati"),',
+    '  hook_te (string, short engaging neutral Telugu hook question like "మీకు తెలుసా?" or "ఇది మీకు తెలుసా?"),',
+    '  badge (string, Telugu badge e.g. "ఏపీ ప్రభుత్వం • G.O.Rt." or "ఏపీ ప్రభుత్వం • G.O.Ms."),',
+    '  date (string, Telugu date e.g. "23 డిసెంబర్ 2026"),',
+    '  go_number (string, e.g. "G.O.Rt.No. 414"),',
+    '  department (string, concise Telugu department name),',
+    '  amount_display (string, Telugu amount e.g. "₹52.22 లక్షలు" or "₹12.50 కోట్లు", empty string if none),',
+    '  order_type (string, Telugu label e.g. "నిధుల విడుదల / మంజూరు"),',
+    '  headline_te (string, concise 1-sentence engaging neutral Telugu headline),',
+    '  summary_te (string, 1-2 neutral accurate Telugu sentences explaining what was sanctioned and why),',
+    '  disclaimer (string, e.g. "ఇది మంజూరు/విడుదల చేసిన మొత్తం; అదే రోజున నగదు ఖర్చు అయినట్టు కాదు."),',
+    '  background_prompt (string, short editorial photo prompt depicting the city, town, or civic sector mentioned in this GO)',
     '',
     `Table row context: ${rowText}`
   ].join('\n');
@@ -319,7 +321,11 @@ async function main() {
     fs.mkdirSync(path.dirname(CONFIG.latestGoPath), { recursive: true });
     fs.writeFileSync(CONFIG.latestGoPath, JSON.stringify(outputData, null, 2));
 
-    await generateBackgroundImage(summary.background_prompt, apiKey);
+    // Prefer free city/town photo from Wikipedia/Wikimedia; fall back to Gemini image generation
+    const cityBg = await fetchCityBackground(summary.city || 'Andhra Pradesh', path.resolve('data/bg_image.jpg'));
+    if (!cityBg) {
+      await generateBackgroundImage(summary.background_prompt, apiKey);
+    }
 
     seenGos.add(match.href || match.text);
     saveSeenGos(seenGos);

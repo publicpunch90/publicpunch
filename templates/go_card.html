@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1350, initial-scale=1.0" />
-  <title>Civic Spending Card</title>
+  <title>Public Punch — తెలుగు కార్డ్</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -17,13 +17,13 @@
       position: relative;
       width: 1080px;
       height: 1350px;
-      background-color: #F7F7F5;
-      color: #111315;
-      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background-color: #0B1210;
+      color: #F8FAFC;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 64px;
+      padding: 60px;
       overflow: hidden;
     }
     .bg-layer {
@@ -31,14 +31,21 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.22;
+      background-repeat: no-repeat;
+      transform: scale(1.03);
       pointer-events: none;
       z-index: 0;
     }
     .bg-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(247, 247, 245, 0.88) 0%, rgba(247, 247, 245, 0.72) 50%, rgba(247, 247, 245, 0.92) 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(8, 15, 13, 0.78) 0%,
+        rgba(8, 15, 13, 0.60) 42%,
+        rgba(8, 15, 13, 0.88) 78%,
+        rgba(8, 15, 13, 0.96) 100%
+      );
       pointer-events: none;
       z-index: 0;
     }
@@ -52,99 +59,105 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #111315;
-      padding-bottom: 24px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+      padding-bottom: 22px;
     }
     .badge {
-      background-color: #111315;
-      color: #F7F7F5;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 12px 22px;
-      text-transform: uppercase;
+      background-color: #FFD166;
+      color: #0B1210;
+      font-size: 24px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
     }
     .date-label {
       font-size: 24px;
       font-weight: 600;
-      color: #3F444A;
+      color: #E2E8F0;
     }
     .main-content {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 44px;
-      padding: 36px 0;
+      gap: 34px;
+      padding: 28px 0;
+    }
+    .hook-banner {
+      font-size: 56px;
+      font-weight: 800;
+      color: #FFD166;
+      line-height: 1.2;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
     }
     .meta-row {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .meta-chip {
-      border: 2px solid #111315;
-      background-color: #FFFFFF;
-      padding: 12px 20px;
+      background-color: rgba(15, 23, 21, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      border-radius: 999px;
       font-size: 23px;
-      font-weight: 600;
-      color: #111315;
+      font-weight: 700;
+      color: #F8FAFC;
     }
     .amount-box {
-      background-color: #E8F0EB;
-      border-left: 10px solid #0F5C3A;
-      padding: 40px 44px;
+      background-color: rgba(12, 42, 30, 0.80);
+      border-left: 10px solid #2ECC71;
+      border-top: 1px solid rgba(46, 204, 113, 0.35);
+      border-right: 1px solid rgba(46, 204, 113, 0.35);
+      border-bottom: 1px solid rgba(46, 204, 113, 0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 34px 40px;
     }
     .amount-caption {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #0F5C3A;
-      margin-bottom: 12px;
+      color: #6EE7B7;
+      margin-bottom: 10px;
     }
     .amount-value {
-      font-size: 90px;
+      font-size: 88px;
       font-weight: 800;
-      line-height: 1.05;
-      color: #111315;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
-    .headline-en {
-      font-size: 44px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #111315;
+    .amount-sub {
+      font-size: 26px;
+      font-weight: 600;
+      color: #FFD166;
+      margin-top: 12px;
+    }
+    .headline-te {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
     .summary-block {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      background-color: #FFFFFF;
-      border: 2px solid #D5D8DC;
-      padding: 40px;
-    }
-    .summary-en {
-      font-size: 28px;
-      line-height: 1.45;
-      color: #2B3035;
-      font-weight: 400;
-    }
-    .divider {
-      height: 2px;
-      background-color: #E5E7EB;
-      width: 100%;
+      background-color: rgba(11, 18, 16, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 32px 36px;
     }
     .summary-te {
-      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
-      font-size: 30px;
-      line-height: 1.55;
-      color: #111315;
+      font-size: 29px;
+      line-height: 1.6;
+      color: #F1F5F9;
       font-weight: 600;
     }
     .footer {
-      border-top: 2px solid #D5D8DC;
-      padding-top: 24px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -153,18 +166,20 @@
     .source-text {
       font-size: 21px;
       font-weight: 700;
-      color: #111315;
+      color: #F8FAFC;
     }
     .disclaimer-text {
       font-size: 19px;
-      color: #525860;
+      color: #CBD5E1;
       margin-top: 6px;
+      line-height: 1.4;
     }
     .brand-mark {
-      font-size: 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #0F5C3A;
+      letter-spacing: 0.06em;
+      color: #FFD166;
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -172,36 +187,38 @@
 </head>
 <body>
   <div class="bg-layer" id="bg-layer"></div>
-  <div class="bg-scrim" id="bg-scrim"></div>
+  <div class="bg-scrim"></div>
+
   <div class="top-bar">
-    <div class="badge" id="badge">AP GOVT • G.O.Rt.</div>
-    <div class="date-label" id="date">14 Dec 2026</div>
+    <div class="badge" id="badge">ఆంధ్రప్రదేశ్</div>
+    <div class="date-label" id="date">23 డిసెంబర్ 2026</div>
   </div>
 
   <div class="main-content">
+    <div class="hook-banner" id="hook_te">మీకు తెలుసా?</div>
+
     <div class="meta-row">
-      <div class="meta-chip" id="go_number">G.O.Rt.No. XXXX</div>
-      <div class="meta-chip" id="department">Department</div>
+      <div class="meta-chip" id="go_number"></div>
+      <div class="meta-chip" id="department"></div>
     </div>
 
     <div class="amount-box">
-      <div class="amount-caption" id="order_type">Budget Release / Sanction</div>
-      <div class="amount-value" id="amount_display">₹0.00</div>
+      <div class="amount-caption" id="order_type">ఖర్చు చేసిన నిధులు</div>
+      <div class="amount-value" id="amount_display">₹0</div>
+      <div class="amount-sub" id="sub_stat_te"></div>
     </div>
 
-    <div class="headline-en" id="headline_en">Headline goes here</div>
+    <div class="headline-te" id="headline_te"></div>
 
     <div class="summary-block">
-      <div class="summary-en" id="summary_en">English summary goes here.</div>
-      <div class="divider"></div>
-      <div class="summary-te" id="summary_te">తెలుగు సారాంశం ఇక్కడ వస్తుంది.</div>
+      <div class="summary-te" id="summary_te"></div>
     </div>
   </div>
 
   <div class="footer">
     <div>
-      <div class="source-text">Source: <span id="source">goir.ap.gov.in</span></div>
-      <div class="disclaimer-text" id="disclaimer">Sanctioned/released amount; not necessarily same-day cash outflow.</div>
+      <div class="source-text">ఆధారం: <span id="source">mplads.gov.in</span></div>
+      <div class="disclaimer-text" id="disclaimer"></div>
     </div>
     <div class="brand-mark">PUBLIC PUNCH</div>
   </div>

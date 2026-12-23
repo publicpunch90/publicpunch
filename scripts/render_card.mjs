@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { fetchCityBackground } from './fetch_city_bg.mjs';
 
 const latestPath = path.resolve('data/latest_go.json');
 const samplePath = path.resolve('data/sample_data.json');
-const bgImagePath = path.resolve('data/bg_image.png');
+const bgPngPath = path.resolve('data/bg_image.png');
+const bgJpgPath = path.resolve('data/bg_image.jpg');
 const dataPath = fs.existsSync(latestPath) ? latestPath : samplePath;
 const templatePath = path.resolve('templates/go_card.html');
 const outputDir = path.resolve('output');
@@ -13,9 +15,23 @@ const outputPath = path.join(outputDir, 'card.png');
 fs.mkdirSync(outputDir, { recursive: true });
 
 const cardData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
-const bgDataUri = fs.existsSync(bgImagePath)
-  ? `data:image/png;base64,${fs.readFileSync(bgImagePath).toString('base64')}`
+
+// Automatically fetch a free city/town photo from Wikipedia/Wikimedia if no local bg exists
+let activeBgPath = fs.existsSync(bgPngPath)
+  ? bgPngPath
+  : fs.existsSync(bgJpgPath)
+    ? bgJpgPath
+    : null;
+
+if (!activeBgPath && cardData.city) {
+  activeBgPath = await fetchCityBackground(cardData.city, bgJpgPath);
+}
+
+const bgMime = activeBgPath?.endsWith('.png') ? 'image/png' : 'image/jpeg';
+const bgDataUri = activeBgPath
+  ? `data:${bgMime};base64,${fs.readFileSync(activeBgPath).toString('base64')}`
   : '';
+
 const htmlContent = fs.readFileSync(templatePath, 'utf-8');
 
 const browser = await chromium.launch({ headless: true });
@@ -28,25 +44,29 @@ await page.setContent(htmlContent, { waitUntil: 'networkidle' });
 
 await page.evaluate(
   ({ data, bgUri }) => {
-    const fields = [
-      'badge',
-      'date',
-      'go_number',
-      'department',
-      'order_type',
-      'amount_display',
-      'headline_en',
-      'summary_en',
-      'summary_te',
-      'source',
-      'disclaimer'
-    ];
-    for (const key of fields) {
-      const el = document.getElementById(key);
-      if (el && data[key]) {
-        el.textContent = data[key];
+    const setText = (id, value, hideIfEmpty = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (value) {
+        el.textContent = value;
+      } else if (hideIfEmpty) {
+        el.style.display = 'none';
       }
-    }
+    };
+
+    setText('hook_te', data.hook_te || 'మీకు తెలుసా?');
+    setText('badge', data.badge_te || data.badge);
+    setText('date', data.date_te || data.date);
+    setText('go_number', data.go_number_te || data.go_number, true);
+    setText('department', data.department_te || data.department, true);
+    setText('order_type', data.order_type_te || data.order_type);
+    setText('amount_display', data.amount_display_te || data.amount_display);
+    setText('sub_stat_te', data.sub_stat_te, true);
+    setText('headline_te', data.headline_te || data.headline_en, true);
+    setText('summary_te', data.summary_te || data.summary_en, true);
+    setText('source', data.source);
+    setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
+
     const bgLayer = document.getElementById('bg-layer');
     if (bgLayer && bgUri) {
       bgLayer.style.backgroundImage = `url("${bgUri}")`;

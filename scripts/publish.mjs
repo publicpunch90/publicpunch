@@ -11,20 +11,23 @@ function loadActiveGoData() {
   return JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 }
 
-/** Format a neutral bilingual caption from the active GO JSON. */
+/** Format a Telugu-only engaging caption from the active JSON. */
 function buildCaption(data) {
   const parts = [
-    [data.badge, data.date].filter(Boolean).join(' • '),
-    data.amount_display ? `Amount: ${data.amount_display}` : '',
-    data.headline_en || '',
+    data.hook_te || 'మీకు తెలుసా?',
+    [data.badge_te || data.badge, data.date_te || data.date].filter(Boolean).join(' • '),
+    data.amount_display_te || data.amount_display
+      ? `మొత్తం: ${data.amount_display_te || data.amount_display}`
+      : '',
+    data.sub_stat_te || '',
     '',
-    data.summary_en || '',
-    data.summary_te || '',
+    data.headline_te || data.headline_en || '',
+    data.summary_te || data.summary_en || '',
     '',
-    data.go_number ? `GO: ${data.go_number}` : '',
-    data.department ? `Dept: ${data.department}` : '',
-    data.source_url ? `Source: ${data.source_url}` : `Source: ${data.source || 'goir.ap.gov.in'}`,
-    data.disclaimer ? `Note: ${data.disclaimer}` : ''
+    data.go_number_te || data.go_number || '',
+    data.department_te || data.department || '',
+    data.source_url ? `ఆధారం: ${data.source_url}` : `ఆధారం: ${data.source || 'goir.ap.gov.in'}`,
+    data.disclaimer_te || data.disclaimer || ''
   ];
 
   return parts
