@@ -327,5 +327,63 @@
     "rejection_reason": "",
     "created_at": "2026-12-23T19:39:00.273Z",
     "updated_at": "2026-12-23T19:39:00.275Z"
+  },
+  {
+    "story_id": "1dcca5402ebb8eab",
+    "workflow_type": "know_your_leader",
+    "editorial_series": "మీ నాయకుడిని తెలుసుకోండి",
+    "title": "K. E. Shyam Kumar — Pattikonda (MLA, TDP)",
+    "headline_telugu": "పత్తికొండ శాసనసభ్యుడు కే. ఇ. శ్యామ్ కుమార్ ప్రొఫైల్",
+    "summary": "కర్నూలు జిల్లా పత్తికొండ నియోజకవర్గం నుంచి ప్రాతినిధ్యం వహిస్తున్న తెలుగుదేశం పార్టీ శాసనసభ్యుడు కే. ఇ. శ్యామ్ కుమార్.",
+    "detailed_content": "కే. ఇ. శ్యామ్ కుమార్ (కంబాలపాడు ఎడిగ శ్యామ్ కుమార్) ఆంధ్రప్రదేశ్ రాజకీయ నాయకుడు. ఆయన తెలుగుదేశం పార్టీ తరఫున కర్నూలు జిల్లా పత్తికొండ అసెంబ్లీ నియోజకవర్గం నుండి శాసనసభ్యుడిగా ఎన్నికయ్యారు. 2024లో జరిగిన ఆంధ్రప్రదేశ్ శాసనసభ ఎన్నికలలో టీడీపీ, బీజేపీ మరియు జనసేన పార్టీల కూటమి తరఫున పోటీ చేసి విజయం సాధించారు.",
+    "script_telugu": "కర్నూలు జిల్లా పత్తికొండ నియోజకవర్గం నుండి తెలుగుదేశం పార్టీ అభ్యర్థిగా గెలుపొందిన కే. ఇ. శ్యామ్ కుమార్ రాజకీయ ప్రయాణం గురించి తెలుసుకుందాం. ఆయన 2024 ఆంధ్రప్రదేశ్ శాసనసభ ఎన్నికలలో కూటమి తరఫున పోటీ చేసి శాసనసభ్యుడిగా ఎన్నికయ్యారు. ఈ నియోజకవర్గ విశేషాలు మరియు ఆయన రాజకీయ నేపథ్యం ఏంటో ఈ ప్రొఫైల్ ద్వారా చూద్దాం.",
+    "hook_variants": [
+      "పత్తికొండ ఎమ్మెల్యే కే. ఇ. శ్యామ్ కుమార్ రాజకీయ ప్రొఫైల్",
+      "తెలుగుదేశం పార్టీ ఎమ్మెల్యే కే. ఇ. శ్యామ్ కుమార్ వివరాలు",
+      "కర్నూలు జిల్లా పత్తికొండ శాసనసభ్యుడి సమగ్ర సమాచారం"
+    ],
+    "state": "Andhra Pradesh",
+    "district": "Kurnool",
+    "constituency": "Pattikonda (142)",
+    "locality": "Pattikonda",
+    "category": "MLA Profile • TDP",
+    "entities": [
+      "కె. ఇ. శ్యామ్ కుమార్",
+      "TDP",
+      "పత్తికొండ ఎమ్మెల్యే"
+    ],
+    "key_figures": [
+      {
+        "label": "నియోజకవర్గం",
+        "value": "పత్తికొండ (142)"
+      },
+      {
+        "label": "పార్టీ",
+        "value": "తెలుగుదేశం పార్టీ"
+      }
+    ],
+    "source_urls": [
+      "https://en.wikipedia.org/wiki/K._E._Shyam_Kumar"
+    ],
+    "source_dates": [
+      "2026-11-26T09:47:09Z"
+    ],
+    "verification_status": "GENERATED",
+    "media_assets": [
+      {
+        "source_url": "https://commons.wikimedia.org/wiki/File:23_-_Telugu_Talli_Statue_with_Kondareddy_Buruju_as_background.JPG",
+        "asset_path": "/home/runner/work/publicpunch/publicpunch/data/bg_image.jpg",
+        "license": "CC0",
+        "attribution": "Photo: Wikimedia Commons (CC0)",
+        "subject": "Kurnool",
+        "verified": true
+      }
+    ],
+    "editorial_score": 79.5,
+    "approval_status": "PENDING",
+    "publishing_status": "NOT_PUBLISHED",
+    "rejection_reason": "",
+    "created_at": "2026-12-23T19:41:38.442Z",
+    "updated_at": "2026-12-23T19:41:38.442Z"
   }
 ]
