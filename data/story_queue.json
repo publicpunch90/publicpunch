@@ -271,5 +271,61 @@
     "rejection_reason": "",
     "created_at": "2026-12-23T19:35:12.539Z",
     "updated_at": "2026-12-23T19:35:12.540Z"
+  },
+  {
+    "story_id": "00f3ce71a108dcf0",
+    "workflow_type": "development_watch",
+    "editorial_series": "అభివృద్ధి పరిశీలన",
+    "title": "Andhra Pradesh: Foundation stone laid for four-lane ROB between Guntur and Nambur - News On AIR",
+    "headline_telugu": "గుంటూరు - నంబూరు మధ్య నాలుగు వరుసల ఆర్‌ఓబీకి శంకుస్థాపన",
+    "summary": "గుంటూరు మరియు నంబూరు మధ్య నాలుగు వరుసల రైల్వే ఓవర్ బ్రిడ్జి (ఆర్‌ఓబీ) నిర్మాణానికి శంకుస్థాపన చేసినట్లు అధికారిక వర్గాలు వెల్లడించాయి. ఈ ప్రాజెక్టు ప్రస్తుతం ప్రారంభ దశలో ఉంది.",
+    "detailed_content": "ఆంధ్రప్రదేశ్ రాష్ట్రంలోని గుంటూరు మరియు నంబూరు ప్రాంతాల మధ్య రవాణా సౌకర్యాలను మెరుగుపరిచేందుకు నాలుగు వరుసల రైల్వే ఓవర్ బ్రిడ్జి (ఆర్‌ఓబీ) నిర్మాణానికి పునాది రాయి వేశారు. న్యూస్ ఆన్ ఎయిర్ నివేదిక ప్రకారం, ఈ ప్రాజెక్టుకు సంబంధించిన ప్రకటన వెలువడి శంకుస్థాపన కార్యక్రమం పూర్తయింది. అయితే, దీని పూర్తి కాలపరిమితి మరియు నిర్మాణ పనుల పూర్తి వివరాలు ఇంకా అధికారికంగా వెల్లడి కావాల్సి ఉంది.",
+    "script_telugu": "గుంటూరు, నంబూరు ప్రాంతాల ప్రజలకు మెరుగైన రవాణా సౌకర్యం కల్పించే లక్ష్యంతో నాలుగు వరుసల ఆర్‌ఓబీ నిర్మాణానికి శంకుస్థాపన జరిగింది. ఈ ప్రాజెక్టుకు సంబంధించి ఇప్పటివరకు కేవలం శంకుస్థాపన మాత్రమే జరిగింది, త్వరలోనే పూర్తి వివరాలు వెలువడే అవకాశం ఉంది.",
+    "hook_variants": [
+      "గుంటూరు - నంబూరు మధ్య కొత్త ఆర్‌ఓబీ నిర్మాణానికి శంకుస్థాపన!",
+      "ప్రయాణికులకు ఊరట: నాలుగు వరుసల ఆర్‌ఓబీకి అడుగులు.",
+      "గుంటూరు జిల్లాలో కీలక రైల్వే ఓవర్ బ్రిడ్జి ప్రాజెక్ట్ ప్రారంభం."
+    ],
+    "state": "Andhra Pradesh",
+    "district": "Statewide",
+    "constituency": "Statewide",
+    "locality": "Guntur",
+    "category": "రహదారులు",
+    "entities": [
+      "News On AIR"
+    ],
+    "key_figures": [
+      {
+        "label": "ప్రాజెక్టు రకం",
+        "value": "నాలుగు వరుసల ఆర్‌ఓబీ"
+      },
+      {
+        "label": "ప్రస్తుత స్థితి",
+        "value": "శంకుస్థాపన పూర్తయింది"
+      }
+    ],
+    "source_urls": [
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUmdYYWVlbkZiSXVTQnVXUzJ0cDQ5OVpOb2ZWTlNYWWZhZGEwQklreGpnd2JvdkpPbEQ5TVJGazV3b2ljdHB1WjJRckVlUTEyQ3RGSFlGSzZZNmJhMFNOOG5ZUzJHZFN4NDlCeGJEcjhZVThwbzJNUmdNeC1MYTJROW40ano3TlFKajM0cVNFS3kwZTdMRnVSdG1pX1d1aVBRcWhSSGgxOFRXUQ?oc=5"
+    ],
+    "source_dates": [
+      "Sat, 26 Sep 2026 07:00:00 GMT"
+    ],
+    "verification_status": "GENERATED",
+    "media_assets": [
+      {
+        "source_url": "https://commons.wikimedia.org/wiki/File:Guntur_Railway_Junction_west_terminal.png",
+        "asset_path": "/home/runner/work/publicpunch/publicpunch/data/bg_image.jpg",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Photo: Kishoresreenidhi (CC BY-SA 3.0) · Wikimedia Commons",
+        "subject": "Guntur Junction railway station",
+        "verified": true
+      }
+    ],
+    "editorial_score": 79.25,
+    "approval_status": "PENDING",
+    "publishing_status": "NOT_PUBLISHED",
+    "rejection_reason": "",
+    "created_at": "2026-12-23T19:39:00.273Z",
+    "updated_at": "2026-12-23T19:39:00.275Z"
   }
 ]
