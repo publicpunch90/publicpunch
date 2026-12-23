@@ -1,0 +1,58 @@
+{
+  "mp": {
+    "enabled": true,
+    "maxStoriesPerRun": 1,
+    "districtFilter": ["Kurnool"],
+    "minEditorialScore": 60,
+    "dryRun": false,
+    "requireApproval": true
+  },
+  "mla": {
+    "enabled": true,
+    "maxStoriesPerRun": 1,
+    "districtFilter": ["Kurnool"],
+    "minEditorialScore": 60,
+    "dryRun": false,
+    "requireApproval": true
+  },
+  "go": {
+    "enabled": true,
+    "maxStoriesPerRun": 1,
+    "districtFilter": [],
+    "minEditorialScore": 60,
+    "dryRun": false,
+    "requireApproval": false
+  },
+  "know_your_leader": {
+    "enabled": false,
+    "maxStoriesPerRun": 1,
+    "districtFilter": ["Kurnool"],
+    "minEditorialScore": 60,
+    "dryRun": true,
+    "requireApproval": true
+  },
+  "development_watch": {
+    "enabled": false,
+    "maxStoriesPerRun": 1,
+    "districtFilter": [],
+    "minEditorialScore": 60,
+    "dryRun": true,
+    "requireApproval": true
+  },
+  "public_money": {
+    "enabled": false,
+    "maxStoriesPerRun": 1,
+    "districtFilter": [],
+    "minEditorialScore": 60,
+    "dryRun": true,
+    "requireApproval": true
+  },
+  "people_should_know": {
+    "enabled": false,
+    "maxStoriesPerRun": 1,
+    "districtFilter": [],
+    "minEditorialScore": 60,
+    "dryRun": true,
+    "requireApproval": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "workflow": "know_your_leader",
+  "run_at": "2026-12-23T19:35:14.783Z",
+  "discovered": 3,
+  "verified": 1,
+  "rejected": 0,
+  "pending_approval": 1,
+  "generated": 1,
+  "published": 0,
+  "errors": []
+}

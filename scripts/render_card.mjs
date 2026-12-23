@@ -87,6 +87,37 @@ await page.evaluate(
     setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
     setText('bg_credit', bgUri ? credit : '', true);
 
+    const chartBlock = document.getElementById('chart-block');
+    const bars = Array.isArray(data.chart_bars)
+      ? data.chart_bars.filter((b) => b && b.label && Number.isFinite(Number(b.value)))
+      : [];
+    if (chartBlock && bars.length > 0) {
+      const maxVal = Math.max(...bars.map((b) => Math.abs(Number(b.value))), 1);
+      chartBlock.innerHTML = '';
+      for (const bar of bars.slice(0, 4)) {
+        const pct = Math.max(4, Math.min(100, (Math.abs(Number(bar.value)) / maxVal) * 100));
+        const row = document.createElement('div');
+        row.className = 'chart-row';
+        const meta = document.createElement('div');
+        meta.className = 'chart-meta';
+        const lbl = document.createElement('span');
+        lbl.textContent = bar.label;
+        const val = document.createElement('span');
+        val.className = 'chart-val';
+        val.textContent = String(bar.display ?? bar.value);
+        meta.append(lbl, val);
+        const track = document.createElement('div');
+        track.className = 'chart-track';
+        const fill = document.createElement('div');
+        fill.className = 'chart-fill';
+        fill.style.width = `${pct.toFixed(1)}%`;
+        track.appendChild(fill);
+        row.append(meta, track);
+        chartBlock.appendChild(row);
+      }
+      chartBlock.style.display = 'flex';
+    }
+
     const bgLayer = document.getElementById('bg-layer');
     if (bgLayer && bgUri) {
       bgLayer.style.backgroundImage = `url("${bgUri}")`;

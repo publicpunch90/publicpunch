@@ -1,0 +1,11 @@
+{
+  "workflow": "people_should_know",
+  "run_at": "2026-12-23T19:32:14.744Z",
+  "discovered": 4,
+  "verified": 1,
+  "rejected": 0,
+  "pending_approval": 1,
+  "generated": 1,
+  "published": 0,
+  "errors": []
+}
