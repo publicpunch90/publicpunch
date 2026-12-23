@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const latestPath = path.resolve('data/latest_go.json');
 const imagePath = path.resolve('output/card.png');
+const reelPath = path.resolve('output/reel.mp4');
 
 /** Load the active GO JSON from data/latest_go.json. */
 function loadActiveGoData() {
@@ -153,6 +154,130 @@ async function publishToInstagram(caption) {
   console.log('Published card to Instagram.');
 }
 
+/** Publish the rendered MP4 reel to Telegram via sendVideo (no caption). */
+async function publishReelToTelegram() {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+
+  if (!token || !chatId || !fs.existsSync(reelPath)) {
+    return;
+  }
+
+  const form = new FormData();
+  const videoBlob = new Blob([fs.readFileSync(reelPath)], { type: 'video/mp4' });
+  form.append('chat_id', chatId);
+  form.append('video', videoBlob, 'reel.mp4');
+
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendVideo`, {
+    method: 'POST',
+    body: form
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Telegram sendVideo failed (HTTP ${res.status}): ${errText}`);
+  }
+
+  console.log('Published reel video to Telegram (no caption).');
+}
+
+/** Upload MP4 to catbox.moe (free, no API key) and publish as an Instagram Reel. */
+async function publishReelToInstagram(caption) {
+  const igUserId = process.env.IG_USER_ID?.trim();
+  const igAccessToken = process.env.IG_ACCESS_TOKEN?.trim();
+
+  if (!igUserId || !igAccessToken || !fs.existsSync(reelPath)) {
+    return;
+  }
+
+  const uploadForm = new FormData();
+  uploadForm.append('reqtype', 'fileupload');
+  uploadForm.append(
+    'fileToUpload',
+    new Blob([fs.readFileSync(reelPath)], { type: 'video/mp4' }),
+    'reel.mp4'
+  );
+
+  const uploadRes = await fetch('https://catbox.moe/user/api.php', {
+    method: 'POST',
+    body: uploadForm
+  });
+
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text();
+    throw new Error(`catbox.moe upload failed (HTTP ${uploadRes.status}): ${errText}`);
+  }
+
+  const publicVideoUrl = (await uploadRes.text()).trim();
+  if (!publicVideoUrl.startsWith('https://')) {
+    throw new Error(`Unexpected catbox.moe response: ${publicVideoUrl}`);
+  }
+
+  const createParams = new URLSearchParams({
+    media_type: 'REELS',
+    video_url: publicVideoUrl,
+    caption,
+    share_to_feed: 'true',
+    access_token: igAccessToken
+  });
+
+  const createRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media`, {
+    method: 'POST',
+    body: createParams
+  });
+
+  if (!createRes.ok) {
+    const errText = await createRes.text();
+    throw new Error(`Instagram REELS container failed (HTTP ${createRes.status}): ${errText}`);
+  }
+
+  const createJson = await createRes.json();
+  const creationId = createJson?.id;
+  if (!creationId) {
+    throw new Error('Instagram REELS container response missing id.');
+  }
+
+  // Video processing typically takes 15-60 seconds on Meta servers
+  let finished = false;
+  for (let attempt = 1; attempt <= 24; attempt++) {
+    const statusRes = await fetch(
+      `https://graph.facebook.com/v21.0/${creationId}?fields=status_code&access_token=${encodeURIComponent(igAccessToken)}`
+    );
+    if (statusRes.ok) {
+      const statusJson = await statusRes.json();
+      if (statusJson.status_code === 'FINISHED') {
+        finished = true;
+        break;
+      }
+      if (statusJson.status_code === 'ERROR') {
+        throw new Error('Instagram REELS container processing failed.');
+      }
+    }
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+
+  if (!finished) {
+    throw new Error('Timed out waiting for Instagram REELS processing.');
+  }
+
+  const publishParams = new URLSearchParams({
+    creation_id: creationId,
+    access_token: igAccessToken
+  });
+
+  const publishRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media_publish`, {
+    method: 'POST',
+    body: publishParams
+  });
+
+  if (!publishRes.ok) {
+    const errText = await publishRes.text();
+    throw new Error(`Instagram REELS media_publish failed (HTTP ${publishRes.status}): ${errText}`);
+  }
+
+  console.log('Published reel to Instagram.');
+}
+
 async function main() {
   if (!fs.existsSync(latestPath)) {
     console.log(`Skipping publish: ${latestPath} not found.`);
@@ -169,6 +294,18 @@ async function main() {
 
   await publishToTelegram();
   await publishToInstagram(caption);
+
+  try {
+    await publishReelToTelegram();
+  } catch (err) {
+    console.log(`Reel Telegram publish skipped: ${err.message}`);
+  }
+
+  try {
+    await publishReelToInstagram(caption);
+  } catch (err) {
+    console.log(`Reel Instagram publish skipped: ${err.message}`);
+  }
 }
 
 await main();
