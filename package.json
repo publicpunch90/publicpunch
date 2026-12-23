@@ -1,0 +1,11 @@
+{
+  "name": "civic-card-automation",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render_card.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

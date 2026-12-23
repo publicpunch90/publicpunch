@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1350, initial-scale=1.0" />
+  <title>Civic Spending Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 1080px;
+      height: 1350px;
+      background-color: #F7F7F5;
+      color: #111315;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #111315;
+      padding-bottom: 24px;
+    }
+    .badge {
+      background-color: #111315;
+      color: #F7F7F5;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 12px 22px;
+      text-transform: uppercase;
+    }
+    .date-label {
+      font-size: 24px;
+      font-weight: 600;
+      color: #3F444A;
+    }
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin-top: 40px;
+      margin-bottom: auto;
+    }
+    .meta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .meta-chip {
+      border: 2px solid #111315;
+      background-color: #FFFFFF;
+      padding: 10px 18px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #111315;
+    }
+    .amount-box {
+      background-color: #E8F0EB;
+      border-left: 10px solid #0F5C3A;
+      padding: 36px 40px;
+    }
+    .amount-caption {
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0F5C3A;
+      margin-bottom: 10px;
+    }
+    .amount-value {
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #111315;
+      letter-spacing: -0.02em;
+    }
+    .headline-en {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #111315;
+    }
+    .summary-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background-color: #FFFFFF;
+      border: 2px solid #D5D8DC;
+      padding: 36px;
+    }
+    .summary-en {
+      font-size: 26px;
+      line-height: 1.45;
+      color: #2B3035;
+      font-weight: 400;
+    }
+    .divider {
+      height: 2px;
+      background-color: #E5E7EB;
+      width: 100%;
+    }
+    .summary-te {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      font-size: 28px;
+      line-height: 1.55;
+      color: #111315;
+      font-weight: 600;
+    }
+    .footer {
+      border-top: 2px solid #D5D8DC;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    .source-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: #111315;
+    }
+    .disclaimer-text {
+      font-size: 19px;
+      color: #525860;
+      margin-top: 6px;
+    }
+    .brand-mark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0F5C3A;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="badge" id="badge">AP GOVT • G.O.Rt.</div>
+    <div class="date-label" id="date">14 Dec 2026</div>
+  </div>
+
+  <div class="main-content">
+    <div class="meta-row">
+      <div class="meta-chip" id="go_number">G.O.Rt.No. XXXX</div>
+      <div class="meta-chip" id="department">Department</div>
+    </div>
+
+    <div class="amount-box">
+      <div class="amount-caption" id="order_type">Budget Release / Sanction</div>
+      <div class="amount-value" id="amount_display">₹0.00</div>
+    </div>
+
+    <div class="headline-en" id="headline_en">Headline goes here</div>
+
+    <div class="summary-block">
+      <div class="summary-en" id="summary_en">English summary goes here.</div>
+      <div class="divider"></div>
+      <div class="summary-te" id="summary_te">తెలుగు సారాంశం ఇక్కడ వస్తుంది.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="source-text">Source: <span id="source">goir.ap.gov.in</span></div>
+      <div class="disclaimer-text" id="disclaimer">Sanctioned/released amount; not necessarily same-day cash outflow.</div>
+    </div>
+    <div class="brand-mark">PUBLIC LEDGER</div>
+  </div>
+</body>
+</html>

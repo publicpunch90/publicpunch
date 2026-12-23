@@ -1,0 +1,34 @@
+name: Daily Civic Card Generator
+
+on:
+  schedule:
+    # Runs daily at 8:00 PM IST (14:30 UTC)
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  render-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Render PNG Card
+        run: npm run render
+
+      - name: Upload generated card
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-civic-card
+          path: output/card.png
