@@ -4,8 +4,7 @@ import { fetchCityBackground } from './fetch_city_bg.mjs';
 
 const CONFIG = {
   rssQueries: [
-    'Andhra Pradesh crore sanction OR approved OR released OR allocated OR MPLADS when:7d',
-    'Andhra Pradesh government GO funds crore lakh budget when:7d'
+    'Andhra Pradesh crore sanction OR approved OR released OR allocated OR MPLADS OR budget when:7d'
   ],
   userAgent: 'PublicPunchCivicBot/1.0 (https://github.com/publicpunch90/publicpunch)',
   geminiModels: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'],
@@ -190,8 +189,15 @@ async function main() {
   try {
     const allItems = [];
     for (const q of CONFIG.rssQueries) {
-      const items = await fetchRssItems(q);
-      allItems.push(...items);
+      try {
+        const items = await fetchRssItems(q);
+        allItems.push(...items);
+      } catch (err) {
+        console.log(`RSS query warning: ${err.message}`);
+      }
+      if (CONFIG.rssQueries.length > 1) {
+        await new Promise((r) => setTimeout(r, 1500));
+      }
     }
 
     if (allItems.length === 0) {
