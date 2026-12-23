@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Public Punch — Telugu Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background-color: #0B1210;
+      color: #F8FAFC;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.04);
+      z-index: 0;
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 15, 13, 0.78) 0%,
+        rgba(8, 15, 13, 0.56) 45%,
+        rgba(8, 15, 13, 0.90) 80%,
+        rgba(8, 15, 13, 0.96) 100%
+      );
+      z-index: 0;
+    }
+    .chrome {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 110px 72px 130px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+      padding-bottom: 26px;
+    }
+    .badge {
+      background-color: #FFD166;
+      color: #0B1210;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 12px 26px;
+      border-radius: 8px;
+    }
+    .date-label {
+      font-size: 28px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: 44px;
+    }
+    .slide.active { display: flex; }
+    .hook-big {
+      font-size: 86px;
+      font-weight: 800;
+      color: #FFD166;
+      line-height: 1.22;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .chip {
+      background-color: rgba(15, 23, 21, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.36);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 30px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .headline-big {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #FFFFFF;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .amount-card {
+      background-color: rgba(12, 42, 30, 0.84);
+      border-left: 14px solid #2ECC71;
+      border-radius: 16px;
+      padding: 58px 54px;
+      border-top: 1px solid rgba(46, 204, 113, 0.4);
+      border-right: 1px solid rgba(46, 204, 113, 0.4);
+      border-bottom: 1px solid rgba(46, 204, 113, 0.4);
+    }
+    .amount-label {
+      font-size: 34px;
+      font-weight: 700;
+      color: #6EE7B7;
+      margin-bottom: 18px;
+    }
+    .amount-num {
+      font-size: 118px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+    .amount-sub {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFD166;
+      margin-top: 26px;
+      line-height: 1.4;
+    }
+    .summary-card {
+      background-color: rgba(11, 18, 16, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 54px 50px;
+    }
+    .summary-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #FFD166;
+      margin-bottom: 24px;
+    }
+    .summary-body {
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #F8FAFC;
+    }
+    .cta-card {
+      background-color: rgba(11, 18, 16, 0.82);
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      border-radius: 16px;
+      padding: 54px 50px;
+      text-align: center;
+    }
+    .cta-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFD166;
+      margin-bottom: 24px;
+    }
+    .cta-line {
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.45;
+      margin-bottom: 30px;
+    }
+    .cta-source {
+      font-size: 28px;
+      font-weight: 700;
+      color: #6EE7B7;
+      margin-bottom: 16px;
+    }
+    .cta-disclaimer {
+      font-size: 24px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+    .footer {
+      border-top: 2px solid rgba(255, 255, 255, 0.25);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-handle {
+      font-family: 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+    .brand-mark {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #FFD166;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bg-layer"></div>
+  <div class="bg-scrim"></div>
+
+  <div class="chrome">
+    <div class="top-bar">
+      <div class="badge" id="badge">ఆంధ్రప్రదేశ్</div>
+      <div class="date-label" id="date"></div>
+    </div>
+
+    <!-- Slide 1: Hook -->
+    <div class="slide active" id="slide-1">
+      <div class="hook-big" id="hook_te">మీకు తెలుసా?</div>
+      <div class="chip-row">
+        <div class="chip" id="go_number"></div>
+        <div class="chip" id="department"></div>
+      </div>
+      <div class="headline-big" id="headline_te"></div>
+    </div>
+
+    <!-- Slide 2: Amount -->
+    <div class="slide" id="slide-2">
+      <div class="amount-card">
+        <div class="amount-label" id="order_type">ఖర్చు చేసిన నిధులు</div>
+        <div class="amount-num" id="amount_display">₹0</div>
+        <div class="amount-sub" id="sub_stat_te"></div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Summary -->
+    <div class="slide" id="slide-3">
+      <div class="summary-card">
+        <div class="summary-title">పూర్తి వివరాలు</div>
+        <div class="summary-body" id="summary_te"></div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Source & CTA -->
+    <div class="slide" id="slide-4">
+      <div class="cta-card">
+        <div class="cta-brand">PUBLIC PUNCH</div>
+        <div class="cta-line">మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం<br />@publicpunch90 ను ఫాలో అవ్వండి</div>
+        <div class="cta-source">ఆధారం: <span id="source"></span></div>
+        <div class="cta-disclaimer" id="disclaimer"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-handle">@publicpunch90</div>
+      <div class="brand-mark">PUBLIC PUNCH</div>
+    </div>
+  </div>
+</body>
+</html>

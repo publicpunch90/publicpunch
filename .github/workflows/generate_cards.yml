@@ -31,6 +31,12 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install chromium
 
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages edge-tts || pip3 install edge-tts
+
       - name: Fetch and summarize AP GOIR spending GO
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -38,6 +44,9 @@ jobs:
 
       - name: Render PNG Card
         run: npm run render
+
+      - name: Render Telugu Reel MP4
+        run: npm run reel
 
       - name: Publish card to Telegram / Instagram
         env:
@@ -66,3 +75,10 @@ jobs:
         with:
           name: daily-civic-card
           path: output/card.png
+
+      - name: Upload generated reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-civic-reel
+          path: output/reel.mp4
+          if-no-files-found: ignore

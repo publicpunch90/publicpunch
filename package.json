@@ -5,6 +5,8 @@
   "scripts": {
     "fetch": "node scripts/fetch_ap_goir.mjs",
     "render": "node scripts/render_card.mjs",
+    "reel": "node scripts/render_reel.mjs",
+    "reel:demo": "node scripts/render_reel.mjs --sample",
     "publish": "node scripts/publish.mjs",
     "pipeline": "node scripts/fetch_ap_goir.mjs && node scripts/render_card.mjs && node scripts/publish.mjs",
     "demo": "node scripts/render_card.mjs --sample"
