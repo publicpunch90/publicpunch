@@ -7,7 +7,8 @@ const CONFIG = {
   goirUrl: 'https://goir.ap.gov.in/',
   userAgent:
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-  timeoutMs: 45000,
+  timeoutMs: 60000,
+  maxGotoAttempts: 2,
   selectors: {
     startupPopup: '#startupPopup',
     searchButton: '#BtnSearch',
@@ -276,14 +277,33 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext({ userAgent: CONFIG.userAgent });
+    const context = await browser.newContext({
+      userAgent: CONFIG.userAgent,
+      ignoreHTTPSErrors: true
+    });
     const page = await context.newPage();
 
     console.log(`Opening ${CONFIG.goirUrl}...`);
-    await page.goto(CONFIG.goirUrl, {
-      waitUntil: 'domcontentloaded',
-      timeout: CONFIG.timeoutMs
-    });
+    let lastGotoError;
+    for (let attempt = 1; attempt <= CONFIG.maxGotoAttempts; attempt++) {
+      try {
+        await page.goto(CONFIG.goirUrl, {
+          waitUntil: 'domcontentloaded',
+          timeout: CONFIG.timeoutMs
+        });
+        lastGotoError = null;
+        break;
+      } catch (err) {
+        lastGotoError = err;
+        console.log(`Attempt ${attempt}/${CONFIG.maxGotoAttempts} failed: ${err.message}`);
+        if (attempt < CONFIG.maxGotoAttempts) {
+          await page.waitForTimeout(3000);
+        }
+      }
+    }
+    if (lastGotoError) {
+      throw lastGotoError;
+    }
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await loadSearchResults(page);
 
