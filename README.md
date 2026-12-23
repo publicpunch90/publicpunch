@@ -77,12 +77,9 @@ scripts/publish.mjs         ──► Telegram: sends output/card.png only (no c
 - **Text/PDF model:** `gemini-3.5-flash-lite` (used because `gemini-2.5-flash` returns HTTP `404` for new API keys).
 - **Image generation:** `gemini-3.1-flash-lite-image` returns HTTP `429` (`free_tier_requests limit: 0`) on the free tier. Because of this, `fetch_city_bg.mjs` uses Wikipedia/Wikimedia Commons by default so the stack stays `$0/month`. Gemini image generation remains wired in as a fallback if billing is ever enabled (configurable via `GEMINI_IMAGE_MODEL`).
 
-### AP GOIR Portal (`goir.ap.gov.in`)
-- Landing page displays a blocking `<div id="startupPopup">` modal; `fetch_ap_goir.mjs` hides it before clicking `#BtnSearch`.
-- Default search returns recent GOs (e.g., 170+ records for the default 2-day window) with no CAPTCHA.
-- PDF links use `javascript:downloadFile("<id>", "E");`, so downloads are captured via Playwright's `page.waitForEvent('download')`.
-- Clears stale `data/latest_go.json`, `data/bg_image.png`, and `data/bg_image.jpg` at the start of every run.
-- Exits non-zero on missing `GEMINI_API_KEY`, any scrape/download/Gemini error, or zero GO rows found. Exits `0` when rows were found but no new spending GO is available.
+### Data Source (100% Cloud — GitHub Actions)
+- **Default (`npm run fetch` → `scripts/fetch_ap_funds_feed.mjs`):** Fetches fresh Andhra Pradesh public spending/sanction/allocation/MPLADS items from Google News RSS (never geo-blocked on GitHub Actions US/EU cloud IPs), deduplicates via `data/seen_gos.json`, verifies exact rupee amounts with `gemini-3.5-flash-lite`, generates Telugu-only hook JSON, and fetches the city/town background photo via Wikipedia/Wikimedia Commons.
+- **Optional local AP GOIR (`npm run fetch:goir` → `scripts/fetch_ap_goir.mjs`):** Scrapes `goir.ap.gov.in` directly when run from an Indian IP (kept as an optional backup because AP GOIR drops GitHub Actions' non-India Azure IPs).
 
 ### Meta / Instagram Graph API
 - Requires a **Professional (Creator or Business)** Instagram account linked to a **Facebook Page** (`Public Punch`).

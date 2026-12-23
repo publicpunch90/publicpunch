@@ -1,0 +1,236 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fetchCityBackground } from './fetch_city_bg.mjs';
+
+const CONFIG = {
+  rssQueries: [
+    'Andhra Pradesh crore sanction OR approved OR released OR allocated OR MPLADS when:7d',
+    'Andhra Pradesh government GO funds crore lakh budget when:7d'
+  ],
+  userAgent: 'PublicPunchCivicBot/1.0 (https://github.com/publicpunch90/publicpunch)',
+  geminiModel: 'gemini-3.5-flash-lite',
+  latestGoPath: path.resolve('data/latest_go.json'),
+  bgImagePngPath: path.resolve('data/bg_image.png'),
+  bgImageJpgPath: path.resolve('data/bg_image.jpg'),
+  seenGosPath: path.resolve('data/seen_gos.json'),
+  spendingKeywords: [
+    'crore',
+    'lakh',
+    '₹',
+    'rs.',
+    'sanction',
+    'release',
+    'allocat',
+    'budget',
+    'mplads',
+    'fund',
+    'grant',
+    'approved',
+    'project',
+    'award'
+  ]
+};
+
+/** Decode basic XML entities from RSS fields. */
+function decodeXml(str = '') {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Load previously processed identifiers from data/seen_gos.json. */
+function loadSeenGos() {
+  try {
+    if (!fs.existsSync(CONFIG.seenGosPath)) return new Set();
+    const raw = JSON.parse(fs.readFileSync(CONFIG.seenGosPath, 'utf-8'));
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/** Persist processed identifiers to data/seen_gos.json. */
+function saveSeenGos(seenSet) {
+  fs.mkdirSync(path.dirname(CONFIG.seenGosPath), { recursive: true });
+  fs.writeFileSync(CONFIG.seenGosPath, JSON.stringify([...seenSet], null, 2));
+}
+
+/** Fetch and parse Google News RSS items for a search query. */
+async function fetchRssItems(query) {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
+  const res = await fetch(url, { headers: { 'User-Agent': CONFIG.userAgent } });
+  if (!res.ok) {
+    throw new Error(`RSS HTTP ${res.status} for query: ${query}`);
+  }
+  const xml = await res.text();
+  const matches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  return matches.map((m) => {
+    const block = m[1];
+    const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
+    const link = decodeXml((block.match(/<link>([\s\S]*?)<\/link>/) || [])[1]);
+    const guid = decodeXml((block.match(/<guid[^>]*>([\s\S]*?)<\/guid>/) || [])[1]);
+    const pubDate = decodeXml((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]);
+    const description = decodeXml((block.match(/<description>([\s\S]*?)<\/description>/) || [])[1]);
+    const source = decodeXml((block.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1]);
+    return { title, link, guid, pubDate, description, source };
+  });
+}
+
+/** Filter items relevant to Andhra Pradesh public funds/spending. */
+function isCandidateItem(item) {
+  const text = `${item.title} ${item.description}`.toLowerCase();
+  const mentionsAp =
+    text.includes('andhra') ||
+    text.includes('visakhapatnam') ||
+    text.includes('vijayawada') ||
+    text.includes('amaravati') ||
+    text.includes('tirupati') ||
+    text.includes('kurnool') ||
+    text.includes('guntur') ||
+    text.includes('nellore') ||
+    text.includes('kadapa') ||
+    text.includes('kakinada') ||
+    text.includes('rajahmundry') ||
+    text.includes('anantapur') ||
+    text.includes('polavaram');
+  const hasKeyword = CONFIG.spendingKeywords.some((kw) => text.includes(kw));
+  return mentionsAp && hasKeyword;
+}
+
+/** Ask Gemini to verify and convert the news item into strictly neutral Telugu JSON. */
+async function summarizeWithGemini(item, apiKey) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.geminiModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const prompt = [
+    'You are a strictly neutral, non-partisan public finance analyst for Andhra Pradesh.',
+    'Analyze this news item about public funds, sanctions, budget allocations, grants, or MPLADS spending.',
+    'Rules:',
+    '- Strictly neutral, factual tone. Zero political opinion or praise/criticism.',
+    '- NEVER invent, estimate, or change any numbers, dates, cities, or department names.',
+    '- If the item does NOT state a clear rupee amount related to Andhra Pradesh public funds/projects/allocations, set "is_spending_order" to false and "amount_display" to "".',
+    '- Return ONLY valid JSON with these exact keys:',
+    '  is_spending_order (boolean),',
+    '  city (string, English name of the specific AP city/town/district mentioned for photo lookup, e.g. "Visakhapatnam", "Kurnool", "Vijayawada", "Tirupati", "Amaravati", or "Andhra Pradesh"),',
+    '  hook_te (string, short engaging neutral Telugu hook like "మీకు తెలుసా? 🤔" or "ఇది మీకు తెలుసా?"),',
+    '  badge (string, concise Telugu badge e.g. "ఏపీ నిధులు" or "MPLADS నిధులు"),',
+    '  date (string, Telugu date from pubDate e.g. "23 డిసెంబర్ 2026"),',
+    '  go_number (string, concise Telugu category/tag e.g. "ప్రభుత్వ ప్రాజెక్టు" or "కేంద్ర/రాష్ట్ర నిధులు"),',
+    '  department (string, concise Telugu location or department e.g. "విశాఖపట్నం"),',
+    '  order_type (string, Telugu label e.g. "ప్రకటించిన/మంజూరు చేసిన మొత్తం"),',
+    '  amount_display (string, Telugu exact amount e.g. "₹300 కోట్లు", empty string if none),',
+    '  sub_stat_te (string, optional short Telugu context line or empty string),',
+    '  headline_te (string, concise 1-sentence neutral engaging Telugu headline),',
+    '  summary_te (string, 2 crisp neutral Telugu sentences summarizing ONLY facts stated in the item),',
+    '  disclaimer (string, e.g. "ఇది ప్రకటించిన/అభ్యర్థించిన మొత్తం; ఖర్చు దశలవారీగా మారవచ్చు.")',
+    '',
+    `Title: ${item.title}`,
+    `Source: ${item.source}`,
+    `Published: ${item.pubDate}`,
+    `Description: ${item.description}`
+  ].join('\n');
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.1
+      }
+    })
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Gemini API HTTP ${response.status}: ${errText}`);
+  }
+
+  const payload = await response.json();
+  const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawText) {
+    throw new Error('Gemini API returned an empty response.');
+  }
+
+  return JSON.parse(rawText);
+}
+
+async function main() {
+  // Always clear stale artifacts before starting a fresh fetch
+  fs.rmSync(CONFIG.latestGoPath, { force: true });
+  fs.rmSync(CONFIG.bgImagePngPath, { force: true });
+  fs.rmSync(CONFIG.bgImageJpgPath, { force: true });
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    console.error('Error: GEMINI_API_KEY is not set.');
+    process.exit(1);
+  }
+
+  try {
+    const allItems = [];
+    for (const q of CONFIG.rssQueries) {
+      const items = await fetchRssItems(q);
+      allItems.push(...items);
+    }
+
+    if (allItems.length === 0) {
+      throw new Error('Zero RSS items returned from Google News.');
+    }
+
+    const seenGos = loadSeenGos();
+    const candidates = allItems.filter((item) => {
+      const key = item.guid || item.link || item.title;
+      return !seenGos.has(key) && isCandidateItem(item);
+    });
+
+    if (candidates.length === 0) {
+      console.log('No new AP spending news candidate found. Exiting cleanly.');
+      return;
+    }
+
+    // Check top unseen candidates until one has a verified spending amount
+    for (const candidate of candidates.slice(0, 3)) {
+      const key = candidate.guid || candidate.link || candidate.title;
+      console.log(`Evaluating: ${candidate.title}`);
+      const summary = await summarizeWithGemini(candidate, apiKey);
+
+      if (!summary.is_spending_order || !summary.amount_display?.trim()) {
+        console.log('Skipping non-spending item or missing rupee amount.');
+        seenGos.add(key);
+        saveSeenGos(seenGos);
+        continue;
+      }
+
+      const outputData = {
+        ...summary,
+        source: candidate.source || 'Google News (AP)',
+        source_url: candidate.link
+      };
+
+      fs.mkdirSync(path.dirname(CONFIG.latestGoPath), { recursive: true });
+      fs.writeFileSync(CONFIG.latestGoPath, JSON.stringify(outputData, null, 2));
+
+      await fetchCityBackground(summary.city || 'Andhra Pradesh', CONFIG.bgImageJpgPath);
+
+      seenGos.add(key);
+      saveSeenGos(seenGos);
+      console.log(`Saved latest AP spending story to ${CONFIG.latestGoPath}`);
+      return;
+    }
+
+    console.log('No verified new spending story found in checked candidates. Exiting cleanly.');
+  } catch (error) {
+    console.error(`Fetch failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+await main();
