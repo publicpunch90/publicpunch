@@ -181,7 +181,92 @@ async function publishReelToTelegram() {
   console.log('Published reel video to Telegram (no caption).');
 }
 
-/** Upload MP4 to catbox.moe (free, no API key) and publish as an Instagram Reel. */
+/** Upload MP4 to a rolling GitHub Release asset (`latest-reel`) and return its public HTTPS URL. */
+async function uploadReelToGitHubRelease(videoBuffer) {
+  const ghToken = process.env.GITHUB_TOKEN?.trim();
+  const repo = process.env.GITHUB_REPOSITORY?.trim();
+  if (!ghToken || !repo) {
+    throw new Error('GITHUB_TOKEN or GITHUB_REPOSITORY not set for reel hosting.');
+  }
+
+  const headers = {
+    Authorization: `Bearer ${ghToken}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'PublicPunchCivicBot/1.0'
+  };
+
+  let release;
+  const getRes = await fetch(`https://api.github.com/repos/${repo}/releases/tags/latest-reel`, {
+    headers
+  });
+
+  if (getRes.ok) {
+    release = await getRes.json();
+  } else if (getRes.status === 404) {
+    const createRes = await fetch(`https://api.github.com/repos/${repo}/releases`, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tag_name: 'latest-reel',
+        name: 'Latest Reel Asset',
+        body: 'Rolling video asset used for automated Instagram Reels publishing.',
+        draft: false,
+        prerelease: true
+      })
+    });
+    if (!createRes.ok) {
+      throw new Error(`GitHub Release create failed (HTTP ${createRes.status}): ${await createRes.text()}`);
+    }
+    release = await createRes.json();
+  } else {
+    throw new Error(`GitHub Release lookup failed (HTTP ${getRes.status}): ${await getRes.text()}`);
+  }
+
+  // Delete previous reel.mp4 asset so storage never bloats
+  const existing = (release.assets || []).find((a) => a.name === 'reel.mp4');
+  if (existing) {
+    await fetch(`https://api.github.com/repos/${repo}/releases/assets/${existing.id}`, {
+      method: 'DELETE',
+      headers
+    });
+  }
+
+  const uploadBase = release.upload_url.replace(/\{.*$/, '');
+  const assetName = `reel-${Date.now()}.mp4`;
+  // Delete any older reel-*.mp4 assets too
+  for (const asset of release.assets || []) {
+    if (asset.id !== existing?.id && asset.name.startsWith('reel-') && asset.name.endsWith('.mp4')) {
+      await fetch(`https://api.github.com/repos/${repo}/releases/assets/${asset.id}`, {
+        method: 'DELETE',
+        headers
+      });
+    }
+  }
+
+  const uploadRes = await fetch(`${uploadBase}?name=${encodeURIComponent(assetName)}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${ghToken}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'PublicPunchCivicBot/1.0',
+      'Content-Type': 'video/mp4'
+    },
+    body: videoBuffer
+  });
+
+  if (!uploadRes.ok) {
+    throw new Error(`GitHub Release upload failed (HTTP ${uploadRes.status}): ${await uploadRes.text()}`);
+  }
+
+  const assetJson = await uploadRes.json();
+  if (!assetJson.browser_download_url) {
+    throw new Error('GitHub Release asset missing browser_download_url.');
+  }
+
+  return assetJson.browser_download_url;
+}
+
+/** Upload MP4 to the rolling GitHub Release asset and publish as an Instagram Reel. */
 async function publishReelToInstagram(caption) {
   const igUserId = process.env.IG_USER_ID?.trim();
   const igAccessToken = process.env.IG_ACCESS_TOKEN?.trim();
@@ -190,28 +275,9 @@ async function publishReelToInstagram(caption) {
     return;
   }
 
-  const uploadForm = new FormData();
-  uploadForm.append('reqtype', 'fileupload');
-  uploadForm.append(
-    'fileToUpload',
-    new Blob([fs.readFileSync(reelPath)], { type: 'video/mp4' }),
-    'reel.mp4'
-  );
-
-  const uploadRes = await fetch('https://catbox.moe/user/api.php', {
-    method: 'POST',
-    body: uploadForm
-  });
-
-  if (!uploadRes.ok) {
-    const errText = await uploadRes.text();
-    throw new Error(`catbox.moe upload failed (HTTP ${uploadRes.status}): ${errText}`);
-  }
-
-  const publicVideoUrl = (await uploadRes.text()).trim();
-  if (!publicVideoUrl.startsWith('https://')) {
-    throw new Error(`Unexpected catbox.moe response: ${publicVideoUrl}`);
-  }
+  const videoBuffer = fs.readFileSync(reelPath);
+  const publicVideoUrl = await uploadReelToGitHubRelease(videoBuffer);
+  console.log(`Uploaded reel to GitHub Release: ${publicVideoUrl}`);
 
   const createParams = new URLSearchParams({
     media_type: 'REELS',
