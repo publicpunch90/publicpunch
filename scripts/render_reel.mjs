@@ -169,7 +169,10 @@ function buildNarrationScript(data) {
     .trim();
   const headline = stripLeadingHook(data.headline_te || data.headline_en || '');
   const summary = stripLeadingHook(data.summary_te || '');
-  const cta = 'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.';
+  const fallbackCta = 'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.';
+  const cta = (data.cta_te || fallbackCta)
+    .replace(/[^\p{L}\p{M}\p{N}\p{P}\s]/gu, '')
+    .trim() || fallbackCta;
 
   const segments = [hook];
   if (summary) {

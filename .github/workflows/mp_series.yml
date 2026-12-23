@@ -1,0 +1,95 @@
+name: MP District Series
+
+on:
+  schedule:
+    # Runs Mondays at 8:30 AM IST (03:00 UTC)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      episode_index:
+        description: 'Optional 0-based episode index override (leave blank to use data/mp_cursor.json)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mp-series
+  cancel-in-progress: false
+
+jobs:
+  mp-episode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages edge-tts || pip3 install edge-tts
+
+      - name: Fetch MP episode data
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EPISODE_INDEX: ${{ github.event.inputs.episode_index }}
+        run: npm run fetch:mp
+
+      - name: Render PNG Card
+        run: npm run render
+
+      - name: Render Telugu Reel MP4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run reel
+
+      - name: Publish card and reel to Telegram / Instagram
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+        run: npm run publish
+
+      - name: Commit updated mp_cursor.json
+        if: success()
+        run: |
+          if [ -f data/mp_cursor.json ]; then
+            git add data/mp_cursor.json
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "chore: update data/mp_cursor.json"
+              git pull --rebase origin main
+              git push
+            fi
+          fi
+
+      - name: Upload generated card
+        uses: actions/upload-artifact@v4
+        with:
+          name: mp-series-card
+          path: output/card.png
+          if-no-files-found: ignore
+
+      - name: Upload generated reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: mp-series-reel
+          path: output/reel.mp4
+          if-no-files-found: ignore

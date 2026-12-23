@@ -5,4 +5,5 @@ output/
 data/latest_go.json
 data/bg_image.png
 data/bg_image.jpg
+data/media_manifest.json
 data/temp_*.pdf

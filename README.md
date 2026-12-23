@@ -75,6 +75,8 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | --- | --- |
 | `scripts/fetch_ap_funds_feed.mjs` | **Default cloud fetcher (`npm run fetch`).** Pulls AP spending/MPLADS news via Google News RSS, verifies with Gemini (retry + model fallback), fetches city photo, writes `data/latest_go.json`, updates `data/seen_gos.json`. |
 | `scripts/fetch_ap_goir.mjs` | **Optional Indian-IP fetcher (`npm run fetch:goir`).** Scrapes `goir.ap.gov.in` directly (`#startupPopup`, `#BtnSearch`, `javascript:downloadFile`) when run from an Indian IP. |
+| `scripts/discover_media.mjs` | **Real-World Media Discovery & Asset Collection Engine (`npm run media:discover`).** Discovers license-checked real photos & videos across priority tiers: MP/MLA portraits → infrastructure/projects → cities/towns/villages → government/parliament venues → optional Pexels/Pixabay licensed stock fallback. Writes `data/media_manifest.json`; strictly blocks AI-generated substitutes. |
+| `scripts/fetch_rep_episode.mjs` | **MP & MLA District Series fetcher (`npm run fetch:mp` / `npm run fetch:mla`).** Loads `data/mp_queue.json` or `data/mla_queue.json`, fetches Google News RSS + Wikipedia summary + real-world media, outputs neutral pure-Telugu JSON, and advances cursor. |
 | `scripts/fetch_city_bg.mjs` | Free ($0/month, no API key) strictly relevant, copyright-safe photo fetcher using Wikipedia + Wikimedia Commons license verification (`CC0`/`PD`/`CC BY`/`CC BY-SA`/`GODL-India`/`Attribution`, with attribution metadata and no generic `"Andhra Pradesh"`/Tirumala fallback). |
 | `scripts/render_card.mjs` | Deletes stale `output/card.png`, renders `templates/go_card.html` at `1080×1350` from `data/latest_go.json` (or `sample_data.json` only with `--sample`). |
 | `scripts/render_reel.mjs` | Deletes stale `output/reel.mp4`, renders 4 vertical `1080×1920` slides, generates natural male Telugu narration (Gemini TTS `Charon` → `edge-tts` fallback), stitches MP4 via FFmpeg. |
@@ -152,7 +154,7 @@ Add these 6 secrets in **Repository → Settings → Secrets and variables → A
 Optional environment overrides (no code changes needed):
 - `GEMINI_TTS_VOICE` — default `Charon` (other deep male options: `Orus`, `Fenrir`).
 - `REEL_VOICE` — fallback `edge-tts` voice (default `te-IN-MohanNeural`).
-- `GEMINI_IMAGE_MODEL` — optional fallback image model (used only in `fetch_ap_goir.mjs` if billing is enabled).
+- `PEXELS_API_KEY` / `PIXABAY_API_KEY` — optional Tier-5 licensed stock photo/video fallback (only used when authentic Wikimedia Commons media is unavailable). **No AI-generated image substitutes** are used.
 
 > **Security:** Never commit API keys, `.env`, `data/latest_go.json`, `data/bg_image.*`, or `output/` to Git. `data/seen_gos.json` is intentionally tracked.
 

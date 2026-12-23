@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fetchRelevantBackground } from './fetch_city_bg.mjs';
+import { discoverMediaAssets } from './discover_media.mjs';
 
 const CONFIG = {
   rssQueries: [
@@ -303,14 +303,13 @@ async function main() {
         }
       }
 
-      const bgMeta = await fetchRelevantBackground(
-        {
-          queries: summary.bg_queries,
-          city: summary.city,
-          context: `${candidate.title} ${candidate.description}`
-        },
-        CONFIG.bgImageJpgPath
-      );
+      const manifest = await discoverMediaAssets({
+        queries: summary.bg_queries,
+        city: summary.city,
+        context: `${candidate.title} ${candidate.description}`,
+        outputPath: CONFIG.bgImageJpgPath
+      });
+      const bgMeta = manifest.selected_image;
 
       const outputData = {
         ...summary,
@@ -318,7 +317,8 @@ async function main() {
         bg_credit: bgMeta?.credit || '',
         bg_license: bgMeta?.license || '',
         bg_author: bgMeta?.author || '',
-        bg_source_url: bgMeta?.sourceUrl || '',
+        bg_source_url: bgMeta?.source_page_url || '',
+        media_manifest: 'data/media_manifest.json',
         source: candidate.source || 'Google News (AP)',
         source_url: candidate.link
       };

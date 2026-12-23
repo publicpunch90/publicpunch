@@ -1,9 +1,10 @@
 name: Daily Civic Card Generator
 
 on:
-  schedule:
-    # Runs daily at 8:00 PM IST (14:30 UTC)
-    - cron: '30 14 * * *'
+  # Paused during Week 1 Kurnool District Series (manual runs only)
+  # schedule:
+  #   # Runs daily at 8:00 PM IST (14:30 UTC)
+  #   - cron: '30 14 * * *'
   workflow_dispatch:
 
 permissions:

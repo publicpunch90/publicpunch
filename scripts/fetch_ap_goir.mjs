@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { fetchRelevantBackground } from './fetch_city_bg.mjs';
+import { discoverMediaAssets } from './discover_media.mjs';
 
 const CONFIG = {
   goirUrl: 'https://goir.ap.gov.in/',
@@ -36,7 +36,6 @@ const CONFIG = {
     'rupees'
   ],
   geminiModel: 'gemini-3.5-flash-lite',
-  geminiImageModel: process.env.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-lite-image',
   latestGoPath: path.resolve('data/latest_go.json'),
   bgImagePath: path.resolve('data/bg_image.png'),
   seenGosPath: path.resolve('data/seen_gos.json')
@@ -227,43 +226,6 @@ async function analyzePdfWithGemini(pdfBuffer, rowText, apiKey) {
   return JSON.parse(rawText);
 }
 
-/** Generate an optional city/town background PNG using Gemini image generation. */
-async function generateBackgroundImage(prompt, apiKey) {
-  if (!prompt?.trim()) return;
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.geminiImageModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseModalities: ['IMAGE'] }
-      })
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.log(
-        `Skipping background image (${CONFIG.geminiImageModel} HTTP ${response.status}): ${errText.slice(0, 180)}`
-      );
-      return;
-    }
-
-    const payload = await response.json();
-    const imgPart = payload?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-    if (!imgPart?.inlineData?.data) {
-      console.log('Skipping background image: response did not include inline image data.');
-      return;
-    }
-
-    fs.mkdirSync(path.dirname(CONFIG.bgImagePath), { recursive: true });
-    fs.writeFileSync(CONFIG.bgImagePath, Buffer.from(imgPart.inlineData.data, 'base64'));
-    console.log(`Saved background image to ${CONFIG.bgImagePath}`);
-  } catch (error) {
-    console.log(`Skipping background image due to error: ${error.message}`);
-  }
-}
-
 async function main() {
   // Always clear stale artifacts before starting a fresh fetch
   fs.rmSync(CONFIG.latestGoPath, { force: true });
@@ -342,18 +304,14 @@ async function main() {
       return;
     }
 
-    // Prefer free strictly relevant, copyright-safe photo from Wikimedia Commons; fall back to Gemini image generation
-    const bgMeta = await fetchRelevantBackground(
-      {
-        queries: summary.bg_queries,
-        city: summary.city,
-        context: `${match.text} ${summary.background_prompt || ''}`
-      },
-      path.resolve('data/bg_image.jpg')
-    );
-    if (!bgMeta) {
-      await generateBackgroundImage(summary.background_prompt, apiKey);
-    }
+    // Real-world media only (never substitutes AI-generated images for real places/projects)
+    const manifest = await discoverMediaAssets({
+      queries: summary.bg_queries,
+      city: summary.city,
+      context: match.text,
+      outputPath: path.resolve('data/bg_image.jpg')
+    });
+    const bgMeta = manifest.selected_image;
 
     const outputData = {
       ...summary,
@@ -361,7 +319,8 @@ async function main() {
       bg_credit: bgMeta?.credit || '',
       bg_license: bgMeta?.license || '',
       bg_author: bgMeta?.author || '',
-      bg_source_url: bgMeta?.sourceUrl || '',
+      bg_source_url: bgMeta?.source_page_url || '',
+      media_manifest: 'data/media_manifest.json',
       source: 'goir.ap.gov.in',
       source_url: sourceUrl
     };

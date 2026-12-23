@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "fetch": "node scripts/fetch_ap_funds_feed.mjs",
+    "fetch:mp": "node scripts/fetch_rep_episode.mjs --role mp",
+    "fetch:mla": "node scripts/fetch_rep_episode.mjs --role mla",
+    "media:discover": "node scripts/discover_media.mjs",
     "fetch:goir": "node scripts/fetch_ap_goir.mjs",
     "render": "node scripts/render_card.mjs",
     "reel": "node scripts/render_reel.mjs",
