@@ -1,54 +1,67 @@
-# Public Punch — Automated Civic Transparency Engine
+# Public Punch — 100% Cloud Automated Civic Transparency Engine
 
 ## Vision & Problem
-Government data in India (daily Government Orders, budget releases, MP/MLA funds, and monthly state accounts) is publicly available but buried inside clunky portals and hard-to-read PDFs. **Public Punch** turns raw public government records into clean, neutral, **Telugu-only hook-driven** social media cards (`1080x1350`) with real city/town photo backgrounds—making it effortless for citizens in Andhra Pradesh (and later Telangana) to understand where public money is sanctioned and spent.
+Government spending records in India (daily Government Orders, budget proposals, MP/MLA funds, and state allocations) are scattered across clunky portals and dense PDFs. **Public Punch** turns verified public spending updates into clean, neutral, **Telugu-only hook-driven** social media **cards (`1080×1350`)** and **narrated Reels (`1080×1920`)** over real city/town photo backgrounds — running **100% in GitHub Actions at $0/month** with zero local PC or server maintenance.
 
 ## Live Channels
-- **Telegram:** [`@publicpunch90`](https://t.me/publicpunch90) — Image-only posts (no caption text).
-- **Instagram:** `@publicpunch90` — Image + Telugu-only hook caption (`మీకు తెలుసా?` style) via Meta Graph API `v21.0`.
-- **Repository:** `https://github.com/publicpunch90/publicpunch` (local Git configured to `publicpunch90`, separate from global Git account).
+- **Telegram:** [`@publicpunch90`](https://t.me/publicpunch90) — Image card (`sendPhoto`) + narrated Reel video (`sendVideo`), both **without captions**.
+- **Instagram:** `@publicpunch90` — Image card + **Reel (`share_to_feed=true`)** with Telugu-only hook caption via Meta Graph API `v21.0`.
+- **Repository:** `https://github.com/publicpunch90/publicpunch` (public repo; rolling GitHub Release `latest-reel` hosts the MP4 for Meta Reels).
+- **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC) via GitHub Actions + manual `workflow_dispatch`.
 
 ---
 
 ## Core Principles
-- **100% Automated & $0/month Stack:** Built on GitHub Actions, Playwright, Gemini API (free tier), Wikipedia/Wikimedia Commons (free city/town photos), HTML/CSS card rendering, `imgbb`, Telegram Bot API, and Instagram Graph API—zero paid SaaS tools.
-- **Strictly Neutral & Non-Partisan:** Zero political commentary or opinion. Equal factual coverage with exact official numbers, GO numbers / constituency details, dates, and official source links on every card.
-- **Telugu-First Public Hook:** Cards use **Telugu-only** text (`Noto Sans Telugu`) led by a short, engaging factual hook (e.g., `మీకు తెలుసా? 🤔`) to grab attention without sensationalism or bias.
-- **Accuracy Guardrails:**
-  - *Sanction ≠ Cash Spent Today:* Clearly label orders as sanctioned/released rather than same-day cash outflow.
-  - *Watch for Revalidations:* Distinguish fresh allocations from revalidations of older pending bills.
-  - *Never Guess Digits:* Skip any GO where the exact rupee amount isn't clearly verified.
+- **100% Cloud & $0/month Stack:** GitHub Actions, Google News RSS, Gemini API (free tier for text + native TTS), Wikipedia/Wikimedia Commons (free city/town photos), Playwright, FFmpeg, `imgbb`, GitHub Releases, Telegram Bot API, and Instagram Graph API.
+- **Strictly Neutral & Non-Partisan:** Zero political commentary or bias. Official amounts, dates, locations, and source attribution on every card and Reel.
+- **Telugu-First Public Hook:** Cards and Reels use **Telugu-only** copy (`Noto Sans Telugu`) led by a short, engaging factual hook (e.g., `ఇది మీకు తెలుసా?`).
+- **Accuracy & Safety Guardrails:**
+  - *Never Guess Digits:* Items without a clear verified rupee amount tied to AP public funds/projects are skipped.
+  - *Never Publish Sample Data:* `render_card.mjs`, `render_reel.mjs`, and `publish.mjs` **never** fall back to `data/sample_data.json` (sample data requires an explicit `--sample` flag via `npm run demo` / `npm run reel:demo`).
+  - *Fail Loudly on Fetch Errors:* `fetch` exits non-zero on missing `GEMINI_API_KEY`, empty feeds, or API errors so downstream steps never run with stale data.
+  - *No Duplicate Reposts:* `data/seen_gos.json` is tracked in Git and auto-committed back by GitHub Actions after every successful publish (using `git pull --rebase` to prevent push conflicts).
 
 ---
 
-## Architecture & Pipeline
+## End-to-End Cloud Pipeline
 
 ```text
-AP GOIR (goir.ap.gov.in)
+GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
         │
         ▼
-scripts/fetch_ap_goir.mjs   ──► Playwright dismisses #startupPopup, clicks #BtnSearch,
-                                filters spending keywords, deduplicates via data/seen_gos.json,
-                                downloads PDF via javascript:downloadFile(...)
+1. scripts/fetch_ap_funds_feed.mjs
+   • Fetches single combined Google News RSS query (AP spending/sanction/MPLADS)
+   • Deduplicates via tracked data/seen_gos.json
+   • Verifies rupee amount & generates Telugu hook JSON via Gemini
+     (fallback chain: gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-3.5-flash)
+   • Downloads real city/town photo via scripts/fetch_city_bg.mjs (Wikipedia API)
+   • Clears stale artifacts first; exits non-zero on error/empty feed
         │
         ▼
-Gemini (gemini-3.5-flash-lite) ► OCR (digital + scanned PDFs) + strict JSON +
-                                Telugu hook, headline, summary, and city/town name
+2. scripts/render_card.mjs
+   • Renders templates/go_card.html (1080×1350) over city background → output/card.png
+   • Exits 0 cleanly if data/latest_go.json is missing
         │
         ▼
-scripts/fetch_city_bg.mjs   ──► Fetches real city/town photo from Wikipedia/Wikimedia Commons
-                                (free, no API key) → data/bg_image.jpg
-                                (falls back to Gemini image model only if billing is enabled)
+3. scripts/render_reel.mjs
+   • Renders 4 vertical slides of templates/go_reel.html (1080×1920)
+   • Generates natural deep male Telugu voiceover via Gemini native TTS
+     (gemini-3.8-flash-lite-tts → gemini-2.5-flash-preview-tts, voice: Charon)
+     with clean edge-tts (te-IN-MohanNeural) fallback
+   • Normalizes audio (loudnorm) & stitches slides + fade transitions (FFmpeg libx264)
+     → output/reel.mp4
         │
         ▼
-scripts/render_card.mjs     ──► Injects data/latest_go.json (sample only with --sample)
-                                + background image into templates/go_card.html (1080x1350)
-                                → output/card.png (skips cleanly if latest_go.json missing)
+4. scripts/publish.mjs
+   • Telegram: sendPhoto (output/card.png, no caption) + sendVideo (output/reel.mp4, no caption)
+   • Instagram Card: uploads PNG to imgbb → Graph API v21.0 /media → polls FINISHED → /media_publish
+   • Instagram Reel: uploads MP4 to rolling GitHub Release (latest-reel) →
+     Graph API v21.0 REELS container (share_to_feed=true) → polls FINISHED → /media_publish
         │
         ▼
-scripts/publish.mjs         ──► Telegram: sends output/card.png only (no caption)
-                                Instagram: uploads PNG to imgbb → Graph API v21.0 /media →
-                                polls status_code=FINISHED → /media_publish with Telugu caption
+5. Commit & Push data/seen_gos.json (if: success()) + Upload Artifacts
+   • git add data/seen_gos.json → commit → git pull --rebase origin main → git push
+   • Uploads daily-civic-card (output/card.png) and daily-civic-reel (output/reel.mp4)
 ```
 
 ---
@@ -57,58 +70,88 @@ scripts/publish.mjs         ──► Telegram: sends output/card.png only (no c
 
 | Path | Purpose |
 | --- | --- |
-| `scripts/fetch_ap_goir.mjs` | Scrapes `goir.ap.gov.in`, downloads candidate spending PDFs, extracts structured Telugu JSON via `gemini-3.5-flash-lite`, and triggers city background download. |
+| `scripts/fetch_ap_funds_feed.mjs` | **Default cloud fetcher (`npm run fetch`).** Pulls AP spending/MPLADS news via Google News RSS, verifies with Gemini (retry + model fallback), fetches city photo, writes `data/latest_go.json`, updates `data/seen_gos.json`. |
+| `scripts/fetch_ap_goir.mjs` | **Optional Indian-IP fetcher (`npm run fetch:goir`).** Scrapes `goir.ap.gov.in` directly (`#startupPopup`, `#BtnSearch`, `javascript:downloadFile`) when run from an Indian IP. |
 | `scripts/fetch_city_bg.mjs` | Free ($0/month, no API key) city/town/landmark photo fetcher using Wikipedia's `pageimages` API. |
-| `scripts/render_card.mjs` | Deletes any old `output/card.png`, reads `data/latest_go.json` (uses `data/sample_data.json` only with `--sample`), auto-fetches `cardData.city` background if missing, and renders `templates/go_card.html` at `1080x1350`. Exits `0` without rendering if `latest_go.json` is missing. |
-| `scripts/publish.mjs` | Publishes `output/card.png` to Telegram (image-only) and Instagram (Telugu hook caption via `imgbb` + Graph API `v21.0` with media processing polling). Exits `0` without publishing if `data/latest_go.json` is missing (no sample fallback). |
-| `templates/go_card.html` | Dark frosted-glass Telugu-only card layout (`Inter` + `Noto Sans Telugu`) over full-bleed city/town photo background with `PUBLIC PUNCH` branding. |
-| `data/sample_data.json` | Sample JSON used **only** when running `npm run demo` (`node scripts/render_card.mjs --sample`). |
-| `data/latest_go.json` | Active card payload (gitignored). |
-| `data/seen_gos.json` | Deduplication list of already-processed GOs (tracked in Git and committed back by GitHub Actions after a successful run). |
+| `scripts/render_card.mjs` | Deletes stale `output/card.png`, renders `templates/go_card.html` at `1080×1350` from `data/latest_go.json` (or `sample_data.json` only with `--sample`). |
+| `scripts/render_reel.mjs` | Deletes stale `output/reel.mp4`, renders 4 vertical `1080×1920` slides, generates natural male Telugu narration (Gemini TTS `Charon` → `edge-tts` fallback), stitches MP4 via FFmpeg. |
+| `scripts/publish.mjs` | Publishes card + Reel to Telegram (no captions) and Instagram (`imgbb` for PNG, rolling GitHub Release `latest-reel` for MP4). Skips cleanly if `data/latest_go.json` is missing. |
+| `scripts/run_daily.ps1` | Optional Windows local runner (loads `.env`, runs `fetch → render → reel → publish`, commits `data/seen_gos.json`). |
+| `templates/go_card.html` | `1080×1350` dark frosted-glass Telugu-only hook card over full-bleed city background (`PUBLIC PUNCH` branding). |
+| `templates/go_reel.html` | `1080×1920` 4-slide vertical Reel template (Hook → Big Number → Summary → Source & `@publicpunch90` CTA). |
+| `data/seen_gos.json` | Deduplication list (tracked in Git; auto-committed by GitHub Actions). |
+| `data/sample_data.json` | Sample payload used **only** with explicit `--sample` flag (`npm run demo` / `npm run reel:demo`). |
+| `data/latest_go.json` | Active run payload (gitignored). |
 | `data/bg_image.jpg` / `.png` | Active city/town background photo (gitignored). |
-| `output/card.png` | Final rendered `1080x1350` PNG card (gitignored; uploaded as a GitHub Actions artifact). |
-| `.github/workflows/generate_cards.yml` | Daily automation workflow (`30 14 * * *` UTC / **8:00 PM IST**) + manual `workflow_dispatch`. |
+| `output/card.png` & `output/reel.mp4` | Rendered outputs (gitignored; uploaded as workflow artifacts). |
+| `.github/workflows/generate_cards.yml` | Full cloud automation workflow (`permissions: contents: write`, `concurrency: daily-civic-card`). |
 
 ---
 
-## Key Technical Notes & Gotchas
+## npm Scripts
 
-### Gemini API
-- **Text/PDF model:** `gemini-3.5-flash-lite` (used because `gemini-2.5-flash` returns HTTP `404` for new API keys).
-- **Image generation:** `gemini-3.1-flash-lite-image` returns HTTP `429` (`free_tier_requests limit: 0`) on the free tier. Because of this, `fetch_city_bg.mjs` uses Wikipedia/Wikimedia Commons by default so the stack stays `$0/month`. Gemini image generation remains wired in as a fallback if billing is ever enabled (configurable via `GEMINI_IMAGE_MODEL`).
+| Script | Command | Notes |
+| --- | --- | --- |
+| `npm run fetch` | `node scripts/fetch_ap_funds_feed.mjs` | Default cloud fetcher (Google News RSS + Gemini + Wikipedia bg). |
+| `npm run fetch:goir` | `node scripts/fetch_ap_goir.mjs` | Optional AP GOIR scraper (use from an Indian IP). |
+| `npm run render` | `node scripts/render_card.mjs` | Renders `output/card.png` from `data/latest_go.json` only. |
+| `npm run reel` | `node scripts/render_reel.mjs` | Renders `output/reel.mp4` (or leaves 4 slide PNGs if full FFmpeg is absent locally). |
+| `npm run publish` | `node scripts/publish.mjs` | Publishes card + Reel to Telegram & Instagram (skips if `latest_go.json` missing). |
+| `npm run pipeline` | `fetch && render && publish` | Fetches, renders card, and publishes. |
+| `npm run demo` | `node scripts/render_card.mjs --sample` | Renders sample card locally (never publishes). |
+| `npm run reel:demo` | `node scripts/render_reel.mjs --sample` | Renders sample Reel slides/MP4 locally (never publishes). |
 
-### Data Source (100% Cloud — GitHub Actions)
-- **Default (`npm run fetch` → `scripts/fetch_ap_funds_feed.mjs`):** Fetches fresh Andhra Pradesh public spending/sanction/allocation/MPLADS items from Google News RSS (never geo-blocked on GitHub Actions US/EU cloud IPs), deduplicates via `data/seen_gos.json`, verifies exact rupee amounts with `gemini-3.5-flash-lite`, generates Telugu-only hook JSON, and fetches the city/town background photo via Wikipedia/Wikimedia Commons.
-- **Optional local AP GOIR (`npm run fetch:goir` → `scripts/fetch_ap_goir.mjs`):** Scrapes `goir.ap.gov.in` directly when run from an Indian IP (kept as an optional backup because AP GOIR drops GitHub Actions' non-India Azure IPs).
+---
 
-### Meta / Instagram Graph API
-- Requires a **Professional (Creator or Business)** Instagram account linked to a **Facebook Page** (`Public Punch`).
-- On Facebook's **New Pages Experience / Business Portfolio**, `me/accounts` returns `[]` unless **`business_management`** is included alongside:
-  - `instagram_basic`
-  - `instagram_content_publish`
-  - `pages_show_list`
-  - `pages_read_engagement`
-- **`IG_USER_ID`** must be the **numeric** Instagram Business Account ID (`1784...`), not the username.
-- **`publish.mjs`** polls `/{creation_id}?fields=status_code` until `FINISHED` before calling `/media_publish` so larger photo-background PNGs don't fail with error `2207027` ("media is not ready").
-- **Token expiry:** Long-lived User Access Tokens expire after **60 days** (current extended token expires **February 21, 2027**). Refresh it in Meta's Access Token Debugger before expiry and update the `IG_ACCESS_TOKEN` GitHub Secret.
+## Technical Decisions & Gotchas Solved
+
+1. **Why Google News RSS instead of `goir.ap.gov.in` in the cloud?**
+   AP GOIR drops/times out connections from GitHub Actions' US/EU Azure datacenter IPs (even with 60s timeout + retries + `ignoreHTTPSErrors: true`). Google News RSS responds in ~1s globally and never geo-blocks. `fetch_ap_goir.mjs` is kept as `npm run fetch:goir`.
+2. **Google News RSS HTTP 429 rate limits:**
+   Rapid back-to-back RSS queries trigger `HTTP 429` on shared GitHub runner IPs. Fixed by using **1 combined query** and tolerating per-query errors unless zero items are returned.
+3. **Gemini API model availability & 503 spikes:**
+   - `gemini-2.5-flash` returns `404` for new API keys.
+   - `fetch_ap_funds_feed.mjs` uses a fallback chain (`gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3.5-flash`) with 2 attempts each on transient `429`/`500`/`503` errors.
+   - Free-tier image generation (`gemini-3.1-flash-lite-image`) returns `HTTP 429 limit: 0`, so city/town backgrounds use **Wikipedia's free `pageimages` API** (`scripts/fetch_city_bg.mjs`).
+4. **Natural Telugu Male Voiceover (Gemini Native TTS):**
+   - `edge-tts` with artificial pitch shift (`-10Hz`) and bass EQ sounded robotic.
+   - Switched to **Gemini native TTS** (`gemini-3.8-flash-lite-tts` with fallback `gemini-2.5-flash-preview-tts`, voice **`Charon`** — works HTTP 200 on the free tier).
+   - Includes a pronunciation cue so **`"మీకు"`** is spoken strictly with the long `"ee"` sound (**`"MEE-ku"`**, not `"maa-ku"`).
+   - Uses clean broadcast loudness normalization (`loudnorm=I=-16:TP=-1.5:LRA=11`, `192k` AAC) with un-distorted `edge-tts` (`te-IN-MohanNeural`) as fallback.
+5. **Instagram Reels Video Hosting:**
+   - `imgbb` only hosts images, and `catbox.moe` blocks GitHub Actions IPs (`HTTP 412: Invalid uploader`).
+   - Solved with **zero third-party hosts and zero extra secrets**: `publish.mjs` uses the built-in `GITHUB_TOKEN` to overwrite a single rolling GitHub Release asset (`latest-reel`) on this public repo and passes its direct HTTPS URL to Meta Graph API `v21.0`. Previous `reel-*.mp4` assets are deleted each run so storage never bloats.
+6. **Meta / Instagram Graph API Requirements:**
+   - Requires a Professional (Creator/Business) Instagram account linked to a Facebook Page (`Public Punch`).
+   - On Facebook's New Pages Experience / Business Portfolio, `me/accounts` returns `[]` unless **`business_management`** is granted alongside `instagram_basic`, `instagram_content_publish`, `pages_show_list`, and `pages_read_engagement`.
+   - `IG_USER_ID` must be the **numeric** ID (`1784...`), not the username.
+   - `publish.mjs` polls `/{creation_id}?fields=status_code` until `FINISHED` for both images and Reels.
+   - **Token expiry:** Long-lived User Access Tokens last **60 days** (current token expires **February 21, 2027**). Refresh it in Meta's Access Token Debugger and update `IG_ACCESS_TOKEN` in GitHub Secrets before expiry.
+7. **GitHub Actions Push Race Condition:**
+   - Added `concurrency: { group: daily-civic-card, cancel-in-progress: false }` and `git pull --rebase origin main` before `git push` when committing `data/seen_gos.json`.
 
 ---
 
 ## GitHub Secrets Configuration
-Add all 6 secrets in **Repository → Settings → Secrets and variables → Actions**:
+Add these 6 secrets in **Repository → Settings → Secrets and variables → Actions**:
 
-| Secret Name | Required For | Notes |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | Fetch & Summarize | Google AI Studio API key (`gemini-3.5-flash-lite`). |
-| `TELEGRAM_BOT_TOKEN` | Telegram | Bot token from `@BotFather`. Bot must be **Admin** with **Post Messages** enabled in the channel. |
-| `TELEGRAM_CHAT_ID` | Telegram | `@publicpunch90` (or numeric `-100...` ID for private channels). |
-| `IMGBB_API_KEY` | Instagram | Free API key from [api.imgbb.com](https://api.imgbb.com/) for temporary public PNG hosting. |
-| `IG_USER_ID` | Instagram | Numeric Instagram Business/Creator Account ID (starts with `1784...`). |
-| `IG_ACCESS_TOKEN` | Instagram | Long-lived (60-day) Meta User Access Token with the 5 permissions above. |
+| Secret Name | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Gemini text/JSON summarization + Gemini native TTS voiceover. |
+| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` (bot must be **Admin** with **Post Messages** ON). |
+| `TELEGRAM_CHAT_ID` | `@publicpunch90` (or numeric `-100...` for private channels). |
+| `IMGBB_API_KEY` | Free API key from [api.imgbb.com](https://api.imgbb.com/) for PNG card hosting. |
+| `IG_USER_ID` | Numeric Instagram Business/Creator Account ID (`1784...`). |
+| `IG_ACCESS_TOKEN` | Long-lived (60-day) Meta User Access Token with the 5 permissions above. |
 
-Any platform whose secrets are omitted is skipped cleanly without failing the workflow.
+*(Built-in `GITHUB_TOKEN` is passed automatically by GitHub Actions — no manual secret needed.)*
 
-> **Security:** Never commit API keys, tokens, `.env`, `data/latest_go.json`, `data/bg_image.*`, or `output/` to Git. All of these are listed in `.gitignore`. `data/seen_gos.json` is intentionally tracked so GitHub Actions never reposts duplicate GOs.
+Optional environment overrides (no code changes needed):
+- `GEMINI_TTS_VOICE` — default `Charon` (other deep male options: `Orus`, `Fenrir`).
+- `REEL_VOICE` — fallback `edge-tts` voice (default `te-IN-MohanNeural`).
+- `GEMINI_IMAGE_MODEL` — optional fallback image model (used only in `fetch_ap_goir.mjs` if billing is enabled).
+
+> **Security:** Never commit API keys, `.env`, `data/latest_go.json`, `data/bg_image.*`, or `output/` to Git. `data/seen_gos.json` is intentionally tracked.
 
 ---
 
@@ -117,63 +160,33 @@ Any platform whose secrets are omitted is skipped cleanly without failing the wo
 Use `;` (not `&&`) in Windows PowerShell 5.1:
 
 ```powershell
-# 1. Install dependencies & Playwright Chromium
+# Install dependencies & Playwright Chromium
 npm install; npx playwright install chromium
 
-# 2. Fetch a real city/town photo (optional standalone test)
-node scripts/fetch_city_bg.mjs "Kurnool"
-
-# 3. Render sample card explicitly (--sample flag; never publishes)
+# Render sample card explicitly (--sample flag; never publishes)
 npm run demo
 
-# 4. Run live AP GOIR fetch + render (uses data/latest_go.json only)
+# Render sample Reel slides (install Gyan.FFmpeg via winget to encode MP4 locally)
+npm run reel:demo
+
+# Test live cloud fetcher + render card
 $env:GEMINI_API_KEY="YOUR_KEY"; npm run fetch; npm run render
 
-# 5. Publish to Telegram (image-only)
-$env:TELEGRAM_BOT_TOKEN="YOUR_TOKEN"; $env:TELEGRAM_CHAT_ID="@publicpunch90"; npm run publish
-
-# 6. Publish to Instagram (Telugu hook caption)
-$env:IG_USER_ID="YOUR_NUMERIC_ID"; $env:IG_ACCESS_TOKEN="YOUR_TOKEN"; $env:IMGBB_API_KEY="YOUR_KEY"; npm run publish
+# Test city/town background photo lookup
+node scripts/fetch_city_bg.mjs "Kurnool"
 ```
 
-### GitHub Actions Schedule
-- **Automatic:** Runs daily at **8:00 PM IST** (`30 14 * * *` UTC) with `permissions: contents: write` and a `concurrency` group (`daily-civic-card`).
-- **Manual test:** **Actions → Daily Civic Card Generator → Run workflow**.
-- After a successful publish step, the workflow commits and pushes `data/seen_gos.json` (only if it exists and changed), then uploads `output/card.png` as the `daily-civic-card` artifact.
-
 ---
 
-## Data Sources
-
-### Phase 1 — Live Now
-- **AP GOIR (`goir.ap.gov.in`):** Daily `G.O.Rt.` (routine sanctions, protocol/event bills, BROs) and `G.O.Ms.` (major policy/scheme orders). Key departments include **General Administration (Protocol & Claims)**, **Finance (`FMU-GAD-I`)**, **Legislature Secretariat**, and **I&PR**.
-- **MPLADS Showcase (Tested Manually):** Kurnool Lok Sabha MP (**Bastipati Nagaraju**) Telugu hook card rendered with a dusk **Konda Reddy Fort, Kurnool** background and published live to Telegram & Instagram (`₹4.5 కోట్లు` spent out of `₹17.1 కోట్లు` allocated, ~26.3%).
-
-### Phase 2 — Planned (High-Reliability Structured Feeds)
-- **Automated MPLADS / eSAKSHI (`mplads.gov.in`):** Weekly MP Constituency Report Cards across all AP (and TG) constituencies.
-- **CAG Monthly Key Indicators (AP & Telangana):** Monthly budget vs. actual spending summaries by sector and Major Head.
-- **AP Finance Budget Volumes & Supplementary Estimates (`apfinance.gov.in`):** Major Heads `2011` (Legislature), `2013` (Council of Ministers), `2070` (Protocol Directorate), and `2052` (Secretariat).
-- **Telangana Expansion:** `goir.telangana.gov.in`, `ifmis.telangana.gov.in`, and CAG Telangana State Accounts.
-
----
-
-## Monetization Direction (Long-Term)
-Treat as a **public-interest media + data brand**, not a consumer paywall:
-- **Primary:** YouTube Shorts / Instagram reach → AdSense, neutral brand sponsorships (fintech, ed-tech, insurance), and audience memberships.
-- **Higher Margin (B2B):** Clean, structured AP/TG GO and constituency datasets (CSV/API/custom reports) for regional newsrooms, researchers, and analysts.
-
----
-
-## Completed & Immediate Backlog
-- [x] Configure isolated Git account (`publicpunch90`) on local machine without affecting global Git config.
-- [x] Build automated AP GOIR scraper (`#startupPopup` + `#BtnSearch` + `javascript:downloadFile`).
-- [x] Integrate `gemini-3.5-flash-lite` OCR + strict JSON + Telugu hook generation.
-- [x] Add free Wikipedia/Wikimedia city/town background fetcher (`scripts/fetch_city_bg.mjs`).
-- [x] Redesign `templates/go_card.html` as a Telugu-only hook card with full-bleed city photo background.
-- [x] Wire up image-only Telegram publishing (`@publicpunch90`).
-- [x] Wire up Instagram publishing (`@publicpunch90`, `imgbb` + Graph API `v21.0` + status polling).
-- [x] Configure all 6 GitHub Secrets and verify live GitHub Actions run.
-- [x] Commit `data/seen_gos.json` back to the repo inside GitHub Actions so duplicate GOs are never reposted across cloud runs.
-- [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or set up a Meta System User non-expiring token).
-- [ ] Automate weekly **MPLADS / eSAKSHI** MP Fund report cards across all AP constituencies.
-- [ ] Optional: Auto-generate vertical `1080x1920` Reels/Shorts using free TTS (`edge-tts`) + `FFmpeg`.
+## Completed Milestones & Backlog
+- [x] Isolated local Git config (`publicpunch90`) separate from global Git account.
+- [x] Production bug fixes (no sample fallback, fail loud on fetch errors, track `data/seen_gos.json`).
+- [x] 100% cloud Google News RSS + Gemini fallback chain (`fetch_ap_funds_feed.mjs`).
+- [x] Free Wikipedia/Wikimedia city/town background photo fetcher (`fetch_city_bg.mjs`).
+- [x] Telugu-only hook card (`1080×1350`) and 4-slide vertical Reel (`1080×1920`).
+- [x] Natural deep male Telugu voiceover via Gemini native TTS (`Charon` + `"MEE-ku"` cue + `loudnorm`).
+- [x] Automated Telegram (`sendPhoto` + `sendVideo`, no captions) & Instagram (Card + Reel via rolling GitHub Release `latest-reel`).
+- [x] Auto-commit `data/seen_gos.json` with `git pull --rebase` in GitHub Actions.
+- [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
+- [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.
+- [ ] Optional: Add **YouTube Shorts** auto-upload via YouTube Data API v3.
