@@ -62,17 +62,23 @@ function generateVoiceover(data) {
   const scriptText = [
     data.hook_te || 'మీకు తెలుసా?',
     data.headline_te || data.headline_en || '',
-    data.amount_display ? `${data.order_type || 'మొత్తం'}: ${data.amount_display}.` : '',
+    data.amount_display
+      ? `మొత్తం విలువ ${data.amount_display}.`
+      : '',
     data.summary_te || '',
-    'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
+    'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(' ... ');
 
-  const voice = process.env.REEL_VOICE || 'te-IN-ShrutiNeural';
-  const result = spawnSync('edge-tts', ['--voice', voice, '--text', scriptText, '--write-media', voicePath], {
-    stdio: 'inherit'
-  });
+  const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
+  const pitch = process.env.REEL_PITCH || '-10Hz';
+  const rate = process.env.REEL_RATE || '-5%';
+  const result = spawnSync(
+    'edge-tts',
+    ['--voice', voice, `--pitch=${pitch}`, `--rate=${rate}`, '--text', scriptText, '--write-media', voicePath],
+    { stdio: 'inherit' }
+  );
 
   return result.status === 0 && fs.existsSync(voicePath) ? voicePath : null;
 }
@@ -201,7 +207,17 @@ const filterParts = [
 
 ffmpegArgs.push('-filter_complex', filterParts.join(';'), '-map', '[vout]');
 if (audioFile) {
-  ffmpegArgs.push('-map', '4:a', '-c:a', 'aac', '-b:a', '128k', '-shortest');
+  ffmpegArgs.push(
+    '-map',
+    '4:a',
+    '-af',
+    'equalizer=f=120:width_type=o:width=1.5:g=5,acompressor=threshold=-16dB:ratio=2.5:makeup=2dB',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '128k',
+    '-shortest'
+  );
 }
 ffmpegArgs.push('-c:v', 'libx264', '-r', '30', '-movflags', '+faststart', outputVideoPath);
 
