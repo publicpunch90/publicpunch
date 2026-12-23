@@ -143,6 +143,23 @@ function dedupeSentences(segments) {
   return output;
 }
 
+/** Make Telugu narration sound natural when spoken (no "రూపాయి" before amounts, no clunky acronyms). */
+function normalizeForSpeech(text = '') {
+  return String(text)
+    // Remove parenthetical English acronyms like (SIPB), (MPLADS), (GO) in spoken audio only
+    .replace(/\s*\([A-Z0-9\s.&/-]{2,14}\)/g, '')
+    // Single pass: strip leading currency prefixes (₹, రూ., Rs., INR, రూపాయి) before numbers.
+    // Append "రూపాయలు" only when no scale/currency unit word follows.
+    .replace(
+      /(?:^|(?<=[\s(,;:]))(?:₹|రూ\.?|రూపాయి|Rs\.?|INR)\s*(\d[\d,]*(?:\.\d+)?)(?![\d.])(\s*(?:లక్ష|కోట్|వేల|వేలు|రూపాయ|lakh|crore|thousand))?/giu,
+      (_, num, unit = '') => (unit ? `${num}${unit}` : `${num} రూపాయలు`)
+    )
+    // Remove space before Telugu question/period marks and collapse extra whitespace
+    .replace(/\s+([?.!,])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** Build a crisp, clear, non-repetitive Telugu narration script (hook once, body once, CTA once). */
 function buildNarrationScript(data) {
   // Preserve \p{M} (Unicode combining marks) so Telugu vowel signs like ీ, ు, ె, ా are never stripped!
@@ -165,7 +182,7 @@ function buildNarrationScript(data) {
   }
   segments.push(cta);
 
-  return dedupeSentences(segments).join(' ');
+  return normalizeForSpeech(dedupeSentences(segments).join(' '));
 }
 
 /** Generate studio-quality natural Telugu male voiceover via Gemini native TTS (read ONCE, loop-guarded). */
@@ -176,7 +193,7 @@ async function generateGeminiVoiceover(scriptText) {
   const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
   const prompt =
-    'Speak the following Telugu script EXACTLY ONCE from start to finish in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic. Do NOT repeat, restart, or re-read any sentence or phrase, and do NOT add extra words. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
+    'Speak the following Telugu script EXACTLY ONCE from start to finish in a warm, deep, natural, confident male voice — like a real human Telugu journalist casually explaining an interesting fact to a friend. Natural breathing, smooth everyday conversational flow, clear pronunciation, never robotic or textbook-formal. Say numbers and decimal amounts naturally the way Telugu people actually speak (for example, read "1.2 లక్షలు" smoothly like "1.2 lakhs" / "వన్ పాయింట్ టూ లక్షలు", "300 కోట్లు" naturally without stiffness — NEVER say "రూపాయి" before a number or read currency symbols literally). Do NOT repeat, restart, or re-read any sentence or phrase, and do NOT add extra words. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
     scriptText;
 
   // Normal Telugu Charon speech rate is ~12-14 chars/sec; > ~1.4x indicates a looped/double-read take.
