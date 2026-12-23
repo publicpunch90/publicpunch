@@ -72,32 +72,103 @@ function pcmToWav(pcmBuffer, sampleRate = 24000) {
   return Buffer.concat([header, pcmBuffer]);
 }
 
-/** Build a natural, conversational Telugu narration script without repeating sentences. */
+/** Read exact WAV duration in seconds from RIFF header (falls back to 24kHz mono PCM estimate). */
+function getWavDurationSeconds(wavBuffer, fallbackSampleRate = 24000) {
+  if (!wavBuffer || wavBuffer.length < 44) return 0;
+  if (wavBuffer.toString('ascii', 0, 4) === 'RIFF' && wavBuffer.toString('ascii', 8, 12) === 'WAVE') {
+    const byteRate = wavBuffer.readUInt32LE(28);
+    if (byteRate > 0) {
+      let offset = 12;
+      while (offset + 8 <= wavBuffer.length) {
+        const chunkId = wavBuffer.toString('ascii', offset, offset + 4);
+        const chunkSize = wavBuffer.readUInt32LE(offset + 4);
+        if (chunkId === 'data') {
+          return chunkSize / byteRate;
+        }
+        offset += 8 + chunkSize + (chunkSize % 2);
+      }
+      return (wavBuffer.length - 44) / byteRate;
+    }
+  }
+  return wavBuffer.length / (fallbackSampleRate * 2);
+}
+
+/** Normalize text for duplicate detection while preserving Telugu letters, combining vowel marks, and digits. */
+function normalizeForDedupe(text = '') {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Strip repeated Telugu hook phrases from the start of body text. */
+function stripLeadingHook(text = '') {
+  return String(text)
+    .replace(/^(?:ఇది\s+)?మీకు\s+తెలుసా\s*[?.!,—–-]*\s*/u, '')
+    .trim();
+}
+
+/** Check whether headline text is already substantially covered by summary text. */
+function isRedundantHeadline(headline = '', summary = '') {
+  if (!headline || !summary) return false;
+  const hNorm = normalizeForDedupe(headline);
+  const sNorm = normalizeForDedupe(summary);
+  if (!hNorm || !sNorm) return false;
+  if (sNorm.includes(hNorm)) return true;
+
+  const hWords = hNorm.split(' ').filter((w) => w.length >= 2);
+  if (hWords.length === 0) return true;
+  const sWordSet = new Set(sNorm.split(' '));
+  const overlap = hWords.filter((w) => sWordSet.has(w)).length;
+  return overlap / hWords.length >= 0.5;
+}
+
+/** Split text into crisp sentences and drop exact/near duplicates. */
+function dedupeSentences(segments) {
+  const seen = new Set();
+  const output = [];
+  for (const seg of segments) {
+    const cleaned = String(seg || '').replace(/\s+/g, ' ').trim();
+    if (!cleaned) continue;
+    const parts = cleaned.split(/(?<=[.?!])\s+/u);
+    for (const part of parts) {
+      const sentence = part.trim();
+      const key = normalizeForDedupe(sentence);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      output.push(sentence);
+    }
+  }
+  return output;
+}
+
+/** Build a crisp, clear, non-repetitive Telugu narration script (hook once, body once, CTA once). */
 function buildNarrationScript(data) {
   // Preserve \p{M} (Unicode combining marks) so Telugu vowel signs like ీ, ు, ె, ా are never stripped!
-  const cleanHook = (data.hook_te || 'ఇది మీకు తెలుసా?')
+  const hook = (data.hook_te || 'ఇది మీకు తెలుసా?')
     .replace(/[^\p{L}\p{M}\p{N}\p{P}\s]/gu, '')
     .replace(/మాకు\s+తెలుసా/g, 'మీకు తెలుసా')
     .trim();
+  const headline = stripLeadingHook(data.headline_te || data.headline_en || '');
+  const summary = stripLeadingHook(data.summary_te || '');
+  const cta = 'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.';
 
-  const headline = (data.headline_te || data.headline_en || '').trim();
-  const summary = (data.summary_te || '').trim();
+  const segments = [hook];
+  if (summary) {
+    if (headline && !isRedundantHeadline(headline, summary)) {
+      segments.push(headline);
+    }
+    segments.push(summary);
+  } else if (headline) {
+    segments.push(headline);
+  }
+  segments.push(cta);
 
-  // Avoid speaking both headline and summary when they repeat the same fact
-  const body = summary || headline;
-
-  const parts = [
-    cleanHook,
-    body,
-    'మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం, పబ్లిక్ పంచ్ ను ఫాలో అవ్వండి.'
-  ];
-  return parts
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .join(' ');
+  return dedupeSentences(segments).join(' ');
 }
 
-/** Generate studio-quality natural Telugu male voiceover via Gemini native TTS. */
+/** Generate studio-quality natural Telugu male voiceover via Gemini native TTS (read ONCE, loop-guarded). */
 async function generateGeminiVoiceover(scriptText) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
@@ -105,45 +176,61 @@ async function generateGeminiVoiceover(scriptText) {
   const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
   const prompt =
-    'Speak the following Telugu script in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
+    'Speak the following Telugu script EXACTLY ONCE from start to finish in a warm, deep, natural, confident male voice — like a real human Telugu journalist telling an interesting fact to a friend. Natural breathing, smooth conversational flow, clear pronunciation, never robotic. Do NOT repeat, restart, or re-read any sentence or phrase, and do NOT add extra words. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
     scriptText;
 
+  // Normal Telugu Charon speech rate is ~12-14 chars/sec; > ~1.4x indicates a looped/double-read take.
+  const maxExpectedSeconds = Math.max(12, Math.ceil(scriptText.length / 9.5) + 4);
+
   for (const model of models) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName }
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName }
+                }
               }
             }
-          }
-        })
-      });
+          })
+        });
 
-      if (!res.ok) {
-        console.log(`Gemini TTS (${model}) HTTP ${res.status}; trying next.`);
-        continue;
+        if (!res.ok) {
+          console.log(`Gemini TTS (${model}) HTTP ${res.status}; trying next.`);
+          break;
+        }
+
+        const data = await res.json();
+        const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+        if (!audioPart) continue;
+
+        const raw = Buffer.from(audioPart.inlineData.data, 'base64');
+        const mime = audioPart.inlineData.mimeType || '';
+        const wavBuffer = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
+        const durationSec = getWavDurationSeconds(wavBuffer, 24000);
+
+        if (durationSec > maxExpectedSeconds) {
+          console.log(
+            `Gemini TTS (${model}, attempt ${attempt}/2) returned ${durationSec.toFixed(1)}s for ${scriptText.length} chars (max ${maxExpectedSeconds}s — likely repeated/looped); retrying.`
+          );
+          continue;
+        }
+
+        fs.writeFileSync(voiceWavPath, wavBuffer);
+        console.log(
+          `Generated natural Telugu male voiceover via ${model} (voice: ${voiceName}, ${durationSec.toFixed(1)}s for ${scriptText.length} chars).`
+        );
+        return voiceWavPath;
+      } catch (err) {
+        console.log(`Gemini TTS (${model}, attempt ${attempt}/2) error: ${err.message}`);
       }
-
-      const data = await res.json();
-      const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-      if (!audioPart) continue;
-
-      const raw = Buffer.from(audioPart.inlineData.data, 'base64');
-      const mime = audioPart.inlineData.mimeType || '';
-      const wavBuffer = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
-      fs.writeFileSync(voiceWavPath, wavBuffer);
-      console.log(`Generated natural Telugu male voiceover via ${model} (voice: ${voiceName}).`);
-      return voiceWavPath;
-    } catch (err) {
-      console.log(`Gemini TTS (${model}) error: ${err.message}`);
     }
   }
 
@@ -153,6 +240,7 @@ async function generateGeminiVoiceover(scriptText) {
 /** Generate natural Telugu male voiceover: Gemini TTS first, clean edge-tts fallback. */
 async function generateVoiceover(data) {
   const scriptText = buildNarrationScript(data);
+  console.log(`Narration script (${scriptText.length} chars): ${scriptText}`);
 
   const geminiAudio = await generateGeminiVoiceover(scriptText);
   if (geminiAudio) return geminiAudio;
