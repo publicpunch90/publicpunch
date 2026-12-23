@@ -7,7 +7,7 @@
     "render": "node scripts/render_card.mjs",
     "publish": "node scripts/publish.mjs",
     "pipeline": "node scripts/fetch_ap_goir.mjs && node scripts/render_card.mjs && node scripts/publish.mjs",
-    "demo": "node scripts/render_card.mjs && node scripts/publish.mjs"
+    "demo": "node scripts/render_card.mjs --sample"
   },
   "dependencies": {
     "playwright": "^1.49.0"

@@ -262,10 +262,15 @@ async function generateBackgroundImage(prompt, apiKey) {
 }
 
 async function main() {
+  // Always clear stale artifacts before starting a fresh fetch
+  fs.rmSync(CONFIG.latestGoPath, { force: true });
+  fs.rmSync(CONFIG.bgImagePath, { force: true });
+  fs.rmSync(path.resolve('data/bg_image.jpg'), { force: true });
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    console.log('Skipping fetch: GEMINI_API_KEY is not set.');
-    return;
+    console.error('Error: GEMINI_API_KEY is not set.');
+    process.exit(1);
   }
 
   let browser;
@@ -283,6 +288,10 @@ async function main() {
     await loadSearchResults(page);
 
     const candidates = await collectCandidateRows(page);
+    if (candidates.length === 0) {
+      throw new Error('Zero GO rows found on AP GOIR.');
+    }
+
     const seenGos = loadSeenGos();
 
     const match = candidates.find((row) => {
@@ -298,8 +307,7 @@ async function main() {
     console.log(`Downloading candidate PDF (${match.href})...`);
     const { buffer: pdfBuffer, sourceUrl } = await fetchCandidatePdf(page, context, match);
     if (!pdfBuffer || pdfBuffer.length === 0) {
-      console.log('Downloaded PDF is empty. Exiting cleanly.');
-      return;
+      throw new Error('Downloaded PDF is empty.');
     }
 
     console.log(`Summarizing PDF with ${CONFIG.geminiModel}...`);
@@ -332,7 +340,8 @@ async function main() {
 
     console.log(`Saved latest spending GO to ${CONFIG.latestGoPath}`);
   } catch (error) {
-    console.log(`Fetch skipped due to error: ${error.message}`);
+    console.error(`Fetch failed: ${error.message}`);
+    process.exitCode = 1;
   } finally {
     if (browser) {
       await browser.close().catch(() => {});

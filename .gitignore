@@ -3,7 +3,6 @@ output/
 .env
 .env.local
 data/latest_go.json
-data/seen_gos.json
 data/bg_image.png
 data/bg_image.jpg
 data/temp_*.pdf

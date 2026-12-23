@@ -2,13 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const latestPath = path.resolve('data/latest_go.json');
-const samplePath = path.resolve('data/sample_data.json');
 const imagePath = path.resolve('output/card.png');
 
-/** Load the active GO JSON (latest_go.json if present, else sample_data.json). */
+/** Load the active GO JSON from data/latest_go.json. */
 function loadActiveGoData() {
-  const dataPath = fs.existsSync(latestPath) ? latestPath : samplePath;
-  return JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+  return JSON.parse(fs.readFileSync(latestPath, 'utf-8'));
 }
 
 /** Format a Telugu-only engaging caption from the active JSON. */
@@ -156,6 +154,11 @@ async function publishToInstagram(caption) {
 }
 
 async function main() {
+  if (!fs.existsSync(latestPath)) {
+    console.log(`Skipping publish: ${latestPath} not found.`);
+    return;
+  }
+
   if (!fs.existsSync(imagePath)) {
     console.log(`Skipping publish: ${imagePath} not found.`);
     return;

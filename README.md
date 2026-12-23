@@ -41,9 +41,9 @@ scripts/fetch_city_bg.mjs   ──► Fetches real city/town photo from Wikipedi
                                 (falls back to Gemini image model only if billing is enabled)
         │
         ▼
-scripts/render_card.mjs     ──► Injects data/latest_go.json (fallback: data/sample_data.json)
+scripts/render_card.mjs     ──► Injects data/latest_go.json (sample only with --sample)
                                 + background image into templates/go_card.html (1080x1350)
-                                → output/card.png
+                                → output/card.png (skips cleanly if latest_go.json missing)
         │
         ▼
 scripts/publish.mjs         ──► Telegram: sends output/card.png only (no caption)
@@ -59,12 +59,12 @@ scripts/publish.mjs         ──► Telegram: sends output/card.png only (no c
 | --- | --- |
 | `scripts/fetch_ap_goir.mjs` | Scrapes `goir.ap.gov.in`, downloads candidate spending PDFs, extracts structured Telugu JSON via `gemini-3.5-flash-lite`, and triggers city background download. |
 | `scripts/fetch_city_bg.mjs` | Free ($0/month, no API key) city/town/landmark photo fetcher using Wikipedia's `pageimages` API. |
-| `scripts/render_card.mjs` | Renders `templates/go_card.html` at `1080x1350` via headless Playwright into `output/card.png`, auto-fetching `cardData.city` background if missing. |
-| `scripts/publish.mjs` | Publishes `output/card.png` to Telegram (image-only) and Instagram (Telugu hook caption via `imgbb` + Graph API `v21.0` with media processing polling). |
+| `scripts/render_card.mjs` | Deletes any old `output/card.png`, reads `data/latest_go.json` (uses `data/sample_data.json` only with `--sample`), auto-fetches `cardData.city` background if missing, and renders `templates/go_card.html` at `1080x1350`. Exits `0` without rendering if `latest_go.json` is missing. |
+| `scripts/publish.mjs` | Publishes `output/card.png` to Telegram (image-only) and Instagram (Telugu hook caption via `imgbb` + Graph API `v21.0` with media processing polling). Exits `0` without publishing if `data/latest_go.json` is missing (no sample fallback). |
 | `templates/go_card.html` | Dark frosted-glass Telugu-only card layout (`Inter` + `Noto Sans Telugu`) over full-bleed city/town photo background with `PUBLIC PUNCH` branding. |
-| `data/sample_data.json` | Fallback sample JSON when `data/latest_go.json` does not exist. |
+| `data/sample_data.json` | Sample JSON used **only** when running `npm run demo` (`node scripts/render_card.mjs --sample`). |
 | `data/latest_go.json` | Active card payload (gitignored). |
-| `data/seen_gos.json` | Deduplication list of already-processed GOs (gitignored). |
+| `data/seen_gos.json` | Deduplication list of already-processed GOs (tracked in Git and committed back by GitHub Actions after a successful run). |
 | `data/bg_image.jpg` / `.png` | Active city/town background photo (gitignored). |
 | `output/card.png` | Final rendered `1080x1350` PNG card (gitignored; uploaded as a GitHub Actions artifact). |
 | `.github/workflows/generate_cards.yml` | Daily automation workflow (`30 14 * * *` UTC / **8:00 PM IST**) + manual `workflow_dispatch`. |
@@ -81,7 +81,8 @@ scripts/publish.mjs         ──► Telegram: sends output/card.png only (no c
 - Landing page displays a blocking `<div id="startupPopup">` modal; `fetch_ap_goir.mjs` hides it before clicking `#BtnSearch`.
 - Default search returns recent GOs (e.g., 170+ records for the default 2-day window) with no CAPTCHA.
 - PDF links use `javascript:downloadFile("<id>", "E");`, so downloads are captured via Playwright's `page.waitForEvent('download')`.
-- Errors during scraping/fetching exit with code `0` cleanly so the workflow doesn't crash hard.
+- Clears stale `data/latest_go.json`, `data/bg_image.png`, and `data/bg_image.jpg` at the start of every run.
+- Exits non-zero on missing `GEMINI_API_KEY`, any scrape/download/Gemini error, or zero GO rows found. Exits `0` when rows were found but no new spending GO is available.
 
 ### Meta / Instagram Graph API
 - Requires a **Professional (Creator or Business)** Instagram account linked to a **Facebook Page** (`Public Punch`).
@@ -110,7 +111,7 @@ Add all 6 secrets in **Repository → Settings → Secrets and variables → Act
 
 Any platform whose secrets are omitted is skipped cleanly without failing the workflow.
 
-> **Security:** Never commit API keys, tokens, `.env`, `data/latest_go.json`, `data/seen_gos.json`, `data/bg_image.*`, or `output/` to Git. All of these are listed in `.gitignore`.
+> **Security:** Never commit API keys, tokens, `.env`, `data/latest_go.json`, `data/bg_image.*`, or `output/` to Git. All of these are listed in `.gitignore`. `data/seen_gos.json` is intentionally tracked so GitHub Actions never reposts duplicate GOs.
 
 ---
 
@@ -125,10 +126,10 @@ npm install; npx playwright install chromium
 # 2. Fetch a real city/town photo (optional standalone test)
 node scripts/fetch_city_bg.mjs "Kurnool"
 
-# 3. Render card only (uses data/latest_go.json, or falls back to data/sample_data.json)
-npm run render
+# 3. Render sample card explicitly (--sample flag; never publishes)
+npm run demo
 
-# 4. Run live AP GOIR fetch + render
+# 4. Run live AP GOIR fetch + render (uses data/latest_go.json only)
 $env:GEMINI_API_KEY="YOUR_KEY"; npm run fetch; npm run render
 
 # 5. Publish to Telegram (image-only)
@@ -139,9 +140,9 @@ $env:IG_USER_ID="YOUR_NUMERIC_ID"; $env:IG_ACCESS_TOKEN="YOUR_TOKEN"; $env:IMGBB
 ```
 
 ### GitHub Actions Schedule
-- **Automatic:** Runs daily at **8:00 PM IST** (`30 14 * * *` UTC).
+- **Automatic:** Runs daily at **8:00 PM IST** (`30 14 * * *` UTC) with `permissions: contents: write` and a `concurrency` group (`daily-civic-card`).
 - **Manual test:** **Actions → Daily Civic Card Generator → Run workflow**.
-- Each run uploads `output/card.png` as the `daily-civic-card` workflow artifact.
+- After a successful publish step, the workflow commits and pushes `data/seen_gos.json` (only if it exists and changed), then uploads `output/card.png` as the `daily-civic-card` artifact.
 
 ---
 
@@ -175,7 +176,7 @@ Treat as a **public-interest media + data brand**, not a consumer paywall:
 - [x] Wire up image-only Telegram publishing (`@publicpunch90`).
 - [x] Wire up Instagram publishing (`@publicpunch90`, `imgbb` + Graph API `v21.0` + status polling).
 - [x] Configure all 6 GitHub Secrets and verify live GitHub Actions run.
-- [ ] Commit `data/seen_gos.json` back to the repo inside GitHub Actions so duplicate GOs are never reposted across cloud runs.
+- [x] Commit `data/seen_gos.json` back to the repo inside GitHub Actions so duplicate GOs are never reposted across cloud runs.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or set up a Meta System User non-expiring token).
 - [ ] Automate weekly **MPLADS / eSAKSHI** MP Fund report cards across all AP constituencies.
 - [ ] Optional: Auto-generate vertical `1080x1920` Reels/Shorts using free TTS (`edge-tts`) + `FFmpeg`.

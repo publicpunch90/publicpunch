@@ -3,16 +3,23 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { fetchCityBackground } from './fetch_city_bg.mjs';
 
+const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
 const samplePath = path.resolve('data/sample_data.json');
 const bgPngPath = path.resolve('data/bg_image.png');
 const bgJpgPath = path.resolve('data/bg_image.jpg');
-const dataPath = fs.existsSync(latestPath) ? latestPath : samplePath;
 const templatePath = path.resolve('templates/go_card.html');
 const outputDir = path.resolve('output');
 const outputPath = path.join(outputDir, 'card.png');
 
 fs.mkdirSync(outputDir, { recursive: true });
+fs.rmSync(outputPath, { force: true });
+
+const dataPath = useSample ? samplePath : latestPath;
+if (!fs.existsSync(dataPath)) {
+  console.log(`Skipping render: ${dataPath} not found.`);
+  process.exit(0);
+}
 
 const cardData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
