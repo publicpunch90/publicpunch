@@ -1,9 +1,10 @@
 {
-  "content_id": "df267a3a3a1bed2d",
+  "content_id": "2026-12-24:1pm",
   "platforms": {
-    "telegram_card": true,
-    "instagram_card": true,
+    "telegram_card": false,
+    "instagram_card": false,
     "telegram_reel": true,
-    "instagram_reel": false
+    "instagram_reel": true,
+    "youtube_short": true
   }
 }
