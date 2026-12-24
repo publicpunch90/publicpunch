@@ -115,24 +115,31 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 
 ## Single Unified Workflow (`.github/workflows/publish.yml`)
 
-All 7 previous workflow files were consolidated into **one** workflow: **`.github/workflows/publish.yml`**.
+All workflows are consolidated into **one fully automatic** workflow: **`.github/workflows/publish.yml`** (no manual approval steps, one concurrency group `publicpunch-publish`).
 - **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC).
-- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp|mla|money|facts`, default `auto`), `district`, `episode_index`, `dry_run` (default `false`).
-- **`auto` selection (`scripts/select_series.mjs`):**
-  1. While `data/mla_queue.json` has unposted episodes → **`mla`**.
-  2. After the MLA queue finishes, by IST weekday: **Mon `mp`**, **Tue `money`**, **Wed `mla`**, **Thu `facts`**. Other days exit cleanly.
-  3. If the chosen queue is finished, logs a clear `::warning::` and skips publishing.
-- **2-job separation:**
-  1. **`build` job** (no publishing secrets): selects series, runs fetch/build (`fetch_rep_episode.mjs` for `mp`/`mla`, build-only `run_editorial_workflow.mjs` for `money`/`facts`), renders `output/card.png` and `output/reel.mp4`, and uploads `build-bundle` artifact (card, reel, `data/latest_go.json`, and updated state files).
-  2. **`publish` job** (`needs: build`, `permissions: contents: write`, concurrency group `publicpunch-publish`): runs automatically after `build` (skipped when `dry_run` is `true` or no new content was built). Downloads `build-bundle`, runs `npm run publish`, and commits updated state files (`mp_cursor.json`, `mla_cursor.json`, `seen_gos.json`, `story_queue.json`, `data/reports/`) **only after a successful publish**.
-- **Merged series (`config/workflows.json`):** `know_your_leader` merged into `mp`/`mla`, `development_watch` merged into `mla`, and the AP GO/funds feed merged into `money` (`public_money`).
-
-| Series | Config Key | Script | State Files |
-| --- | --- | --- | --- |
-| `mp` | `mp` | `scripts/fetch_rep_episode.mjs --role mp` | `data/mp_queue.json`, `data/mp_cursor.json` |
-| `mla` | `mla` | `scripts/fetch_rep_episode.mjs --role mla` | `data/mla_queue.json`, `data/mla_cursor.json` |
-| `money` | `public_money` | `scripts/run_editorial_workflow.mjs --series public_money` | `data/story_queue.json`, `data/reports/public_money_latest.json` |
-| `facts` | `people_should_know` | `scripts/run_editorial_workflow.mjs --series people_should_know` | `data/story_queue.json`, `data/reports/people_should_know_latest.json` |
+- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp_roundup|mla|works|village|guess_the_town`, default `auto`), `dry_run` (default `false`).
+- **Pipeline steps:** **`collect` → `validate` (fail closed) → `render` (card + reel) → `publish` → `save state`**.
+- **Per-platform state saving:** `data/publish_state.json` is written **immediately after each platform succeeds** (`telegram_card`, `instagram_card`, `telegram_reel`, `instagram_reel`) and committed with `if: always()`, so retries never repost.
+- **Weekly District Series (IST, one district at a time starting with Kurnool):**
+  1. Finishes any unposted episodes in `data/mla_queue.json` first.
+  2. **Mon (`mp_roundup`):** MP round-up + "guess the town".
+  3. **Wed (`mla`):** MLA name with A/B/C vote on ₹1 crore (roads, water, schools).
+  4. **Fri (`works`):** Verified sanctioned works only (`verified: true`, `source_url`, `source_date` — never substitutes AI or news). Falls back to a no-claim "guess the town" post if none exist.
+  5. **Sun (`village`):** Most requested village matched strictly against known villages in `data/district_series.json` from Instagram comments (raw comment text is **never** stored or posted). Falls back to a no-claim "guess the town" post if none matched.
+  6. **Tue / Thu / Sat:** exit cleanly (`has_content=false`).
+- **Fail-closed validation (`scripts/lib/validator.mjs` & `scripts/validate_payload.mjs`):**
+  - Verifies amount digits match amount in words from source PDFs.
+  - Rejects unverified numbers/names not present in the stored record (ignoring `@publicpunch90`).
+  - Rejects opinions, accusations, and party comparisons (English & Telugu).
+  - Requires `verified: true`, valid `source_url`, and date on every work record.
+  - Strictly blocks sample data (`data/sample_data.json`).
+  - Run tests with **`npm test`** (`tests/validator.test.mjs`).
+- **Operations & Kill Switch:**
+  - `TELEGRAM_OPS_CHAT_ID` (optional secret): receives failures, skipped posts, and token-expiry warnings in a private Telegram chat.
+  - `IG_TOKEN_EXPIRES_AT` (optional repo variable, e.g. `2027-02-21`): warns **10 days** before the Instagram token expires (falls back to Meta `debug_token`).
+  - `PAUSE_POSTING=true` (repo variable): immediately pauses all publishing.
+- **Official source status:** `goir.ap.gov.in` drops GitHub Actions non-India datacenter IPs; when official AP GOIR / eSAKSHI works cannot be fetched, the pipeline reports the skip to ops alerts and **never** substitutes AI or news data (falls back to a no-claim "guess the town" post).
+- **Voice Lock:** `scripts/render_reel.mjs` voice, TTS, and audio settings remain untouched.
 
 ### Shared Layer B Components
 - **`scripts/lib/editorial_engine.mjs`**: Common story schema, mandatory source verification gate, status lifecycle (`DISCOVERED → VERIFIED → SELECTED → GENERATED → APPROVED → PUBLISHED` / `REJECTED`), deduplication against `data/story_queue.json`, weighted editorial scoring (`25/20/20/15/10/10`), license-checked Wikimedia Commons media helper, `storyToCardPayload(story)` adapter, and per-run report writer (`data/reports/<workflow>_latest.json`).

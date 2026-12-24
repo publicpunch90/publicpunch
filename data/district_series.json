@@ -1,0 +1,119 @@
+{
+  "districts": [
+    {
+      "name_en": "Kurnool",
+      "name_te": "కర్నూలు",
+      "source_url": "https://en.wikipedia.org/wiki/Kurnool_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-18",
+          "constituency_en": "Kurnool",
+          "constituency_te": "కర్నూలు",
+          "name_en": "Bastipati Nagaraju Panchalingala",
+          "name_te": "బస్తిపాటి నాగరాజు పంచలింగాల",
+          "party": "TDP",
+          "city": "Kurnool",
+          "wiki_title": "Bastipati Nagaraju Panchalingala",
+          "source_url": "https://en.wikipedia.org/wiki/Bastipati_Nagaraju_Panchalingala",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "137",
+          "name_en": "Kurnool",
+          "name_te": "కర్నూలు",
+          "mla_en": "T. G. Bharath",
+          "mla_te": "టి. జి. భరత్",
+          "party": "TDP",
+          "city": "Kurnool",
+          "wiki_title": "T. G. Bharath",
+          "villages": ["Kurnool", "Orvakal", "Kallur", "Joharapuram", "B. Tandrapadu"],
+          "source_url": "https://en.wikipedia.org/wiki/Kurnool_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "142",
+          "name_en": "Pattikonda",
+          "name_te": "పత్తికొండ",
+          "mla_en": "K. E. Shyam Kumar",
+          "mla_te": "కె. ఇ. శ్యామ్ కుమార్",
+          "party": "TDP",
+          "city": "Pattikonda",
+          "wiki_title": "K. E. Shyam Kumar",
+          "villages": ["Pattikonda", "Veldurthi", "Krishnagiri", "Maddikera", "Tuggali"],
+          "source_url": "https://en.wikipedia.org/wiki/Pattikonda_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "143",
+          "name_en": "Kodumur (SC)",
+          "name_te": "కోడుమూరు (ఎస్సీ)",
+          "mla_en": "Boggula Dastagiri",
+          "mla_te": "బొగ్గుల దస్తగిరి",
+          "party": "TDP",
+          "city": "Kodumur",
+          "wiki_title": "Boggula Dastagiri",
+          "villages": ["Kodumur", "Gudur", "C. Belagal", "Kurnool"],
+          "source_url": "https://en.wikipedia.org/wiki/Kodumur_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "144",
+          "name_en": "Yemmiganur",
+          "name_te": "యెమ్మిగనూరు",
+          "mla_en": "B. V. Jaya Nageswara Reddy",
+          "mla_te": "బి. వి. జయ నాగేశ్వర రెడ్డి",
+          "party": "TDP",
+          "city": "Yemmiganur",
+          "wiki_title": "B. V. Jaya Nageswara Reddy",
+          "villages": ["Yemmiganur", "Gonegandla", "Nandavaram", "Kadivella"],
+          "source_url": "https://en.wikipedia.org/wiki/Yemmiganur_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "145",
+          "name_en": "Mantralayam",
+          "name_te": "మంత్రాలయం",
+          "mla_en": "Y. Balanagi Reddy",
+          "mla_te": "వై. బాలనాగి రెడ్డి",
+          "party": "YSRCP",
+          "city": "Mantralayam",
+          "wiki_title": "Y. Balanagi Reddy",
+          "villages": ["Mantralayam", "Kowthalam", "Kosigi", "Pedda Kadubur"],
+          "source_url": "https://en.wikipedia.org/wiki/Mantralayam_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "146",
+          "name_en": "Adoni",
+          "name_te": "ఆదోని",
+          "mla_en": "Dr. P. V. Parthasarathi",
+          "mla_te": "డా. పి. వి. పార్థసారథి",
+          "party": "BJP",
+          "city": "Adoni",
+          "wiki_title": "P. V. Parthasarathi",
+          "villages": ["Adoni", "Kuppagallu", "Basarakodu", "Pedda Harivanam"],
+          "source_url": "https://en.wikipedia.org/wiki/Adoni_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "147",
+          "name_en": "Alur",
+          "name_te": "ఆలూరు",
+          "mla_en": "Busine Virupakshi",
+          "mla_te": "బూసినె విరూపాక్షి",
+          "party": "YSRCP",
+          "city": "Alur",
+          "wiki_title": "Busine Virupakshi",
+          "villages": ["Alur", "Aspari", "Chippagiri", "Devanakonda", "Halaharvi", "Holagunda"],
+          "source_url": "https://en.wikipedia.org/wiki/Alur_Assembly_constituency",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    }
+  ]
+}

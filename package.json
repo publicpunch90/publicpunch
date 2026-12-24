@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "select": "node scripts/select_series.mjs",
+    "collect": "node scripts/collect_district.mjs",
+    "validate": "node scripts/validate_payload.mjs",
+    "comments": "node scripts/fetch_ig_comments.mjs",
+    "test": "node --test tests/validator.test.mjs",
     "fetch": "node scripts/fetch_ap_funds_feed.mjs",
     "fetch:mp": "node scripts/fetch_rep_episode.mjs --role mp",
     "fetch:mla": "node scripts/fetch_rep_episode.mjs --role mla",

@@ -1,9 +1,45 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import { validateNotSampleData } from './lib/validator.mjs';
+import { checkInstagramTokenExpiry, sendOpsAlert } from './lib/ops_alert.mjs';
 
 const latestPath = path.resolve('data/latest_go.json');
 const imagePath = path.resolve('output/card.png');
 const reelPath = path.resolve('output/reel.mp4');
+const statePath = path.resolve('data/publish_state.json');
+
+function loadPublishState(contentId) {
+  const fresh = {
+    content_id: contentId,
+    platforms: {
+      telegram_card: false,
+      instagram_card: false,
+      telegram_reel: false,
+      instagram_reel: false
+    }
+  };
+  try {
+    if (!fs.existsSync(statePath)) return fresh;
+    const saved = JSON.parse(fs.readFileSync(statePath, 'utf-8'));
+    if (saved?.content_id === contentId && saved?.platforms) {
+      return { content_id: contentId, platforms: { ...fresh.platforms, ...saved.platforms } };
+    }
+  } catch {
+    // Reset to fresh state on unreadable JSON
+  }
+  return fresh;
+}
+
+function savePublishState(state) {
+  fs.mkdirSync(path.dirname(statePath), { recursive: true });
+  fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
+}
+
+function buildContentId(data) {
+  const seed = [data.slot || '', data.badge || '', data.headline_te || '', data.summary_te || '', data.source_url || ''].join('|');
+  return crypto.createHash('sha256').update(seed).digest('hex').slice(0, 16);
+}
 
 /** Load the active GO JSON from data/latest_go.json. */
 function loadActiveGoData() {
@@ -345,6 +381,13 @@ async function publishReelToInstagram(caption) {
 }
 
 async function main() {
+  if (process.env.PAUSE_POSTING === 'true') {
+    const msg = 'Publishing paused via PAUSE_POSTING=true.';
+    console.log(msg);
+    await sendOpsAlert(`⏸️ Public Punch: ${msg}`);
+    return;
+  }
+
   if (!fs.existsSync(latestPath)) {
     console.log(`Skipping publish: ${latestPath} not found.`);
     return;
@@ -356,21 +399,68 @@ async function main() {
   }
 
   const data = loadActiveGoData();
-  const caption = buildCaption(data);
-
-  await publishToTelegram();
-  await publishToInstagram(caption);
-
-  try {
-    await publishReelToTelegram();
-  } catch (err) {
-    console.log(`Reel Telegram publish skipped: ${err.message}`);
+  const sampleCheck = validateNotSampleData(data);
+  if (!sampleCheck.ok) {
+    const msg = `Blocked publish: ${sampleCheck.reason}`;
+    console.error(msg);
+    await sendOpsAlert(`❌ Public Punch: ${msg}`);
+    process.exit(1);
   }
 
-  try {
-    await publishReelToInstagram(caption);
-  } catch (err) {
-    console.log(`Reel Instagram publish skipped: ${err.message}`);
+  await checkInstagramTokenExpiry(10);
+
+  const contentId = buildContentId(data);
+  const state = loadPublishState(contentId);
+  const caption = buildCaption(data);
+
+  if (!state.platforms.telegram_card) {
+    await publishToTelegram();
+    if (process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim()) {
+      state.platforms.telegram_card = true;
+      savePublishState(state);
+    }
+  } else {
+    console.log('Skipping Telegram card: already published for this content.');
+  }
+
+  if (!state.platforms.instagram_card) {
+    await publishToInstagram(caption);
+    if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && process.env.IMGBB_API_KEY?.trim()) {
+      state.platforms.instagram_card = true;
+      savePublishState(state);
+    }
+  } else {
+    console.log('Skipping Instagram card: already published for this content.');
+  }
+
+  if (!state.platforms.telegram_reel) {
+    try {
+      await publishReelToTelegram();
+      if (process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim() && fs.existsSync(reelPath)) {
+        state.platforms.telegram_reel = true;
+        savePublishState(state);
+      }
+    } catch (err) {
+      console.log(`Reel Telegram publish skipped: ${err.message}`);
+      await sendOpsAlert(`⚠️ Public Punch: Reel Telegram publish failed: ${err.message}`);
+    }
+  } else {
+    console.log('Skipping Telegram reel: already published for this content.');
+  }
+
+  if (!state.platforms.instagram_reel) {
+    try {
+      await publishReelToInstagram(caption);
+      if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && fs.existsSync(reelPath)) {
+        state.platforms.instagram_reel = true;
+        savePublishState(state);
+      }
+    } catch (err) {
+      console.log(`Reel Instagram publish skipped: ${err.message}`);
+      await sendOpsAlert(`⚠️ Public Punch: Reel Instagram publish failed: ${err.message}`);
+    }
+  } else {
+    console.log('Skipping Instagram reel: already published for this content.');
   }
 }
 

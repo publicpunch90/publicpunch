@@ -1,0 +1,9 @@
+{
+  "content_id": "",
+  "platforms": {
+    "telegram_card": false,
+    "instagram_card": false,
+    "telegram_reel": false,
+    "instagram_reel": false
+  }
+}
