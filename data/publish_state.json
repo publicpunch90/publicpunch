@@ -1,9 +1,9 @@
 {
-  "content_id": "",
+  "content_id": "6fd546c9aea2856e",
   "platforms": {
-    "telegram_card": false,
-    "instagram_card": false,
-    "telegram_reel": false,
-    "instagram_reel": false
+    "telegram_card": true,
+    "instagram_card": true,
+    "telegram_reel": true,
+    "instagram_reel": true
   }
 }
