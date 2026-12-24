@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { fetchRelevantBackground } from './fetch_city_bg.mjs';
+import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -32,12 +32,8 @@ let activeBgPath = fs.existsSync(bgPngPath)
 
 let bgCredit = cardData.bg_credit || '';
 if (!activeBgPath && !cardData.bg_checked && (cardData.bg_queries?.length || cardData.city)) {
-  const bgMeta = await fetchRelevantBackground(
-    {
-      queries: cardData.bg_queries,
-      city: cardData.city,
-      context: `${cardData.headline_en || ''} ${cardData.department || ''}`
-    },
+  const bgMeta = await fetchStrictBackgroundImage(
+    cardData.bg_queries?.length ? cardData.bg_queries : [cardData.city],
     bgJpgPath
   );
   if (bgMeta) {
@@ -119,13 +115,42 @@ await page.evaluate(
     }
 
     const bgLayer = document.getElementById('bg-layer');
-    if (bgLayer && bgUri) {
-      bgLayer.style.backgroundImage = `url("${bgUri}")`;
+    if (bgLayer) {
+      if (bgUri) {
+        bgLayer.style.backgroundImage = `url("${bgUri}")`;
+        bgLayer.classList.remove('illustrated-bg');
+      } else {
+        bgLayer.classList.add('illustrated-bg');
+      }
     }
     return document.fonts.ready;
   },
   { data: cardData, bgUri: bgDataUri, credit: bgCredit }
 );
+
+// Pre-publish check: verify visible text fits within 1080x1350 card viewport
+const layoutIssues = await page.evaluate(() => {
+  const issues = [];
+  const checkIds = ['badge', 'date', 'hook_te', 'headline_te', 'summary_te', 'amount_display', 'source'];
+  for (const id of checkIds) {
+    const el = document.getElementById(id);
+    if (!el || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      issues.push(`Element #${id} has zero visible size.`);
+    }
+    if (rect.bottom > 1350 || rect.right > 1080 || rect.top < 0 || rect.left < 0) {
+      issues.push(`Element #${id} overflows card bounds (${Math.round(rect.left)},${Math.round(rect.top)}..${Math.round(rect.right)},${Math.round(rect.bottom)}).`);
+    }
+  }
+  return issues;
+});
+
+if (layoutIssues.length > 0) {
+  await browser.close();
+  console.error(`Card layout check failed: ${layoutIssues.join(' | ')}`);
+  process.exit(1);
+}
 
 await page.screenshot({ path: outputPath, type: 'png' });
 await browser.close();

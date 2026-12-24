@@ -26,7 +26,7 @@ const UNIT_MULTIPLIERS = Object.freeze({
 export function parseEnglishAmountWords(words = '') {
   const tokens = String(words)
     .toLowerCase()
-    .replace(/rupees|rs\.?|inr|only|and|[^a-z\s-]/g, ' ')
+    .replace(/\b(rupees|rs|inr|only|and)\b|[^a-z\s-]/g, ' ')
     .replace(/-/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
@@ -187,6 +187,30 @@ export function matchVillageComments(comments = [], knownVillages = []) {
   };
 }
 
+const PHOTO_MENTION_RE = /\b(photo|photograph|picture|pictured|shown above|shown here)\b|(ఫోటో|చిత్రం|ఈ చిత్రంలో|ఈ ఫోటోలో)/i;
+
+/** Fail closed if copy refers to a photo when no real photo background is attached. */
+export function validatePhotoReference(payload = {}) {
+  const combined = [
+    payload.hook_te,
+    payload.order_type,
+    payload.headline_te,
+    payload.summary_te,
+    payload.sub_stat_te,
+    payload.cta_te
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  if (PHOTO_MENTION_RE.test(combined) && payload.has_bg_photo !== true) {
+    return {
+      ok: false,
+      reason: 'Copy references a photo, but no verified real background photo is attached.'
+    };
+  }
+  return { ok: true };
+}
+
 /** Fail-closed payload validator combining all rules. */
 export function validatePayload(payload = {}, options = {}) {
   const errors = [];
@@ -203,6 +227,9 @@ export function validatePayload(payload = {}, options = {}) {
   ]
     .filter(Boolean)
     .join(' ');
+
+  const photoRefCheck = validatePhotoReference(payload);
+  if (!photoRefCheck.ok) errors.push(photoRefCheck.reason);
 
   const opinionCheck = validateNoOpinionsOrComparisons(combinedText);
   if (!opinionCheck.ok) errors.push(opinionCheck.reason);

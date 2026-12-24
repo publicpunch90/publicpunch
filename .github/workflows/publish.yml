@@ -7,17 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       series:
-        description: 'Series to run (auto: unposted mla_queue first, then Mon mp_roundup, Wed mla, Fri works, Sun village)'
+        description: 'Series to run (auto: unposted mla_queue first, then Mon fact_check, Wed mla_vote, Fri town_receipt, Sun village_next)'
         required: false
         type: choice
         default: auto
         options:
           - auto
-          - mp_roundup
-          - mla
-          - works
-          - village
-          - guess_the_town
+          - fact_check
+          - mla_vote
+          - town_receipt
+          - village_next
       dry_run:
         description: 'Dry run (collect, validate, and render without publishing or saving state)'
         required: false
@@ -56,7 +55,7 @@ jobs:
           pip3 install --break-system-packages edge-tts || pip3 install edge-tts
 
       - name: Scan Instagram comments against known villages
-        if: (github.event.inputs.series == 'village') || (github.event.inputs.series == 'auto') || (github.event_name == 'schedule')
+        if: (github.event.inputs.series == 'village_next') || (github.event.inputs.series == 'auto') || (github.event_name == 'schedule')
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}

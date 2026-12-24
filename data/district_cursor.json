@@ -1,7 +1,7 @@
 {
   "districtIndex": 0,
   "constituencyIndex": 0,
-  "guessTownIndex": 1,
   "completedConstituencies": [],
-  "postedWorks": []
+  "postedWorks": [],
+  "postedFactChecks": []
 }

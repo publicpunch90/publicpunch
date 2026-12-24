@@ -27,6 +27,21 @@
       transform: scale(1.04);
       z-index: 0;
     }
+    /* Designed illustrated fallback when no licensed >=1000px photo passes checks (never blank) */
+    .bg-layer.illustrated-bg {
+      transform: none;
+      background:
+        radial-gradient(circle at 80% 16%, rgba(255, 209, 102, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 20% 82%, rgba(46, 204, 113, 0.22) 0%, transparent 44%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 2px,
+          transparent 2px,
+          transparent 30px
+        ),
+        linear-gradient(160deg, #0E231D 0%, #0B1210 55%, #162922 100%);
+    }
     .bg-scrim {
       position: absolute;
       inset: 0;

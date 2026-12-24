@@ -117,28 +117,37 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 
 All workflows are consolidated into **one fully automatic** workflow: **`.github/workflows/publish.yml`** (no manual approval steps, one concurrency group `publicpunch-publish`).
 - **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC).
-- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp_roundup|mla|works|village|guess_the_town`, default `auto`), `dry_run` (default `false`).
+- **Manual `workflow_dispatch` inputs:** `series` (`auto|fact_check|mla_vote|town_receipt|village_next`, default `auto`), `dry_run` (default `false`).
 - **Pipeline steps:** **`collect` → `validate` (fail closed) → `render` (card + reel) → `publish` → `save state`**.
 - **Per-platform state saving:** `data/publish_state.json` is written **immediately after each platform succeeds** (`telegram_card`, `instagram_card`, `telegram_reel`, `instagram_reel`) and committed with `if: always()`, so retries never repost.
 - **Weekly District Series (IST, one district at a time starting with Kurnool):**
   1. Finishes any unposted episodes in `data/mla_queue.json` first.
-  2. **Mon (`mp_roundup`):** MP round-up + "guess the town".
-  3. **Wed (`mla`):** MLA name with A/B/C vote on ₹1 crore (roads, water, schools).
-  4. **Fri (`works`):** Verified sanctioned works only (`verified: true`, `source_url`, `source_date` — never substitutes AI or news). Falls back to a no-claim "guess the town" post if none exist.
-  5. **Sun (`village`):** Most requested village matched strictly against known villages in `data/district_series.json` from Instagram comments (raw comment text is **never** stored or posted). Falls back to a no-claim "guess the town" post if none matched.
+  2. **Mon (`fact_check`):** **నిజమా, అబద్ధమా?** — one claim from a stored verified record (answer & source at the end).
+  3. **Wed (`mla_vote`):** **మీ ఊరికి ₹1 కోటి** — A/B/C vote (roads, water, schools) with the MLA's name.
+  4. **Fri (`town_receipt`):** **Town receipt** — verified sanctioned works, amounts, and total (includes MP/MLA name where supported).
+  5. **Sun (`village_next`):** **Your village, next** — most requested village matched strictly against known villages in `data/district_series.json` from Instagram comments (raw comment text is **never** stored or posted); otherwise asks viewers to comment their village.
   6. **Tue / Thu / Sat:** exit cleanly (`has_content=false`).
-- **Fail-closed validation (`scripts/lib/validator.mjs` & `scripts/validate_payload.mjs`):**
+- **No-data rule:** If a slot (`fact_check` or `town_receipt`) has no verified record, it is **skipped** with a Telegram alert (`TELEGRAM_OPS_CHAT_ID`) — no filler is posted.
+- **Image pipeline (`scripts/lib/image_pipeline.mjs`):**
+  - Order: **(a) Wikimedia Commons file search → (b) Wikipedia page image → (c) Openverse API**.
+  - Accepts **only** `CC0`, `Public Domain`, `CC BY`, or `CC BY-SA`.
+  - Title/tags must match the town/landmark; rejects logos, maps, portraits, and AI images.
+  - Verifies the file downloads, decodes (`jpeg`/`png`), and is **at least `1000px` wide**.
+  - Displays author and license on the card and reel (`#bg_credit`).
+  - If nothing passes, uses a designed **illustrated CSS template** (`.illustrated-bg`, never blank, never referring to a photo).
+- **Pre-publish checks:**
+  - `render_card.mjs` verifies all visible text elements fit inside the `1080×1350` card bounds.
+  - `validate_payload.mjs` fails closed if copy mentions a photo without a verified real photo behind it (`has_bg_photo: true`).
   - Verifies amount digits match amount in words from source PDFs.
   - Rejects unverified numbers/names not present in the stored record (ignoring `@publicpunch90`).
   - Rejects opinions, accusations, and party comparisons (English & Telugu).
   - Requires `verified: true`, valid `source_url`, and date on every work record.
   - Strictly blocks sample data (`data/sample_data.json`).
-  - Run tests with **`npm test`** (`tests/validator.test.mjs`).
+  - Run tests with **`npm test`** (`tests/*.test.mjs`).
 - **Operations & Kill Switch:**
   - `TELEGRAM_OPS_CHAT_ID` (optional secret): receives failures, skipped posts, and token-expiry warnings in a private Telegram chat.
   - `IG_TOKEN_EXPIRES_AT` (optional repo variable, e.g. `2027-02-21`): warns **10 days** before the Instagram token expires (falls back to Meta `debug_token`).
   - `PAUSE_POSTING=true` (repo variable): immediately pauses all publishing.
-- **Official source status:** `goir.ap.gov.in` drops GitHub Actions non-India datacenter IPs; when official AP GOIR / eSAKSHI works cannot be fetched, the pipeline reports the skip to ops alerts and **never** substitutes AI or news data (falls back to a no-claim "guess the town" post).
 - **Voice Lock:** `scripts/render_reel.mjs` voice, TTS, and audio settings remain untouched.
 
 ### Shared Layer B Components

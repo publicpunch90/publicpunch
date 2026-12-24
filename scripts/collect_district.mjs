@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fetchRelevantBackground } from './fetch_city_bg.mjs';
+import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
 
@@ -14,11 +14,11 @@ const LATEST_GO_PATH = path.resolve('data/latest_go.json');
 const BG_JPG_PATH = path.resolve('data/bg_image.jpg');
 const BG_PNG_PATH = path.resolve('data/bg_image.png');
 
-const IST_WEEKDAY_SLOT = Object.freeze({
-  1: 'mp_roundup', // Monday
-  3: 'mla', // Wednesday
-  5: 'works', // Friday
-  0: 'village' // Sunday
+export const IST_WEEKDAY_SLOT = Object.freeze({
+  1: 'fact_check', // Monday: నిజమా, అబద్ధమా?
+  3: 'mla_vote', // Wednesday: మీ ఊరికి ₹1 కోటి
+  5: 'town_receipt', // Friday: Town receipt
+  0: 'village_next' // Sunday: Your village, next
 });
 
 function readJson(filePath, fallback) {
@@ -59,97 +59,67 @@ function getArgSeries() {
   return (process.env.SERIES || 'auto').trim().toLowerCase();
 }
 
-/** Build a strictly neutral, no-claim "guess the town" fallback payload. */
-function buildGuessTheTownPayload(district, cursor, dateTe, reasonNote = '') {
-  const constituencies = district.constituencies || [];
-  const idx = Number(cursor.guessTownIndex || 0) % Math.max(constituencies.length, 1);
-  const c = constituencies[idx] || { name_en: district.name_en, name_te: district.name_te, city: district.name_en, source_url: district.source_url, fetched_at: district.fetched_at };
+/** Parse numeric rupee amount from a work record if available. */
+function parseWorkAmountValue(work) {
+  if (Number.isFinite(Number(work.amount_digits)) && Number(work.amount_digits) > 0) {
+    return Number(work.amount_digits);
+  }
+  const match = String(work.amount || '').match(/\d[\d,]*(?:\.\d+)?/);
+  if (!match) return 0;
+  const num = Number(match[0].replace(/,/g, ''));
+  return Number.isFinite(num) ? num : 0;
+}
 
-  const nextCursor = { ...cursor, guessTownIndex: (idx + 1) % Math.max(constituencies.length, 1) };
-  fs.writeFileSync(CURSOR_PATH, `${JSON.stringify(nextCursor, null, 2)}\n`);
+/** Mon: నిజమా, అబద్ధమా? (one claim from a stored verified record; answer & source at end). */
+export function buildFactCheckPayload(district, cursor, dateTe) {
+  const verifiedWorks = (district.works || []).filter(
+    (w) => validateSourceRecord(w).ok && !(cursor.postedFactChecks || []).includes(w.source_url)
+  );
 
+  if (verifiedWorks.length === 0) {
+    return { payload: null, skipReason: `No verified record available for Monday fact_check (${district.name_en}).` };
+  }
+
+  const w = verifiedWorks[0];
+  const leaderLine = w.recommended_by ? ` (${w.recommended_by})` : '';
   return {
-    slot: 'guess_the_town',
-    city: c.city || c.name_en,
-    bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
-    badge: `${district.name_te} జిల్లా • ఊరు ఏది?`,
-    date: dateTe,
-    hook_te: 'ఈ ఊరు ఏదో కనిపెట్టండి?',
-    go_number: `${district.name_te} జిల్లా`,
-    department: 'ప్రజా పాల్గొనే పోస్ట్',
-    order_type: 'ఈ ఫోటో ఏ పట్టణానికి చెందినదో చెప్పండి',
-    amount_display: 'ఊరు ఏది?',
-    sub_stat_te: 'మీ సమాధానాన్ని కామెంట్ చేయండి',
-    headline_te: `${district.name_te} జిల్లాలో ఈ పట్టణాన్ని గుర్తించండి`,
-    summary_te: `ఈ ఫోటో ${district.name_te} జిల్లాలోని ఒక పట్టణానికి చెందినది. మీరు గుర్తించగలిగితే పేరు కామెంట్ చేయండి. వచ్చే పోస్ట్‌లో మీ జిల్లా నుండి ఏ గ్రామం కావాలనేది కూడా తెలియజేయండి.`,
-    cta_te: 'మరిన్ని స్థానిక పోస్టుల కోసం @publicpunch90 ను ఫాలో అవ్వండి.',
-    disclaimer: reasonNote ? `ఆధారం: Wikimedia Commons | ${reasonNote}` : 'ఆధారం: Wikimedia Commons',
-    source: 'Wikimedia Commons',
-    source_url: c.source_url || district.source_url || '',
-    allowed_record: {
-      district: district.name_en,
-      district_te: district.name_te,
-      city: c.city || c.name_en
+    payload: {
+      slot: 'fact_check',
+      city: w.city || district.name_en,
+      bg_queries: [w.city || district.name_en, `${district.name_en}, Andhra Pradesh`],
+      badge: `${district.name_te} • నిజమా, అబద్ధమా?`,
+      date: dateTe,
+      hook_te: 'నిజమా, అబద్ధమా?',
+      go_number: `${district.name_te} జిల్లా`,
+      department: w.constituency_te || district.name_te,
+      order_type: 'ఒక ప్రభుత్వ రికార్డు ప్రశ్న',
+      amount_display: w.amount || 'నిజమే!',
+      sub_stat_te: `నిజం / అబద్ధం — సమాధానం చివరలో`,
+      headline_te: `${w.title} మంజూరైందా?`,
+      summary_te: `ప్రశ్న: "${w.title}" కు ${w.amount || ''} మంజూరైందా? సమాధానం: నిజం.${leaderLine} అధికారిక రికార్డు తేదీ ${w.source_date} ప్రకారం ఈ పని నమోదు చేయబడింది.`,
+      cta_te: `ఆధారం: ${w.source_url} (${w.source_date}). మరిన్ని వాస్తవాల కోసం @publicpunch90 ను ఫాలో అవ్వండి.`,
+      disclaimer: `ఆధారం: ${w.source_url} (${w.source_date})`,
+      source: 'Verified Official Record',
+      source_url: w.source_url,
+      works: [w],
+      allowed_record: w
+    },
+    nextCursor: {
+      ...cursor,
+      postedFactChecks: [...(cursor.postedFactChecks || []), w.source_url]
     }
   };
 }
 
-/** Build fixed-template Monday MP round-up + "guess the town" payload. */
-function buildMpRoundupPayload(district, cursor, dateTe) {
-  const mp = district.mps?.[0];
-  if (!mp) return buildGuessTheTownPayload(district, cursor, dateTe, 'No MP entry stored');
-
-  const verifiedWorks = (district.works || []).filter((w) => validateSourceRecord(w).ok);
-  const worksLine =
-    verifiedWorks.length > 0
-      ? `నమోదైన ధృవీకరించిన పనులు: ${verifiedWorks.length}.`
-      : 'ఈ వారం కొత్తగా ధృవీకరించిన ప్రభుత్వ పనుల రికార్డు అందుబాటులో లేదు.';
-
-  return {
-    slot: 'mp_roundup',
-    city: mp.city || district.name_en,
-    bg_queries: [mp.city || district.name_en, `${district.name_en} district`],
-    badge: `${district.name_te} MP • వారం అప్‌డేట్`,
-    date: dateTe,
-    hook_te: 'ఇది మీకు తెలుసా?',
-    go_number: `${mp.constituency_te} ఎంపీ (${mp.party})`,
-    department: mp.name_te,
-    order_type: 'ఎంపీ ప్రొఫైల్ & ఊరు ఏది?',
-    amount_display: mp.constituency_te,
-    sub_stat_te: worksLine,
-    headline_te: `${mp.constituency_te} ఎంపీ ${mp.name_te}`,
-    summary_te: `${district.name_te} లోక్‌సభ నియోజకవర్గ ఎంపీ ${mp.name_te} (${mp.party}). ${worksLine} అలాగే ఈ ఫోటోలో కనిపించే పట్టణం ఏదో కామెంట్ చేయండి.`,
-    cta_te: 'మీ పట్టణం పేరు కామెంట్ చేసి, మరిన్ని అప్‌డేట్ల కోసం ఫాలో అవ్వండి.',
-    disclaimer: `ఆధారం: అధికారిక రికార్డులు (${mp.fetched_at})`,
-    source: 'Official Public Records',
-    source_url: mp.source_url,
-    works: verifiedWorks,
-    allowed_record: {
-      mp: mp.name_en,
-      mp_te: mp.name_te,
-      constituency_no: mp.constituency_no,
-      party: mp.party,
-      worksCount: verifiedWorks.length
-    }
-  };
-}
-
-/** Build fixed-template Wednesday MLA episode with A/B/C vote on ₹1 crore. */
-function buildMlaVotePayload(district, cursor, dateTe) {
+/** Wed: మీ ఊరికి ₹1 కోటి (A/B/C vote: roads, water, schools; includes MLA name). */
+export function buildMlaVotePayload(district, cursor, dateTe) {
   const constituencies = district.constituencies || [];
-  if (constituencies.length === 0) return buildGuessTheTownPayload(district, cursor, dateTe);
+  if (constituencies.length === 0) {
+    return { payload: null, skipReason: `No constituencies stored for ${district.name_en}.` };
+  }
 
   const idx = Number(cursor.constituencyIndex || 0) % constituencies.length;
   const c = constituencies[idx];
-
-  const verifiedWorks = (district.works || []).filter(
-    (w) => validateSourceRecord(w).ok && (!w.constituency_no || w.constituency_no === c.constituency_no)
-  );
-  const worksText =
-    verifiedWorks.length > 0
-      ? ` ధృవీకరించిన పని: ${verifiedWorks[0].title} (${verifiedWorks[0].amount || ''}, ఆధారం: ${verifiedWorks[0].source_date}).`
-      : '';
-
   const nextIdx = idx + 1;
   const nextCursor = { ...cursor };
   if (nextIdx >= constituencies.length) {
@@ -158,122 +128,153 @@ function buildMlaVotePayload(district, cursor, dateTe) {
   } else {
     nextCursor.constituencyIndex = nextIdx;
   }
-  fs.writeFileSync(CURSOR_PATH, `${JSON.stringify(nextCursor, null, 2)}\n`);
 
   return {
-    slot: 'mla_vote',
-    city: c.city || c.name_en,
-    bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
-    badge: `${district.name_te} MLA • ₹1 కోటి ఓటు`,
-    date: dateTe,
-    hook_te: 'ఇది మీకు తెలుసా?',
-    go_number: `${c.name_te} (${c.constituency_no}) • ${c.party}`,
-    department: c.mla_te,
-    order_type: '₹1 కోటి ఉంటే మీరు ఏది ఎంచుకుంటారు?',
-    amount_display: '₹1 కోటి',
-    sub_stat_te: 'A) రోడ్లు  B) తాగునీరు  C) పాఠశాలలు',
-    headline_te: `${c.name_te} ఎమ్మెల్యే ${c.mla_te}`,
-    summary_te: `మీకు ₹1 కోటి ఇస్తే, ${c.name_te} నియోజకవర్గంలో మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ నియోజకవర్గ ఎమ్మెల్యే ${c.mla_te} (${c.party}).${worksText} మీ ఎమ్మెల్యేను మీరు అడగాలనుకునే ఒక్క పని ఏమిటి?`,
-    cta_te: 'A, B లేదా C అని కామెంట్ చేసి, మరిన్ని అప్‌డేట్ల కోసం @publicpunch90 ను ఫాలో అవ్వండి.',
-    disclaimer: `ఆధారం: అధికారిక రికార్డులు (${c.fetched_at})`,
-    source: 'Official Public Records',
-    source_url: c.source_url,
-    works: verifiedWorks,
-    allowed_record: {
-      allowVoteOneCrore: true,
-      constituency_no: c.constituency_no,
-      mla: c.mla_en,
-      mla_te: c.mla_te,
-      party: c.party,
-      works: verifiedWorks
+    payload: {
+      slot: 'mla_vote',
+      city: c.city || c.name_en,
+      bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
+      badge: `${district.name_te} • మీ ఊరికి ₹1 కోటి`,
+      date: dateTe,
+      hook_te: 'మీ ఊరికి ₹1 కోటి!',
+      go_number: `${c.name_te} (${c.constituency_no}) • ${c.party}`,
+      department: c.mla_te,
+      order_type: 'మీరు ఏ పని ఎంచుకుంటారు?',
+      amount_display: '₹1 కోటి',
+      sub_stat_te: 'A) రోడ్లు  B) తాగునీరు  C) పాఠశాలలు',
+      headline_te: `${c.name_te} ఎమ్మెల్యే ${c.mla_te}`,
+      summary_te: `మీ ${c.name_te} నియోజకవర్గానికి ₹1 కోటి ఇస్తే మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ నియోజకవర్గ ఎమ్మెల్యే ${c.mla_te} (${c.party}). మీరు అడగాలనుకునే ఒక్క పని ఏమిటి?`,
+      cta_te: 'A, B లేదా C అని కామెంట్ చేసి, @publicpunch90 ను ఫాలో అవ్వండి.',
+      disclaimer: `ఆధారం: అధికారిక రికార్డులు (${c.fetched_at})`,
+      source: 'Official Public Records',
+      source_url: c.source_url,
+      allowed_record: {
+        allowVoteOneCrore: true,
+        constituency_no: c.constituency_no,
+        mla: c.mla_en,
+        mla_te: c.mla_te,
+        party: c.party
+      }
+    },
+    nextCursor
+  };
+}
+
+/** Fri: Town receipt (sanctioned works, amounts, and total; skips if no verified works). */
+export function buildTownReceiptPayload(district, cursor, dateTe) {
+  const verifiedWorks = (district.works || []).filter(
+    (w) => validateSourceRecord(w).ok && !(cursor.postedWorks || []).includes(w.source_url)
+  );
+
+  if (verifiedWorks.length === 0) {
+    return { payload: null, skipReason: `No verified works available for Friday town_receipt (${district.name_en}).` };
+  }
+
+  const batch = verifiedWorks.slice(0, 3);
+  const totalVal = batch.reduce((sum, w) => sum + parseWorkAmountValue(w), 0);
+  const totalDisplay = totalVal > 0 ? `₹${totalVal.toLocaleString('en-IN')}` : `${batch.length} పనులు`;
+  const lines = batch.map((w) => `${w.title} (${w.amount || 'మొత్తం నమోదు కాలేదు'})`).join('; ');
+  const repLine = batch[0].recommended_by ? ` సిఫార్సు: ${batch[0].recommended_by}.` : '';
+
+  const chartBars = batch
+    .map((w) => ({
+      label: String(w.title || '').slice(0, 24),
+      value: parseWorkAmountValue(w),
+      display: w.amount || ''
+    }))
+    .filter((b) => b.value > 0);
+
+  return {
+    payload: {
+      slot: 'town_receipt',
+      city: batch[0].city || district.name_en,
+      bg_queries: [batch[0].city || district.name_en, `${district.name_en}, Andhra Pradesh`],
+      badge: `${district.name_te} • టౌన్ రిసీట్`,
+      date: dateTe,
+      hook_te: 'ఇది మీ ఊరి లెక్క!',
+      go_number: `${batch.length} ధృవీకరించిన పనులు`,
+      department: batch[0].constituency_te || district.name_te,
+      order_type: 'మంజూరైన మొత్తం',
+      amount_display: totalDisplay,
+      sub_stat_te: `రికార్డు తేదీ: ${batch[0].source_date}`,
+      headline_te: `${district.name_te} — మంజూరైన పనుల రసీదు`,
+      summary_te: `ధృవీకరించిన పనులు: ${lines}. మొత్తం: ${totalDisplay}.${repLine}`,
+      cta_te: 'మీ ప్రాంతంలో పని స్థితిని కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
+      disclaimer: `ఆధారం: ${batch[0].source_url} (${batch[0].source_date})`,
+      source: 'AP GOIR / eSAKSHI',
+      source_url: batch[0].source_url,
+      chart_bars: chartBars,
+      works: batch,
+      allowed_record: {
+        works: batch,
+        totalDisplay,
+        totalVal,
+        batchCount: batch.length,
+        source_date: batch[0].source_date
+      }
+    },
+    nextCursor: {
+      ...cursor,
+      postedWorks: [...(cursor.postedWorks || []), ...batch.map((w) => w.source_url)]
     }
   };
 }
 
-/** Build Friday sanctioned works payload (only verified works with source_url & source_date). */
-function buildWorksPayload(district, cursor, dateTe) {
-  const verifiedWorks = (district.works || []).filter(
-    (w) => validateSourceRecord(w).ok && !cursor.postedWorks?.includes(w.source_url)
-  );
-
-  if (verifiedWorks.length === 0) {
-    console.log('No verified official AP GOIR / eSAKSHI works found; falling back to guess-the-town.');
+/** Sun: Your village, next (most requested village from comments; otherwise ask viewers to comment). */
+export function buildVillageNextPayload(district, dateTe, req = null) {
+  const villageData = req || readJson(VILLAGE_REQ_PATH, { topVillage: '', topCount: 0 });
+  if (villageData.topVillage) {
     return {
-      payload: buildGuessTheTownPayload(district, cursor, dateTe, 'ధృవీకరించిన కొత్త పనులు లేవు'),
-      alert: 'Skipped Friday works slot (no verified AP GOIR / eSAKSHI works available); switched to no-claim guess-the-town.'
-    };
-  }
-
-  const w = verifiedWorks[0];
-  const recommendedText = w.recommended_by ? ` సిఫార్సు చేసినవారు: ${w.recommended_by}.` : '';
-  const nextCursor = {
-    ...cursor,
-    postedWorks: [...(cursor.postedWorks || []), w.source_url]
-  };
-  fs.writeFileSync(CURSOR_PATH, `${JSON.stringify(nextCursor, null, 2)}\n`);
-
-  return {
-    payload: {
-      slot: 'works',
-      city: w.city || district.name_en,
-      bg_queries: [w.city || district.name_en],
-      badge: `${district.name_te} • మంజూరైన పనులు`,
-      date: dateTe,
-      hook_te: 'ఇది మీకు తెలుసా?',
-      go_number: w.source_date,
-      department: w.constituency_te || district.name_te,
-      order_type: 'మంజూరైన మొత్తం',
-      amount_display: w.amount || '',
-      sub_stat_te: w.status || '',
-      headline_te: w.title,
-      summary_te: `${w.title}. మంజూరైన మొత్తం: ${w.amount || ''}. తేదీ: ${w.source_date}.${recommendedText}`,
-      cta_te: 'మీ ప్రాంతంలో పని స్థితిని కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
-      disclaimer: `ఆధారం: ${w.source_url} (${w.source_date})`,
-      source: 'AP GOIR / eSAKSHI',
-      source_url: w.source_url,
-      works: [w],
-      allowed_record: w
-    },
-    alert: null
-  };
-}
-
-/** Build Sunday requested village payload (matched only from known village list, never raw comment text). */
-function buildVillagePayload(district, cursor, dateTe) {
-  const req = readJson(VILLAGE_REQ_PATH, { topVillage: '', topCount: 0 });
-  if (!req.topVillage) {
-    console.log('No matched village requests from Instagram comments; falling back to guess-the-town.');
-    return {
-      payload: buildGuessTheTownPayload(district, cursor, dateTe, 'గ్రామ అభ్యర్థనలు ఇంకా లేవు'),
-      alert: 'Skipped Sunday village slot (no matched villages in IG comments); switched to no-claim guess-the-town.'
+      payload: {
+        slot: 'village_next',
+        city: villageData.topVillage,
+        bg_queries: [villageData.topVillage, `${villageData.topVillage}, Andhra Pradesh`, district.name_en],
+        badge: `${district.name_te} • మీ గ్రామం`,
+        date: dateTe,
+        hook_te: 'తదుపరి గ్రామం ఇదే!',
+        go_number: `${district.name_te} జిల్లా`,
+        department: villageData.topVillage,
+        order_type: 'కామెంట్లలో ఎక్కువగా అడిగిన గ్రామం',
+        amount_display: villageData.topVillage,
+        sub_stat_te: `సరిపోలిన అభ్యర్థనలు: ${villageData.topCount}`,
+        headline_te: `ఈ వారం ప్రజలు అడిగిన గ్రామం: ${villageData.topVillage}`,
+        summary_te: `మీ కామెంట్ల ప్రకారం తదుపరి కవరేజ్ కోసం ${villageData.topVillage} ఎంపికైంది. ఈ ప్రాంతం యొక్క ధృవీకరించిన ప్రభుత్వ పనుల వివరాలు సిద్ధమైన వెంటనే అందిస్తాము.`,
+        cta_te: 'వచ్చే వారం మీ గ్రామం పేరు కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
+        disclaimer: `ఆధారం: ${district.name_te} అధికారిక గ్రామాల జాబితా`,
+        source: 'Official Village List',
+        source_url: district.source_url,
+        allowed_record: {
+          village: villageData.topVillage,
+          topCount: villageData.topCount
+        }
+      }
     };
   }
 
   return {
     payload: {
-      slot: 'village',
-      city: req.topVillage,
-      bg_queries: [req.topVillage, `${req.topVillage}, Andhra Pradesh`, district.name_en],
+      slot: 'village_next',
+      city: district.name_en,
+      bg_queries: [district.name_en, `${district.name_en}, Andhra Pradesh`],
       badge: `${district.name_te} • మీ గ్రామం`,
       date: dateTe,
-      hook_te: 'మీరు అడిగిన గ్రామం!',
+      hook_te: 'తదుపరి మీ గ్రామం!',
       go_number: `${district.name_te} జిల్లా`,
-      department: req.topVillage,
-      order_type: 'అత్యధికంగా అడిగిన గ్రామం',
-      amount_display: req.topVillage,
-      sub_stat_te: `సరిపోలిన ప్రస్తావనలు: ${req.topCount}`,
-      headline_te: `${req.topVillage} — ఈ వారం ప్రజలు అడిగిన ప్రాంతం`,
-      summary_te: `కామెంట్లలో ఎక్కువగా అడిగిన గ్రామం ${req.topVillage}. ఈ ప్రాంతం గురించి ధృవీకరించిన ప్రభుత్వ పనుల వివరాలు అందుబాటులోకి రాగానే ఇక్కడ అందిస్తాము.`,
-      cta_te: 'తదుపరి వారం మీ గ్రామం పేరు కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
-      disclaimer: `ఆధారం: ${district.name_te} గ్రామాల జాబితా`,
+      department: 'ప్రజల అభ్యర్థన',
+      order_type: 'మీ గ్రామం పేరు చెప్పండి',
+      amount_display: 'కామెంట్ చేయండి',
+      sub_stat_te: '',
+      headline_te: `తదుపరి ఏ గ్రామం గురించి కవర్ చేయాలి?`,
+      summary_te: `${district.name_te} జిల్లాలో మీ గ్రామం లేదా పట్టణం పేరును కామెంట్ చేయండి. ఎక్కువ మంది అడిగిన గ్రామం గురించి తదుపరి ఆదివారం పోస్ట్ చేస్తాము.`,
+      cta_te: 'ఇప్పుడే మీ గ్రామం పేరు కామెంట్ చేసి, @publicpunch90 ను ఫాలో అవ్వండి.',
+      disclaimer: `ఆధారం: ${district.name_te} అధికారిక గ్రామాల జాబితా`,
       source: 'Official Village List',
       source_url: district.source_url,
       allowed_record: {
-        village: req.topVillage,
-        topCount: req.topCount
+        district: district.name_en,
+        district_te: district.name_te
       }
-    },
-    alert: null
+    }
   };
 }
 
@@ -287,7 +288,7 @@ async function main() {
   const mlaCursor = readJson(MLA_CURSOR_PATH, { nextIndex: 0 });
   const hasUnpostedMla = Array.isArray(mlaQueue) && Number(mlaCursor.nextIndex || 0) < mlaQueue.length;
 
-  // Finish unposted mla_queue.json episodes first when running in auto mode
+  // Finish unposted mla_queue.json episodes first in auto mode
   if (requested === 'auto' && hasUnpostedMla) {
     console.log(`Unposted MLA queue episodes remain (${mlaCursor.nextIndex}/${mlaQueue.length}); running fetch_rep_episode.mjs --role mla.`);
     const res = spawnSync(process.execPath, ['scripts/fetch_rep_episode.mjs', '--role', 'mla'], {
@@ -309,7 +310,7 @@ async function main() {
   }
 
   const seriesData = readJson(SERIES_PATH, { districts: [] });
-  const cursor = readJson(CURSOR_PATH, { districtIndex: 0, constituencyIndex: 0, guessTownIndex: 0 });
+  const cursor = readJson(CURSOR_PATH, { districtIndex: 0, constituencyIndex: 0, completedConstituencies: [], postedWorks: [], postedFactChecks: [] });
   const district = seriesData.districts?.[Number(cursor.districtIndex || 0)];
   if (!district) {
     const msg = 'All districts in data/district_series.json are completed.';
@@ -320,39 +321,50 @@ async function main() {
   }
 
   const dateTe = getTeluguDateToday();
-  let payload;
-  let alertMsg = null;
+  let built;
 
-  if (slot === 'mp_roundup' || slot === 'mp') {
-    payload = buildMpRoundupPayload(district, cursor, dateTe);
-  } else if (slot === 'mla') {
-    payload = buildMlaVotePayload(district, cursor, dateTe);
-  } else if (slot === 'works' || slot === 'money') {
-    const res = buildWorksPayload(district, cursor, dateTe);
-    payload = res.payload;
-    alertMsg = res.alert;
-  } else if (slot === 'village') {
-    const res = buildVillagePayload(district, cursor, dateTe);
-    payload = res.payload;
-    alertMsg = res.alert;
-  } else if (slot === 'guess_the_town') {
-    payload = buildGuessTheTownPayload(district, cursor, dateTe);
+  if (slot === 'fact_check') {
+    built = buildFactCheckPayload(district, cursor, dateTe);
+  } else if (slot === 'mla_vote') {
+    built = buildMlaVotePayload(district, cursor, dateTe);
+  } else if (slot === 'town_receipt') {
+    built = buildTownReceiptPayload(district, cursor, dateTe);
+  } else if (slot === 'village_next') {
+    built = buildVillageNextPayload(district, dateTe);
   } else {
     console.error(`Unknown series slot: ${slot}`);
     process.exit(1);
   }
 
-  if (alertMsg) {
-    await sendOpsAlert(`ℹ️ Public Punch: ${alertMsg}`);
+  // NO DATA rule: skip cleanly and send Telegram ops alert (never post a filler!)
+  if (!built?.payload) {
+    console.log(`Skipping slot "${slot}": ${built?.skipReason || 'No verified data.'}`);
+    await sendOpsAlert(`ℹ️ Public Punch skipped "${slot}": ${built?.skipReason || 'No verified data.'}`);
+    writeGitHubOutputs({ series: slot, has_content: 'false' });
+    return;
   }
 
-  const bgMeta = await fetchRelevantBackground(
-    { queries: payload.bg_queries, city: payload.city, context: payload.city },
-    BG_JPG_PATH
-  );
-  if (bgMeta?.credit) {
+  const payload = built.payload;
+  const bgMeta = await fetchStrictBackgroundImage(payload.bg_queries, BG_JPG_PATH);
+  payload.bg_checked = true;
+  if (bgMeta) {
+    payload.has_bg_photo = true;
     payload.bg_credit = bgMeta.credit;
-    payload.bg_checked = true;
+    payload.bg_author = bgMeta.author;
+    payload.bg_license = bgMeta.license;
+    payload.bg_source_url = bgMeta.sourceUrl;
+    payload.bg_provider = bgMeta.source;
+    console.log(`Background photo ready (${bgMeta.source}, ${bgMeta.width}x${bgMeta.height}): ${bgMeta.credit}`);
+  } else {
+    payload.has_bg_photo = false;
+    payload.bg_credit = '';
+    payload.bg_author = '';
+    payload.bg_license = '';
+    console.log('No >=1000px strictly licensed photo passed checks; will render illustrated template.');
+  }
+
+  if (built.nextCursor) {
+    fs.writeFileSync(CURSOR_PATH, `${JSON.stringify(built.nextCursor, null, 2)}\n`);
   }
 
   fs.mkdirSync(path.dirname(LATEST_GO_PATH), { recursive: true });
@@ -361,4 +373,6 @@ async function main() {
   writeGitHubOutputs({ series: payload.slot, has_content: 'true' });
 }
 
-await main();
+if (process.argv[1]?.endsWith('collect_district.mjs')) {
+  await main();
+}

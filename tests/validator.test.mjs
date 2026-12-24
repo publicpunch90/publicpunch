@@ -13,6 +13,7 @@ import {
 
 test('parseEnglishAmountWords parses lakhs and crores accurately', () => {
   assert.equal(parseEnglishAmountWords('Rupees fifty two lakh only'), 5200000);
+  assert.equal(parseEnglishAmountWords('Rupees twenty eight lakh thirty thousand only'), 2830000);
   assert.equal(parseEnglishAmountWords('Four crore fifty lakh'), 45000000);
   assert.equal(parseEnglishAmountWords('One crore'), 10000000);
   assert.equal(parseEnglishAmountWords('no numbers here'), null);
