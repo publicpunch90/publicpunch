@@ -441,5 +441,57 @@
     "rejection_reason": "",
     "created_at": "2026-12-24T01:46:28.056Z",
     "updated_at": "2026-12-24T01:46:28.056Z"
+  },
+  {
+    "story_id": "1b1f4bf82559bb9c",
+    "workflow_type": "people_should_know",
+    "editorial_series": "ప్రజలు తెలుసుకోవాల్సినవి",
+    "title": "Andhra Pradesh to restart NTR Baby Kit scheme on 26 December with expanded 14-item package - The South First",
+    "headline_telugu": "ప్రజలు తెలుసుకోవాల్సిన ముఖ్య ప్రకటన",
+    "summary": "Andhra Pradesh to restart NTR Baby Kit scheme on 26 December with expanded 14-item package - The South First. ఇది అధికారిక మూలం (The South First) నుండి సేకరించిన సమాచారం; చివరిగా ధృవీకరించిన తేదీ: 2026-12-24.",
+    "detailed_content": "ప్రకటన: Andhra Pradesh to restart NTR Baby Kit scheme on 26 December with expanded 14-item package - The South First\nమూలం: The South First\nఅర్హత / గడువు: అధికారిక నోటిఫికేషన్‌లో పరిశీలించండి (ఊహించి చెప్పలేదు).\nచివరిగా ధృవీకరించిన తేదీ: 2026-12-24\nఅధికారిక లింక్: https://news.google.com/rss/articles/CBMiywFBVV95cUxOZnA5MWZrRTJJcWhGMnZjcEZoY01hbFFqRzB2cVZiU3dZSUY2WFBreHJNaUM3VnZRUHRlWFUwSHdZUldUQUlaYjNoSEdNUEZyWWkwa1U3NFVMVlpjenBqYUlkaVJnbkNOUDVEWUJYT19kdk44NC1jNUhOaEpZRExBOTIxMUpOaWphR3ZQei1nVHlwSlU4eTFuX1ZRMDlCekRXalFmUnduTXVOdGo0UlZCTWtYc1ZaR3FaVDBXbEo1WU0tdEpaT0tXbXhSUQ?oc=5",
+    "script_telugu": "Andhra Pradesh to restart NTR Baby Kit scheme on 26 December with expanded 14-item package - The South First. ఇది అధికారిక మూలం (The South First) నుండి సేకరించిన సమాచారం; చివరిగా ధృవీకరించిన తేదీ: 2026-12-24.",
+    "hook_variants": [
+      "ఇది మీకు ఉపయోగపడే ముఖ్య సమాచారం!",
+      "ప్రజలు తప్పకుండా తెలుసుకోవాల్సిన అప్‌డేట్",
+      "అర్హత, గడువు వివరాలు తెలుసుకోండి"
+    ],
+    "state": "Andhra Pradesh",
+    "district": "Statewide",
+    "constituency": "Statewide",
+    "locality": "Amaravati",
+    "category": "ప్రజా సేవ",
+    "entities": [
+      "The South First"
+    ],
+    "key_figures": [
+      {
+        "label": "ధృవీకరణ తేదీ",
+        "value": "2026-12-24"
+      }
+    ],
+    "source_urls": [
+      "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZnA5MWZrRTJJcWhGMnZjcEZoY01hbFFqRzB2cVZiU3dZSUY2WFBreHJNaUM3VnZRUHRlWFUwSHdZUldUQUlaYjNoSEdNUEZyWWkwa1U3NFVMVlpjenBqYUlkaVJnbkNOUDVEWUJYT19kdk44NC1jNUhOaEpZRExBOTIxMUpOaWphR3ZQei1nVHlwSlU4eTFuX1ZRMDlCekRXalFmUnduTXVOdGo0UlZCTWtYc1ZaR3FaVDBXbEo1WU0tdEpaT0tXbXhSUQ?oc=5"
+    ],
+    "source_dates": [
+      "Tue, 22 Dec 2026 13:16:52 GMT"
+    ],
+    "verification_status": "GENERATED",
+    "media_assets": [
+      {
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andhra_Pradesh_Secretariat.jpg",
+        "asset_path": "/home/runner/work/publicpunch/publicpunch/data/bg_image.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Photo: Iffiga (CC BY-SA 4.0) · Wikimedia Commons",
+        "subject": "Andhra Pradesh Secretariat",
+        "verified": true
+      }
+    ],
+    "editorial_score": 80.75,
+    "approval_status": "PENDING",
+    "publishing_status": "NOT_PUBLISHED",
+    "rejection_reason": "",
+    "created_at": "2026-12-24T01:48:05.866Z",
+    "updated_at": "2026-12-24T01:48:05.868Z"
   }
 ]
