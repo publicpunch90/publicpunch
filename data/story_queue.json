@@ -385,5 +385,61 @@
     "rejection_reason": "",
     "created_at": "2026-12-23T19:41:38.442Z",
     "updated_at": "2026-12-23T19:41:38.442Z"
+  },
+  {
+    "story_id": "7af1173ffce080a2",
+    "workflow_type": "people_should_know",
+    "editorial_series": "ప్రజలు తెలుసుకోవాల్సినవి",
+    "title": "Andhra Pradesh HC: Collector not authorised to issue land notification - The New Indian Express",
+    "headline_telugu": "భూ సేకరణ నోటిఫికేషన్ జారీ చేసే అధికారం కలెక్టర్‌కు లేదు: ఏపీ హైకోర్టు",
+    "summary": "భూ సేకరణ నోటిఫికేషన్ జారీ చేసే అధికారం జిల్లా కలెక్టర్‌కు లేదని ఆంధ్రప్రదేశ్ హైకోర్టు స్పష్టం చేసింది.",
+    "detailed_content": "పథకం లేదా ప్రకటన పేరు: ఏపీ హైకోర్టు తీర్పు - భూ సేకరణ నోటిఫికేషన్.\nవిభాగం: న్యాయవ్యవస్థ (ఆంధ్రప్రదేశ్ హైకోర్టు).\nఅర్హత: అధికారిక ప్రకటనలో స్పష్టంగా పేర్కొనలేదు.\nప్రయోజనం: అధికారిక ఆదేశాలు మరియు తీర్పు వివరాలు.\nఅవసరమైన పత్రాలు: అధికారిక ప్రకటనలో స్పష్టంగా పేర్కొనలేదు.\nదరఖాస్తు విధానం: అధికారిక ప్రకటనలో స్పష్టంగా పేర్కొనలేదు.\nఅధికారిక URL: https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcFJLMXhhSzZXSHhFYm92OGYybi1nRXNncUVnVFBQbUI2RmtrR2p4c1JCWXZkaFhrdUVtS0F4UmlBNkxfUEpaRU1nUm9hRXJZaElGWEljdnJiOTZCQ3JaSDFFclBVN05OWmJYa0VrZXdJRWU4eXM5bENySkdONExfT2FkY2dnVDVWNjBDbWk2TmxFVWlGLXNHd1JwbXZhaEU2SW9yQkItQ3lXU29QNFVpUnBHTDk3SktfWGVaM2I0bnNFTF9MOHhKMlpvOHFMQ2RqZHfSAd8BQVVfeXFMUEEwLWVOblR3b3Fvd2lyektjTHhIN2txb01Sb1I5TjM5b05pemEwWXVXTHE4RVU0eGtyNkhnTFd4ZFZsZ00tMzJ3OHUwMXBXUDA4MlpZbXlfa3pweWxqTWtaTUxTZTU2ZS05ejJsYzljaW1zelFYNG95RFI4bHBYQkpwcU5JQTExdHB2YTE3N2l4SzMzNkw5Y3FnRDNmNDVHQXlnQjlWM3otYkVoV2dfY1Nud0VHYkVvRFN5OF9ucWJiWFFYZW1nSHVzLTVrSXJoSjFxVG92N3ZLNUdURElGQQ?oc=5\nప్రారంభ తేదీ / గడువు: అధికారిక ప్రకటనలో స్పష్టంగా పేర్కొనలేదు.\nచివరిగా త검 చేసిన తేదీ: 2026-12-24.",
+    "script_telugu": "భూ సేకరణ నోటిఫికేషన్ జారీ చేసే అధికారం జిల్లా కలెక్టర్‌కు లేదని ఏపీ హైకోర్టు స్పష్టం చేసింది. ఈ తీర్పుకు సంబంధించిన పూర్తి వివరాల కోసం అధికారిక లింక్‌ను చూడండి. చివరిగా తనిఖీ చేసిన తేదీ: 2026-12-24.",
+    "hook_variants": [
+      "భూ సేకరణ నోటిఫికేషన్‌పై ఏపీ హైకోర్టు కీలక తీర్పు!",
+      "కలెక్టర్‌కు ఆ అధికారం లేదు: స్పష్టం చేసిన హైకోర్టు",
+      "ప్రజాప్రయోజన వార్త: భూ సేకరణ నోటిఫికేషన్‌పై హైకోర్టు తీర్పు"
+    ],
+    "state": "Andhra Pradesh",
+    "district": "Statewide",
+    "constituency": "Statewide",
+    "locality": "Amaravati",
+    "category": "ప్రజా సేవ",
+    "entities": [
+      "The New Indian Express"
+    ],
+    "key_figures": [
+      {
+        "label": "తీర్పు తేదీ",
+        "value": "2026-12-20"
+      },
+      {
+        "label": "స్థితి",
+        "value": "న్యాయస్థాన తీర్పు"
+      }
+    ],
+    "source_urls": [
+      "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcFJLMXhhSzZXSHhFYm92OGYybi1nRXNncUVnVFBQbUI2RmtrR2p4c1JCWXZkaFhrdUVtS0F4UmlBNkxfUEpaRU1nUm9hRXJZaElGWEljdnJiOTZCQ3JaSDFFclBVN05OWmJYa0VrZXdJRWU4eXM5bENySkdONExfT2FkY2dnVDVWNjBDbWk2TmxFVWlGLXNHd1JwbXZhaEU2SW9yQkItQ3lXU29QNFVpUnBHTDk3SktfWGVaM2I0bnNFTF9MOHhKMlpvOHFMQ2RqZHfSAd8BQVVfeXFMUEEwLWVOblR3b3Fvd2lyektjTHhIN2txb01Sb1I5TjM5b05pemEwWXVXTHE4RVU0eGtyNkhnTFd4ZFZsZ00tMzJ3OHUwMXBXUDA4MlpZbXlfa3pweWxqTWtaTUxTZTU2ZS05ejJsYzljaW1zelFYNG95RFI4bHBYQkpwcU5JQTExdHB2YTE3N2l4SzMzNkw5Y3FnRDNmNDVHQXlnQjlWM3otYkVoV2dfY1Nud0VHYkVvRFN5OF9ucWJiWFFYZW1nSHVzLTVrSXJoSjFxVG92N3ZLNUdURElGQQ?oc=5"
+    ],
+    "source_dates": [
+      "Sun, 20 Dec 2026 04:43:23 GMT"
+    ],
+    "verification_status": "GENERATED",
+    "media_assets": [
+      {
+        "source_url": "https://commons.wikimedia.org/wiki/File:Andhra_Pradesh_Secretariat.jpg",
+        "asset_path": "/home/runner/work/publicpunch/publicpunch/data/bg_image.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Photo: Iffiga (CC BY-SA 4.0) · Wikimedia Commons",
+        "subject": "Andhra Pradesh Secretariat",
+        "verified": true
+      }
+    ],
+    "editorial_score": 82,
+    "approval_status": "PENDING",
+    "publishing_status": "NOT_PUBLISHED",
+    "rejection_reason": "",
+    "created_at": "2026-12-24T01:46:28.056Z",
+    "updated_at": "2026-12-24T01:46:28.056Z"
   }
 ]
