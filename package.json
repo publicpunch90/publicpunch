@@ -18,6 +18,7 @@
     "reel": "node scripts/render_reel.mjs",
     "reel:demo": "node scripts/render_reel.mjs --sample",
     "publish": "node scripts/publish.mjs",
+    "yt:auth": "node scripts/get_youtube_token.mjs",
     "demo": "node scripts/render_card.mjs --sample"
   },
   "dependencies": {

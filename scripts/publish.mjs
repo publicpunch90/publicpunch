@@ -16,7 +16,8 @@ function loadPublishState(contentId) {
       telegram_card: false,
       instagram_card: false,
       telegram_reel: false,
-      instagram_reel: false
+      instagram_reel: false,
+      youtube_short: false
     }
   };
   try {
@@ -424,6 +425,103 @@ async function publishReelToInstagram(caption) {
   console.log('Published reel to Instagram.');
 }
 
+/** Upload output/reel.mp4 as a YouTube Short via Data API v3 resumable upload. */
+async function publishReelToYouTube(data, caption) {
+  const clientId = process.env.YOUTUBE_CLIENT_ID?.trim();
+  const clientSecret = process.env.YOUTUBE_CLIENT_SECRET?.trim();
+  const refreshToken = process.env.YOUTUBE_REFRESH_TOKEN?.trim();
+
+  if (!clientId || !clientSecret || !refreshToken || !fs.existsSync(reelPath)) {
+    console.log('Skipping YouTube Shorts: missing YOUTUBE_* credentials or output/reel.mp4.');
+    return false;
+  }
+
+  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      refresh_token: refreshToken,
+      grant_type: 'refresh_token'
+    })
+  });
+
+  if (!tokenRes.ok) {
+    throw new Error(`YouTube OAuth token refresh failed (HTTP ${tokenRes.status}): ${await tokenRes.text()}`);
+  }
+
+  const { access_token: accessToken } = await tokenRes.json();
+  if (!accessToken) {
+    throw new Error('YouTube OAuth token response missing access_token.');
+  }
+
+  const baseTitle = String(data.headline_te || data.hook_te || 'Public Punch')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const shortTitle = `${baseTitle.slice(0, 92).trim()} #Shorts`;
+  const description = `${caption}\n\n#Shorts #PublicPunch #AndhraPradesh`;
+  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
+
+  const videoBuffer = fs.readFileSync(reelPath);
+  const metadata = {
+    snippet: {
+      title: shortTitle,
+      description,
+      categoryId: '25',
+      defaultLanguage: 'te',
+      defaultAudioLanguage: 'te'
+    },
+    status: {
+      privacyStatus,
+      selfDeclaredMadeForKids: false
+    }
+  };
+
+  // Step 1: Initiate resumable upload session
+  const initRes = await fetch(
+    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Length': String(videoBuffer.length),
+        'X-Upload-Content-Type': 'video/mp4'
+      },
+      body: JSON.stringify(metadata)
+    }
+  );
+
+  if (!initRes.ok) {
+    throw new Error(`YouTube upload init failed (HTTP ${initRes.status}): ${await initRes.text()}`);
+  }
+
+  const uploadUrl = initRes.headers.get('location');
+  if (!uploadUrl) {
+    throw new Error('YouTube upload init response missing Location header.');
+  }
+
+  // Step 2: Upload the MP4 buffer
+  const uploadRes = await fetch(uploadUrl, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'video/mp4',
+      'Content-Length': String(videoBuffer.length)
+    },
+    body: videoBuffer
+  });
+
+  if (!uploadRes.ok) {
+    throw new Error(`YouTube video PUT failed (HTTP ${uploadRes.status}): ${await uploadRes.text()}`);
+  }
+
+  const videoJson = await uploadRes.json();
+  console.log(`Published YouTube Short: https://youtube.com/shorts/${videoJson.id} (${privacyStatus})`);
+  return true;
+}
+
 async function main() {
   if (process.env.PAUSE_POSTING === 'true') {
     const msg = 'Publishing paused via PAUSE_POSTING=true.';
@@ -521,8 +619,23 @@ async function main() {
     console.log('Skipping Instagram reel: already published for this content.');
   }
 
+  if (!state.platforms.youtube_short) {
+    try {
+      const uploaded = await publishReelToYouTube(data, caption);
+      if (uploaded) {
+        state.platforms.youtube_short = true;
+        savePublishState(state);
+      }
+    } catch (err) {
+      console.log(`YouTube Shorts publish skipped: ${err.message}`);
+      await sendOpsAlert(`⚠️ Public Punch: YouTube Shorts publish failed: ${err.message}`);
+    }
+  } else {
+    console.log('Skipping YouTube Short: already published for this content.');
+  }
+
   // Advance cursors / mark fact used ONLY if at least one reel platform succeeded
-  if (state.platforms.telegram_reel || state.platforms.instagram_reel) {
+  if (state.platforms.telegram_reel || state.platforms.instagram_reel || state.platforms.youtube_short) {
     commitPendingState();
   }
 }

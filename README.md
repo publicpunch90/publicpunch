@@ -216,6 +216,22 @@ Add these 6 secrets in **Repository → Settings → Secrets and variables → A
 
 *(Built-in `GITHUB_TOKEN` is passed automatically by GitHub Actions — no manual secret needed.)*
 
+### YouTube Shorts Setup
+1. In **Google Cloud Console**, enable **YouTube Data API v3**.
+2. Configure the **OAuth Consent Screen** and set Publishing Status to **In Production** (so the refresh token does not expire every 7 days).
+3. Create an **OAuth 2.0 Client ID** (*Web application*) with Authorized Redirect URI:
+   `http://localhost:3456/callback`
+4. Set `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` in your local `.env` (or PowerShell env) and run once:
+   ```powershell
+   npm run yt:auth
+   ```
+   Approve access in the browser and copy the printed `YOUTUBE_REFRESH_TOKEN`.
+5. Add these GitHub Actions Secrets:
+   - `YOUTUBE_CLIENT_ID`
+   - `YOUTUBE_CLIENT_SECRET`
+   - `YOUTUBE_REFRESH_TOKEN`
+6. Optional repo variable: `YOUTUBE_PRIVACY_STATUS` (defaults to `private` so uploads work immediately before Google's API audit; switch to `public` once approved).
+
 Optional environment overrides (no code changes needed):
 - `GEMINI_TTS_VOICE` — default `Charon` (other deep male options: `Orus`, `Fenrir`).
 - `REEL_VOICE` — fallback `edge-tts` voice (default `te-IN-MohanNeural`).
