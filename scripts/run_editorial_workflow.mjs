@@ -245,15 +245,16 @@ async function buildKnowYourLeaderStory(candidate) {
     'You are a strictly neutral, non-partisan Telugu civic journalist writing a "Know Your Leader" profile.',
     `Leader: ${entry.name_en} (${entry.name_te}) | Role: ${entry.role} | Constituency: ${entry.constituency_en} (${entry.constituency_no}) | Party: ${entry.party} | District: ${entry.district_en}.`,
     'Editorial flow in natural conversational Telugu:',
-    'headline -> who is the leader -> constituency -> verified facts (career, election history, margin, education, declared assets/liabilities, affidavit disclosures) -> documented record -> why it matters.',
+    'As part of this series -> introduce who the leader is & constituency -> party they were elected from -> if currently a verified Minister (State/Union), clearly state they are a Minister (and portfolio if verified) -> any verified facts present in sources -> ask if they are doing well, and if not, what viewers are looking for from their MP/MLA.',
     'STRICT RULES:',
     '- Zero political propaganda, praise, criticism, or synthetic rankings.',
     '- Clearly distinguish ECI affidavit-declared figures from verified public records.',
-    '- NEVER invent numbers, assets, margins, education, or attendance if not present in the provided sources.',
+    '- NEVER invent numbers, assets, margins, education, portfolios, or attendance if not present in the provided sources.',
+    '- If expenditure / MPLADS / CDF details are NOT available in the provided sources, DO NOT mention that those details are unavailable.',
     '- Use 100% pure Telugu script (Unicode U+0C00-U+0C7F); NO Hindi/Devanagari/Tamil/Kannada characters.',
     'Return ONLY JSON with keys:',
     '  headline_telugu (string, crisp 6-10 word Telugu headline),',
-    '  summary (string, 1-2 crisp neutral Telugu sentences),',
+    '  summary (string, 1-2 crisp neutral Telugu sentences introducing the leader, their party, and Minister role if verified),',
     '  detailed_content (string, factual Telugu breakdown using only verified/declared info from sources),',
     '  script_telugu (string, conversational 3-4 sentence Telugu narration following the editorial flow),',
     '  hook_variants (array of 3 short engaging neutral Telugu hooks),',
@@ -275,7 +276,7 @@ async function buildKnowYourLeaderStory(candidate) {
   });
 
   const fallbackHeadline = `${entry.constituency_te} ${roleTe} ${entry.name_te} పూర్తి వివరాలు`;
-  const fallbackSummary = `${entry.district_te} జిల్లా ${entry.constituency_te} (${entry.constituency_no}) ${roleTe} ${entry.name_te} (${entry.party}) గురించిన అధికారిక పబ్లిక్ రికార్డుల పరిచయం. ECI అఫిడవిట్‌లో ప్రకటించిన వివరాలు మరియు అధికారిక రికార్డులను మాత్రమే ఇక్కడ ప్రస్తావిస్తున్నాం.`;
+  const fallbackSummary = `ఈ సిరీస్‌లో భాగంగా ${entry.district_te} జిల్లా ${entry.constituency_te} (${entry.constituency_no}) ${roleTe}గా ${entry.party} తరఫున ఎన్నికైన ${entry.name_te} గురించి తెలుసుకుందాం. మీ ${entry.constituency_te} ${roleTe} బాగా పని చేస్తున్నారా? లేకపోతే మీరు ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి.`;
   const fallbackHooks = [
     `మీ ${entry.constituency_te} ${roleTe} గురించి మీకు ఎంత తెలుసు?`,
     `${entry.district_te} జిల్లా సిరీస్: ${entry.name_te}`,

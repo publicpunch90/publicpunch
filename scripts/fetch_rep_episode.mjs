@@ -10,7 +10,7 @@ const CONFIG = {
   bgImageJpgPath: path.resolve('data/bg_image.jpg'),
   mediaManifestPath: path.resolve('data/media_manifest.json'),
   defaultCtaTe:
-    'మీ నియోజకవర్గంలో పనులు ఎలా జరుగుతున్నాయి? ఆయన పనితీరుకు మద్దతు ఇస్తే లైక్ చేయండి — ఏదైనా సూచన లేదా సమస్య ఉంటే కామెంట్ చేయండి 👇'
+    'మీ ఎంపీ లేదా ఎమ్మెల్యే బాగా పని చేస్తున్నారా? లేకపోతే, ఆయన నుండి మీరు ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి 👇'
 };
 
 const NON_TELUGU_INDIC_RE = /[\u0900-\u0BFF\u0C80-\u0DFF\u0F00-\u109F]/u;
@@ -216,16 +216,18 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
     ? `Title: ${wikiSummary.title}\nDescription: ${wikiSummary.description}\nExtract: ${wikiSummary.extract}`
     : 'No Wikipedia summary found.';
 
+  const roleCtaTe = `మీ ${entry.constituency_te} ${roleTe} బాగా పని చేస్తున్నారా? లేకపోతే, మీరు ఆయన నుండి ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి 👇`;
+
   const prompt = [
     'You are a strictly neutral, non-partisan civic transparency journalist creating a Telugu profile card and Reel.',
     `Role: ${entry.role} (${entry.constituency_en}, ${entry.constituency_no}) in ${entry.district_en} District, Andhra Pradesh.`,
     `Representative: ${entry.name_en} (${entry.name_te}) | Party: ${entry.party}.`,
     'Rules:',
     '- Strictly neutral, factual, respectful tone. Zero political opinion, zero praise/criticism, zero synthetic ratings or scores, zero comparisons.',
-    '- NEVER invent, estimate, or guess any rupee amounts, assets, attendance, questions, or terms elected. Only state numbers explicitly verified in the provided sources below.',
-    isMp
-      ? '- For this MP episode, if exact MPLADS/eSAKSHI or Sansad numbers are NOT present in the provided sources, set amount_display to a factual official status in Telugu like "పబ్లిక్ రికార్డుల వివరాలు" or the exact election/constituency label (e.g., "లోక్‌సభ • AP-18") rather than inventing rupee figures.'
-      : '- For this MLA episode, live work-by-work MLA CDF data is typically not published online; transparently note this in Telugu in summary_te if exact CDF figures are absent in the sources. NEVER invent rupee amounts.',
+    '- NEVER invent, estimate, or guess any rupee amounts, assets, attendance, questions, portfolios, or terms elected. Only state facts explicitly verified in the provided sources below.',
+    '- Introduce clearly: as part of this district series, this is your leader, elected as part of their party.',
+    '- If the provided sources confirm this representative is CURRENTLY a Minister (State or Union), explicitly state that they are a Minister (and include their verified portfolio in Telugu if stated).',
+    '- If expenditure / MPLADS / CDF details are NOT present in the provided sources, DO NOT mention or complain that those details are unavailable or not published online. Simply focus on introducing the leader, constituency, party, verified background, and current role (e.g., Minister if applicable).',
     '- Use 100% PURE Telugu script (Unicode U+0C00–U+0C7F) for all Telugu text fields. NEVER mix in Hindi/Devanagari, Tamil, Kannada, Malayalam, or any other Indian script characters. Digits (0-9), ₹, punctuation, and party abbreviation (TDP/YSRCP/BJP) are allowed.',
     '- Keep content crisp, neat, and NON-REPETITIVE (headline_te must not repeat hook_te or copy summary_te).',
     '- Return ONLY valid JSON with these exact keys:',
@@ -233,14 +235,14 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
     `  date (string, ALWAYS exactly "${dateTe}"),`,
     `  hook_te (string, ALWAYS exactly "${hookTe}"),`,
     `  go_number (string, ALWAYS exactly "${goNumber}"),`,
-    `  department (string, "${entry.name_te}" plus verified terms elected in parentheses ONLY if explicitly stated in the sources below),`,
-    '  order_type (string, ALWAYS exactly "అధికారిక ప్రొఫైల్ & నిధుల వివరాలు"),',
-    '  amount_display (string, concise verified official metric in Telugu — e.g. verified MPLADS amount, ECI declared fact, or constituency label like "నియోజకవర్గం 137" / "లోక్‌సభ AP-18" if no verified number exists),',
-    '  sub_stat_te (string, optional concise verified fact line in Telugu or ""),',
+    `  department (string, "${entry.name_te}" plus "మంత్రి" if currently a verified Minister, and verified terms elected in parentheses ONLY if explicitly stated in the sources below),`,
+    '  order_type (string, ALWAYS exactly "అధికారిక ప్రొఫైల్ & వివరాలు"),',
+    '  amount_display (string, concise verified official metric in Telugu — e.g. verified MPLADS amount if present, "మంత్రి" if currently a verified Minister without spending figures, or constituency label like "నియోజకవర్గం 137" / "లోక్‌సభ AP-18"),',
+    '  sub_stat_te (string, optional verified portfolio or concise fact line in Telugu or ""),',
     '  headline_te (string, crisp neutral 1-sentence Telugu summary without repeating hook_te),',
-    '  summary_te (string, 2 crisp neutral Telugu sentences covering verified background and constituency funds/updates; for MLAs transparently note if live work-by-work CDF data is not published online),',
+    '  summary_te (string, 2 crisp neutral Telugu sentences introducing who the leader is, which party they were elected from, and their current Minister role if verified; DO NOT say expenditure/CDF details are unavailable),',
     `  disclaimer (string, ALWAYS exactly "${disclaimer}"),`,
-    `  cta_te (string, ALWAYS exactly "${CONFIG.defaultCtaTe}")`,
+    `  cta_te (string, ALWAYS exactly "${roleCtaTe}")`,
     '',
     '=== Wikipedia Context ===',
     wikiBlock,
@@ -281,9 +283,9 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
           date: dateTe,
           hook_te: hookTe,
           go_number: goNumber,
-          order_type: 'అధికారిక ప్రొఫైల్ & నిధుల వివరాలు',
+          order_type: 'అధికారిక ప్రొఫైల్ & వివరాలు',
           disclaimer,
-          cta_te: CONFIG.defaultCtaTe
+          cta_te: roleCtaTe
         };
       }
 
