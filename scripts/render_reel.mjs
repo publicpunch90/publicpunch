@@ -522,10 +522,43 @@ if (!hasMp4) {
   process.exit(0);
 }
 
+/** Probe media duration in seconds using ffprobe (falls back to ffmpeg stderr). */
+function probeDurationSeconds(ffmpegBin, mediaPath, streamSelector = '') {
+  if (!mediaPath || !fs.existsSync(mediaPath)) return 0;
+  const ffprobeBin = ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe|-win64\.exe|-linux|-mac)?$/, 'ffprobe$1');
+  const args = ['-v', 'error'];
+  if (streamSelector) args.push('-select_streams', streamSelector);
+  args.push('-show_entries', streamSelector ? 'stream=duration' : 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', mediaPath);
+  const probe = spawnSync(ffprobeBin, args, { encoding: 'utf-8' });
+  if (probe.status === 0) {
+    const val = Number((probe.stdout || '').trim().split('\n')[0]);
+    if (Number.isFinite(val) && val > 0) return val;
+  }
+  return getDurationSeconds(ffmpegBin, mediaPath);
+}
+
+/** Verify rendered reel keeps the full audio duration and video is >= audio duration. */
+function verifyRenderedAudioKept(ffmpegBin, audioPath, videoPath) {
+  if (!audioPath || !fs.existsSync(audioPath) || !fs.existsSync(videoPath)) return;
+  const expectedAudio = probeDurationSeconds(ffmpegBin, audioPath);
+  const actualVideo = probeDurationSeconds(ffmpegBin, videoPath);
+  const actualAudio = probeDurationSeconds(ffmpegBin, videoPath, 'a:0');
+  console.log(
+    `ffprobe check -> source audio: ${expectedAudio.toFixed(2)}s | reel video: ${actualVideo.toFixed(2)}s | reel audio: ${actualAudio.toFixed(2)}s`
+  );
+  if (actualAudio + 0.25 < expectedAudio) {
+    throw new Error(`Audio truncated in reel: expected ${expectedAudio.toFixed(2)}s, got ${actualAudio.toFixed(2)}s.`);
+  }
+  if (actualVideo + 0.1 < expectedAudio) {
+    throw new Error(`Video shorter than audio: video ${actualVideo.toFixed(2)}s < audio ${expectedAudio.toFixed(2)}s.`);
+  }
+}
+
 const audioFile = await generateVoiceover(cardData, scriptParts);
-const totalSeconds = Math.max(12, getDurationSeconds(ffmpegBin, audioFile));
-const perSlide = (totalSeconds / slidePaths.length).toFixed(2);
 const fadeDur = 0.45;
+const audioSeconds = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) : 15;
+const totalSeconds = Math.max(12, audioSeconds + 1.0);
+const perSlide = ((totalSeconds + 3 * fadeDur) / slidePaths.length).toFixed(2);
 const step = Number(perSlide) - fadeDur;
 const slideFrames = Math.ceil(Number(perSlide) * 30);
 const reelDuration = (step * 3 + Number(perSlide)).toFixed(2);
@@ -561,14 +594,14 @@ if (audioFile) {
     '-c:a',
     'aac',
     '-b:a',
-    '192k',
-    '-shortest'
+    '192k'
   );
 }
 ffmpegArgs.push('-c:v', 'libx264', '-r', '30', '-movflags', '+faststart', outputVideoPath);
 
 try {
   execFileSync(ffmpegBin, ffmpegArgs, { stdio: 'inherit' });
+  verifyRenderedAudioKept(ffmpegBin, audioFile, outputVideoPath);
   console.log(`Generated reel at: ${outputVideoPath}`);
 } finally {
   for (const sp of slidePaths) {

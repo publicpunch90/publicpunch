@@ -5,7 +5,7 @@ import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
 import { DISTRICT_TE, hasTwoIndependentSources } from './collect_facts.mjs';
-import { pickAskTe, VOTE_ASK_TE, VILLAGE_ASK_TE, VILLAGE_NEXT_WEEK_ASK_TE } from './lib/reel_script.mjs';
+import { pickAskTe, VOTE_ASK_TE, VILLAGE_ASK_TE, VILLAGE_NEXT_WEEK_ASK_TE, shortenFactToWordLimit } from './lib/reel_script.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const CURSOR_PATH = path.resolve('data/district_cursor.json');
@@ -78,6 +78,7 @@ export function pickFact(bank, options = {}) {
   const unused = (bank.facts || [])
     .filter((f) => {
       if (f.used || excludedIds.has(f.id)) return false;
+      if (f.fact_te && !shortenFactToWordLimit(f.fact_te, 30).ok) return false;
       if (requireRecord) {
         return f.is_record_claim && hasTwoIndependentSources(f.source_url, f.secondary_source_url);
       }
@@ -304,8 +305,8 @@ export function buildVillageNextPayload(district, dateTe, contentId, req = null)
     order_type: 'మీ గ్రామం పేరు చెప్పండి',
     amount_display: 'కామెంట్ చేయండి',
     sub_stat_te: '',
-    headline_te: 'తదుపరి ఏ గ్రామం గురించి కవర్ చేయాలి?',
-    summary_te: `${distName} జిల్లాలో మీ గ్రామం లేదా పట్టణం పేరును కామెంట్ చేయండి. ఎక్కువ మంది అడిగిన గ్రామం గురించి తదుపరి ఆదివారం పోస్ట్ చేస్తాము.`,
+    headline_te: 'తదుపరి ఏ గ్రామం కావాలి?',
+    summary_te: `${distName} జిల్లాలో ఎక్కువ మంది అడిగిన గ్రామాన్ని తదుపరి ఆదివారం కవర్ చేస్తాము.`,
     cta_te: VILLAGE_ASK_TE,
     disclaimer: `మూలం: Wikipedia (${district.fetched_at})`,
     source: 'Wikipedia',
@@ -391,12 +392,12 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
   if (seriesName === 'town_receipt') {
     const verifiedWorks = (district.works || []).filter((w) => validateSourceRecord(w).ok);
     if (verifiedWorks.length === 0) {
-      // Fall back to a verified Fact Bank fact per spec
+      // Fall back to a completely normal fact reel (no mention of funds or work stage on narration OR slides)
       const fact = pickFact(bank, { avoidDistricts: usedToday, preferredDistrict: district.name_en, excludedIds: excludedFactIds });
       if (!fact) return { skip: true, reason: 'No verified works or fallback fact for Fri town_receipt.' };
       return {
         skip: false,
-        payload: buildFactPayload(fact, 'town_receipt', dateTe, contentId, false, `${fact.district} • మీకు తెలుసా?`),
+        payload: buildFactPayload(fact, 'surprising_fact', dateTe, contentId, false),
         pending: { factId: fact.id, dateKey, district: fact.district, lastDistrictIndex: distIdx }
       };
     }

@@ -43,11 +43,11 @@ export const OPENINGS_BY_CATEGORY = Object.freeze({
     'ఇలాంటి రికార్డు మరొకటి లేదు!'
   ],
   mla_vote: [
-    'మీ ఊరికి ఒక కోటి రూపాయలు ఇస్తే?',
-    'మీ ఎంపిక ఏది? ఒక కోటి రూపాయలు!',
-    'ఒక కోటి రూపాయలు — మొదట ఏ పని?',
-    'మీ నియోజకవర్గానికి ఒక కోటి రూపాయలు!',
-    'ఒక కోటి రూపాయల ఓటు మీదే!'
+    'మీ ఎంపిక ఏది?',
+    'మీ ఊరికి ఒక నిర్ణయం!',
+    'ఈ ఓటు మీదే!',
+    'మొదట ఏ పని చేయాలి?',
+    'మీ నియోజకవర్గానికి మీ ఓటు!'
   ],
   meet_mp: [
     'మీ ఎంపీ ఎవరో తెలుసా?',
@@ -241,6 +241,35 @@ export function stripLeadingHook(text = '') {
     .trim();
 }
 
+/**
+ * Split text into sentences WITHOUT splitting after Telugu/Latin initials
+ * (e.g. "టి. జి. భరత్", "వై. బాలనాగి రెడ్డి", "T. G. Bharath", "క్రీ.శ.", "డా.", "రూ.").
+ */
+export function splitSentencesSafe(text = '') {
+  const cleaned = String(text || '').trim();
+  if (!cleaned) return [];
+  const rawParts = cleaned.split(/\s+/);
+  const sentences = [];
+  let buf = [];
+  const isInitialOrAbbrev = (tok) => {
+    if (!tok.endsWith('.')) return false;
+    const bare = tok.replace(/\.+$/, '');
+    if (bare.length <= 2) return true;
+    // Telugu short syllable initials like టి., జి., వై., సి., ఎం., కె., పి., డా., రూ., క్రీ.
+    if (/^[\u0C00-\u0C7F]{1,3}$/u.test(bare)) return true;
+    return /^(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|No|Rs|INR|kree|sh)$/i.test(bare);
+  };
+  for (const tok of rawParts) {
+    buf.push(tok);
+    if (/[?!]$/.test(tok) || (tok.endsWith('.') && !isInitialOrAbbrev(tok))) {
+      sentences.push(buf.join(' ').trim());
+      buf = [];
+    }
+  }
+  if (buf.length > 0) sentences.push(buf.join(' ').trim());
+  return sentences.filter(Boolean);
+}
+
 /** Split text into crisp sentences and drop exact/near duplicates. */
 export function dedupeSentences(segments = []) {
   const seen = new Set();
@@ -248,7 +277,7 @@ export function dedupeSentences(segments = []) {
   for (const seg of segments) {
     const cleaned = stripLabelsAndSources(seg);
     if (!cleaned) continue;
-    const parts = cleaned.split(/(?<=[.?!])\s+/u);
+    const parts = splitSentencesSafe(cleaned);
     for (const part of parts) {
       const sentence = part.trim();
       const key = normalizeForDedupe(sentence);
@@ -275,20 +304,40 @@ export function isRedundantHeadline(headline = '', summary = '') {
   return overlap / hWords.length >= 0.5;
 }
 
-/** Keep a single crisp conversational sentence (first sentence if multiple). */
+/** Keep a single crisp conversational sentence (safe around initials like టి. జి. భరత్). */
 export function firstSentence(text = '') {
-  const cleaned = stripLabelsAndSources(text);
-  if (!cleaned) return '';
-  const match = cleaned.match(/^(.+?[.?!])(?:\s+|$)/u);
-  return (match ? match[1] : cleaned).trim();
+  const parts = splitSentencesSafe(stripLabelsAndSources(text));
+  return parts[0] || '';
 }
 
-/** Cap spoken body text to max 2 short sentences (without fabricating or altering numbers). */
+/** Cap spoken body text to max 2 short sentences (safe around initials). */
 export function capToTwoSentences(text = '') {
-  const cleaned = stripLabelsAndSources(text);
-  if (!cleaned) return '';
-  const parts = cleaned.split(/(?<=[.?!])\s+/u).filter(Boolean);
+  const parts = splitSentencesSafe(stripLabelsAndSources(text));
   return parts.slice(0, 2).join(' ').trim();
+}
+
+/** Count words in a string. */
+export function countWords(text = '') {
+  return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+}
+
+/** Return true when a fact fits within maxWords (or has a clean first sentence <= maxWords). */
+export function shortenFactToWordLimit(text = '', maxWords = 30) {
+  const cleaned = stripLabelsAndSources(text);
+  if (!cleaned) return { ok: false, text: '' };
+  if (countWords(cleaned) <= maxWords) return { ok: true, text: cleaned };
+  const parts = splitSentencesSafe(cleaned);
+  let acc = '';
+  for (const p of parts) {
+    const candidate = acc ? `${acc} ${p}` : p;
+    if (countWords(candidate) <= maxWords) {
+      acc = candidate;
+    } else {
+      break;
+    }
+  }
+  if (acc && countWords(acc) <= maxWords) return { ok: true, text: acc };
+  return { ok: false, text: '' };
 }
 
 /** Ensure a rewritten fact adds zero new numeric tokens compared to the source text. */
@@ -311,8 +360,8 @@ export function validateNoNewNumbers(originalText = '', rewrittenText = '') {
 export function normalizeForSpeech(text = '') {
   return String(text)
     .replace(/\s*\([A-Z0-9\s.&/-]{2,14}\)/g, '')
-    // Speak "₹1 కోటి" / "1 కోటి" naturally as "ఒక కోటి రూపాయలు"
-    .replace(/(?:₹|రూ\.?|రూపాయి|Rs\.?|INR)?\s*\b1\s*కోటి(?:\s*రూపాయలు)?/giu, 'ఒక కోటి రూపాయలు')
+    // Speak "₹1 కోటి" / "1 కోటి" naturally as "ఒక కోటి రూపాయలు" with clean surrounding space
+    .replace(/(?:₹|రూ\.?|రూపాయి|Rs\.?|INR)?\s*1\s*కోటి(?:\s*రూపాయలు)?/giu, ' ఒక కోటి రూపాయలు')
     // Single pass: strip leading currency prefixes before numbers
     .replace(
       /(?:^|(?<=[\s(,;:]))(?:₹|రూ\.?|రూపాయి|Rs\.?|INR)\s*(\d[\d,]*(?:\.\d+)?)(?![\d.])(\s*(?:లక్ష|కోట్|వేల|వేలు|రూపాయ|lakh|crore|thousand))?/giu,

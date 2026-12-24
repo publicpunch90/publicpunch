@@ -155,7 +155,7 @@ test('mla_vote and village_next pass fail-closed validation', () => {
 
   const vn = buildVillageNextPayload(SAMPLE_DISTRICT, '24 డిసెంబర్ 2026', '2026-12-24:8pm', { topVillage: '', topCount: 0 });
   assert.equal(vn.slot, 'village_next');
-  assert.ok(vn.summary_te.includes('కామెంట్'));
+  assert.ok(vn.cta_te.includes('కామెంట్'));
   assert.equal(validatePayload(vn, { allowedRecord: vn.allowed_record }).ok, true);
 });
 

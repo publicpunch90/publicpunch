@@ -11,13 +11,15 @@ import {
   pickOpeningTe,
   replaceUnresolvedPronouns,
   validateNoNewNumbers,
+  splitSentencesSafe,
+  shortenFactToWordLimit,
   buildReelScriptParts,
   buildCreditLine,
   normalizeForDedupe,
   hasNonTeluguIndic
 } from '../scripts/lib/reel_script.mjs';
 import { validatePureTeluguScript } from '../scripts/lib/validator.mjs';
-import { buildMeetMpPayload, buildMeetMlaPayload, buildMlaVotePayload, buildVillageNextPayload } from '../scripts/collect_district.mjs';
+import { buildMeetMpPayload, buildMeetMlaPayload, buildMlaVotePayload, buildVillageNextPayload, planSlot } from '../scripts/collect_district.mjs';
 
 const SAMPLE_DISTRICT = {
   name_en: 'Kurnool',
@@ -137,22 +139,83 @@ test('true/false reel: 2s pause, hides place in statement, reveals in answer, no
   assertNoSpokenSourceOrLabels(parts.part2);
 });
 
-test('vote reel always ends with exact A/B/C ask and says ఒక కోటి రూపాయలు', () => {
+test('vote reel always ends with exact A/B/C ask, says ఒక కోటి రూపాయలు with clean spacing, and does not repeat opening', () => {
   const mv = buildMlaVotePayload(SAMPLE_DISTRICT, { districtIndex: 0, constituencyIndex: 0 }, '24 డిసెంబర్ 2026', '2026-12-24:8pm');
   const parts = buildReelScriptParts(mv.payload);
   assert.equal(parts.askTe, VOTE_ASK_TE);
   assert.ok(parts.part1.endsWith(VOTE_ASK_TE));
-  assert.ok(parts.part1.includes('ఒక కోటి రూపాయలు'));
+  assert.ok(parts.part1.includes('నియోజకవర్గానికి ఒక కోటి రూపాయలు'));
+  assert.equal(parts.part1.includes('నియోజకవర్గానికిఒక'), false);
+  const openingMatches = parts.part1.match(/ఒక కోటి రూపాయలు/g) || [];
+  assert.equal(openingMatches.length, 1, 'ఒక కోటి రూపాయలు should not repeat in opening + body.');
   assertNoRepeatedSentences(parts.part1);
   assertNoSpokenSourceOrLabels(parts.part1);
 });
 
-test('village reel only asks for the village name', () => {
+test('village reel has one ask only and stays concise (under 15s)', () => {
   const vn = buildVillageNextPayload(SAMPLE_DISTRICT, '24 డిసెంబర్ 2026', '2026-12-24:8pm', { topVillage: '', topCount: 0 });
   const parts = buildReelScriptParts(vn);
   assert.equal(parts.askTe, VILLAGE_ASK_TE);
   assert.ok(parts.part1.endsWith(VILLAGE_ASK_TE));
+  assert.equal((parts.part1.match(/కామెంట్ చేయండి/g) || []).length, 1, 'Village reel must have exactly ONE ask.');
+  const estSeconds = parts.part1.length / 12;
+  assert.ok(estSeconds < 15, `Village reel too long (~${estSeconds.toFixed(1)}s >= 15s).`);
   assertNoSpokenSourceOrLabels(parts.part1);
+});
+
+test('splitSentencesSafe never splits at Telugu or Latin initials', () => {
+  assert.deepEqual(splitSentencesSafe('కర్నూలు నియోజకవర్గ ఎమ్మెల్యే టి. జి. భరత్.'), ['కర్నూలు నియోజకవర్గ ఎమ్మెల్యే టి. జి. భరత్.']);
+  assert.deepEqual(splitSentencesSafe('ఎమ్మెల్యే వై. బాలనాగి రెడ్డి వివరాలు. తదుపరి వాక్యం.'), ['ఎమ్మెల్యే వై. బాలనాగి రెడ్డి వివరాలు.', 'తదుపరి వాక్యం.']);
+  const mla = buildMeetMlaPayload(SAMPLE_DISTRICT, { constituencyIndex: 0 }, null, '24 డిసెంబర్ 2026', '2026-12-24:mla');
+  assert.ok(buildReelScriptParts(mla).part1.includes('టి. జి. భరత్'));
+});
+
+test('town_receipt without verified works falls back to normal fact reel with no funds/stage mention', () => {
+  const bank = {
+    facts: [
+      {
+        id: 'f1',
+        district: 'Kurnool',
+        district_te: 'కర్నూలు',
+        town: 'Konda Reddy Fort',
+        fact_te: 'కొండారెడ్డి బురుజు 17వ శతాబ్దం నాటి చారిత్రక కట్టడం.',
+        source_url: 'https://en.wikipedia.org/wiki/Konda_Reddy_Fort',
+        source_label: 'Wikipedia',
+        used: false,
+        fetched_at: '2026-12-24',
+        surprise_score: 80
+      }
+    ]
+  };
+  const planned = planSlot({
+    slotName: '8pm',
+    istDate: { dateKey: '2026-12-25', weekday: 5, dateTe: '25 డిసెంబర్ 2026' },
+    bank,
+    series: { districts: [SAMPLE_DISTRICT] },
+    cursor: { districtIndex: 0, constituencyIndex: 0 },
+    slotState: { usedDistrictsByDate: {}, lastDistrictIndex: -1 },
+    insightsState: {},
+    reelsPerDay: 2
+  });
+  assert.equal(planned.skip, false);
+  assert.equal(planned.payload.slot, 'surprising_fact');
+  const script = buildReelScriptParts(planned.payload);
+  assert.equal(/నిధుల|మంజూర|ఏ దశలో/.test(script.part1), false);
+  assert.equal(/నిధుల|మంజూర|ఏ దశలో/.test(JSON.stringify(script.slideData)), false);
+});
+
+test('shortenFactToWordLimit keeps short facts and rejects indivisible facts over 30 words', () => {
+  assert.equal(shortenFactToWordLimit('ఇది చిన్న వాస్తవం.', 30).ok, true);
+  const longOneSentence = Array.from({ length: 35 }, (_, i) => `పదం${i}`).join(' ') + '.';
+  assert.equal(shortenFactToWordLimit(longOneSentence, 30).ok, false);
+});
+
+test('render_reel.mjs removes -shortest and guarantees video >= audio + 1.0s', () => {
+  const src = fs.readFileSync('scripts/render_reel.mjs', 'utf-8');
+  assert.equal(src.includes("'-shortest'"), false, 'render_reel.mjs must not pass -shortest to audio output.');
+  assert.ok(src.includes('audioSeconds + 1.0'));
+  assert.ok(src.includes('(totalSeconds + 3 * fadeDur) / slidePaths.length'));
+  assert.ok(src.includes('verifyRenderedAudioKept'));
 });
 
 test('meet MP and meet MLA reels have NO attached facts', () => {
