@@ -90,7 +90,7 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `data/latest_go.json` | Active run payload (gitignored). |
 | `data/bg_image.jpg` / `.png` | Active city/town background photo (gitignored). |
 | `output/card.png` & `output/reel.mp4` | Rendered outputs (gitignored; uploaded as workflow artifacts). |
-| `.github/workflows/publish.yml` | Single unified cloud workflow (`build` job with no publishing secrets → `publish` job gated by `environment: production`, concurrency `publicpunch-publish`). |
+| `.github/workflows/publish.yml` | Single unified cloud workflow (`build` job with no publishing secrets → automatic `publish` job, concurrency `publicpunch-publish`). |
 
 ---
 
@@ -117,14 +117,14 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 
 All 7 previous workflow files were consolidated into **one** workflow: **`.github/workflows/publish.yml`**.
 - **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC).
-- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp|mla|money|facts`, default `auto`), `district`, `episode_index`, `dry_run` (default `true`).
+- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp|mla|money|facts`, default `auto`), `district`, `episode_index`, `dry_run` (default `false`).
 - **`auto` selection (`scripts/select_series.mjs`):**
   1. While `data/mla_queue.json` has unposted episodes → **`mla`**.
   2. After the MLA queue finishes, by IST weekday: **Mon `mp`**, **Tue `money`**, **Wed `mla`**, **Thu `facts`**. Other days exit cleanly.
   3. If the chosen queue is finished, logs a clear `::warning::` and skips publishing.
 - **2-job separation:**
   1. **`build` job** (no publishing secrets): selects series, runs fetch/build (`fetch_rep_episode.mjs` for `mp`/`mla`, build-only `run_editorial_workflow.mjs` for `money`/`facts`), renders `output/card.png` and `output/reel.mp4`, and uploads `build-bundle` artifact (card, reel, `data/latest_go.json`, and updated state files).
-  2. **`publish` job** (`needs: build`, `environment: production`, `permissions: contents: write`, concurrency group `publicpunch-publish`): skipped when `dry_run` is `true` or no new content was built. Downloads `build-bundle`, runs `npm run publish`, and commits updated state files (`mp_cursor.json`, `mla_cursor.json`, `seen_gos.json`, `story_queue.json`, `data/reports/`) **only after a successful publish**.
+  2. **`publish` job** (`needs: build`, `permissions: contents: write`, concurrency group `publicpunch-publish`): runs automatically after `build` (skipped when `dry_run` is `true` or no new content was built). Downloads `build-bundle`, runs `npm run publish`, and commits updated state files (`mp_cursor.json`, `mla_cursor.json`, `seen_gos.json`, `story_queue.json`, `data/reports/`) **only after a successful publish**.
 - **Merged series (`config/workflows.json`):** `know_your_leader` merged into `mp`/`mla`, `development_watch` merged into `mla`, and the AP GO/funds feed merged into `money` (`public_money`).
 
 | Series | Config Key | Script | State Files |

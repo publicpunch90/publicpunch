@@ -29,7 +29,7 @@ on:
         description: 'Build preview only (skip publish and state commit)'
         required: false
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: publicpunch-publish
@@ -143,7 +143,6 @@ jobs:
     needs: build
     if: needs.build.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
     runs-on: ubuntu-latest
-    environment: production
     permissions:
       contents: write
     steps:

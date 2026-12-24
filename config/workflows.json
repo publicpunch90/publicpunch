@@ -5,7 +5,7 @@
     "districtFilter": ["Kurnool"],
     "minEditorialScore": 60,
     "dryRun": false,
-    "requireApproval": true
+    "requireApproval": false
   },
   "mla": {
     "enabled": true,
@@ -13,7 +13,7 @@
     "districtFilter": ["Kurnool"],
     "minEditorialScore": 60,
     "dryRun": false,
-    "requireApproval": true
+    "requireApproval": false
   },
   "public_money": {
     "enabled": true,
@@ -21,7 +21,7 @@
     "districtFilter": [],
     "minEditorialScore": 60,
     "dryRun": false,
-    "requireApproval": true
+    "requireApproval": false
   },
   "people_should_know": {
     "enabled": true,
@@ -29,6 +29,6 @@
     "districtFilter": [],
     "minEditorialScore": 60,
     "dryRun": false,
-    "requireApproval": true
+    "requireApproval": false
   }
 }
