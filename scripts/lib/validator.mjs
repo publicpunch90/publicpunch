@@ -211,12 +211,42 @@ export function validatePhotoReference(payload = {}) {
   return { ok: true };
 }
 
+/** Check that Telugu copy is predominantly Telugu script (allows short proper names, numbers, and abbreviations). */
+export function validateTeluguMajority(text = '', fieldName = 'text') {
+  const cleaned = String(text || '')
+    .replace(/@publicpunch90/gi, '')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\b(TDP|YSRCP|BJP|JSP|MLA|MP|SC|ST|GI|AP|GO|BRO|MPLADS|CAG|ISRO|INS|PDF|KM|FY|UNESCO|Wikipedia|Wikidata)\b/g, '')
+    .trim();
+
+  if (!cleaned) return { ok: true };
+
+  const teluguChars = (cleaned.match(/[\u0C00-\u0C7F]/g) || []).length;
+  const latinChars = (cleaned.match(/[A-Za-z]/g) || []).length;
+  const totalLetters = teluguChars + latinChars;
+
+  if (totalLetters >= 15 && teluguChars / totalLetters < 0.5) {
+    return {
+      ok: false,
+      reason: `Field "${fieldName}" is mainly English (${teluguChars} Telugu vs ${latinChars} Latin letters).`
+    };
+  }
+  return { ok: true };
+}
+
 /** Fail-closed payload validator combining all rules. */
 export function validatePayload(payload = {}, options = {}) {
   const errors = [];
 
   const sampleCheck = validateNotSampleData(payload, options.sampleData);
   if (!sampleCheck.ok) errors.push(sampleCheck.reason);
+
+  for (const field of ['headline_te', 'summary_te']) {
+    if (payload[field]) {
+      const teCheck = validateTeluguMajority(payload[field], field);
+      if (!teCheck.ok) errors.push(teCheck.reason);
+    }
+  }
 
   const combinedText = [
     payload.hook_te,

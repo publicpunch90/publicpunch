@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
-import { hasTwoIndependentSources } from './collect_facts.mjs';
+import { DISTRICT_TE, hasTwoIndependentSources } from './collect_facts.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const CURSOR_PATH = path.resolve('data/district_cursor.json');
@@ -74,13 +74,15 @@ export function pickFact(bank, options = {}) {
     excludedIds = new Set()
   } = options;
 
-  const unused = (bank.facts || []).filter((f) => {
-    if (f.used || excludedIds.has(f.id)) return false;
-    if (requireRecord) {
-      return f.is_record_claim && hasTwoIndependentSources(f.source_url, f.secondary_source_url);
-    }
-    return true;
-  });
+  const unused = (bank.facts || [])
+    .filter((f) => {
+      if (f.used || excludedIds.has(f.id)) return false;
+      if (requireRecord) {
+        return f.is_record_claim && hasTwoIndependentSources(f.source_url, f.secondary_source_url);
+      }
+      return true;
+    })
+    .sort((a, b) => (b.surprise_score || 0) - (a.surprise_score || 0));
 
   if (preferredDistrict) {
     const match = unused.find((f) => f.district === preferredDistrict && !avoidDistricts.has(f.district));
@@ -90,34 +92,35 @@ export function pickFact(bank, options = {}) {
   return unused.find((f) => !avoidDistricts.has(f.district)) || unused[0] || null;
 }
 
-/** Build a 1PM/6PM/Mon/Tue fact or true/false payload with neutral comment CTA. */
+/** Build a 1PM/6PM/Mon/Tue fact or true/false payload fully in Telugu. */
 export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = false, overrideLabel = '') {
   const district = fact.district;
+  const distTe = fact.district_te || DISTRICT_TE[district] || district;
   const sourceLabel = fact.source_label || 'Wikipedia';
 
-  if (asTrueFalse && fact.true_false_variant) {
+  if (asTrueFalse && fact.true_false_variant?.statement_te) {
     const tf = fact.true_false_variant;
     return {
       content_id: contentId,
       slot,
       city: fact.town || district,
       bg_queries: [fact.town, district],
-      badge: `${district} • నిజమా, అబద్ధమా?`,
+      badge: `${distTe} • నిజమా, అబద్ధమా?`,
       date: dateTe,
       hook_te: 'నిజమా, అబద్ధమా?',
-      go_number: `${district} • ${fact.category}`,
-      department: fact.town,
+      go_number: `${distTe} జిల్లా`,
+      department: distTe,
       order_type: 'సమాధానం చివరలో!',
-      amount_display: tf.is_true ? 'నిజం / అబద్ధం?' : 'నిజం / అబద్ధం?',
+      amount_display: 'నిజం / అబద్ధం?',
       sub_stat_te: `మూలం: ${sourceLabel}`,
-      headline_te: tf.statement_en,
-      summary_te: `ప్రశ్న: ${tf.statement_en} ... సమాధానం: ${tf.answer_te} ${tf.explanation_te}`,
+      headline_te: tf.statement_te,
+      summary_te: `ప్రశ్న: ${tf.statement_te} సమాధానం: ${tf.answer_te} ${tf.explanation_te}`,
       cta_te: 'మీరు సరైన సమాధానం ఊహించారా? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.',
       disclaimer: `మూలం: ${sourceLabel} (${fact.fetched_at})`,
       source: sourceLabel,
       source_url: fact.source_url,
       fact_id: fact.id,
-      allowed_record: { district, town: fact.town, fact_id: fact.id }
+      allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id, supporting_sentence: fact.supporting_sentence || fact.fact_en }
     };
   }
 
@@ -126,22 +129,22 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
     slot,
     city: fact.town || district,
     bg_queries: [fact.town, district],
-    badge: overrideLabel || `${district} • మీకు తెలుసా?`,
+    badge: overrideLabel || `${distTe} • మీకు తెలుసా?`,
     date: dateTe,
     hook_te: fact.is_record_claim ? 'ఇది అరుదైన రికార్డు!' : 'ఇది మీకు తెలుసా?',
-    go_number: `${district} • ${fact.category}`,
-    department: fact.town,
+    go_number: `${distTe} జిల్లా`,
+    department: distTe,
     order_type: fact.is_record_claim ? 'ధృవీకరించిన రికార్డు' : 'తెలియని వాస్తవం',
-    amount_display: fact.town,
+    amount_display: distTe,
     sub_stat_te: `మూలం: ${sourceLabel}`,
-    headline_te: fact.fact_te || fact.fact_en,
-    summary_te: `${fact.fact_te || fact.fact_en}`,
-    cta_te: `${district} జిల్లాలో ఇంకే ఆసక్తికర విషయం తెలుసుకోవాలనుకుంటున్నారు? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`,
+    headline_te: fact.fact_te,
+    summary_te: fact.fact_te,
+    cta_te: `${distTe} జిల్లాలో ఇంకే ఆసక్తికర విషయం తెలుసుకోవాలనుకుంటున్నారు? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`,
     disclaimer: `మూలం: ${sourceLabel} (${fact.fetched_at})`,
     source: sourceLabel,
     source_url: fact.source_url,
     fact_id: fact.id,
-    allowed_record: { district, town: fact.town, fact_id: fact.id }
+    allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id }
   };
 }
 
@@ -213,7 +216,7 @@ export function buildMeetMpPayload(district, fact, dateTe, contentId) {
     source: 'Wikipedia',
     source_url: mp.source_url,
     fact_id: fact?.id || '',
-    allowed_record: { mp: mp.name_en, constituency_no: mp.constituency_no, party: mp.party }
+    allowed_record: { mp: mp.name_en, constituency_no: mp.constituency_no, party: mp.party, supporting_sentence: fact?.supporting_sentence || fact?.fact_en || '' }
   };
 }
 
@@ -247,7 +250,7 @@ export function buildMeetMlaPayload(district, cursor, fact, dateTe, contentId) {
     source: 'Wikipedia',
     source_url: c.source_url,
     fact_id: fact?.id || '',
-    allowed_record: { mla: c.mla_en, constituency_no: c.constituency_no, party: c.party }
+    allowed_record: { mla: c.mla_en, constituency_no: c.constituency_no, party: c.party, supporting_sentence: fact?.supporting_sentence || fact?.fact_en || '' }
   };
 }
 

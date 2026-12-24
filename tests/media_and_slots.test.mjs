@@ -6,7 +6,11 @@ import {
   decodeImageDimensions,
   fetchStrictBackgroundImage
 } from '../scripts/lib/image_pipeline.mjs';
-import { validatePhotoReference, validatePayload } from '../scripts/lib/validator.mjs';
+import {
+  validatePhotoReference,
+  validatePayload,
+  validateTeluguMajority
+} from '../scripts/lib/validator.mjs';
 import {
   buildMlaVotePayload,
   buildMeetMpPayload,
@@ -16,6 +20,10 @@ import {
 } from '../scripts/collect_district.mjs';
 import {
   isCleanFactSentence,
+  isDullFactSentence,
+  hasDistrictConflict,
+  scoreSurprise,
+  buildTrueFalseVariant,
   verifySupportingSentence,
   hasTwoIndependentSources
 } from '../scripts/collect_facts.mjs';
@@ -149,4 +157,44 @@ test('mla_vote and village_next pass fail-closed validation', () => {
   assert.equal(vn.slot, 'village_next');
   assert.ok(vn.summary_te.includes('కామెంట్'));
   assert.equal(validatePayload(vn, { allowedRecord: vn.allowed_record }).ok, true);
+});
+
+test('validateTeluguMajority rejects mainly English headlines/narration', () => {
+  assert.equal(validateTeluguMajority('This is mostly English text about Kurnool city', 'headline_te').ok, false);
+  assert.equal(validateTeluguMajority('కర్నూలు జిల్లాలో కొండారెడ్డి బురుజు చారిత్రక ప్రదేశం.', 'headline_te').ok, true);
+  assert.equal(validateTeluguMajority('మీకు తెలుసా? Konda Reddy Fort గురించి!', 'headline_te').ok, true);
+});
+
+test('dull facts, district conflicts, and surprise scoring work accurately', () => {
+  assert.equal(isDullFactSentence('Orvakal is a village in Kurnool district of Andhra Pradesh.'), true);
+  assert.equal(isDullFactSentence('It is the administrative headquarters of the mandal.'), true);
+  assert.equal(isDullFactSentence('As of the 2011 census, the town had a population of 45,000.'), true);
+  assert.equal(isDullFactSentence('Belum Caves is the second largest cave system open to the public.'), false);
+
+  assert.equal(hasDistrictConflict('Located in Guntur district of Andhra Pradesh.', 'Kurnool', ['Kurnool', 'Guntur']), true);
+  assert.equal(hasDistrictConflict('Located in Kurnool district of Andhra Pradesh.', 'Kurnool', ['Kurnool', 'Guntur']), false);
+
+  assert.ok(
+    scoreSurprise('Kondapalli Toys received a Geographical Indication tag in the 17th century.', 'gi_craft') >
+      scoreSurprise('The river flows gently near the valley during monsoon season.', 'river_nature')
+  );
+});
+
+test('buildTrueFalseVariant only makes FALSE when swapped Telugu district really appears', () => {
+  const withDist = {
+    district: 'Kurnool',
+    fact_te: 'కర్నూలు జిల్లాలో కొండారెడ్డి బురుజు ప్రసిద్ధ చారిత్రక ప్రదేశం.',
+    source_label: 'Wikipedia'
+  };
+  const f = buildTrueFalseVariant(withDist, ['Kurnool', 'Guntur'], true);
+  assert.ok(f && f.is_true === false);
+  assert.notEqual(f.statement_te, withDist.fact_te);
+  assert.ok(f.statement_te.includes('గుంటూరు'));
+
+  const withoutDist = {
+    district: 'Kurnool',
+    fact_te: 'కొండారెడ్డి బురుజు ఒక ప్రసిద్ధ చారిత్రక ప్రదేశం.',
+    source_label: 'Wikipedia'
+  };
+  assert.equal(buildTrueFalseVariant(withoutDist, ['Kurnool', 'Guntur'], true), null);
 });

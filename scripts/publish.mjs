@@ -495,15 +495,27 @@ async function main() {
   }
 
   if (!state.platforms.instagram_reel) {
-    try {
-      await publishReelToInstagram(caption);
-      if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && fs.existsSync(reelPath)) {
-        state.platforms.instagram_reel = true;
-        savePublishState(state);
+    let lastErr;
+    let published = false;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        await publishReelToInstagram(caption);
+        if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && fs.existsSync(reelPath)) {
+          state.platforms.instagram_reel = true;
+          savePublishState(state);
+          published = true;
+        }
+        break;
+      } catch (err) {
+        lastErr = err;
+        console.log(`Reel Instagram attempt ${attempt}/2 failed: ${err.message}`);
+        if (attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 10000));
+        }
       }
-    } catch (err) {
-      console.log(`Reel Instagram publish skipped: ${err.message}`);
-      await sendOpsAlert(`⚠️ Public Punch: Reel Instagram publish failed: ${err.message}`);
+    }
+    if (!published && lastErr) {
+      await sendOpsAlert(`⚠️ Public Punch: Reel Instagram publish failed after 2 attempts: ${lastErr.message}`);
     }
   } else {
     console.log('Skipping Instagram reel: already published for this content.');
