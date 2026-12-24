@@ -5,6 +5,7 @@ import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
 import { DISTRICT_TE, hasTwoIndependentSources } from './collect_facts.mjs';
+import { pickAskTe } from './lib/reel_script.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const CURSOR_PATH = path.resolve('data/district_cursor.json');
@@ -100,9 +101,12 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
 
   if (asTrueFalse && fact.true_false_variant?.statement_te) {
     const tf = fact.true_false_variant;
+    const askTe = pickAskTe({ content_id: contentId, fact_id: fact.id, district_te: distTe });
     return {
       content_id: contentId,
       slot,
+      is_true_false: true,
+      district_te: distTe,
       city: fact.town || district,
       bg_queries: [fact.town, district],
       badge: `${distTe} • నిజమా, అబద్ధమా?`,
@@ -110,12 +114,13 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
       hook_te: 'నిజమా, అబద్ధమా?',
       go_number: `${distTe} జిల్లా`,
       department: distTe,
-      order_type: 'సమాధానం చివరలో!',
+      order_type: 'నిజం / అబద్ధం?',
       amount_display: 'నిజం / అబద్ధం?',
-      sub_stat_te: `మూలం: ${sourceLabel}`,
+      sub_stat_te: '',
       headline_te: tf.statement_te,
-      summary_te: `ప్రశ్న: ${tf.statement_te} సమాధానం: ${tf.answer_te} ${tf.explanation_te}`,
-      cta_te: 'మీరు సరైన సమాధానం ఊహించారా? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.',
+      summary_te: `${tf.answer_te} ${tf.explanation_te}`,
+      true_false_variant: tf,
+      cta_te: askTe,
       disclaimer: `మూలం: ${sourceLabel} (${fact.fetched_at})`,
       source: sourceLabel,
       source_url: fact.source_url,
@@ -124,9 +129,11 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
     };
   }
 
+  const askTe = pickAskTe({ content_id: contentId, fact_id: fact.id, district_te: distTe });
   return {
     content_id: contentId,
     slot,
+    district_te: distTe,
     city: fact.town || district,
     bg_queries: [fact.town, district],
     badge: overrideLabel || `${distTe} • మీకు తెలుసా?`,
@@ -136,10 +143,10 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
     department: distTe,
     order_type: fact.is_record_claim ? 'ధృవీకరించిన రికార్డు' : 'తెలియని వాస్తవం',
     amount_display: distTe,
-    sub_stat_te: `మూలం: ${sourceLabel}`,
+    sub_stat_te: '',
     headline_te: fact.fact_te,
     summary_te: fact.fact_te,
-    cta_te: `${distTe} జిల్లాలో ఇంకే ఆసక్తికర విషయం తెలుసుకోవాలనుకుంటున్నారు? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`,
+    cta_te: askTe,
     disclaimer: `మూలం: ${sourceLabel} (${fact.fetched_at})`,
     source: sourceLabel,
     source_url: fact.source_url,
@@ -170,10 +177,10 @@ export function buildMlaVotePayload(district, cursor, dateTe, contentId) {
       department: mlaName,
       order_type: 'A) రోడ్లు  B) తాగునీరు  C) పాఠశాలలు',
       amount_display: '₹1 కోటి',
-      sub_stat_te: 'మూలం: Wikipedia',
+      sub_stat_te: '',
       headline_te: `${cName} ఎమ్మెల్యే ${mlaName}`,
       summary_te: `మీ ${cName} నియోజకవర్గానికి ₹1 కోటి ఇస్తే మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ ఎమ్మెల్యే ${mlaName} (${c.party}).`,
-      cta_te: 'A, B లేదా C లో మీ ఎంపిక ఏమిటి? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.',
+      cta_te: 'A, B లేదా C లో మీ ఎంపిక ఏమిటి? కామెంట్ చేయండి.',
       disclaimer: `మూలం: Wikipedia (${c.fetched_at})`,
       source: 'Wikipedia',
       source_url: c.source_url,
@@ -208,10 +215,10 @@ export function buildMeetMpPayload(district, fact, dateTe, contentId) {
     department: mpName,
     order_type: 'లోక్‌సభ ప్రతినిధి',
     amount_display: mp.constituency_no,
-    sub_stat_te: `మూలం: Wikipedia`,
+    sub_stat_te: '',
     headline_te: `${mp.constituency_en} ఎంపీ ${mpName} (${mp.party})`,
     summary_te: `${distName} లోక్‌సభ నియోజకవర్గ ఎంపీ ${mpName} (${mp.party}).${factLine}`,
-    cta_te: `${distName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`,
+    cta_te: `${distName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి.`,
     disclaimer: `మూలం: Wikipedia (${mp.fetched_at})`,
     source: 'Wikipedia',
     source_url: mp.source_url,
@@ -242,10 +249,10 @@ export function buildMeetMlaPayload(district, cursor, fact, dateTe, contentId) {
     department: mlaName,
     order_type: 'అసెంబ్లీ ప్రతినిధి',
     amount_display: c.constituency_no,
-    sub_stat_te: `మూలం: Wikipedia`,
+    sub_stat_te: '',
     headline_te: `${cName} ఎమ్మెల్యే ${mlaName} (${c.party})`,
     summary_te: `${cName} నియోజకవర్గ ఎమ్మెల్యే ${mlaName} (${c.party}).${factLine}`,
-    cta_te: `${cName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`,
+    cta_te: `${cName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి.`,
     disclaimer: `మూలం: Wikipedia (${c.fetched_at})`,
     source: 'Wikipedia',
     source_url: c.source_url,

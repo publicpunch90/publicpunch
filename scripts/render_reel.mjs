@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { fetchRelevantBackground } from './fetch_city_bg.mjs';
+import { buildReelScriptParts, buildCreditLine } from './lib/reel_script.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -257,13 +258,77 @@ async function generateGeminiVoiceover(scriptText) {
   return null;
 }
 
-/** Generate natural Telugu male voiceover: Gemini TTS first, clean edge-tts fallback. */
-async function generateVoiceover(data) {
-  const scriptText = buildNarrationScript(data);
-  console.log(`Narration script (${scriptText.length} chars): ${scriptText}`);
+/** Concatenate two 24kHz 16-bit mono WAV files with an exact silence pause between them. */
+function concatWavFilesWithSilence(wavPathA, wavPathB, pauseSeconds, outPath) {
+  const bufA = fs.readFileSync(wavPathA);
+  const bufB = fs.readFileSync(wavPathB);
+  const stripHeader = (buf) => {
+    if (buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF') return buf;
+    let offset = 12;
+    while (offset + 8 <= buf.length) {
+      const chunkId = buf.toString('ascii', offset, offset + 4);
+      const chunkSize = buf.readUInt32LE(offset + 4);
+      if (chunkId === 'data') {
+        return buf.subarray(offset + 8, offset + 8 + chunkSize);
+      }
+      offset += 8 + chunkSize + (chunkSize % 2);
+    }
+    return buf.subarray(44);
+  };
+  const pcmA = stripHeader(bufA);
+  const pcmB = stripHeader(bufB);
+  const sampleRate = bufA.length >= 28 ? bufA.readUInt32LE(24) || 24000 : 24000;
+  const silenceBytes = Buffer.alloc(Math.round(sampleRate * pauseSeconds) * 2);
+  fs.writeFileSync(outPath, pcmToWav(Buffer.concat([pcmA, silenceBytes, pcmB]), sampleRate));
+  return outPath;
+}
 
-  const geminiAudio = await generateGeminiVoiceover(scriptText);
-  if (geminiAudio) return geminiAudio;
+/** Generate natural Telugu male voiceover: Gemini TTS first, clean edge-tts fallback. */
+async function generateVoiceover(data, scriptParts) {
+  const { part1, part2, pauseSeconds, fullScript } = scriptParts;
+  console.log(`Narration script (${fullScript.length} chars, pause=${pauseSeconds}s): ${fullScript}`);
+
+  // If no mid-script pause is needed, generate in a single pass.
+  if (!part2 || pauseSeconds <= 0) {
+    const geminiAudio = await generateGeminiVoiceover(part1);
+    if (geminiAudio) return geminiAudio;
+
+    const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
+    if (probe.status !== 0) {
+      console.log('No TTS engine available; rendering silent reel video.');
+      return null;
+    }
+
+    const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
+    const result = spawnSync(
+      'edge-tts',
+      ['--voice', voice, '--text', part1, '--write-media', voiceMp3Path],
+      { stdio: 'inherit' }
+    );
+    return result.status === 0 && fs.existsSync(voiceMp3Path) ? voiceMp3Path : null;
+  }
+
+  // True/False: generate part1 (hook + statement), insert exact silence pause, then part2 (answer + ask).
+  const part1Wav = path.join(outputDir, 'reel_voice_p1.wav');
+  const part2Wav = path.join(outputDir, 'reel_voice_p2.wav');
+  fs.rmSync(part1Wav, { force: true });
+  fs.rmSync(part2Wav, { force: true });
+
+  const g1 = await generateGeminiVoiceover(part1);
+  if (g1 && fs.existsSync(voiceWavPath)) {
+    fs.copyFileSync(voiceWavPath, part1Wav);
+    const g2 = await generateGeminiVoiceover(part2);
+    if (g2 && fs.existsSync(voiceWavPath)) {
+      fs.copyFileSync(voiceWavPath, part2Wav);
+      concatWavFilesWithSilence(part1Wav, part2Wav, pauseSeconds, voiceWavPath);
+      fs.rmSync(part1Wav, { force: true });
+      fs.rmSync(part2Wav, { force: true });
+      return voiceWavPath;
+    }
+    fs.copyFileSync(part1Wav, voiceWavPath);
+    fs.rmSync(part1Wav, { force: true });
+    return voiceWavPath;
+  }
 
   const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
   if (probe.status !== 0) {
@@ -272,13 +337,28 @@ async function generateVoiceover(data) {
   }
 
   const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
-  const result = spawnSync(
-    'edge-tts',
-    ['--voice', voice, '--text', scriptText, '--write-media', voiceMp3Path],
-    { stdio: 'inherit' }
-  );
-
-  return result.status === 0 && fs.existsSync(voiceMp3Path) ? voiceMp3Path : null;
+  const r1 = spawnSync('edge-tts', ['--voice', voice, '--text', part1, '--write-media', voiceMp3Path], { stdio: 'inherit' });
+  if (r1.status !== 0 || !fs.existsSync(voiceMp3Path)) return null;
+  const part2Mp3 = path.join(outputDir, 'reel_voice_p2.mp3');
+  const r2 = spawnSync('edge-tts', ['--voice', voice, '--text', part2, '--write-media', part2Mp3], { stdio: 'inherit' });
+  if (r2.status === 0 && fs.existsSync(part2Mp3) && ffmpegBin) {
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y',
+        '-i', voiceMp3Path,
+        '-f', 'lavfi', '-t', String(pauseSeconds), '-i', 'anullsrc=r=24000:cl=mono',
+        '-i', part2Mp3,
+        '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[aout]',
+        '-map', '[aout]',
+        voiceWavPath
+      ],
+      { stdio: 'ignore' }
+    );
+    fs.rmSync(part2Mp3, { force: true });
+    return fs.existsSync(voiceWavPath) ? voiceWavPath : voiceMp3Path;
+  }
+  return voiceMp3Path;
 }
 
 /** Read audio duration in seconds using ffmpeg stderr output if available. */
@@ -301,6 +381,7 @@ const hasMp4 = ffmpegBin ? supportsMp4(ffmpegBin) : false;
 fs.rmSync(outputVideoPath, { force: true });
 
 const cardData = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+const scriptParts = buildReelScriptParts(cardData);
 
 let activeBgPath = fs.existsSync(bgPngPath)
   ? bgPngPath
@@ -342,37 +423,44 @@ try {
   await page.setContent(htmlContent, { waitUntil: 'networkidle' });
 
   await page.evaluate(
-    ({ data, bgUri, credit }) => {
+    ({ data, bgUri, creditLine, parts }) => {
       const setText = (id, value, hideIfEmpty = false) => {
         const el = document.getElementById(id);
         if (!el) return;
         if (value) {
           el.textContent = value;
+          el.style.display = '';
         } else if (hideIfEmpty) {
           el.style.display = 'none';
         }
       };
 
-      setText('hook_te', data.hook_te || 'మీకు తెలుసా?');
-      setText('badge', data.badge_te || data.badge);
+      const sd = parts.slideData;
+      setText('badge', sd.slide1Badge || data.badge_te || data.badge);
       setText('date', data.date_te || data.date);
-      setText('go_number', data.go_number_te || data.go_number, true);
-      setText('department', data.department_te || data.department, true);
-      setText('order_type', data.order_type_te || data.order_type);
-      setText('amount_display', data.amount_display_te || data.amount_display);
-      setText('sub_stat_te', data.sub_stat_te, true);
-      setText('headline_te', data.headline_te || data.headline_en, true);
-      setText('summary_te', data.summary_te || data.summary_en, true);
-      setText('source', data.source);
-      setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
-      setText('cta_te', data.cta_te, false);
-      setText('bg_credit', bgUri ? credit : '', true);
+      setText('hook_te', sd.slide1Hook || data.hook_te || 'ఇది మీకు తెలుసా?');
+      setText('go_number', sd.slide1Chip1, true);
+      setText('department', sd.slide1Chip2, true);
+      setText('headline_te', sd.slide1Headline, true);
+      setText('order_type', sd.slide2Label);
+      setText('amount_display', sd.slide2Main);
+      const amountEl = document.getElementById('amount_display');
+      if (amountEl) {
+        amountEl.classList.toggle('statement-mode', parts.isTrueFalse || (sd.slide2Main || '').length > 26);
+      }
+      setText('sub_stat_te', sd.slide2Sub, true);
+      const summaryTitleEl = document.querySelector('#slide-3 .summary-title');
+      if (summaryTitleEl) summaryTitleEl.textContent = sd.slide3Title;
+      setText('summary_te', sd.slide3Body, true);
+      setText('cta_te', sd.slide4Ask, false);
+      setText('follow_on_screen', parts.onScreenFollowTe, false);
+      setText('credit_small', creditLine, true);
 
       const chartBlock = document.getElementById('chart-block');
       const bars = Array.isArray(data.chart_bars)
         ? data.chart_bars.filter((b) => b && b.label && Number.isFinite(Number(b.value)))
         : [];
-      if (chartBlock && bars.length > 0) {
+      if (chartBlock && bars.length > 0 && !parts.isTrueFalse) {
         const maxVal = Math.max(...bars.map((b) => Math.abs(Number(b.value))), 1);
         chartBlock.innerHTML = '';
         for (const bar of bars.slice(0, 4)) {
@@ -400,12 +488,18 @@ try {
       }
 
       const bgLayer = document.getElementById('bg-layer');
-      if (bgLayer && bgUri) {
-        bgLayer.style.backgroundImage = `url("${bgUri}")`;
+      if (bgLayer) {
+        if (bgUri) {
+          bgLayer.style.backgroundImage = `url("${bgUri}")`;
+          bgLayer.classList.remove('illustrated-bg');
+        } else {
+          bgLayer.style.backgroundImage = '';
+          bgLayer.classList.add('illustrated-bg');
+        }
       }
       return document.fonts.ready;
     },
-    { data: cardData, bgUri: bgDataUri, credit: bgCredit }
+    { data: cardData, bgUri: bgDataUri, creditLine: buildCreditLine(cardData, bgCredit), parts: scriptParts }
   );
 
   for (let i = 1; i <= 4; i++) {
@@ -428,7 +522,7 @@ if (!hasMp4) {
   process.exit(0);
 }
 
-const audioFile = await generateVoiceover(cardData);
+const audioFile = await generateVoiceover(cardData, scriptParts);
 const totalSeconds = Math.max(12, getDurationSeconds(ffmpegBin, audioFile));
 const perSlide = (totalSeconds / slidePaths.length).toFixed(2);
 const fadeDur = 0.45;

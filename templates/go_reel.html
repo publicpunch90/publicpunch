@@ -141,6 +141,10 @@
       line-height: 1.1;
       color: #FFFFFF;
     }
+    .amount-num.statement-mode {
+      font-size: 52px;
+      line-height: 1.45;
+    }
     .amount-sub {
       font-size: 36px;
       font-weight: 700;
@@ -223,23 +227,24 @@
       line-height: 1.45;
       margin-bottom: 30px;
     }
-    .cta-source {
+    .follow-pill {
+      display: inline-block;
+      margin-bottom: 28px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background-color: rgba(255, 209, 102, 0.16);
+      border: 2px solid #FFD166;
       font-size: 28px;
-      font-weight: 700;
-      color: #6EE7B7;
-      margin-bottom: 16px;
+      font-weight: 800;
+      color: #FFD166;
     }
-    .cta-disclaimer {
-      font-size: 24px;
-      color: #CBD5E1;
-      line-height: 1.5;
-    }
-    .photo-credit {
-      font-family: 'Inter', sans-serif;
-      font-size: 18px;
+    .credit-small {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 19px;
+      font-weight: 500;
       color: #94A3B8;
-      margin-top: 16px;
-      line-height: 1.35;
+      margin-top: 12px;
+      line-height: 1.45;
     }
     .footer {
       border-top: 2px solid rgba(255, 255, 255, 0.25);
@@ -301,14 +306,13 @@
       </div>
     </div>
 
-    <!-- Slide 4: Source & CTA -->
+    <!-- Slide 4: Ask, On-Screen Follow & Small Credits -->
     <div class="slide" id="slide-4">
       <div class="cta-card">
         <div class="cta-brand">PUBLIC PUNCH</div>
-        <div class="cta-line" id="cta_te">మరిన్ని ప్రభుత్వ నిధుల వాస్తవాల కోసం లైక్ చేసి, కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి</div>
-        <div class="cta-source">ఆధారం: <span id="source"></span></div>
-        <div class="cta-disclaimer" id="disclaimer"></div>
-        <div class="photo-credit" id="bg_credit"></div>
+        <div class="cta-line" id="cta_te"></div>
+        <div class="follow-pill" id="follow_on_screen">@publicpunch90 ను ఫాలో అవ్వండి</div>
+        <div class="credit-small" id="credit_small"></div>
       </div>
     </div>
 

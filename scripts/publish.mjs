@@ -91,23 +91,24 @@ function loadActiveGoData() {
   return JSON.parse(fs.readFileSync(latestPath, 'utf-8'));
 }
 
-/** Format a Telugu-only engaging caption from the active JSON. */
+/** Format a Telugu-only engaging caption with both source and photo credit. */
 function buildCaption(data) {
+  const sourceLine = data.source_url
+    ? `మూలం: ${data.source || 'Wikipedia'} (${data.source_url})`
+    : `మూలం: ${data.source || 'goir.ap.gov.in'}`;
+  const photoCreditLine = data.bg_credit ? `ఫోటో: ${data.bg_credit}` : '';
+
   const parts = [
-    data.hook_te || 'మీకు తెలుసా?',
+    data.hook_te || 'ఇది మీకు తెలుసా?',
     [data.badge_te || data.badge, data.date_te || data.date].filter(Boolean).join(' • '),
-    data.amount_display_te || data.amount_display
-      ? `మొత్తం: ${data.amount_display_te || data.amount_display}`
-      : '',
-    data.sub_stat_te || '',
     '',
     data.headline_te || data.headline_en || '',
     data.summary_te || data.summary_en || '',
+    data.cta_te || '',
     '',
-    data.go_number_te || data.go_number || '',
-    data.department_te || data.department || '',
-    data.source_url ? `ఆధారం: ${data.source_url}` : `ఆధారం: ${data.source || 'goir.ap.gov.in'}`,
-    data.disclaimer_te || data.disclaimer || ''
+    sourceLine,
+    photoCreditLine,
+    '@publicpunch90 ను ఫాలో అవ్వండి'
   ];
 
   return parts
