@@ -73,7 +73,8 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 
 | Path | Purpose |
 | --- | --- |
-| `scripts/fetch_ap_funds_feed.mjs` | **Default cloud fetcher (`npm run fetch`).** Pulls AP spending/MPLADS news via Google News RSS, verifies with Gemini (retry + model fallback), fetches city photo, writes `data/latest_go.json`, updates `data/seen_gos.json`. |
+| `scripts/select_series.mjs` | **Auto series selector (`npm run select`).** While `data/mla_queue.json` has unposted episodes, selects `mla`. After that, selects by IST weekday: Mon `mp`, Tue `money`, Wed `mla`, Thu `facts` (Fri–Sun exit cleanly). Logs a warning if a chosen queue is finished. |
+| `scripts/fetch_ap_funds_feed.mjs` | Legacy standalone AP funds/GO RSS fetcher (merged into `money` / `public_money` inside `run_editorial_workflow.mjs`). |
 | `scripts/fetch_ap_goir.mjs` | **Optional Indian-IP fetcher (`npm run fetch:goir`).** Scrapes `goir.ap.gov.in` directly (`#startupPopup`, `#BtnSearch`, `javascript:downloadFile`) when run from an Indian IP. |
 | `scripts/discover_media.mjs` | **Real-World Media Discovery & Asset Collection Engine (`npm run media:discover`).** Discovers license-checked real photos & videos across priority tiers: MP/MLA portraits → infrastructure/projects → cities/towns/villages → government/parliament venues → optional Pexels/Pixabay licensed stock fallback. Writes `data/media_manifest.json`; strictly blocks AI-generated substitutes. |
 | `scripts/fetch_rep_episode.mjs` | **MP & MLA District Series fetcher (`npm run fetch:mp` / `npm run fetch:mla`).** Loads `data/mp_queue.json` or `data/mla_queue.json`, fetches Google News RSS + Wikipedia summary + real-world media, outputs neutral pure-Telugu JSON, and advances cursor. |
@@ -89,7 +90,7 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `data/latest_go.json` | Active run payload (gitignored). |
 | `data/bg_image.jpg` / `.png` | Active city/town background photo (gitignored). |
 | `output/card.png` & `output/reel.mp4` | Rendered outputs (gitignored; uploaded as workflow artifacts). |
-| `.github/workflows/generate_cards.yml` | Full cloud automation workflow (`permissions: contents: write`, `concurrency: daily-civic-card`). |
+| `.github/workflows/publish.yml` | Single unified cloud workflow (`build` job with no publishing secrets → `publish` job gated by `environment: production`, concurrency `publicpunch-publish`). |
 
 ---
 
@@ -97,37 +98,41 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 
 | Script | Command | Notes |
 | --- | --- | --- |
-| `npm run fetch` | `node scripts/fetch_ap_funds_feed.mjs` | Default cloud GO/Funds fetcher (Google News RSS + Gemini + real-world media). |
-| `npm run fetch:mp` | `node scripts/fetch_rep_episode.mjs --role mp` | Week 1 MP District Series fetcher (`data/mp_queue.json` + `data/mp_cursor.json`). |
-| `npm run fetch:mla` | `node scripts/fetch_rep_episode.mjs --role mla` | Week 1 MLA District Series fetcher (`data/mla_queue.json` + `data/mla_cursor.json`). |
-| `npm run fetch:goir` | `node scripts/fetch_ap_goir.mjs` | Optional AP GOIR PDF scraper (use from an Indian IP). |
+| `npm run select` | `node scripts/select_series.mjs` | Resolves `auto|mp|mla|money|facts` series and checks queue completion. |
+| `npm run fetch` | `node scripts/fetch_ap_funds_feed.mjs` | Standalone AP GO/Funds RSS fetcher (merged into `money` in `publish.yml`). |
+| `npm run fetch:mp` | `node scripts/fetch_rep_episode.mjs --role mp` | MP District Series fetcher (`data/mp_queue.json` + `data/mp_cursor.json`). |
+| `npm run fetch:mla` | `node scripts/fetch_rep_episode.mjs --role mla` | MLA District Series fetcher (`data/mla_queue.json` + `data/mla_cursor.json`). |
 | `npm run media:discover` | `node scripts/discover_media.mjs` | Standalone real-world photo/video discovery CLI (no AI substitutes). |
-| `npm run editorial:leader` | `node scripts/run_editorial_workflow.mjs --series know_your_leader` | Layer B: Know Your Leader profile workflow (`--district`, `--dry-run`). |
-| `npm run editorial:psk` | `node scripts/run_editorial_workflow.mjs --series people_should_know` | Layer B: People Should Know utility workflow (`--district`, `--dry-run`). |
-| `npm run editorial:money` | `node scripts/run_editorial_workflow.mjs --series public_money` | Layer B: Public Money budget/CAG/MPLADS workflow with optional chart bars. |
-| `npm run editorial:dev` | `node scripts/run_editorial_workflow.mjs --series development_watch` | Layer B: Development Watch infrastructure status workflow. |
+| `npm run editorial:money` | `node scripts/run_editorial_workflow.mjs --series public_money` | Build-only `money` (`public_money` + merged AP GO feed) workflow (`--district`, `--dry-run`). |
+| `npm run editorial:facts` | `node scripts/run_editorial_workflow.mjs --series people_should_know` | Build-only `facts` (`people_should_know`) utility workflow (`--district`, `--dry-run`). |
 | `npm run render` | `node scripts/render_card.mjs` | Renders `output/card.png` from `data/latest_go.json` only (optional `#chart-block`). |
 | `npm run reel` | `node scripts/render_reel.mjs` | Renders `output/reel.mp4` (or leaves 4 slide PNGs if full FFmpeg is absent locally). |
 | `npm run publish` | `node scripts/publish.mjs` | Publishes card + Reel to Telegram & Instagram (skips if `latest_go.json` missing). |
-| `npm run pipeline` | `fetch && render && publish` | Fetches, renders card, and publishes. |
 | `npm run demo` | `node scripts/render_card.mjs --sample` | Renders sample card locally (never publishes). |
 | `npm run reel:demo` | `node scripts/render_reel.mjs --sample` | Renders sample Reel slides/MP4 locally (never publishes). |
 
 ---
 
-## 7-Workflow Architecture Summary
+## Single Unified Workflow (`.github/workflows/publish.yml`)
 
-All 7 logical workflows share the same zero-cost rendering/publishing pipeline (`render_card.mjs` → `render_reel.mjs` → `publish.mjs`) and are controlled independently via **`config/workflows.json`**:
+All 7 previous workflow files were consolidated into **one** workflow: **`.github/workflows/publish.yml`**.
+- **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC).
+- **Manual `workflow_dispatch` inputs:** `series` (`auto|mp|mla|money|facts`, default `auto`), `district`, `episode_index`, `dry_run` (default `true`).
+- **`auto` selection (`scripts/select_series.mjs`):**
+  1. While `data/mla_queue.json` has unposted episodes → **`mla`**.
+  2. After the MLA queue finishes, by IST weekday: **Mon `mp`**, **Tue `money`**, **Wed `mla`**, **Thu `facts`**. Other days exit cleanly.
+  3. If the chosen queue is finished, logs a clear `::warning::` and skips publishing.
+- **2-job separation:**
+  1. **`build` job** (no publishing secrets): selects series, runs fetch/build (`fetch_rep_episode.mjs` for `mp`/`mla`, build-only `run_editorial_workflow.mjs` for `money`/`facts`), renders `output/card.png` and `output/reel.mp4`, and uploads `build-bundle` artifact (card, reel, `data/latest_go.json`, and updated state files).
+  2. **`publish` job** (`needs: build`, `environment: production`, `permissions: contents: write`, concurrency group `publicpunch-publish`): skipped when `dry_run` is `true` or no new content was built. Downloads `build-bundle`, runs `npm run publish`, and commits updated state files (`mp_cursor.json`, `mla_cursor.json`, `seen_gos.json`, `story_queue.json`, `data/reports/`) **only after a successful publish**.
+- **Merged series (`config/workflows.json`):** `know_your_leader` merged into `mp`/`mla`, `development_watch` merged into `mla`, and the AP GO/funds feed merged into `money` (`public_money`).
 
-| # | Workflow | Layer | Workflow File | Schedule (IST) | Default `enabled` | `requireApproval` | Data / State |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `mp` | Layer A | `.github/workflows/mp_series.yml` | Mon 8:30 AM (`0 3 * * 1`) | `true` | `true` | `data/mp_queue.json`, `data/mp_cursor.json` |
-| 2 | `mla` | Layer A | `.github/workflows/mla_series.yml` | Daily 8:00 PM (`30 14 * * *`) | `true` | `true` | `data/mla_queue.json`, `data/mla_cursor.json` |
-| 3 | `go` | Layer A | `.github/workflows/generate_cards.yml` | Manual only (cron paused) | `true` | `false` | `data/seen_gos.json` |
-| 4 | `know_your_leader` | Layer B | `.github/workflows/know_your_leader.yml` | Manual (cron commented: Mon/Thu 9:30 AM) | `false` | `true` | `data/story_queue.json`, `data/reports/know_your_leader_latest.json` |
-| 5 | `development_watch` | Layer B | `.github/workflows/development_watch.yml` | Manual (cron commented: Wed/Sat 1:00 PM) | `false` | `true` | `data/story_queue.json`, `data/reports/development_watch_latest.json` |
-| 6 | `public_money` | Layer B | `.github/workflows/public_money.yml` | Manual (cron commented: Tue/Fri 11:30 AM) | `false` | `true` | `data/story_queue.json`, `data/reports/public_money_latest.json` |
-| 7 | `people_should_know` | Layer B | `.github/workflows/people_should_know.yml` | Manual (cron commented: Daily 6:00 PM) | `false` | `false` | `data/story_queue.json`, `data/reports/people_should_know_latest.json` |
+| Series | Config Key | Script | State Files |
+| --- | --- | --- | --- |
+| `mp` | `mp` | `scripts/fetch_rep_episode.mjs --role mp` | `data/mp_queue.json`, `data/mp_cursor.json` |
+| `mla` | `mla` | `scripts/fetch_rep_episode.mjs --role mla` | `data/mla_queue.json`, `data/mla_cursor.json` |
+| `money` | `public_money` | `scripts/run_editorial_workflow.mjs --series public_money` | `data/story_queue.json`, `data/reports/public_money_latest.json` |
+| `facts` | `people_should_know` | `scripts/run_editorial_workflow.mjs --series people_should_know` | `data/story_queue.json`, `data/reports/people_should_know_latest.json` |
 
 ### Shared Layer B Components
 - **`scripts/lib/editorial_engine.mjs`**: Common story schema, mandatory source verification gate, status lifecycle (`DISCOVERED → VERIFIED → SELECTED → GENERATED → APPROVED → PUBLISHED` / `REJECTED`), deduplication against `data/story_queue.json`, weighted editorial scoring (`25/20/20/15/10/10`), license-checked Wikimedia Commons media helper, `storyToCardPayload(story)` adapter, and per-run report writer (`data/reports/<workflow>_latest.json`).

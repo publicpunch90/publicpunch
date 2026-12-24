@@ -1,0 +1,191 @@
+name: Public Punch — Build & Publish
+
+on:
+  schedule:
+    # Daily at 8:00 PM IST (14:30 UTC)
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+    inputs:
+      series:
+        description: 'Series to run (auto picks unposted MLA episodes first, then Mon mp, Tue money, Wed mla, Thu facts)'
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - mp
+          - mla
+          - money
+          - facts
+      district:
+        description: 'Optional district filter (used by money/facts)'
+        required: false
+        type: string
+      episode_index:
+        description: 'Optional 0-based episode index override (used by mp/mla)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Build preview only (skip publish and state commit)'
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: publicpunch-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      series: ${{ steps.select.outputs.series }}
+      has_content: ${{ steps.content.outputs.has_content }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages edge-tts || pip3 install edge-tts
+
+      - name: Select series
+        id: select
+        env:
+          SERIES: ${{ github.event.inputs.series || 'auto' }}
+          EPISODE_INDEX: ${{ github.event.inputs.episode_index }}
+        run: node scripts/select_series.mjs
+
+      - name: Build content payload
+        if: steps.select.outputs.has_content == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EPISODE_INDEX: ${{ github.event.inputs.episode_index }}
+          SERIES: ${{ steps.select.outputs.series }}
+          DISTRICT: ${{ github.event.inputs.district }}
+        run: |
+          case "$SERIES" in
+            mp)
+              node scripts/fetch_rep_episode.mjs --role mp
+              ;;
+            mla)
+              node scripts/fetch_rep_episode.mjs --role mla
+              ;;
+            money)
+              if [ -n "$DISTRICT" ]; then
+                node scripts/run_editorial_workflow.mjs --series public_money --district "$DISTRICT"
+              else
+                node scripts/run_editorial_workflow.mjs --series public_money
+              fi
+              ;;
+            facts)
+              if [ -n "$DISTRICT" ]; then
+                node scripts/run_editorial_workflow.mjs --series people_should_know --district "$DISTRICT"
+              else
+                node scripts/run_editorial_workflow.mjs --series people_should_know
+              fi
+              ;;
+            *)
+              echo "No build action for series=$SERIES"
+              ;;
+          esac
+
+      - name: Render PNG Card
+        if: steps.select.outputs.has_content == 'true'
+        run: npm run render
+
+      - name: Render Telugu Reel MP4
+        if: steps.select.outputs.has_content == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run reel
+
+      - name: Check if new content was built
+        id: content
+        run: |
+          if [ -f data/latest_go.json ] && [ -f output/card.png ]; then
+            echo "has_content=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new content to publish."
+            echo "has_content=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload build bundle artifact
+        if: steps.content.outputs.has_content == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-bundle
+          if-no-files-found: ignore
+          path: |
+            output/card.png
+            output/reel.mp4
+            data/latest_go.json
+            data/mp_cursor.json
+            data/mla_cursor.json
+            data/seen_gos.json
+            data/story_queue.json
+            data/reports/
+
+  publish:
+    needs: build
+    if: needs.build.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Download build bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-bundle
+          path: .
+
+      - name: Publish card and reel to Telegram / Instagram
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+        run: npm run publish
+
+      - name: Commit updated state files
+        if: success()
+        run: |
+          for f in data/mp_cursor.json data/mla_cursor.json data/seen_gos.json data/story_queue.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          if [ -d data/reports ]; then
+            git add data/reports/
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: update state after publishing ${{ needs.build.outputs.series }}"
+            git pull --rebase origin main
+            git push
+          fi

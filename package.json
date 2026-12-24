@@ -3,20 +3,17 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "select": "node scripts/select_series.mjs",
     "fetch": "node scripts/fetch_ap_funds_feed.mjs",
     "fetch:mp": "node scripts/fetch_rep_episode.mjs --role mp",
     "fetch:mla": "node scripts/fetch_rep_episode.mjs --role mla",
     "media:discover": "node scripts/discover_media.mjs",
-    "editorial:leader": "node scripts/run_editorial_workflow.mjs --series know_your_leader",
-    "editorial:psk": "node scripts/run_editorial_workflow.mjs --series people_should_know",
     "editorial:money": "node scripts/run_editorial_workflow.mjs --series public_money",
-    "editorial:dev": "node scripts/run_editorial_workflow.mjs --series development_watch",
-    "fetch:goir": "node scripts/fetch_ap_goir.mjs",
+    "editorial:facts": "node scripts/run_editorial_workflow.mjs --series people_should_know",
     "render": "node scripts/render_card.mjs",
     "reel": "node scripts/render_reel.mjs",
     "reel:demo": "node scripts/render_reel.mjs --sample",
     "publish": "node scripts/publish.mjs",
-    "pipeline": "node scripts/fetch_ap_funds_feed.mjs && node scripts/render_card.mjs && node scripts/publish.mjs",
     "demo": "node scripts/render_card.mjs --sample"
   },
   "dependencies": {

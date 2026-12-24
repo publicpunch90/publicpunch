@@ -23,6 +23,10 @@ const NON_TELUGU_INDIC_RE = /[\u0900-\u0BFF\u0C80-\u0DFF\u0F00-\u109F]/u;
 const LATEST_GO_PATH = path.resolve('data/latest_go.json');
 const BG_JPG_PATH = path.resolve('data/bg_image.jpg');
 const BG_PNG_PATH = path.resolve('data/bg_image.png');
+const SERIES_ALIASES = Object.freeze({
+  money: 'public_money',
+  facts: 'people_should_know'
+});
 const SUPPORTED_SERIES = new Set([
   'know_your_leader',
   'people_should_know',
@@ -51,9 +55,11 @@ function parseArgs() {
     }
   }
 
+  series = SERIES_ALIASES[series] || series;
+
   if (!SUPPORTED_SERIES.has(series)) {
     console.error(
-      'Usage: node scripts/run_editorial_workflow.mjs --series <know_your_leader|people_should_know|public_money|development_watch> [--district <name>] [--dry-run]'
+      'Usage: node scripts/run_editorial_workflow.mjs --series <money|facts|public_money|people_should_know|know_your_leader|development_watch> [--district <name>] [--dry-run]'
     );
     process.exit(1);
   }
@@ -502,6 +508,7 @@ async function buildPeopleShouldKnowStory(candidate) {
 async function discoverPublicMoneyCandidates(activeDistricts, limit) {
   const candidates = [];
   const queries = [
+    '"Andhra Pradesh" (crore OR lakh OR sanction OR "G.O." OR release OR allocated OR MPLADS) when:7d',
     '"Andhra Pradesh" (budget OR allocation OR expenditure OR CAG OR MPLADS OR tender) (crore OR lakh) when:14d',
     '"Andhra Pradesh" "financial year" OR "revised estimate" OR "data.gov.in" OR "e-procurement" when:30d'
   ];
@@ -830,8 +837,13 @@ async function main() {
   const stats = createRunStats(series);
 
   console.log(
-    `Running editorial workflow "${series}" (enabled=${cfg.enabled}, dryRun=${isDryRun}, requireApproval=${cfg.requireApproval}, minScore=${cfg.minEditorialScore}, districts=[${activeDistricts.join(', ') || 'ALL'}])`
+    `Running editorial build "${series}" (enabled=${cfg.enabled}, dryRun=${isDryRun}, minScore=${cfg.minEditorialScore}, districts=[${activeDistricts.join(', ') || 'ALL'}])`
   );
+
+  // Always clear stale artifacts before building a fresh editorial story
+  fs.rmSync(LATEST_GO_PATH, { force: true });
+  fs.rmSync(BG_JPG_PATH, { force: true });
+  fs.rmSync(BG_PNG_PATH, { force: true });
 
   if (!cfg.enabled && !dryRunFlag) {
     console.log(`Workflow "${series}" is disabled in config/workflows.json. Exiting cleanly.`);
@@ -891,44 +903,17 @@ async function main() {
       stats.generated++;
       selectedCount++;
 
-      // Write adapter payload so existing render_card.mjs / render_reel.mjs / publish.mjs work unchanged
+      // Write adapter payload so build job renders card & reel and publish job handles publishing
       const cardPayload = storyToCardPayload(story);
       fs.mkdirSync(path.dirname(LATEST_GO_PATH), { recursive: true });
       fs.writeFileSync(LATEST_GO_PATH, `${JSON.stringify(cardPayload, null, 2)}\n`);
 
-      // Render card via existing script (no duplicated render logic)
-      const cardOk = runExistingScript('scripts/render_card.mjs');
-      if (!cardOk) {
-        stats.errors.push(`render_card.mjs failed for ${story.story_id}`);
-      }
-
-      if (cfg.requireApproval && story.approval_status !== 'APPROVED') {
-        stats.pending_approval++;
-        queue.push(story);
-        console.log(
-          `Story "${story.title}" saved as GENERATED (pending approval). Skipping publish.`
-        );
-        continue;
-      }
-
-      if (isDryRun) {
-        stats.pending_approval++;
-        queue.push(story);
-        console.log(`[DRY RUN] Rendered preview card for "${story.title}". Skipping publish.`);
-        continue;
-      }
-
-      // Render reel & publish via existing scripts without duplicating logic
-      runExistingScript('scripts/render_reel.mjs');
-      const publishedOk = runExistingScript('scripts/publish.mjs');
-      if (publishedOk) {
-        story = transitionStoryStatus(story, STORY_STATUSES.PUBLISHED);
-        stats.published++;
-      } else {
-        stats.errors.push(`publish.mjs failed for ${story.story_id}`);
-      }
-
+      // Build-only: never publish from run_editorial_workflow.mjs
+      stats.pending_approval++;
       queue.push(story);
+      console.log(
+        `[BUILD ONLY] Built story "${story.title}" -> ${LATEST_GO_PATH}. Publishing is handled by the publish job.`
+      );
     }
 
     saveStoryQueue(queue);
