@@ -201,9 +201,7 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
   const badge = `${entry.district_te} జిల్లా ${entry.role} సిరీస్ • Ep ${entry.episode}/${entry.total_episodes}`;
   const hookTe = `${entry.district_te} జిల్లా సిరీస్‌లో భాగంగా, ఈరోజు మనం ${entry.constituency_te} ${roleTe} గురించి తెలుసుకుందాం.`;
   const goNumber = `${entry.constituency_te} ${roleTe} • ${entry.party}`;
-  const sourceNote = isMp
-    ? 'ఆధారం: ECI / Sansad / eSAKSHI / పబ్లిక్ రికార్డులు'
-    : 'ఆధారం: ECI / AP అసెంబ్లీ / పబ్లిక్ రికార్డులు';
+  const sourceNote = 'మూలం: Wikipedia';
   const disclaimer = bgMeta?.credit ? `${sourceNote} | ${bgMeta.credit}` : sourceNote;
   const dateTe = getTeluguDateToday();
 
@@ -216,7 +214,7 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
     ? `Title: ${wikiSummary.title}\nDescription: ${wikiSummary.description}\nExtract: ${wikiSummary.extract}`
     : 'No Wikipedia summary found.';
 
-  const roleCtaTe = `మీ ${entry.constituency_te} ${roleTe} పని మీకు నచ్చితే లైక్ చేయండి — లేకపోతే, ఆయన నుండి మీరు ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి 👇`;
+  const roleCtaTe = `మీ ${entry.constituency_te} లో ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`;
 
   const prompt = [
     'You are a strictly neutral, non-partisan civic transparency journalist creating a Telugu profile card and Reel.',
@@ -372,7 +370,7 @@ async function main() {
       }
     }
 
-    const sourceLabel = entry.role === 'MP' ? 'ECI / Sansad / eSAKSHI' : 'ECI / AP Legislature';
+    const sourceLabel = 'Wikipedia';
     const outputData = {
       ...profile,
       city: entry.city,

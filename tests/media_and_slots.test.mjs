@@ -8,17 +8,36 @@ import {
 } from '../scripts/lib/image_pipeline.mjs';
 import { validatePhotoReference, validatePayload } from '../scripts/lib/validator.mjs';
 import {
-  buildFactCheckPayload,
   buildMlaVotePayload,
-  buildTownReceiptPayload,
-  buildVillageNextPayload
+  buildMeetMpPayload,
+  buildMeetMlaPayload,
+  buildVillageNextPayload,
+  getEffectiveReelsPerDay
 } from '../scripts/collect_district.mjs';
+import {
+  isCleanFactSentence,
+  verifySupportingSentence,
+  hasTwoIndependentSources
+} from '../scripts/collect_facts.mjs';
+import { computeAutoReelsPerDay } from '../scripts/fetch_ig_insights.mjs';
 
 const SAMPLE_DISTRICT = {
   name_en: 'Kurnool',
   name_te: 'కర్నూలు',
   source_url: 'https://en.wikipedia.org/wiki/Kurnool_district',
   fetched_at: '2026-12-24',
+  mps: [
+    {
+      constituency_no: 'AP-18',
+      constituency_en: 'Kurnool',
+      name_en: 'Bastipati Nagaraju',
+      name_te: 'బస్తిపాటి నాగరాజు',
+      party: 'TDP',
+      city: 'Kurnool',
+      source_url: 'https://en.wikipedia.org/wiki/Bastipati_Nagaraju',
+      fetched_at: '2026-12-24'
+    }
+  ],
   constituencies: [
     {
       constituency_no: '137',
@@ -79,40 +98,55 @@ test('no-image case: tries Commons -> Wikipedia -> Openverse then returns null',
 });
 
 test('photo reference check fails closed when no real photo is behind copy', () => {
+  assert.equal(validatePhotoReference({ summary_te: 'ఈ ఫోటోలో కర్నూలు కనిపిస్తుంది.', has_bg_photo: false }).ok, false);
+  assert.equal(validatePhotoReference({ summary_te: 'ఈ ఫోటోలో కర్నూలు కనిపిస్తుంది.', has_bg_photo: true }).ok, true);
+  assert.equal(validatePhotoReference({ summary_te: 'మీ ఊరికి ₹1 కోటి.', has_bg_photo: false }).ok, true);
+});
+
+test('fact bank filters sensitive topics and enforces supporting sentence + 2 sources for records', () => {
+  const extract = 'Konda Reddy Fort is a historic landmark located in Kurnool city of Andhra Pradesh.';
+  assert.equal(verifySupportingSentence(extract, extract), true);
+  assert.equal(verifySupportingSentence('Invented sentence not on page.', extract), false);
+  assert.equal(isCleanFactSentence('The TDP MLA won the election in Kurnool with huge votes and protested.'), false);
+  assert.equal(isCleanFactSentence('A dispute erupted over caste issues near the town border last year.'), false);
+  assert.equal(hasTwoIndependentSources('https://en.wikipedia.org/wiki/X', 'https://www.wikidata.org/wiki/Q1'), true);
+  assert.equal(hasTwoIndependentSources('https://en.wikipedia.org/wiki/X', 'https://en.wikipedia.org/wiki/Y'), false);
+});
+
+test('REELS_PER_DAY caps at 2 when unused facts < 60 and scales to 3 after 14 days if views hold', () => {
+  assert.equal(getEffectiveReelsPerDay({}, 50, '3'), 2);
+  assert.equal(getEffectiveReelsPerDay({}, 80, '3'), 3);
+  const old = new Date(Date.now() - 16 * 24 * 60 * 60 * 1000).toISOString();
   assert.equal(
-    validatePhotoReference({ summary_te: 'ఈ ఫోటోలో కర్నూలు కనిపిస్తుంది.', has_bg_photo: false }).ok,
-    false
+    computeAutoReelsPerDay({ tracking_started_at: old, previous_avg_views: 500, current_avg_views: 550 }, 80, 2),
+    3
   );
   assert.equal(
-    validatePhotoReference({ summary_te: 'ఈ ఫోటోలో కర్నూలు కనిపిస్తుంది.', has_bg_photo: true }).ok,
-    true
-  );
-  assert.equal(
-    validatePhotoReference({ summary_te: 'మీ ఊరికి ₹1 కోటి ఓటు వేయండి.', has_bg_photo: false }).ok,
-    true
+    computeAutoReelsPerDay({ tracking_started_at: old, previous_avg_views: 500, current_avg_views: 420 }, 80, 2),
+    2
   );
 });
 
-test('no-data cases: fact_check and town_receipt skip cleanly with no filler', () => {
-  const fc = buildFactCheckPayload(SAMPLE_DISTRICT, { postedFactChecks: [] }, '24 డిసెంబర్ 2026');
-  assert.equal(fc.payload, null);
-  assert.ok(fc.skipReason.includes('No verified record'));
+test('Meet MP/MLA label Wikipedia honestly and have no approve/disapprove CTAs', () => {
+  const mp = buildMeetMpPayload(SAMPLE_DISTRICT, null, '24 డిసెంబర్ 2026', '2026-12-24:8pm');
+  assert.equal(mp.source, 'Wikipedia');
+  assert.equal(mp.cta_te.includes('నచ్చితే'), false);
+  assert.equal(mp.cta_te.includes('కామెంట్'), true);
 
-  const tr = buildTownReceiptPayload(SAMPLE_DISTRICT, { postedWorks: [] }, '24 డిసెంబర్ 2026');
-  assert.equal(tr.payload, null);
-  assert.ok(tr.skipReason.includes('No verified works'));
+  const mla = buildMeetMlaPayload(SAMPLE_DISTRICT, { constituencyIndex: 0 }, null, '24 డిసెంబర్ 2026', '2026-12-24:8pm');
+  assert.equal(mla.source, 'Wikipedia');
+  assert.equal(mla.cta_te.includes('నచ్చితే'), false);
+  assert.equal(mla.cta_te.includes('కామెంట్'), true);
 });
 
-test('village_next asks viewers to comment when no village was requested', () => {
-  const vn = buildVillageNextPayload(SAMPLE_DISTRICT, '24 డిసెంబర్ 2026', { topVillage: '', topCount: 0 });
-  assert.equal(vn.payload.slot, 'village_next');
-  assert.ok(vn.payload.summary_te.includes('కామెంట్'));
-  assert.equal(validatePayload(vn.payload, { allowedRecord: vn.payload.allowed_record }).ok, true);
-});
-
-test('mla_vote builds clean A/B/C vote payload passing fail-closed validation', () => {
-  const mv = buildMlaVotePayload(SAMPLE_DISTRICT, { districtIndex: 0, constituencyIndex: 0 }, '24 డిసెంబర్ 2026');
+test('mla_vote and village_next pass fail-closed validation', () => {
+  const mv = buildMlaVotePayload(SAMPLE_DISTRICT, { districtIndex: 0, constituencyIndex: 0 }, '24 డిసెంబర్ 2026', '2026-12-24:8pm');
   assert.equal(mv.payload.slot, 'mla_vote');
-  assert.ok(mv.payload.sub_stat_te.includes('A) రోడ్లు'));
+  assert.equal(mv.payload.source, 'Wikipedia');
   assert.equal(validatePayload(mv.payload, { allowedRecord: mv.payload.allowed_record }).ok, true);
+
+  const vn = buildVillageNextPayload(SAMPLE_DISTRICT, '24 డిసెంబర్ 2026', '2026-12-24:8pm', { topVillage: '', topCount: 0 });
+  assert.equal(vn.slot, 'village_next');
+  assert.ok(vn.summary_te.includes('కామెంట్'));
+  assert.equal(validatePayload(vn, { allowedRecord: vn.allowed_record }).ok, true);
 });

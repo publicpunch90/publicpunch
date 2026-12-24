@@ -120,16 +120,22 @@ All workflows are consolidated into **one fully automatic** workflow: **`.github
 - **Manual `workflow_dispatch` inputs:** `series` (`auto|fact_check|mla_vote|town_receipt|village_next`, default `auto`), `dry_run` (default `false`).
 - **Pipeline steps:** **`collect` → `validate` (fail closed) → `render` (card + reel) → `publish` → `save state`**.
 - **Per-platform state saving:** `data/publish_state.json` is written **immediately after each platform succeeds** (`telegram_card`, `instagram_card`, `telegram_reel`, `instagram_reel`) and committed with `if: always()`, so retries never repost.
-- **Weekly District Series (IST, flexible district duration — no 1-week cap):**
-  - Full verified list of **25 Lok Sabha MPs + 175 Assembly MLAs + 26 parliamentary/assembly-mapped districts** (noting 2 new 2025–26 administrative districts: Markapuram & Polavaram = 28 total): see [AP_DISTRICT_SCHEDULE.md](docs/AP_DISTRICT_SCHEDULE.md), `data/ap_representatives.json`, and `data/ap_schedule.json`.
-  - Each district stays active until all its constituencies, MP, and verified local topics finish (short districts take fewer days; larger districts take longer).
-  1. Finishes any unposted episodes in `data/mla_queue.json` first.
-  2. **Mon (`fact_check`):** **నిజమా, అబద్ధమా?** — one claim from a stored verified record (answer & source at the end).
-  3. **Wed (`mla_vote`):** **మీ ఊరికి ₹1 కోటి** — A/B/C vote (roads, water, schools) with the MLA's name.
-  4. **Fri (`town_receipt`):** **Town receipt** — verified sanctioned works, amounts, and total (includes MP/MLA name where supported).
-  5. **Sun (`village_next`):** **Your village, next** — most requested village matched strictly against known villages in `data/district_series.json` from Instagram comments (raw comment text is **never** stored or posted); otherwise asks viewers to comment their village.
-  6. **Tue / Thu / Sat:** exit cleanly (`has_content=false`).
-  - **Context-aware Like/Comment CTA:** Reel Slide 4 dynamically displays `data.cta_te` tailored to each slot (e.g., *like if you approve of your MLA/MP's work, otherwise comment what you expect*).
+- **Multi-Slot Automated Schedule (`REELS_PER_DAY`, default `2`, range `1–3`):**
+  - **1:00 PM IST (`30 7 * * *`):** `fact` or `true_false` (from verified Fact Bank, weighted by Instagram Insights winner).
+  - **6:00 PM IST (`30 12 * * *`):** Third Reel (`fact` or `true_false`), **only when effective `REELS_PER_DAY === 3`**.
+  - **8:00 PM IST (`30 14 * * *`):** Daily series (finishes unposted `data/mla_queue.json` first):
+    - **Mon (`surprising_fact`):** మీకు తెలుసా? (surprising town fact)
+    - **Tue (`district_record`):** District record (biggest, oldest, first, only — requires **2 independent sources**)
+    - **Wed (`mla_vote`):** ₹1 కోటి vote (A/B/C: roads, water, schools + MLA name)
+    - **Thu (`meet_mp`):** Meet your MP, with one verified fact (labeled **`Wikipedia`**)
+    - **Fri (`town_receipt`):** Town receipt (verified AP GOIR/eSAKSHI works only — falls back to a verified Fact Bank fact if none)
+    - **Sat (`meet_mla`):** Meet your MLA, with one verified fact (labeled **`Wikipedia`**)
+    - **Sun (`village_next`):** Your village, next (from Instagram comments; otherwise asks viewers to comment their village)
+  - **Weekly Sunday 4:00 AM IST (`30 22 * * 6`):** Refreshes `data/fact_bank.json` (`scripts/collect_facts.mjs`, keeping ≥ 60 unused facts) and runs Instagram Insights (`scripts/fetch_ig_insights.mjs`) with Telegram summary + 14-day auto-scale check.
+- **Pending state & per-slot publish state:** Cursors (`mla_cursor.json`, `district_cursor.json`), `slot_state.json`, and `fact_bank.json` `used` flags are written to `data/pending_state.json` during `collect` and **applied ONLY after a successful publish** in `scripts/publish.mjs`. Each slot uses its own `content_id` (`YYYY-MM-DD:<slot>`).
+- **Fact Bank (`data/fact_bank.json`):** 151+ verified facts from Wikipedia + Wikidata covering history, food, crafts, GI products, rivers, forts, temples, industry, and records. Excludes politics, religious disputes, caste, and crime. Alerts Telegram if unused count < 60.
+- **Fixes & Neutrality:** Fixed **Anakapalli MP** (`C. M. Ramesh`, BJP, `AP-5`), labeled Wikipedia honestly as **`Wikipedia`**, removed approve/disapprove CTAs (replaced with neutral specific comment questions + follow line), and added `scripts/lib/rep_crosscheck.mjs`.
+- **Voice Lock:** `scripts/render_reel.mjs` voice, TTS, and audio settings remain untouched.
 - **No-data rule:** If a slot (`fact_check` or `town_receipt`) has no verified record, it is **skipped** with a Telegram alert (`TELEGRAM_OPS_CHAT_ID`) — no filler is posted.
 - **Image pipeline (`scripts/lib/image_pipeline.mjs`):**
   - Order: **(a) Wikimedia Commons file search → (b) Wikipedia page image → (c) Openverse API**.

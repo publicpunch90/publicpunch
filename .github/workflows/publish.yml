@@ -2,21 +2,28 @@ name: Public Punch — Publish
 
 on:
   schedule:
-    # Daily at 8:00 PM IST (14:30 UTC)
+    # 1 PM IST (07:30 UTC): fact or true/false
+    - cron: '30 7 * * *'
+    # 6 PM IST (12:30 UTC): third reel (only when REELS_PER_DAY=3)
+    - cron: '30 12 * * *'
+    # 8 PM IST (14:30 UTC): daily series
     - cron: '30 14 * * *'
+    # Weekly Sunday 4:00 AM IST (Sat 22:30 UTC): refresh Fact Bank & Instagram Insights
+    - cron: '30 22 * * 6'
   workflow_dispatch:
     inputs:
-      series:
-        description: 'Series to run (auto: unposted mla_queue first, then Mon fact_check, Wed mla_vote, Fri town_receipt, Sun village_next)'
+      slot:
+        description: 'Slot to run (auto detects from cron time)'
         required: false
         type: choice
         default: auto
         options:
           - auto
-          - fact_check
-          - mla_vote
-          - town_receipt
-          - village_next
+          - 1pm
+          - 6pm
+          - 8pm
+          - refresh_facts
+          - insights
       dry_run:
         description: 'Dry run (collect, validate, and render without publishing or saving state)'
         required: false
@@ -42,32 +49,75 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install dependencies
+      - name: Resolve slot
+        id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              '30 7 * * *') echo "slot=1pm" >> "$GITHUB_OUTPUT" ;;
+              '30 12 * * *') echo "slot=6pm" >> "$GITHUB_OUTPUT" ;;
+              '30 14 * * *') echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
+              '30 22 * * 6') echo "slot=weekly" >> "$GITHUB_OUTPUT" ;;
+              *) echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
+            esac
+          else
+            IN="${{ github.event.inputs.slot || '8pm' }}"
+            if [ "$IN" = "auto" ]; then
+              echo "slot=8pm" >> "$GITHUB_OUTPUT"
+            else
+              echo "slot=$IN" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Weekly Fact Bank refresh
+        if: steps.resolve.outputs.slot == 'weekly' || steps.resolve.outputs.slot == 'refresh_facts'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
+        run: node scripts/collect_facts.mjs
+
+      - name: Weekly Instagram Insights report
+        if: steps.resolve.outputs.slot == 'weekly' || steps.resolve.outputs.slot == 'insights'
+        env:
+          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
+        run: node scripts/fetch_ig_insights.mjs
+
+      - name: Install dependencies (reel slots)
+        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
         run: npm install
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium (reel slots)
+        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
         run: npx playwright install chromium
 
-      - name: Install FFmpeg and edge-tts
+      - name: Install FFmpeg and edge-tts (reel slots)
+        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-pip
           pip3 install --break-system-packages edge-tts || pip3 install edge-tts
 
       - name: Scan Instagram comments against known villages
-        if: (github.event.inputs.series == 'village_next') || (github.event.inputs.series == 'auto') || (github.event_name == 'schedule')
+        if: steps.resolve.outputs.slot == '8pm'
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: node scripts/fetch_ig_comments.mjs
 
-      - name: Collect
+      - name: Collect slot content
         id: collect
+        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
         env:
+          SLOT: ${{ steps.resolve.outputs.slot }}
+          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-          SERIES: ${{ github.event.inputs.series || 'auto' }}
         run: node scripts/collect_district.mjs
 
       - name: Validate (fail closed)
@@ -85,7 +135,7 @@ jobs:
           npm run render
           npm run reel
 
-      - name: Publish
+      - name: Publish reel
         if: steps.collect.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         env:
           PAUSE_POSTING: ${{ vars.PAUSE_POSTING }}
@@ -102,7 +152,7 @@ jobs:
       - name: Save state
         if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         run: |
-          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/publish_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
+          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -110,7 +160,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: save pipeline state"
+            git commit -m "chore: save pipeline state (${{ steps.resolve.outputs.slot }})"
             git pull --rebase origin main
             git push
           fi
@@ -119,7 +169,7 @@ jobs:
         if: steps.collect.outputs.has_content == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: publicpunch-output
+          name: publicpunch-${{ steps.resolve.outputs.slot }}
           if-no-files-found: ignore
           path: |
             output/card.png
@@ -133,4 +183,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
         run: |
-          node -e "import('./scripts/lib/ops_alert.mjs').then(m => m.sendOpsAlert('❌ Public Punch workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'))"
+          node -e "import('./scripts/lib/ops_alert.mjs').then(m => m.sendOpsAlert('❌ Public Punch workflow failed (${{ steps.resolve.outputs.slot }}): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'))"

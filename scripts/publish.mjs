@@ -37,8 +37,52 @@ function savePublishState(state) {
 }
 
 function buildContentId(data) {
+  if (data.content_id) return String(data.content_id);
   const seed = [data.slot || '', data.badge || '', data.headline_te || '', data.summary_te || '', data.source_url || ''].join('|');
   return crypto.createHash('sha256').update(seed).digest('hex').slice(0, 16);
+}
+
+/** Apply data/pending_state.json ONLY after a successful publish so cursors never drift on failure. */
+function commitPendingState() {
+  const pendingPath = path.resolve('data/pending_state.json');
+  if (!fs.existsSync(pendingPath)) return;
+  try {
+    const pending = JSON.parse(fs.readFileSync(pendingPath, 'utf-8'));
+
+    if (pending.mla_cursor) {
+      fs.writeFileSync(path.resolve('data/mla_cursor.json'), `${JSON.stringify(pending.mla_cursor, null, 2)}\n`);
+    }
+    if (pending.district_cursor) {
+      fs.writeFileSync(path.resolve('data/district_cursor.json'), `${JSON.stringify(pending.district_cursor, null, 2)}\n`);
+    }
+    if (pending.factId) {
+      const bankPath = path.resolve('data/fact_bank.json');
+      if (fs.existsSync(bankPath)) {
+        const bank = JSON.parse(fs.readFileSync(bankPath, 'utf-8'));
+        const f = (bank.facts || []).find((x) => x.id === pending.factId);
+        if (f) f.used = true;
+        fs.writeFileSync(bankPath, `${JSON.stringify(bank, null, 2)}\n`);
+      }
+    }
+    if (pending.dateKey && pending.district) {
+      const slotPath = path.resolve('data/slot_state.json');
+      const slotState = fs.existsSync(slotPath)
+        ? JSON.parse(fs.readFileSync(slotPath, 'utf-8'))
+        : { usedDistrictsByDate: {}, lastDistrictIndex: -1 };
+      const list = new Set(slotState.usedDistrictsByDate?.[pending.dateKey] || []);
+      list.add(pending.district);
+      slotState.usedDistrictsByDate = { ...(slotState.usedDistrictsByDate || {}), [pending.dateKey]: [...list] };
+      if (Number.isFinite(pending.lastDistrictIndex)) {
+        slotState.lastDistrictIndex = pending.lastDistrictIndex;
+      }
+      fs.writeFileSync(slotPath, `${JSON.stringify(slotState, null, 2)}\n`);
+    }
+
+    fs.rmSync(pendingPath, { force: true });
+    console.log('Applied pending cursor/fact state after successful publish.');
+  } catch (err) {
+    console.log(`Warning: failed to apply pending state: ${err.message}`);
+  }
 }
 
 /** Load the active GO JSON from data/latest_go.json. */
@@ -463,6 +507,11 @@ async function main() {
     }
   } else {
     console.log('Skipping Instagram reel: already published for this content.');
+  }
+
+  // Advance cursors / mark fact used ONLY if at least one reel platform succeeded
+  if (state.platforms.telegram_reel || state.platforms.instagram_reel) {
+    commitPendingState();
   }
 }
 

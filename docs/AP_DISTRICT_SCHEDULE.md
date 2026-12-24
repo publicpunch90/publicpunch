@@ -39,13 +39,13 @@ Each district stays active until all its **MP + MLA + verified works/fact-check*
 | 19 | East Godavari | తూర్పు గోదావరి | 1 | 7 | 8 | Day 145–152 |
 | 20 | Kakinada | కాకినాడ | 1 | 7 | 8 | Day 153–160 |
 | 21 | Alluri Sitharama Raju | అల్లూరి సీతారామ రాజు | 1 | 3 | 4 | Day 161–164 |
-| 22 | Anakapalli | అనకాపల్లి | 0 | 6 | 6 | Day 165–170 |
+| 22 | Anakapalli | అనకాపల్లి | 1 | 6 | 7 | Day 165–171 |
 | 23 | Visakhapatnam | విశాఖపట్నం | 1 | 7 | 8 | Day 171–178 |
 | 24 | Vizianagaram | విజయనగరం | 1 | 7 | 8 | Day 179–186 |
 | 25 | Parvathipuram Manyam | పార్వతీపురం మన్యం | 0 | 4 | 4 | Day 187–190 |
 | 26 | Srikakulam | శ్రీకాకుళం | 1 | 8 | 9 | Day 191–199 |
 
-**Total base representative episodes:** `200` (25 MPs + 175 MLAs), plus verified `fact_check`, `town_receipt`, and `village_next` slots as official data is recorded.
+**Total base representative episodes:** `200` (25 MPs + 175 MLAs), paired with the automated daily 1 PM / 6 PM (when `REELS_PER_DAY=3`) / 8 PM multi-slot cycle (`surprising_fact`, `district_record`, `mla_vote`, `meet_mp`, `town_receipt`, `meet_mla`, `village_next`) powered by `data/fact_bank.json` (151+ verified Wikipedia/Wikidata facts).
 
 ---
 
@@ -57,7 +57,7 @@ Each district stays active until all its **MP + MLA + verified works/fact-check*
 | 2 | Srikakulam | - | Srikakulam | K. Ram Mohan Naidu | TDP | 7,54,328 | 61.05 | 3,27,901 |
 | 3 | Vizianagaram | - | Vizianagaram | Appala Naidu Kalisetti | TDP | 7,43,113 | 57.20 | 2,49,351 |
 | 4 | Visakhapatnam | - | Visakhapatnam | Mathukumilli Bharat | TDP | 9,07,467 | 65.42 | 5,04,247 |
-| 5 | Anakapalle | - |  | C. M. Ramesh | BJP | 7,62,069 | 57.50 | 2,96,530 |
+| 5 | Anakapalle | - | Anakapalli | C. M. Ramesh | BJP | 7,62,069 | 57.50 | 2,96,530 |
 | 6 | Kakinada | - | Kakinada | Tangella Uday Srinivas | JSP | 7,29,699 | 54.87 | 2,29,491 |
 | 7 | Amalapuram | SC | Konaseema | Ganti Harish Madhur | TDP | 7,96,981 | 61.25 | 3,42,196 |
 | 8 | Rajahmundry | - | East Godavari | Daggubati Purandeswari | BJP | 7,26,515 | 54.82 | 2,39,139 |

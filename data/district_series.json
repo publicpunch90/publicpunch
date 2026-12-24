@@ -3049,7 +3049,24 @@
       "name_te": "అనకాపల్లి",
       "source_url": "https://en.wikipedia.org/wiki/Anakapalli_district",
       "fetched_at": "2026-12-24",
-      "mps": [],
+      "mps": [
+        {
+          "constituency_no": "AP-5",
+          "constituency_en": "Anakapalle",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "C. M. Ramesh",
+          "name_te": "",
+          "party": "BJP",
+          "votes": "7,62,069",
+          "vote_pct": "57.50",
+          "margin": "2,96,530",
+          "city": "Anakapalli",
+          "wiki_title": "C. M. Ramesh",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
       "constituencies": [
         {
           "constituency_no": "26",
