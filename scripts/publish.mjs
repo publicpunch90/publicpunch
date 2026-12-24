@@ -413,25 +413,27 @@ async function main() {
   const state = loadPublishState(contentId);
   const caption = buildCaption(data);
 
-  if (!state.platforms.telegram_card) {
-    await publishToTelegram();
-    if (process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim()) {
-      state.platforms.telegram_card = true;
-      savePublishState(state);
-    }
-  } else {
-    console.log('Skipping Telegram card: already published for this content.');
-  }
-
-  if (!state.platforms.instagram_card) {
-    await publishToInstagram(caption);
-    if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && process.env.IMGBB_API_KEY?.trim()) {
-      state.platforms.instagram_card = true;
-      savePublishState(state);
-    }
-  } else {
-    console.log('Skipping Instagram card: already published for this content.');
-  }
+  // Image card publishing commented out — posting Reels only.
+  // Uncomment these two blocks to re-enable image card posting.
+  // if (!state.platforms.telegram_card) {
+  //   await publishToTelegram();
+  //   if (process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim()) {
+  //     state.platforms.telegram_card = true;
+  //     savePublishState(state);
+  //   }
+  // } else {
+  //   console.log('Skipping Telegram card: already published for this content.');
+  // }
+  //
+  // if (!state.platforms.instagram_card) {
+  //   await publishToInstagram(caption);
+  //   if (process.env.IG_USER_ID?.trim() && process.env.IG_ACCESS_TOKEN?.trim() && process.env.IMGBB_API_KEY?.trim()) {
+  //     state.platforms.instagram_card = true;
+  //     savePublishState(state);
+  //   }
+  // } else {
+  //   console.log('Skipping Instagram card: already published for this content.');
+  // }
 
   if (!state.platforms.telegram_reel) {
     try {
