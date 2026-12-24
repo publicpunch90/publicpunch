@@ -216,7 +216,7 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
     ? `Title: ${wikiSummary.title}\nDescription: ${wikiSummary.description}\nExtract: ${wikiSummary.extract}`
     : 'No Wikipedia summary found.';
 
-  const roleCtaTe = `మీ ${entry.constituency_te} ${roleTe} బాగా పని చేస్తున్నారా? లేకపోతే, మీరు ఆయన నుండి ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి 👇`;
+  const roleCtaTe = `మీ ${entry.constituency_te} ${roleTe} పని మీకు నచ్చితే లైక్ చేయండి — లేకపోతే, ఆయన నుండి మీరు ఏమి ఆశిస్తున్నారో కామెంట్ చేయండి 👇`;
 
   const prompt = [
     'You are a strictly neutral, non-partisan civic transparency journalist creating a Telugu profile card and Reel.',

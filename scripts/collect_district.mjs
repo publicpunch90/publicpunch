@@ -97,7 +97,7 @@ export function buildFactCheckPayload(district, cursor, dateTe) {
       sub_stat_te: `నిజం / అబద్ధం — సమాధానం చివరలో`,
       headline_te: `${w.title} మంజూరైందా?`,
       summary_te: `ప్రశ్న: "${w.title}" కు ${w.amount || ''} మంజూరైందా? సమాధానం: నిజం.${leaderLine} అధికారిక రికార్డు తేదీ ${w.source_date} ప్రకారం ఈ పని నమోదు చేయబడింది.`,
-      cta_te: `ఆధారం: ${w.source_url} (${w.source_date}). మరిన్ని వాస్తవాల కోసం @publicpunch90 ను ఫాలో అవ్వండి.`,
+      cta_te: `మీ సమాధానం కరెక్ట్ అయితే లైక్ చేయండి — మీ అభిప్రాయం కామెంట్ చేయండి 👇 ఆధారం: ${w.source_url} (${w.source_date}).`,
       disclaimer: `ఆధారం: ${w.source_url} (${w.source_date})`,
       source: 'Verified Official Record',
       source_url: w.source_url,
@@ -118,8 +118,11 @@ export function buildMlaVotePayload(district, cursor, dateTe) {
     return { payload: null, skipReason: `No constituencies stored for ${district.name_en}.` };
   }
 
-  const idx = Number(cursor.constituencyIndex || 0) % constituencies.length;
+    const idx = Number(cursor.constituencyIndex || 0) % constituencies.length;
   const c = constituencies[idx];
+  const distName = district.name_te || district.name_en;
+  const cName = c.name_te || c.name_en;
+  const mlaName = c.mla_te || c.mla_en;
   const nextIdx = idx + 1;
   const nextCursor = { ...cursor };
   if (nextIdx >= constituencies.length) {
@@ -134,17 +137,17 @@ export function buildMlaVotePayload(district, cursor, dateTe) {
       slot: 'mla_vote',
       city: c.city || c.name_en,
       bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
-      badge: `${district.name_te} • మీ ఊరికి ₹1 కోటి`,
+      badge: `${distName} • మీ ఊరికి ₹1 కోటి`,
       date: dateTe,
       hook_te: 'మీ ఊరికి ₹1 కోటి!',
-      go_number: `${c.name_te} (${c.constituency_no}) • ${c.party}`,
-      department: c.mla_te,
+      go_number: `${cName} (${c.constituency_no}) • ${c.party}`,
+      department: mlaName,
       order_type: 'మీరు ఏ పని ఎంచుకుంటారు?',
       amount_display: '₹1 కోటి',
       sub_stat_te: 'A) రోడ్లు  B) తాగునీరు  C) పాఠశాలలు',
-      headline_te: `${c.name_te} ఎమ్మెల్యే ${c.mla_te}`,
-      summary_te: `మీ ${c.name_te} నియోజకవర్గానికి ₹1 కోటి ఇస్తే మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ నియోజకవర్గ ఎమ్మెల్యే ${c.mla_te} (${c.party}). మీరు అడగాలనుకునే ఒక్క పని ఏమిటి?`,
-      cta_te: 'A, B లేదా C అని కామెంట్ చేసి, @publicpunch90 ను ఫాలో అవ్వండి.',
+      headline_te: `${cName} ఎమ్మెల్యే ${mlaName}`,
+      summary_te: `మీ ${cName} నియోజకవర్గానికి ₹1 కోటి ఇస్తే మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ నియోజకవర్గ ఎమ్మెల్యే ${mlaName} (${c.party}). మీరు అడగాలనుకునే ఒక్క పని ఏమిటి?`,
+      cta_te: `మీ ${cName} ఎమ్మెల్యే పని నచ్చితే లైక్ చేయండి — లేకపోతే, A/B/C లేదా మీరు కోరే పనిని కామెంట్ చేయండి 👇`,
       disclaimer: `ఆధారం: అధికారిక రికార్డులు (${c.fetched_at})`,
       source: 'Official Public Records',
       source_url: c.source_url,
@@ -199,7 +202,7 @@ export function buildTownReceiptPayload(district, cursor, dateTe) {
       sub_stat_te: `రికార్డు తేదీ: ${batch[0].source_date}`,
       headline_te: `${district.name_te} — మంజూరైన పనుల రసీదు`,
       summary_te: `ధృవీకరించిన పనులు: ${lines}. మొత్తం: ${totalDisplay}.${repLine}`,
-      cta_te: 'మీ ప్రాంతంలో పని స్థితిని కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
+      cta_te: 'ఈ పనులు మీ ప్రాంతంలో పూర్తయితే లైక్ చేయండి — పెండింగ్ ఉంటే కామెంట్ చేయండి 👇 @publicpunch90 ను ఫాలో అవ్వండి.',
       disclaimer: `ఆధారం: ${batch[0].source_url} (${batch[0].source_date})`,
       source: 'AP GOIR / eSAKSHI',
       source_url: batch[0].source_url,
@@ -239,7 +242,7 @@ export function buildVillageNextPayload(district, dateTe, req = null) {
         sub_stat_te: `సరిపోలిన అభ్యర్థనలు: ${villageData.topCount}`,
         headline_te: `ఈ వారం ప్రజలు అడిగిన గ్రామం: ${villageData.topVillage}`,
         summary_te: `మీ కామెంట్ల ప్రకారం తదుపరి కవరేజ్ కోసం ${villageData.topVillage} ఎంపికైంది. ఈ ప్రాంతం యొక్క ధృవీకరించిన ప్రభుత్వ పనుల వివరాలు సిద్ధమైన వెంటనే అందిస్తాము.`,
-        cta_te: 'వచ్చే వారం మీ గ్రామం పేరు కామెంట్ చేయండి. @publicpunch90 ను ఫాలో అవ్వండి.',
+        cta_te: 'ఈ సిరీస్ నచ్చితే లైక్ చేయండి — వచ్చే వారం మీ గ్రామం పేరు కామెంట్ చేయండి 👇 @publicpunch90 ను ఫాలో అవ్వండి.',
         disclaimer: `ఆధారం: ${district.name_te} అధికారిక గ్రామాల జాబితా`,
         source: 'Official Village List',
         source_url: district.source_url,
@@ -266,7 +269,7 @@ export function buildVillageNextPayload(district, dateTe, req = null) {
       sub_stat_te: '',
       headline_te: `తదుపరి ఏ గ్రామం గురించి కవర్ చేయాలి?`,
       summary_te: `${district.name_te} జిల్లాలో మీ గ్రామం లేదా పట్టణం పేరును కామెంట్ చేయండి. ఎక్కువ మంది అడిగిన గ్రామం గురించి తదుపరి ఆదివారం పోస్ట్ చేస్తాము.`,
-      cta_te: 'ఇప్పుడే మీ గ్రామం పేరు కామెంట్ చేసి, @publicpunch90 ను ఫాలో అవ్వండి.',
+      cta_te: 'ఈ సిరీస్ నచ్చితే లైక్ చేయండి — ఇప్పుడే మీ గ్రామం పేరు కామెంట్ చేయండి 👇 @publicpunch90 ను ఫాలో అవ్వండి.',
       disclaimer: `ఆధారం: ${district.name_te} అధికారిక గ్రామాల జాబితా`,
       source: 'Official Village List',
       source_url: district.source_url,

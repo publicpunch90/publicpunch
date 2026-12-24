@@ -120,13 +120,16 @@ All workflows are consolidated into **one fully automatic** workflow: **`.github
 - **Manual `workflow_dispatch` inputs:** `series` (`auto|fact_check|mla_vote|town_receipt|village_next`, default `auto`), `dry_run` (default `false`).
 - **Pipeline steps:** **`collect` → `validate` (fail closed) → `render` (card + reel) → `publish` → `save state`**.
 - **Per-platform state saving:** `data/publish_state.json` is written **immediately after each platform succeeds** (`telegram_card`, `instagram_card`, `telegram_reel`, `instagram_reel`) and committed with `if: always()`, so retries never repost.
-- **Weekly District Series (IST, one district at a time starting with Kurnool):**
+- **Weekly District Series (IST, flexible district duration — no 1-week cap):**
+  - Full verified list of **25 Lok Sabha MPs + 175 Assembly MLAs + 26 parliamentary/assembly-mapped districts** (noting 2 new 2025–26 administrative districts: Markapuram & Polavaram = 28 total): see [AP_DISTRICT_SCHEDULE.md](docs/AP_DISTRICT_SCHEDULE.md), `data/ap_representatives.json`, and `data/ap_schedule.json`.
+  - Each district stays active until all its constituencies, MP, and verified local topics finish (short districts take fewer days; larger districts take longer).
   1. Finishes any unposted episodes in `data/mla_queue.json` first.
   2. **Mon (`fact_check`):** **నిజమా, అబద్ధమా?** — one claim from a stored verified record (answer & source at the end).
   3. **Wed (`mla_vote`):** **మీ ఊరికి ₹1 కోటి** — A/B/C vote (roads, water, schools) with the MLA's name.
   4. **Fri (`town_receipt`):** **Town receipt** — verified sanctioned works, amounts, and total (includes MP/MLA name where supported).
   5. **Sun (`village_next`):** **Your village, next** — most requested village matched strictly against known villages in `data/district_series.json` from Instagram comments (raw comment text is **never** stored or posted); otherwise asks viewers to comment their village.
   6. **Tue / Thu / Sat:** exit cleanly (`has_content=false`).
+  - **Context-aware Like/Comment CTA:** Reel Slide 4 dynamically displays `data.cta_te` tailored to each slot (e.g., *like if you approve of your MLA/MP's work, otherwise comment what you expect*).
 - **No-data rule:** If a slot (`fact_check` or `town_receipt`) has no verified record, it is **skipped** with a Telegram alert (`TELEGRAM_OPS_CHAT_ID`) — no filler is posted.
 - **Image pipeline (`scripts/lib/image_pipeline.mjs`):**
   - Order: **(a) Wikimedia Commons file search → (b) Wikipedia page image → (c) Openverse API**.

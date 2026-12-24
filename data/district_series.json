@@ -10,12 +10,16 @@
           "constituency_no": "AP-18",
           "constituency_en": "Kurnool",
           "constituency_te": "కర్నూలు",
-          "name_en": "Bastipati Nagaraju Panchalingala",
+          "reserved": "",
+          "name_en": "Bastipati Nagaraju",
           "name_te": "బస్తిపాటి నాగరాజు పంచలింగాల",
           "party": "TDP",
+          "votes": "6,58,914",
+          "vote_pct": "49.51",
+          "margin": "1,11,298",
           "city": "Kurnool",
           "wiki_title": "Bastipati Nagaraju Panchalingala",
-          "source_url": "https://en.wikipedia.org/wiki/Bastipati_Nagaraju_Panchalingala",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
           "fetched_at": "2026-12-24"
         }
       ],
@@ -24,91 +28,3666 @@
           "constituency_no": "137",
           "name_en": "Kurnool",
           "name_te": "కర్నూలు",
+          "reserved": "",
           "mla_en": "T. G. Bharath",
           "mla_te": "టి. జి. భరత్",
           "party": "TDP",
+          "role_note": "Minister of Industries & Commerce, Food Processing",
           "city": "Kurnool",
           "wiki_title": "T. G. Bharath",
-          "villages": ["Kurnool", "Orvakal", "Kallur", "Joharapuram", "B. Tandrapadu"],
-          "source_url": "https://en.wikipedia.org/wiki/Kurnool_Assembly_constituency",
+          "villages": [
+            "Kurnool",
+            "Orvakal",
+            "Kallur",
+            "Joharapuram",
+            "B. Tandrapadu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "138",
+          "name_en": "Panyam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gowru Charitha Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Panyam",
+          "wiki_title": "Gowru Charitha Reddy",
+          "villages": [
+            "Panyam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "142",
           "name_en": "Pattikonda",
           "name_te": "పత్తికొండ",
-          "mla_en": "K. E. Shyam Kumar",
+          "reserved": "",
+          "mla_en": "K. E. Shyam Babu",
           "mla_te": "కె. ఇ. శ్యామ్ కుమార్",
           "party": "TDP",
+          "role_note": "",
           "city": "Pattikonda",
-          "wiki_title": "K. E. Shyam Kumar",
-          "villages": ["Pattikonda", "Veldurthi", "Krishnagiri", "Maddikera", "Tuggali"],
-          "source_url": "https://en.wikipedia.org/wiki/Pattikonda_Assembly_constituency",
+          "wiki_title": "K. E. Shyam Babu",
+          "villages": [
+            "Pattikonda",
+            "Veldurthi",
+            "Krishnagiri",
+            "Maddikera",
+            "Tuggali"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "143",
-          "name_en": "Kodumur (SC)",
+          "name_en": "Kodumur",
           "name_te": "కోడుమూరు (ఎస్సీ)",
+          "reserved": "SC",
           "mla_en": "Boggula Dastagiri",
           "mla_te": "బొగ్గుల దస్తగిరి",
           "party": "TDP",
+          "role_note": "",
           "city": "Kodumur",
           "wiki_title": "Boggula Dastagiri",
-          "villages": ["Kodumur", "Gudur", "C. Belagal", "Kurnool"],
-          "source_url": "https://en.wikipedia.org/wiki/Kodumur_Assembly_constituency",
+          "villages": [
+            "Kodumur",
+            "Gudur",
+            "C. Belagal",
+            "Kurnool"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "144",
           "name_en": "Yemmiganur",
           "name_te": "యెమ్మిగనూరు",
-          "mla_en": "B. V. Jaya Nageswara Reddy",
+          "reserved": "",
+          "mla_en": "Jaya Nageswara Reddy",
           "mla_te": "బి. వి. జయ నాగేశ్వర రెడ్డి",
           "party": "TDP",
+          "role_note": "",
           "city": "Yemmiganur",
-          "wiki_title": "B. V. Jaya Nageswara Reddy",
-          "villages": ["Yemmiganur", "Gonegandla", "Nandavaram", "Kadivella"],
-          "source_url": "https://en.wikipedia.org/wiki/Yemmiganur_Assembly_constituency",
+          "wiki_title": "Jaya Nageswara Reddy",
+          "villages": [
+            "Yemmiganur",
+            "Gonegandla",
+            "Nandavaram",
+            "Kadivella"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "145",
           "name_en": "Mantralayam",
           "name_te": "మంత్రాలయం",
+          "reserved": "",
           "mla_en": "Y. Balanagi Reddy",
           "mla_te": "వై. బాలనాగి రెడ్డి",
           "party": "YSRCP",
+          "role_note": "",
           "city": "Mantralayam",
           "wiki_title": "Y. Balanagi Reddy",
-          "villages": ["Mantralayam", "Kowthalam", "Kosigi", "Pedda Kadubur"],
-          "source_url": "https://en.wikipedia.org/wiki/Mantralayam_Assembly_constituency",
+          "villages": [
+            "Mantralayam",
+            "Kowthalam",
+            "Kosigi",
+            "Pedda Kadubur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "146",
           "name_en": "Adoni",
           "name_te": "ఆదోని",
-          "mla_en": "Dr. P. V. Parthasarathi",
+          "reserved": "",
+          "mla_en": "P. V. Parthasarathi",
           "mla_te": "డా. పి. వి. పార్థసారథి",
           "party": "BJP",
+          "role_note": "",
           "city": "Adoni",
           "wiki_title": "P. V. Parthasarathi",
-          "villages": ["Adoni", "Kuppagallu", "Basarakodu", "Pedda Harivanam"],
-          "source_url": "https://en.wikipedia.org/wiki/Adoni_Assembly_constituency",
+          "villages": [
+            "Adoni",
+            "Kuppagallu",
+            "Basarakodu",
+            "Pedda Harivanam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         },
         {
           "constituency_no": "147",
           "name_en": "Alur",
           "name_te": "ఆలూరు",
+          "reserved": "",
           "mla_en": "Busine Virupakshi",
           "mla_te": "బూసినె విరూపాక్షి",
           "party": "YSRCP",
+          "role_note": "",
           "city": "Alur",
           "wiki_title": "Busine Virupakshi",
-          "villages": ["Alur", "Aspari", "Chippagiri", "Devanakonda", "Halaharvi", "Holagunda"],
-          "source_url": "https://en.wikipedia.org/wiki/Alur_Assembly_constituency",
+          "villages": [
+            "Alur",
+            "Aspari",
+            "Chippagiri",
+            "Devanakonda",
+            "Halaharvi",
+            "Holagunda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Nandyal",
+      "name_te": "నంద్యాల",
+      "source_url": "https://en.wikipedia.org/wiki/Nandyal_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-17",
+          "constituency_en": "Nandyal",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Byreddy Shabari",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,01,131",
+          "vote_pct": "49.92",
+          "margin": "1,11,975",
+          "city": "Nandyal",
+          "wiki_title": "Byreddy Shabari",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "134",
+          "name_en": "Allagadda",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bhuma Akhila Priya",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Allagadda",
+          "wiki_title": "Bhuma Akhila Priya",
+          "villages": [
+            "Allagadda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "135",
+          "name_en": "Srisailam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Budda Rajasekhar Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Srisailam",
+          "wiki_title": "Budda Rajasekhar Reddy",
+          "villages": [
+            "Srisailam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "136",
+          "name_en": "Nandikotkur",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Githa Jayasurya",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Nandikotkur",
+          "wiki_title": "Githa Jayasurya",
+          "villages": [
+            "Nandikotkur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "139",
+          "name_en": "Nandyal",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "N. M. D. Farooq",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Minority Welfare, Law & Justice",
+          "city": "Nandyal",
+          "wiki_title": "N. M. D. Farooq",
+          "villages": [
+            "Nandyal"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "140",
+          "name_en": "Banaganapalle",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "B. C. Janardhan Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Roads & Buildings, Infrastructure & Investments",
+          "city": "Banaganapalle",
+          "wiki_title": "B. C. Janardhan Reddy",
+          "villages": [
+            "Banaganapalle"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "141",
+          "name_en": "Dhone",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kotla Jayasurya Prakasha Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Dhone",
+          "wiki_title": "Kotla Jayasurya Prakasha Reddy",
+          "villages": [
+            "Dhone"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Anantapur",
+      "name_te": "అనంతపురం",
+      "source_url": "https://en.wikipedia.org/wiki/Anantapur_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-19",
+          "constituency_en": "Anantapur",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Ambika G. L Valmiki",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,68,245",
+          "vote_pct": "53.33",
+          "margin": "1,88,555",
+          "city": "Anantapur",
+          "wiki_title": "Ambica G Lakshminarayana Valmiki",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "148",
+          "name_en": "Rayadurg",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kalava Srinivasulu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Rayadurg",
+          "wiki_title": "Kalava Srinivasulu",
+          "villages": [
+            "Rayadurg"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "149",
+          "name_en": "Uravakonda",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Payyavula Keshav",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Finance, Planning, Commercial Taxes & Legislative Affairs",
+          "city": "Uravakonda",
+          "wiki_title": "Payyavula Keshav",
+          "villages": [
+            "Uravakonda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "150",
+          "name_en": "Guntakal",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gummanur Jayaram",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Guntakal",
+          "wiki_title": "Gummanur Jayaram",
+          "villages": [
+            "Guntakal"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "151",
+          "name_en": "Tadipatri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "J. C. Ashmit Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Tadipatri",
+          "wiki_title": "J. C. Ashmit Reddy",
+          "villages": [
+            "Tadipatri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "152",
+          "name_en": "Singanamala",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Bandaru Sravani Sree",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Singanamala",
+          "wiki_title": "Bandaru Sravani Sree",
+          "villages": [
+            "Singanamala"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "153",
+          "name_en": "Anantapur Urban",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Daggupati Venkateswara Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Anantapur Urban",
+          "wiki_title": "Daggupati Venkateswara Prasad",
+          "villages": [
+            "Anantapur Urban"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "154",
+          "name_en": "Kalyandurg",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Amilineni Surendra Babu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kalyandurg",
+          "wiki_title": "Amilineni Surendra Babu",
+          "villages": [
+            "Kalyandurg"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "155",
+          "name_en": "Raptadu",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Paritala Sunitha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Raptadu",
+          "wiki_title": "Paritala Sunitha",
+          "villages": [
+            "Raptadu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Sri Sathya Sai",
+      "name_te": "శ్రీ సత్యసాయి",
+      "source_url": "https://en.wikipedia.org/wiki/Sri_Sathya_Sai_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-20",
+          "constituency_en": "Hindupur",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "B. K. Parthasarathi",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,25,534",
+          "vote_pct": "51.23",
+          "margin": "1,32,427",
+          "city": "Hindupur",
+          "wiki_title": "B. K. Parthasarathi",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "156",
+          "name_en": "Madakasira",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "M. S. Raju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Madakasira",
+          "wiki_title": "M. S. Raju (politician)",
+          "villages": [
+            "Madakasira"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "157",
+          "name_en": "Hindupur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nandamuri Balakrishna",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Hindupur",
+          "wiki_title": "Nandamuri Balakrishna",
+          "villages": [
+            "Hindupur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "158",
+          "name_en": "Penukonda",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "S. Savitha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of B.C. Welfare, Economically Weaker Sections Welfare, Handlooms & Textiles",
+          "city": "Penukonda",
+          "wiki_title": "S. Savitha",
+          "villages": [
+            "Penukonda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "159",
+          "name_en": "Puttaparthi",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Palle Sindhura Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Puttaparthi",
+          "wiki_title": "Palle Sindhura Reddy",
+          "villages": [
+            "Puttaparthi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "160",
+          "name_en": "Dharmavaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Satya Kumar Yadav",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "Minister of Health & Family Welfare, Medical Education",
+          "city": "Dharmavaram",
+          "wiki_title": "Satya Kumar Yadav",
+          "villages": [
+            "Dharmavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "161",
+          "name_en": "Kadiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kandikunta Venkata Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kadiri",
+          "wiki_title": "Kandikunta Venkata Prasad",
+          "villages": [
+            "Kadiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "YSR Kadapa",
+      "name_te": "వైఎస్ఆర్ కడప",
+      "source_url": "https://en.wikipedia.org/wiki/YSR_Kadapa_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-21",
+          "constituency_en": "Kadapa",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Y. S. Avinash Reddy",
+          "name_te": "",
+          "party": "YSRCP",
+          "votes": "6,05,143",
+          "vote_pct": "45.78",
+          "margin": "62,695",
+          "city": "Kadapa",
+          "wiki_title": "Y. S. Avinash Reddy",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "124",
+          "name_en": "Badvel",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Dasari Sudha",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Badvel",
+          "wiki_title": "Dasari Sudha",
+          "villages": [
+            "Badvel"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "126",
+          "name_en": "Kadapa",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Reddeppagari Madhavi",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Kadapa",
+          "wiki_title": "Reddeppagari Madhavi",
+          "villages": [
+            "Kadapa"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "129",
+          "name_en": "Pulivendula",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Y. S. Jagan Mohan Reddy",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "President of YSR Congress Party, YSRCP Floor Leader",
+          "city": "Pulivendula",
+          "wiki_title": "Y. S. Jagan Mohan Reddy",
+          "villages": [
+            "Pulivendula"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "130",
+          "name_en": "Kamalapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Putha Krishna Chaitanya Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kamalapuram",
+          "wiki_title": "Putha Krishna Chaitanya Reddy",
+          "villages": [
+            "Kamalapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "131",
+          "name_en": "Jammalamadugu",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Ch. Adinarayana Reddy",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "BJP Whip",
+          "city": "Jammalamadugu",
+          "wiki_title": "Ch. Adinarayana Reddy",
+          "villages": [
+            "Jammalamadugu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "132",
+          "name_en": "Proddatur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nandyala Varada Rajula Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Proddatur",
+          "wiki_title": "Nandyala Varada Rajulu Reddy",
+          "villages": [
+            "Proddatur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "133",
+          "name_en": "Mydukur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Putta Sudhakar Yadav",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Mydukur",
+          "wiki_title": "Putta Sudhakar Yadav",
+          "villages": [
+            "Mydukur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Annamayya",
+      "name_te": "అన్నమయ్య",
+      "source_url": "https://en.wikipedia.org/wiki/Annamayya_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-24",
+          "constituency_en": "Rajampet",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "P. V. Midhun Reddy",
+          "name_te": "",
+          "party": "YSRCP",
+          "votes": "6,44,844",
+          "vote_pct": "48.38",
+          "margin": "76,071",
+          "city": "Rajampet",
+          "wiki_title": "P. V. Midhun Reddy",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "125",
+          "name_en": "Rajampet",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Akepati Amarnath Reddy",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Rajampet",
+          "wiki_title": "Akepati Amarnath Reddy",
+          "villages": [
+            "Rajampet"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "127",
+          "name_en": "Kodur",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Arava Sreedhar",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "Whip",
+          "city": "Kodur",
+          "wiki_title": "Arava Sreedhar",
+          "villages": [
+            "Kodur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "128",
+          "name_en": "Rayachoti",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Mandipalli Ramprasad Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Transport, Youth & Sports",
+          "city": "Rayachoti",
+          "wiki_title": "Mandipalli Ramprasad Reddy",
+          "villages": [
+            "Rayachoti"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "162",
+          "name_en": "Thamballapalle",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Peddireddy Dwarakanatha Reddy",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Thamballapalle",
+          "wiki_title": "Peddireddy Dwarakanatha Reddy",
+          "villages": [
+            "Thamballapalle"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "163",
+          "name_en": "Pileru",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nallari Kishore Kumar Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Pileru",
+          "wiki_title": "N. Kishore Kumar Reddy",
+          "villages": [
+            "Pileru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "164",
+          "name_en": "Madanapalle",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Shahjahan Basha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Madanapalle",
+          "wiki_title": "Shahjahan Basha",
+          "villages": [
+            "Madanapalle"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Chittoor",
+      "name_te": "చిత్తూరు",
+      "source_url": "https://en.wikipedia.org/wiki/Chittoor_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-25",
+          "constituency_en": "Chittoor",
+          "constituency_te": "",
+          "reserved": "SC",
+          "name_en": "Daggumalla Prasada Rao",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,78,071",
+          "vote_pct": "54.84",
+          "margin": "2,20,479",
+          "city": "Chittoor",
+          "wiki_title": "Daggumalla Prasada Rao",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "165",
+          "name_en": "Punganur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Peddireddy Ramachandra Reddy",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Punganur",
+          "wiki_title": "Peddireddy Ramachandra Reddy",
+          "villages": [
+            "Punganur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "170",
+          "name_en": "Nagari",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gali Bhanu Prakash",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Nagari",
+          "wiki_title": "Gali Bhanu Prakash",
+          "villages": [
+            "Nagari"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "171",
+          "name_en": "Gangadhara Nellore",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "V. M. Thomas",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Gangadhara Nellore",
+          "wiki_title": "V. M. Thomas",
+          "villages": [
+            "Gangadhara Nellore"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "172",
+          "name_en": "Chittoor",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gurajala Jagan Mohan",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chittoor",
+          "wiki_title": "Gurajala Jagan Mohan",
+          "villages": [
+            "Chittoor"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "173",
+          "name_en": "Puthalapattu",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Kalikiri Murali Mohan",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Puthalapattu",
+          "wiki_title": "Kalikiri Murali Mohan",
+          "villages": [
+            "Puthalapattu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "174",
+          "name_en": "Palamaner",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "N. Amarnath Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Palamaner",
+          "wiki_title": "N. Amarnath Reddy",
+          "villages": [
+            "Palamaner"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "175",
+          "name_en": "Kuppam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "N. Chandrababu Naidu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "}",
+          "city": "Kuppam",
+          "wiki_title": "N. Chandrababu Naidu",
+          "villages": [
+            "Kuppam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Tirupati",
+      "name_te": "తిరుపతి",
+      "source_url": "https://en.wikipedia.org/wiki/Tirupati_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-23",
+          "constituency_en": "Tirupati",
+          "constituency_te": "",
+          "reserved": "SC",
+          "name_en": "Maddila Gurumoorthy",
+          "name_te": "",
+          "party": "YSRCP",
+          "votes": "6,32,228",
+          "vote_pct": "45.73",
+          "margin": "14,569",
+          "city": "Tirupati",
+          "wiki_title": "Maddila Gurumoorthy",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "120",
+          "name_en": "Gudur",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Pasam Sunil Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Gudur",
+          "wiki_title": "Pasam Sunil Kumar",
+          "villages": [
+            "Gudur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "121",
+          "name_en": "Sullurpeta",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Nelavala Vijayasree",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Sullurpeta",
+          "wiki_title": "Nelavala Vijayasree",
+          "villages": [
+            "Sullurpeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "122",
+          "name_en": "Venkatagiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kurugondla Ramakrishna",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Venkatagiri",
+          "wiki_title": "Kurugondla Ramakrishna",
+          "villages": [
+            "Venkatagiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "166",
+          "name_en": "Chandragiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Pulivarthi Venkata Mani Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chandragiri",
+          "wiki_title": "Pulivarthi Venkata Mani Prasad",
+          "villages": [
+            "Chandragiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "167",
+          "name_en": "Tirupati",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Arani Srinivasulu",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Tirupati",
+          "wiki_title": "Arani Srinivasulu",
+          "villages": [
+            "Tirupati"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "168",
+          "name_en": "Srikalahasti",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bojjala Venkata Sudhir Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Srikalahasti",
+          "wiki_title": "Bojjala Sudhir Reddy",
+          "villages": [
+            "Srikalahasti"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "169",
+          "name_en": "Satyavedu",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Koneti Adimulam",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Satyavedu",
+          "wiki_title": "Koneti Adimulam",
+          "villages": [
+            "Satyavedu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Nellore",
+      "name_te": "నెల్లూరు",
+      "source_url": "https://en.wikipedia.org/wiki/Nellore_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-22",
+          "constituency_en": "Nellore",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Vemireddy Prabhakar Reddy",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,66,202",
+          "vote_pct": "55.70",
+          "margin": "2,45,902",
+          "city": "Nellore",
+          "wiki_title": "Vemireddy Prabhakar Reddy",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "109",
+          "name_en": "Kandukur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Inturi Nageswara Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kandukur",
+          "wiki_title": "Inturi Nageswara Rao",
+          "villages": [
+            "Kandukur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "114",
+          "name_en": "Kavali",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Dagumati Venkata Krishna Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kavali",
+          "wiki_title": "Dagumati Venkata Krishna Reddy",
+          "villages": [
+            "Kavali"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "115",
+          "name_en": "Atmakur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Anam Ramanarayana Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Endowments",
+          "city": "Atmakur",
+          "wiki_title": "Anam Ramanarayana Reddy",
+          "villages": [
+            "Atmakur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "116",
+          "name_en": "Kovur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vemireddy Prashanti Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kovur",
+          "wiki_title": "Vemireddy Prashanti Reddy",
+          "villages": [
+            "Kovur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "117",
+          "name_en": "Nellore City",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Ponguru Narayana",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Urban Development & Municipal Administration",
+          "city": "Nellore City",
+          "wiki_title": "Ponguru Narayana",
+          "villages": [
+            "Nellore City"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "118",
+          "name_en": "Nellore Rural",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kotamreddy Sridhar Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Nellore Rural",
+          "wiki_title": "Kotamreddy Sridhar Reddy",
+          "villages": [
+            "Nellore Rural"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "119",
+          "name_en": "Sarvepalli",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Somireddy Chandra Mohan Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Sarvepalli",
+          "wiki_title": "Somireddy Chandra Mohan Reddy",
+          "villages": [
+            "Sarvepalli"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "123",
+          "name_en": "Udayagiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kakarla Suresh",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Udayagiri",
+          "wiki_title": "Kakarla Suresh",
+          "villages": [
+            "Udayagiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Prakasam",
+      "name_te": "ప్రకాశం",
+      "source_url": "https://en.wikipedia.org/wiki/Prakasam_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-16",
+          "constituency_en": "Ongole",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Magunta S. Reddy",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,01,894",
+          "vote_pct": "49.35",
+          "margin": "50,199",
+          "city": "Ongole",
+          "wiki_title": "Magunta Sreenivasulu Reddy",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "102",
+          "name_en": "Yerragondapalem",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Tatiparthi Chandrasekhar",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Yerragondapalem",
+          "wiki_title": "Tatiparthi Chandrasekhar",
+          "villages": [
+            "Yerragondapalem"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "103",
+          "name_en": "Darsi",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Buchepalli Siva Prasad Reddy",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Darsi",
+          "wiki_title": "Buchepalli Siva Prasad Reddy",
+          "villages": [
+            "Darsi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "107",
+          "name_en": "Santhanuthalapadu",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "B. N. Vijay Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Santhanuthalapadu",
+          "wiki_title": "B. N. Vijay Kumar",
+          "villages": [
+            "Santhanuthalapadu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "108",
+          "name_en": "Ongole",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Damacharla Janardhana Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Ongole",
+          "wiki_title": "Damacharla Janardhana Rao",
+          "villages": [
+            "Ongole"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "110",
+          "name_en": "Kondapi",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Dola Sree Bala Veeranjaneya Swamy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Social Welfare, Disabled & Senior Citizen Welfare, Affairs of Sachivalayam & Village Volunteer",
+          "city": "Kondapi",
+          "wiki_title": "Dola Sree Bala Veeranjaneya Swamy",
+          "villages": [
+            "Kondapi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "111",
+          "name_en": "Markapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kandula Narayana Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Markapuram",
+          "wiki_title": "Kandula Narayana Reddy",
+          "villages": [
+            "Markapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "112",
+          "name_en": "Giddalur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Muthumula Ashok Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Giddalur",
+          "wiki_title": "Muthumula Ashok Reddy",
+          "villages": [
+            "Giddalur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "113",
+          "name_en": "Kanigiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Mukku Ugra Narasimha Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kanigiri",
+          "wiki_title": "Mukku Ugra Narasimha Reddy",
+          "villages": [
+            "Kanigiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Bapatla",
+      "name_te": "బాపట్ల",
+      "source_url": "https://en.wikipedia.org/wiki/Bapatla_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-15",
+          "constituency_en": "Bapatla",
+          "constituency_te": "",
+          "reserved": "SC",
+          "name_en": "Krishna Prasad Tenneti",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,17,493",
+          "vote_pct": "55.16",
+          "margin": "2,08,031",
+          "city": "Bapatla",
+          "wiki_title": "Krishna Prasad Tenneti",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "89",
+          "name_en": "Vemuru",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Nakka Ananda Babu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Vemuru",
+          "wiki_title": "Nakka Ananda Babu",
+          "villages": [
+            "Vemuru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "90",
+          "name_en": "Repalle",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Anagani Satya Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Revenue, Registration & Stamps",
+          "city": "Repalle",
+          "wiki_title": "Anagani Satya Prasad",
+          "villages": [
+            "Repalle"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "92",
+          "name_en": "Bapatla",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vegesana Narendra Varma Raju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Bapatla",
+          "wiki_title": "Vegesana Narendra Varma Raju",
+          "villages": [
+            "Bapatla"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "104",
+          "name_en": "Parchur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Yeluri Sambasiva Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Parchur",
+          "wiki_title": "Yeluri Sambasiva Rao",
+          "villages": [
+            "Parchur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "105",
+          "name_en": "Addanki",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gottipati Ravi Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Energy",
+          "city": "Addanki",
+          "wiki_title": "Gottipati Ravi Kumar",
+          "villages": [
+            "Addanki"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "106",
+          "name_en": "Chirala",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Madduluri Malakondaiah Yadav",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chirala",
+          "wiki_title": "Madduluri Malakondaiah Yadav",
+          "villages": [
+            "Chirala"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Guntur",
+      "name_te": "గుంటూరు",
+      "source_url": "https://en.wikipedia.org/wiki/Guntur_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-13",
+          "constituency_en": "Guntur",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Chandra Sekhar Pemmasani",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "8,64,948",
+          "vote_pct": "60.68",
+          "margin": "3,44,695",
+          "city": "Guntur",
+          "wiki_title": "Chandra Sekhar Pemmasani",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "86",
+          "name_en": "Tadikonda",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Tenali Sravan Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Tadikonda",
+          "wiki_title": "Tenali Sravan Kumar",
+          "villages": [
+            "Tadikonda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "87",
+          "name_en": "Mangalagiri",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nara Lokesh",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Mangalagiri",
+          "wiki_title": "Nara Lokesh",
+          "villages": [
+            "Mangalagiri"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "88",
+          "name_en": "Ponnuru",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Dhulipalla Narendra Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Ponnuru",
+          "wiki_title": "Dhulipalla Narendra Kumar",
+          "villages": [
+            "Ponnuru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "91",
+          "name_en": "Tenali",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nadendla Manohar",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Tenali",
+          "wiki_title": "Nadendla Manohar",
+          "villages": [
+            "Tenali"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "93",
+          "name_en": "Prathipadu (Guntur)",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Burla Ramanjaneyulu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Prathipadu (Guntur)",
+          "wiki_title": "Burla Ramanjaneyulu",
+          "villages": [
+            "Prathipadu (Guntur)"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "94",
+          "name_en": "Guntur West",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Galla Madhavi",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Guntur West",
+          "wiki_title": "Galla Madhavi",
+          "villages": [
+            "Guntur West"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "95",
+          "name_en": "Guntur East",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Mohammed Naseer Ahmed",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Guntur East",
+          "wiki_title": "Mohammed Naseer Ahmed",
+          "villages": [
+            "Guntur East"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Palnadu",
+      "name_te": "పల్నాడు",
+      "source_url": "https://en.wikipedia.org/wiki/Palnadu_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-14",
+          "constituency_en": "Narasaraopet",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Lavu Sri Krishna Devarayalu",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "8,07,996",
+          "vote_pct": "53.88",
+          "margin": "1,59,729",
+          "city": "Narasaraopet",
+          "wiki_title": "Lavu Sri Krishna Devarayalu",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "85",
+          "name_en": "Pedakurapadu",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bhashyam Praveen",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Pedakurapadu",
+          "wiki_title": "Bhashyam Praveen",
+          "villages": [
+            "Pedakurapadu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "96",
+          "name_en": "Chilakaluripet",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Prathipati Pulla Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chilakaluripet",
+          "wiki_title": "Prathipati Pulla Rao",
+          "villages": [
+            "Chilakaluripet"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "97",
+          "name_en": "Narasaraopet",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Chadalavada Aravinda Babu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Narasaraopet",
+          "wiki_title": "Chadalavada Aravinda Babu",
+          "villages": [
+            "Narasaraopet"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "98",
+          "name_en": "Sattenapalle",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kanna Lakshminaraya",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Sattenapalle",
+          "wiki_title": "Kanna Lakshminarayana",
+          "villages": [
+            "Sattenapalle"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "99",
+          "name_en": "Vinukonda",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "G. V. Anjaneyulu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Chief Whip",
+          "city": "Vinukonda",
+          "wiki_title": "G. V. Anjaneyulu",
+          "villages": [
+            "Vinukonda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "100",
+          "name_en": "Gurazala",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Yarapathineni Srinivasa Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Gurazala",
+          "wiki_title": "Yarapathineni Srinivasa Rao",
+          "villages": [
+            "Gurazala"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "101",
+          "name_en": "Macherla",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Julakanti Brahmananda Reddy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Macherla",
+          "wiki_title": "Julakanti Brahmananda Reddy",
+          "villages": [
+            "Macherla"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Krishna",
+      "name_te": "కృష్ణా",
+      "source_url": "https://en.wikipedia.org/wiki/Krishna_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-11",
+          "constituency_en": "Machilipatnam",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Vallabhaneni Balashowry",
+          "name_te": "",
+          "party": "JSP",
+          "votes": "7,24,439",
+          "vote_pct": "55.22",
+          "margin": "2,23,179",
+          "city": "Machilipatnam",
+          "wiki_title": "Vallabhaneni Balashowry",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "71",
+          "name_en": "Gannavaram (Krishna)",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Yarlagadda Venkata Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Gannavaram (Krishna)",
+          "wiki_title": "Yarlagadda Venkata Rao",
+          "villages": [
+            "Gannavaram (Krishna)"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "72",
+          "name_en": "Gudivada",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Venigandla Ramu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Gudivada",
+          "wiki_title": "Venigandla Ramu",
+          "villages": [
+            "Gudivada"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "74",
+          "name_en": "Pedana",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kagitha Krishna Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Pedana",
+          "wiki_title": "Kagitha Krishna Prasad",
+          "villages": [
+            "Pedana"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "75",
+          "name_en": "Machilipatnam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kollu Ravindra",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Mines & Geology, Excise",
+          "city": "Machilipatnam",
+          "wiki_title": "Kollu Ravindra",
+          "villages": [
+            "Machilipatnam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "76",
+          "name_en": "Avanigadda",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Mandali Buddha Prasad",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Avanigadda",
+          "wiki_title": "Mandali Buddha Prasad",
+          "villages": [
+            "Avanigadda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "77",
+          "name_en": "Pamarru",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Varla Kumar Raja",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Pamarru",
+          "wiki_title": "Varla Kumar Raja",
+          "villages": [
+            "Pamarru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "78",
+          "name_en": "Penamaluru",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bode Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Penamaluru",
+          "wiki_title": "Bode Prasad",
+          "villages": [
+            "Penamaluru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "NTR",
+      "name_te": "ఎన్టీఆర్",
+      "source_url": "https://en.wikipedia.org/wiki/NTR_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-12",
+          "constituency_en": "Vijayawada",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Kesineni Sivanath",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,94,154",
+          "vote_pct": "58.21",
+          "margin": "2,82,085",
+          "city": "Vijayawada",
+          "wiki_title": "Kesineni Sivanath",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "69",
+          "name_en": "Tiruvuru",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Kolikapudi Srinivasa Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Tiruvuru",
+          "wiki_title": "Kolikapudi Srinivasa Rao",
+          "villages": [
+            "Tiruvuru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "79",
+          "name_en": "Vijayawada West",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Sujana Chowdary",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "",
+          "city": "Vijayawada West",
+          "wiki_title": "Sujana Chowdary",
+          "villages": [
+            "Vijayawada West"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "80",
+          "name_en": "Vijayawada Central",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bonda Umamaheswara Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Vijayawada Central",
+          "wiki_title": "Bonda Umamaheswara Rao",
+          "villages": [
+            "Vijayawada Central"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "81",
+          "name_en": "Vijayawada East",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gadde Ramamohan",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Vijayawada East",
+          "wiki_title": "Gadde Ramamohan",
+          "villages": [
+            "Vijayawada East"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "82",
+          "name_en": "Mylavaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vasantha Venkata Krishna Prasad",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Mylavaram",
+          "wiki_title": "Vasantha Venkata Krishna Prasad",
+          "villages": [
+            "Mylavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "83",
+          "name_en": "Nandigama",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Tangirala Sowmya",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Nandigama",
+          "wiki_title": "Tangirala Sowmya",
+          "villages": [
+            "Nandigama"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "84",
+          "name_en": "Jaggayyapeta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Rajagopal Sreeram",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Jaggayyapeta",
+          "wiki_title": "Rajagopal Sreeram",
+          "villages": [
+            "Jaggayyapeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Eluru",
+      "name_te": "ఏలూరు",
+      "source_url": "https://en.wikipedia.org/wiki/Eluru_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-10",
+          "constituency_en": "Eluru",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Putta Mahesh Kumar",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,46,351",
+          "vote_pct": "54.00",
+          "margin": "1,81,857",
+          "city": "Eluru",
+          "wiki_title": "Putta Mahesh Kumar",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "63",
+          "name_en": "Unguturu",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Dharmaraju Patsamatla",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Unguturu",
+          "wiki_title": "Dharmaraju Patsamatla",
+          "villages": [
+            "Unguturu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "64",
+          "name_en": "Denduluru",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Chintamaneni Prabhakar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Denduluru",
+          "wiki_title": "Chintamaneni Prabhakar",
+          "villages": [
+            "Denduluru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "65",
+          "name_en": "Eluru",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Radha Krishnayya Badeti",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Eluru",
+          "wiki_title": "Radha Krishnayya Badeti",
+          "villages": [
+            "Eluru"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "67",
+          "name_en": "Polavaram",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Chirri Balaraju",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Polavaram",
+          "wiki_title": "Chirri Balaraju",
+          "villages": [
+            "Polavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "68",
+          "name_en": "Chintalapudi",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Roshan Kumar Songa",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chintalapudi",
+          "wiki_title": "Roshan Kumar Songa",
+          "villages": [
+            "Chintalapudi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "70",
+          "name_en": "Nuzvid",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kolusu Parthasarathy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Housing, Information & Public Relations",
+          "city": "Nuzvid",
+          "wiki_title": "Kolusu Parthasarathy",
+          "villages": [
+            "Nuzvid"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "73",
+          "name_en": "Kaikalur",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kamineni Srinivas",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "",
+          "city": "Kaikalur",
+          "wiki_title": "Kamineni Srinivas",
+          "villages": [
+            "Kaikalur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "West Godavari",
+      "name_te": "పశ్చిమ గోదావరి",
+      "source_url": "https://en.wikipedia.org/wiki/West_Godavari_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-9",
+          "constituency_en": "Narasapuram",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Bhupathi Srinivasa Varma",
+          "name_te": "",
+          "party": "BJP",
+          "votes": "7,07,343",
+          "vote_pct": "57.46",
+          "margin": "2,76,802",
+          "city": "Narasapuram",
+          "wiki_title": "Bhupathi Raju Srinivasa Varma",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "56",
+          "name_en": "Achanta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Satyanarayana Pithani",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Achanta",
+          "wiki_title": "Satyanarayana Pithani",
+          "villages": [
+            "Achanta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "57",
+          "name_en": "Palakollu",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nimmala Rama Naidu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Water Resources Development",
+          "city": "Palakollu",
+          "wiki_title": "Nimmala Rama Naidu",
+          "villages": [
+            "Palakollu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "58",
+          "name_en": "Narasapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bommidi Narayana Nayakar",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "Whip",
+          "city": "Narasapuram",
+          "wiki_title": "Bommidi Narayana Nayakar",
+          "villages": [
+            "Narasapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "59",
+          "name_en": "Bhimavaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Pulaparthi Ramanjaneyulu",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Bhimavaram",
+          "wiki_title": "Pulaparthi Ramanjaneyulu",
+          "villages": [
+            "Bhimavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "60",
+          "name_en": "Undi",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Raghu Rama Krishna Raju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Deputy Speaker",
+          "city": "Undi",
+          "wiki_title": "Raghu Rama Krishna Raju",
+          "villages": [
+            "Undi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "61",
+          "name_en": "Tanuku",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Arimilli Radha Krishna",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Tanuku",
+          "wiki_title": "Arimilli Radha Krishna",
+          "villages": [
+            "Tanuku"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "62",
+          "name_en": "Tadepalligudem",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bolisetti Srinivas",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "Whip",
+          "city": "Tadepalligudem",
+          "wiki_title": "Bolisetti Srinivas",
+          "villages": [
+            "Tadepalligudem"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Konaseema",
+      "name_te": "కోనసీమ",
+      "source_url": "https://en.wikipedia.org/wiki/Konaseema_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-7",
+          "constituency_en": "Amalapuram",
+          "constituency_te": "",
+          "reserved": "SC",
+          "name_en": "Ganti Harish Madhur",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,96,981",
+          "vote_pct": "61.25",
+          "margin": "3,42,196",
+          "city": "Amalapuram",
+          "wiki_title": "Ganti Harish Madhur",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "42",
+          "name_en": "Ramachandrapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vasamsetti Subhash",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Labour, Factories, Boilers & Insurance Medical Services",
+          "city": "Ramachandrapuram",
+          "wiki_title": "Vasamsetti Subhash",
+          "villages": [
+            "Ramachandrapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "43",
+          "name_en": "Mummidivaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Datla Subbaraju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Mummidivaram",
+          "wiki_title": "Datla Subbaraju",
+          "villages": [
+            "Mummidivaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "44",
+          "name_en": "Amalapuram",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Aithabathula Anandarao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Amalapuram",
+          "wiki_title": "Aithabathula Anandarao",
+          "villages": [
+            "Amalapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "45",
+          "name_en": "Razole",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Deva Varaprasad",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Razole",
+          "wiki_title": "Deva Varaprasad",
+          "villages": [
+            "Razole"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "46",
+          "name_en": "Gannavaram (Konaseema)",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Giddi Satyanarayana",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Gannavaram (Konaseema)",
+          "wiki_title": "Giddi Satyanarayana",
+          "villages": [
+            "Gannavaram (Konaseema)"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "47",
+          "name_en": "Kothapeta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bandaru Satyananda Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kothapeta",
+          "wiki_title": "Bandaru Satyananda Rao",
+          "villages": [
+            "Kothapeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "48",
+          "name_en": "Mandapeta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "V. Jogeswara Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Mandapeta",
+          "wiki_title": "V. Jogeswara Rao",
+          "villages": [
+            "Mandapeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "East Godavari",
+      "name_te": "తూర్పు గోదావరి",
+      "source_url": "https://en.wikipedia.org/wiki/East_Godavari_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-8",
+          "constituency_en": "Rajahmundry",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Daggubati Purandeswari",
+          "name_te": "",
+          "party": "BJP",
+          "votes": "7,26,515",
+          "vote_pct": "54.82",
+          "margin": "2,39,139",
+          "city": "Rajahmundry",
+          "wiki_title": "Daggubati Purandeswari",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "40",
+          "name_en": "Anaparthy",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Ramakrishna Reddy Nallamilli",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "",
+          "city": "Anaparthy",
+          "wiki_title": "Ramakrishna Reddy Nallamilli",
+          "villages": [
+            "Anaparthy"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "49",
+          "name_en": "Rajanagaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bathula Balaramakrishna",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Rajanagaram",
+          "wiki_title": "Bathula Balaramakrishna",
+          "villages": [
+            "Rajanagaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "50",
+          "name_en": "Rajahmundry City",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Adireddy Srinivas",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Rajahmundry City",
+          "wiki_title": "Adireddy Srinivas",
+          "villages": [
+            "Rajahmundry City"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "51",
+          "name_en": "Rajahmundry Rural",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gorantla Butchaiah Chowdary",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Rajahmundry Rural",
+          "wiki_title": "Gorantla Butchaiah Chowdary",
+          "villages": [
+            "Rajahmundry Rural"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "54",
+          "name_en": "Kovvur",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Muppidi Venkateswara Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kovvur",
+          "wiki_title": "Muppidi Venkateswara Rao",
+          "villages": [
+            "Kovvur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "55",
+          "name_en": "Nidadavole",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kandula Durgesh",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "Minister of Tourism & Culture, Cinematography",
+          "city": "Nidadavole",
+          "wiki_title": "Kandula Durgesh",
+          "villages": [
+            "Nidadavole"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "66",
+          "name_en": "Gopalapuram",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Maddipati Venkata Raju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Gopalapuram",
+          "wiki_title": "Maddipati Venkata Raju",
+          "villages": [
+            "Gopalapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Kakinada",
+      "name_te": "కాకినాడ",
+      "source_url": "https://en.wikipedia.org/wiki/Kakinada_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-6",
+          "constituency_en": "Kakinada",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Tangella Uday Srinivas",
+          "name_te": "",
+          "party": "JSP",
+          "votes": "7,29,699",
+          "vote_pct": "54.87",
+          "margin": "2,29,491",
+          "city": "Kakinada",
+          "wiki_title": "Tangella Uday Srinivas",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "35",
+          "name_en": "Tuni",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Yanamala Divya",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Tuni",
+          "wiki_title": "Yanamala Divya",
+          "villages": [
+            "Tuni"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "36",
+          "name_en": "Prathipadu (Kakinada)",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Varapula Sathyaprabha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Prathipadu (Kakinada)",
+          "wiki_title": "Varupula Satyaprabha",
+          "villages": [
+            "Prathipadu (Kakinada)"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "37",
+          "name_en": "Pithapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Konidela Pawan Kalyan",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Pithapuram",
+          "wiki_title": "Pawan Kalyan",
+          "villages": [
+            "Pithapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "38",
+          "name_en": "Kakinada Rural",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Pantham Venkateswara Rao",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Kakinada Rural",
+          "wiki_title": "Pantham Venkateswara Rao",
+          "villages": [
+            "Kakinada Rural"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "39",
+          "name_en": "Peddapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nimmakayala Chinarajappa",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Peddapuram",
+          "wiki_title": "Nimmakayala Chinarajappa",
+          "villages": [
+            "Peddapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "41",
+          "name_en": "Kakinada City",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vanamadi Venkateswara Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Kakinada City",
+          "wiki_title": "Vanamadi Venkateswara Rao",
+          "villages": [
+            "Kakinada City"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "52",
+          "name_en": "Jaggampeta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Jyothula Nehru",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Jaggampeta",
+          "wiki_title": "Jyothula Nehru",
+          "villages": [
+            "Jaggampeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Alluri Sitharama Raju",
+      "name_te": "అల్లూరి సీతారామ రాజు",
+      "source_url": "https://en.wikipedia.org/wiki/Alluri_Sitharama_Raju_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-1",
+          "constituency_en": "Araku",
+          "constituency_te": "",
+          "reserved": "ST",
+          "name_en": "Gumma Thanuja Rani",
+          "name_te": "",
+          "party": "YSRCP",
+          "votes": "4,77,005",
+          "vote_pct": "40.96",
+          "margin": "50,580",
+          "city": "Araku",
+          "wiki_title": "Gumma Thanuja Rani",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "28",
+          "name_en": "Araku Valley",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Regam Matyalingam",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Araku Valley",
+          "wiki_title": "Regam Matyalingam",
+          "villages": [
+            "Araku Valley"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "29",
+          "name_en": "Paderu",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Matsyarasa Visweswara Raju",
+          "mla_te": "",
+          "party": "YSRCP",
+          "role_note": "",
+          "city": "Paderu",
+          "wiki_title": "Matsyarasa Visweswara Raju",
+          "villages": [
+            "Paderu"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "53",
+          "name_en": "Rampachodavaram",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Miriyala Sirisha Devi",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Rampachodavaram",
+          "wiki_title": "Miriyala Sirisha Devi",
+          "villages": [
+            "Rampachodavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Anakapalli",
+      "name_te": "అనకాపల్లి",
+      "source_url": "https://en.wikipedia.org/wiki/Anakapalli_district",
+      "fetched_at": "2026-12-24",
+      "mps": [],
+      "constituencies": [
+        {
+          "constituency_no": "26",
+          "name_en": "Chodavaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kalidindi Suryana Naga Sanyasi Raju",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Chodavaram",
+          "wiki_title": "Kalidindi Suryana Naga Sanyasi Raju",
+          "villages": [
+            "Chodavaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "27",
+          "name_en": "Madugula",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Bandaru Satyanarayana Murthy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Madugula",
+          "wiki_title": "Bandaru Satyanarayana Murthy",
+          "villages": [
+            "Madugula"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "30",
+          "name_en": "Anakapalli",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Konathala Ramakrishna",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Anakapalli",
+          "wiki_title": "Konathala Ramakrishna",
+          "villages": [
+            "Anakapalli"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "32",
+          "name_en": "Yelamanchili",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Sundarapu Vijay Kumar",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Yelamanchili",
+          "wiki_title": "Sundarapu Vijay Kumar",
+          "villages": [
+            "Yelamanchili"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "33",
+          "name_en": "Payakaraopet",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Vangalapudi Anitha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Home & Disaster Management",
+          "city": "Payakaraopet",
+          "wiki_title": "Vangalapudi Anitha",
+          "villages": [
+            "Payakaraopet"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "34",
+          "name_en": "Narsipatnam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Chintakayala Ayyannapatrudu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Speaker of the Andhra Pradesh Legislative Assembly",
+          "city": "Narsipatnam",
+          "wiki_title": "Chintakayala Ayyanna Patrudu",
+          "villages": [
+            "Narsipatnam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Visakhapatnam",
+      "name_te": "విశాఖపట్నం",
+      "source_url": "https://en.wikipedia.org/wiki/Visakhapatnam_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-4",
+          "constituency_en": "Visakhapatnam",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Mathukumilli Bharat",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "9,07,467",
+          "vote_pct": "65.42",
+          "margin": "5,04,247",
+          "city": "Visakhapatnam",
+          "wiki_title": "Mathukumilli Bharat",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "20",
+          "name_en": "Bhimili",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Ganta Srinivasa Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Bhimili",
+          "wiki_title": "Ganta Srinivasa Rao",
+          "villages": [
+            "Bhimili"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "21",
+          "name_en": "Visakhapatnam East",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Velagapudi Ramakrishna Babu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Visakhapatnam East",
+          "wiki_title": "Velagapudi Ramakrishna Babu",
+          "villages": [
+            "Visakhapatnam East"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "22",
+          "name_en": "Visakhapatnam South",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Vamsi Krishna Srinivasa Yadav",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Visakhapatnam South",
+          "wiki_title": "Vamsi Krishna Srinivasa Yadav",
+          "villages": [
+            "Visakhapatnam South"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "23",
+          "name_en": "Visakhapatnam North",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Penmetsa Vishnu Kumar Raju",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "BJP Floor Leader",
+          "city": "Visakhapatnam North",
+          "wiki_title": "Penmetsa Vishnu Kumar Raju",
+          "villages": [
+            "Visakhapatnam North"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "24",
+          "name_en": "Visakhapatnam West",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "P. G. V. R. Naidu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Visakhapatnam West",
+          "wiki_title": "P. G. V. R. Naidu",
+          "villages": [
+            "Visakhapatnam West"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "25",
+          "name_en": "Gajuwaka",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Palla Srinivasa Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "President of Telugu Desam Party",
+          "city": "Gajuwaka",
+          "wiki_title": "Palla Srinivasa Rao",
+          "villages": [
+            "Gajuwaka"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "31",
+          "name_en": "Pendurthi",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Panchakarla Ramesh Babu",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Pendurthi",
+          "wiki_title": "Panchakarla Ramesh Babu",
+          "villages": [
+            "Pendurthi"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Vizianagaram",
+      "name_te": "విజయనగరం",
+      "source_url": "https://en.wikipedia.org/wiki/Vizianagaram_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-3",
+          "constituency_en": "Vizianagaram",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "Appala Naidu Kalisetti",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,43,113",
+          "vote_pct": "57.20",
+          "margin": "2,49,351",
+          "city": "Vizianagaram",
+          "wiki_title": "Appalanaidu Kalisetti",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "9",
+          "name_en": "Rajam",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Kondru Murali Mohan",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Rajam",
+          "wiki_title": "Kondru Murali Mohan",
+          "villages": [
+            "Rajam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "14",
+          "name_en": "Bobbili",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "R. V. S. K. K. Ranga Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Bobbili",
+          "wiki_title": "R. V. Sujay Krishna Ranga Rao",
+          "villages": [
+            "Bobbili"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "15",
+          "name_en": "Cheepurupalli",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kimidi Kalavenkata Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Cheepurupalli",
+          "wiki_title": "Kimidi Kalavenkata Rao",
+          "villages": [
+            "Cheepurupalli"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "16",
+          "name_en": "Gajapathinagaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kondapalli Srinivas",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of MSME, SERP, NRI Empowerment and Relations",
+          "city": "Gajapathinagaram",
+          "wiki_title": "Kondapalli Srinivas",
+          "villages": [
+            "Gajapathinagaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "17",
+          "name_en": "Nellimarla",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Lokam Naga Madhavi",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Nellimarla",
+          "wiki_title": "Lokam Naga Madhavi",
+          "villages": [
+            "Nellimarla"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "18",
+          "name_en": "Vizianagaram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Pusapati Aditi Vijayalakshmi",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Vizianagaram",
+          "wiki_title": "Pusapati Aditi Vijayalakshmi",
+          "villages": [
+            "Vizianagaram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "19",
+          "name_en": "Srungavarapukota",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kolla Lalitha Kumari",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Srungavarapukota",
+          "wiki_title": "Kolla Lalitha Kumari",
+          "villages": [
+            "Srungavarapukota"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Parvathipuram Manyam",
+      "name_te": "పార్వతీపురం మన్యం",
+      "source_url": "https://en.wikipedia.org/wiki/Parvathipuram_Manyam_district",
+      "fetched_at": "2026-12-24",
+      "mps": [],
+      "constituencies": [
+        {
+          "constituency_no": "10",
+          "name_en": "Palakonda",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Nimmaka Jaya Krishna",
+          "mla_te": "",
+          "party": "JSP",
+          "role_note": "",
+          "city": "Palakonda",
+          "wiki_title": "Nimmaka Jaya Krishna",
+          "villages": [
+            "Palakonda"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "11",
+          "name_en": "Kurupam",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Jagadeeswari Thoyaka",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Kurupam",
+          "wiki_title": "Jagadeeswari Thoyaka",
+          "villages": [
+            "Kurupam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "12",
+          "name_en": "Parvathipuram",
+          "name_te": "",
+          "reserved": "SC",
+          "mla_en": "Bonela Vijaya Chandra",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Parvathipuram",
+          "wiki_title": "Bonela Vijaya Chandra",
+          "villages": [
+            "Parvathipuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "13",
+          "name_en": "Salur",
+          "name_te": "",
+          "reserved": "ST",
+          "mla_en": "Gummadi Sandhya Rani",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Women & Child Welfare, Tribal Welfare",
+          "city": "Salur",
+          "wiki_title": "Gummadi Sandhya Rani",
+          "villages": [
+            "Salur"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "works": [],
+      "requested_villages": []
+    },
+    {
+      "name_en": "Srikakulam",
+      "name_te": "శ్రీకాకుళం",
+      "source_url": "https://en.wikipedia.org/wiki/Srikakulam_district",
+      "fetched_at": "2026-12-24",
+      "mps": [
+        {
+          "constituency_no": "AP-2",
+          "constituency_en": "Srikakulam",
+          "constituency_te": "",
+          "reserved": "",
+          "name_en": "K. Ram Mohan Naidu",
+          "name_te": "",
+          "party": "TDP",
+          "votes": "7,54,328",
+          "vote_pct": "61.05",
+          "margin": "3,27,901",
+          "city": "Srikakulam",
+          "wiki_title": "Kinjarapu Ram Mohan Naidu",
+          "source_url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh",
+          "fetched_at": "2026-12-24"
+        }
+      ],
+      "constituencies": [
+        {
+          "constituency_no": "1",
+          "name_en": "Ichchapuram",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Ashok Bendalam",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Whip",
+          "city": "Ichchapuram",
+          "wiki_title": "Ashok Bendalam",
+          "villages": [
+            "Ichchapuram"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "2",
+          "name_en": "Palasa",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gouthu Sireesha",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Palasa",
+          "wiki_title": "Gouthu Sireesha",
+          "villages": [
+            "Palasa"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "3",
+          "name_en": "Tekkali",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Kinjarapu Atchannaidu",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "Minister of Agriculture, Co-operation, Marketing, Animal Husbandry, Dairy development & Fisheries",
+          "city": "Tekkali",
+          "wiki_title": "Kinjarapu Atchannaidu",
+          "villages": [
+            "Tekkali"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "4",
+          "name_en": "Pathapatnam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Mamidi Govinda Rao",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Pathapatnam",
+          "wiki_title": "Mamidi Govinda Rao",
+          "villages": [
+            "Pathapatnam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "5",
+          "name_en": "Srikakulam",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Gondu Shankar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Srikakulam",
+          "wiki_title": "Gondu Shankar",
+          "villages": [
+            "Srikakulam"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "6",
+          "name_en": "Amadalavalasa",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Koona Ravi Kumar",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Amadalavalasa",
+          "wiki_title": "Koona Ravi Kumar",
+          "villages": [
+            "Amadalavalasa"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "7",
+          "name_en": "Etcherla",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Nadukuditi Eswara Rao",
+          "mla_te": "",
+          "party": "BJP",
+          "role_note": "",
+          "city": "Etcherla",
+          "wiki_title": "Nadukuditi Eswara Rao",
+          "villages": [
+            "Etcherla"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
+          "fetched_at": "2026-12-24"
+        },
+        {
+          "constituency_no": "8",
+          "name_en": "Narasannapeta",
+          "name_te": "",
+          "reserved": "",
+          "mla_en": "Baggu Ramanamurthy",
+          "mla_te": "",
+          "party": "TDP",
+          "role_note": "",
+          "city": "Narasannapeta",
+          "wiki_title": "Baggu Ramanamurthy",
+          "villages": [
+            "Narasannapeta"
+          ],
+          "source_url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly",
           "fetched_at": "2026-12-24"
         }
       ],

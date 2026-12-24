@@ -365,6 +365,7 @@ try {
       setText('summary_te', data.summary_te || data.summary_en, true);
       setText('source', data.source);
       setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
+      setText('cta_te', data.cta_te, false);
       setText('bg_credit', bgUri ? credit : '', true);
 
       const chartBlock = document.getElementById('chart-block');
