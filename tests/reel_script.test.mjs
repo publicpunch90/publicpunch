@@ -1,13 +1,57 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   ROTATING_ASKS,
+  OPENINGS_BY_CATEGORY,
   ON_SCREEN_FOLLOW_TE,
+  VOTE_ASK_TE,
+  VILLAGE_ASK_TE,
   pickAskTe,
+  pickOpeningTe,
+  replaceUnresolvedPronouns,
+  validateNoNewNumbers,
   buildReelScriptParts,
   buildCreditLine,
-  normalizeForDedupe
+  normalizeForDedupe,
+  hasNonTeluguIndic
 } from '../scripts/lib/reel_script.mjs';
+import { validatePureTeluguScript } from '../scripts/lib/validator.mjs';
+import { buildMeetMpPayload, buildMeetMlaPayload, buildMlaVotePayload, buildVillageNextPayload } from '../scripts/collect_district.mjs';
+
+const SAMPLE_DISTRICT = {
+  name_en: 'Kurnool',
+  name_te: 'కర్నూలు',
+  source_url: 'https://en.wikipedia.org/wiki/Kurnool_district',
+  fetched_at: '2026-12-24',
+  mps: [
+    {
+      constituency_no: 'AP-18',
+      constituency_en: 'Kurnool',
+      name_en: 'Bastipati Nagaraju',
+      name_te: 'బస్తిపాటి నాగరాజు',
+      party: 'TDP',
+      city: 'Kurnool',
+      source_url: 'https://en.wikipedia.org/wiki/Bastipati_Nagaraju',
+      fetched_at: '2026-12-24'
+    }
+  ],
+  constituencies: [
+    {
+      constituency_no: '137',
+      name_en: 'Kurnool',
+      name_te: 'కర్నూలు',
+      mla_en: 'T. G. Bharath',
+      mla_te: 'టి. జి. భరత్',
+      party: 'TDP',
+      city: 'Kurnool',
+      source_url: 'https://en.wikipedia.org/wiki/Kurnool_Assembly_constituency',
+      fetched_at: '2026-12-24',
+      villages: ['Kurnool', 'Orvakal']
+    }
+  ],
+  works: []
+};
 
 function assertNoRepeatedSentences(text) {
   const sentences = String(text || '')
@@ -27,9 +71,10 @@ function assertNoSpokenSourceOrLabels(text) {
   assert.equal(/wikipedia|wikidata|https?:\/\//i.test(text), false, `Source name/URL leaked into speech: ${text}`);
   assert.equal(/ఈ\s+విషయం\s+నిజమే/u.test(text), false, `Filler explanation leaked into speech: ${text}`);
   assert.equal(/ఫాలో\s*అవ్వండి/u.test(text), false, `Follow CTA should be on-screen only, not spoken: ${text}`);
+  assert.equal(hasNonTeluguIndic(text), false, `Non-Telugu Indic character leaked into speech: ${text}`);
 }
 
-test('fact reel: each sentence spoken once, no source, no follow spoken, one ask', () => {
+test('fact reel: each sentence spoken once, no source, no follow spoken, one rotated ask', () => {
   const data = {
     content_id: '2026-12-24:1pm',
     slot: '1pm',
@@ -41,8 +86,7 @@ test('fact reel: each sentence spoken once, no source, no follow spoken, one ask
     source: 'Wikipedia + Wikidata',
     source_url: 'https://en.wikipedia.org/wiki/Kolleru_Lake',
     bg_credit: 'Wikimedia Commons • CC BY-SA 4.0',
-    has_bg_photo: true,
-    cta_te: 'కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.'
+    has_bg_photo: true
   };
 
   const parts = buildReelScriptParts(data);
@@ -61,11 +105,11 @@ test('true/false reel: 2s pause, hides place in statement, reveals in answer, no
     content_id: '2026-12-24:tf-1',
     slot: '1pm',
     is_true_false: true,
+    town: 'Konda Reddy Fort',
     district_te: 'కర్నూలు',
     badge: 'కర్నూలు • నిజమా, అబద్ధమా?',
     hook_te: 'నిజమా, అబద్ధమా?',
     headline_te: '17వ శతాబ్దంలో నంద్యాల నవాబు చేతిలో బందీ అయిన ఆలంపూర్ చివరి పాలకుడు కొండా రెడ్డి పేరు మీద ఈ కోటకు ఆ పేరు పెట్టారు.',
-    summary_te: 'ప్రశ్న: 17వ శతాబ్దంలో నంద్యాల నవాబు చేతిలో బందీ అయిన ఆలంపూర్ చివరి పాలకుడు కొండా రెడ్డి పేరు మీద ఈ కోటకు ఆ పేరు పెట్టారు. సమాధానం: అబద్ధం! మూలం: Wikipedia.',
     true_false_variant: {
       statement_te: '17వ శతాబ్దంలో నంద్యాల నవాబు చేతిలో బందీ అయిన ఆలంపూర్ చివరి పాలకుడు కొండా రెడ్డి పేరు మీద ఈ కోటకు ఆ పేరు పెట్టారు.',
       swapped_district_te: 'నంద్యాల',
@@ -73,16 +117,12 @@ test('true/false reel: 2s pause, hides place in statement, reveals in answer, no
       answer_te: 'అబద్ధం!',
       explanation_te: 'ఇది నంద్యాల జిల్లా కాదు — సరైన సమాధానం కర్నూలు జిల్లా.'
     },
-    source: 'Wikipedia',
-    bg_credit: 'CC BY-SA 4.0'
+    source: 'Wikipedia'
   };
 
   const parts = buildReelScriptParts(data);
   assert.equal(parts.isTrueFalse, true);
   assert.equal(parts.pauseSeconds, 2);
-  assert.ok(parts.part1.length > 0 && parts.part2.length > 0);
-
-  // Place name hidden in statement (part1 & slide 2), revealed in answer (part2 & slide 3)
   assert.equal(parts.part1.includes('నంద్యాల'), false);
   assert.equal(parts.slideData.slide2Main.includes('నంద్యాల'), false);
   assert.equal(parts.part1.includes('అబద్ధం'), false);
@@ -97,12 +137,86 @@ test('true/false reel: 2s pause, hides place in statement, reveals in answer, no
   assertNoSpokenSourceOrLabels(parts.part2);
 });
 
-test('asks rotate across all 4 templates and fill [జిల్లా]', () => {
-  const seen = [0, 1, 2, 3].map((i) => pickAskTe({ district_te: 'కర్నూలు' }, i));
+test('vote reel always ends with exact A/B/C ask and says ఒక కోటి రూపాయలు', () => {
+  const mv = buildMlaVotePayload(SAMPLE_DISTRICT, { districtIndex: 0, constituencyIndex: 0 }, '24 డిసెంబర్ 2026', '2026-12-24:8pm');
+  const parts = buildReelScriptParts(mv.payload);
+  assert.equal(parts.askTe, VOTE_ASK_TE);
+  assert.ok(parts.part1.endsWith(VOTE_ASK_TE));
+  assert.ok(parts.part1.includes('ఒక కోటి రూపాయలు'));
+  assertNoRepeatedSentences(parts.part1);
+  assertNoSpokenSourceOrLabels(parts.part1);
+});
+
+test('village reel only asks for the village name', () => {
+  const vn = buildVillageNextPayload(SAMPLE_DISTRICT, '24 డిసెంబర్ 2026', '2026-12-24:8pm', { topVillage: '', topCount: 0 });
+  const parts = buildReelScriptParts(vn);
+  assert.equal(parts.askTe, VILLAGE_ASK_TE);
+  assert.ok(parts.part1.endsWith(VILLAGE_ASK_TE));
+  assertNoSpokenSourceOrLabels(parts.part1);
+});
+
+test('meet MP and meet MLA reels have NO attached facts', () => {
+  const dummyFact = { id: 'f1', fact_te: 'ఇది అదనపు వాస్తవం.' };
+  const mp = buildMeetMpPayload(SAMPLE_DISTRICT, dummyFact, '24 డిసెంబర్ 2026', '2026-12-24:mp');
+  const mla = buildMeetMlaPayload(SAMPLE_DISTRICT, { constituencyIndex: 0 }, dummyFact, '24 డిసెంబర్ 2026', '2026-12-24:mla');
+  assert.equal(mp.fact_id, undefined);
+  assert.equal(mp.summary_te.includes('అదనపు వాస్తవం'), false);
+  assert.equal(mla.fact_id, undefined);
+  assert.equal(mla.summary_te.includes('అదనపు వాస్తవం'), false);
+  assertNoSpokenSourceOrLabels(buildReelScriptParts(mp).part1);
+  assertNoSpokenSourceOrLabels(buildReelScriptParts(mla).part1);
+});
+
+test('mla_queue episodes follow the exact same rules', () => {
+  const mq = {
+    content_id: '2026-12-24:mla_queue',
+    slot: 'mla_queue',
+    district_te: 'కర్నూలు',
+    headline_te: 'కర్నూలు ఎమ్మెల్యే టి. జి. భరత్.',
+    summary_te: 'కర్నూలు నియోజకవర్గ ఎమ్మెల్యే టి. జి. భరత్. మూలం: Wikipedia.',
+    cta_te: '@publicpunch90 ను ఫాలో అవ్వండి.'
+  };
+  const parts = buildReelScriptParts(mq);
+  assert.equal(parts.category, 'mla_queue');
+  assert.ok(OPENINGS_BY_CATEGORY.mla_queue.includes(pickOpeningTe('mla_queue', mq)));
+  assertNoRepeatedSentences(parts.part1);
+  assertNoSpokenSourceOrLabels(parts.part1);
+});
+
+test('5 openings exist per category and rotating asks apply to fact reels only', () => {
+  for (const [cat, list] of Object.entries(OPENINGS_BY_CATEGORY)) {
+    assert.equal(list.length, 5, `Category "${cat}" must have exactly 5 openings.`);
+  }
+  const seen = [0, 1, 2, 3].map((i) => pickAskTe({ slot: '1pm', district_te: 'కర్నూలు' }, i));
   assert.equal(seen[0], ROTATING_ASKS[0]);
   assert.equal(seen[1], ROTATING_ASKS[1]);
   assert.equal(seen[2], 'కర్నూలు వాళ్ళు అయితే ఒక లైక్ వేయండి.');
   assert.equal(seen[3], ROTATING_ASKS[3]);
+  assert.equal(pickAskTe({ slot: 'mla_vote', district_te: 'కర్నూలు' }, 2), VOTE_ASK_TE);
+  assert.equal(pickAskTe({ slot: 'village_next', district_te: 'కర్నూలు' }, 2), VILLAGE_ASK_TE);
+});
+
+test('replaceUnresolvedPronouns replaces ఈ కోట / ఈ గుహలు / ఈ కట్టడం with actual Telugu name', () => {
+  assert.equal(replaceUnresolvedPronouns('ఈ కోటకు పేరు పెట్టారు.', 'Konda Reddy Fort'), 'కొండారెడ్డి బురుజుకు పేరు పెట్టారు.');
+  assert.equal(replaceUnresolvedPronouns('ఈ గుహలను మ్యాప్ చేశారు.', 'Belum Caves'), 'బెలూం గుహలను మ్యాప్ చేశారు.');
+  assert.equal(replaceUnresolvedPronouns('ఈ కట్టడం పాతది.', 'Konda Reddy Fort'), 'కొండారెడ్డి బురుజు పాతది.');
+});
+
+test('validatePureTeluguScript rejects Devanagari/Kannada/Tamil/Malayalam and fact_bank has 0 leaks', () => {
+  assert.equal(validatePureTeluguScript('आंध्र प्रदेशలో ఒక ఓడరేవు', 'fact_te').ok, false);
+  assert.equal(validatePureTeluguScript('అనంతపుராமు జిల్లా', 'fact_te').ok, false);
+  assert.equal(validatePureTeluguScript('చిಕ್ಕಬಳ್ಳಾಪುರ జిల్లా', 'fact_te').ok, false);
+  assert.equal(validatePureTeluguScript('కర్నూలు జిల్లాలో కొండారెడ్డి బురుజు.', 'fact_te').ok, true);
+
+  const bank = JSON.parse(fs.readFileSync('data/fact_bank.json', 'utf-8'));
+  for (const f of bank.facts) {
+    assert.equal(validatePureTeluguScript(f.fact_te, f.id).ok, true, `Fact ${f.id} (${f.town}) has non-Telugu Indic chars.`);
+  }
+});
+
+test('validateNoNewNumbers rejects rewritten facts that add numbers', () => {
+  assert.equal(validateNoNewNumbers('Built in 1884 in Kurnool.', '1884లో నిర్మించారు.').ok, true);
+  assert.equal(validateNoNewNumbers('Built in 1884 in Kurnool.', '1884లో 50 కోట్లతో నిర్మించారు.').ok, false);
 });
 
 test('buildCreditLine formats compact source and photo credit', () => {

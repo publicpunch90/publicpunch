@@ -211,6 +211,20 @@ export function validatePhotoReference(payload = {}) {
   return { ok: true };
 }
 
+const NON_TELUGU_INDIC_RE = /[\u0900-\u0BFF\u0C80-\u0DFF\uAC00-\uD7AF]/u;
+
+/** Fail closed if text contains Devanagari, Tamil, Kannada, Malayalam, Bengali, or other non-Telugu Indic/Hangul script. */
+export function validatePureTeluguScript(text = '', fieldName = 'text') {
+  const match = String(text || '').match(NON_TELUGU_INDIC_RE);
+  if (match) {
+    return {
+      ok: false,
+      reason: `Field "${fieldName}" contains non-Telugu Indic character "${match[0]}" (code U+${match[0].charCodeAt(0).toString(16).toUpperCase()}).`
+    };
+  }
+  return { ok: true };
+}
+
 /** Check that Telugu copy is predominantly Telugu script (allows short proper names, numbers, and abbreviations). */
 export function validateTeluguMajority(text = '', fieldName = 'text') {
   const cleaned = String(text || '')
@@ -240,6 +254,13 @@ export function validatePayload(payload = {}, options = {}) {
 
   const sampleCheck = validateNotSampleData(payload, options.sampleData);
   if (!sampleCheck.ok) errors.push(sampleCheck.reason);
+
+  for (const field of ['hook_te', 'headline_te', 'summary_te', 'cta_te', 'sub_stat_te']) {
+    if (payload[field]) {
+      const pureCheck = validatePureTeluguScript(payload[field], field);
+      if (!pureCheck.ok) errors.push(pureCheck.reason);
+    }
+  }
 
   for (const field of ['headline_te', 'summary_te']) {
     if (payload[field]) {

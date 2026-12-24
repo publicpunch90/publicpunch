@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
-import { validateTeluguMajority } from './lib/validator.mjs';
+import { validateTeluguMajority, validatePureTeluguScript } from './lib/validator.mjs';
 
 const USER_AGENT = 'PublicPunchCivicBot/1.0 (https://github.com/publicpunch90/publicpunch)';
 const SERIES_PATH = path.resolve('data/district_series.json');
@@ -209,7 +209,7 @@ export async function verifySecondSourceConfirmsClaim(sentence, wikibaseItem) {
 export function buildTrueFalseVariant(fact, allDistricts, makeFalse) {
   const distTe = DISTRICT_TE[fact.district] || fact.district;
   const baseTe = String(fact.fact_te || '').trim();
-  if (!baseTe || !validateTeluguMajority(baseTe, 'fact_te').ok) return null;
+  if (!baseTe || !validatePureTeluguScript(baseTe, 'fact_te').ok || !validateTeluguMajority(baseTe, 'fact_te').ok) return null;
 
   if (!makeFalse) {
     return {
@@ -322,7 +322,7 @@ async function translateAndVerifyWithGemini(sentence, district, town, apiKey) {
         const parsed = JSON.parse(raw);
         const te = String(parsed.fact_te || '').trim();
         if (parsed.numbers_match !== true || parsed.names_match !== true) return null;
-        if (!validateTeluguMajority(te, 'fact_te').ok) return null;
+        if (!validatePureTeluguScript(te, 'fact_te').ok || !validateTeluguMajority(te, 'fact_te').ok) return null;
         return te;
       } catch {
         // try next attempt/model
@@ -379,7 +379,13 @@ async function batchTranslateWithGemini(items, apiKey) {
         if (!Array.isArray(arr)) break;
         for (const row of arr) {
           const te = String(row?.fact_te || '').trim();
-          if (row?.id && row.numbers_match === true && row.names_match === true && validateTeluguMajority(te, 'fact_te').ok) {
+          if (
+            row?.id &&
+            row.numbers_match === true &&
+            row.names_match === true &&
+            validatePureTeluguScript(te, 'fact_te').ok &&
+            validateTeluguMajority(te, 'fact_te').ok
+          ) {
             out.set(row.id, te);
           }
         }

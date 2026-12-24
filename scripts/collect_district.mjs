@@ -5,7 +5,7 @@ import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
 import { DISTRICT_TE, hasTwoIndependentSources } from './collect_facts.mjs';
-import { pickAskTe } from './lib/reel_script.mjs';
+import { pickAskTe, VOTE_ASK_TE, VILLAGE_ASK_TE, VILLAGE_NEXT_WEEK_ASK_TE } from './lib/reel_script.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const CURSOR_PATH = path.resolve('data/district_cursor.json');
@@ -180,7 +180,7 @@ export function buildMlaVotePayload(district, cursor, dateTe, contentId) {
       sub_stat_te: '',
       headline_te: `${cName} ఎమ్మెల్యే ${mlaName}`,
       summary_te: `మీ ${cName} నియోజకవర్గానికి ₹1 కోటి ఇస్తే మొదట ఏ పని చేయాలి? A) రోడ్లు, B) తాగునీరు, C) పాఠశాలలు. మీ ఎమ్మెల్యే ${mlaName} (${c.party}).`,
-      cta_te: 'A, B లేదా C లో మీ ఎంపిక ఏమిటి? కామెంట్ చేయండి.',
+      cta_te: VOTE_ASK_TE,
       disclaimer: `మూలం: Wikipedia (${c.fetched_at})`,
       source: 'Wikipedia',
       source_url: c.source_url,
@@ -196,16 +196,16 @@ export function buildMlaVotePayload(district, cursor, dateTe, contentId) {
   };
 }
 
-/** Thu: Meet your MP, with one verified fact (labeled Wikipedia). */
-export function buildMeetMpPayload(district, fact, dateTe, contentId) {
+/** Thu: Meet your MP (no attached fact — crisp intro only, labeled Wikipedia). */
+export function buildMeetMpPayload(district, _fact, dateTe, contentId) {
   const mp = district.mps?.[0];
   if (!mp) return null;
   const distName = district.name_te || district.name_en;
   const mpName = mp.name_te || mp.name_en;
-  const factLine = fact ? ` అదనపు వాస్తవం: ${fact.fact_te || fact.fact_en}` : '';
   return {
     content_id: contentId,
     slot: 'meet_mp',
+    district_te: distName,
     city: mp.city || district.name_en,
     bg_queries: [mp.city || district.name_en, `${district.name_en}, Andhra Pradesh`],
     badge: `${distName} • మీ ఎంపీ`,
@@ -217,18 +217,17 @@ export function buildMeetMpPayload(district, fact, dateTe, contentId) {
     amount_display: mp.constituency_no,
     sub_stat_te: '',
     headline_te: `${mp.constituency_en} ఎంపీ ${mpName} (${mp.party})`,
-    summary_te: `${distName} లోక్‌సభ నియోజకవర్గ ఎంపీ ${mpName} (${mp.party}).${factLine}`,
-    cta_te: `${distName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి.`,
+    summary_te: `${distName} లోక్‌సభ నియోజకవర్గ ఎంపీ ${mpName} (${mp.party}).`,
+    cta_te: 'మీ ప్రాంతంలో ముందుగా ఏ పని కావాలి? కామెంట్ చేయండి.',
     disclaimer: `మూలం: Wikipedia (${mp.fetched_at})`,
     source: 'Wikipedia',
     source_url: mp.source_url,
-    fact_id: fact?.id || '',
-    allowed_record: { mp: mp.name_en, constituency_no: mp.constituency_no, party: mp.party, supporting_sentence: fact?.supporting_sentence || fact?.fact_en || '' }
+    allowed_record: { mp: mp.name_en, constituency_no: mp.constituency_no, party: mp.party }
   };
 }
 
-/** Sat: Meet your MLA, with one verified fact (labeled Wikipedia). */
-export function buildMeetMlaPayload(district, cursor, fact, dateTe, contentId) {
+/** Sat: Meet your MLA (no attached fact — crisp intro only, labeled Wikipedia). */
+export function buildMeetMlaPayload(district, cursor, _fact, dateTe, contentId) {
   const cList = district.constituencies || [];
   if (cList.length === 0) return null;
   const idx = Number(cursor.constituencyIndex || 0) % cList.length;
@@ -236,10 +235,10 @@ export function buildMeetMlaPayload(district, cursor, fact, dateTe, contentId) {
   const distName = district.name_te || district.name_en;
   const cName = c.name_te || c.name_en;
   const mlaName = c.mla_te || c.mla_en;
-  const factLine = fact ? ` అదనపు వాస్తవం: ${fact.fact_te || fact.fact_en}` : '';
   return {
     content_id: contentId,
     slot: 'meet_mla',
+    district_te: distName,
     city: c.city || c.name_en,
     bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
     badge: `${distName} • మీ ఎమ్మెల్యే`,
@@ -251,13 +250,12 @@ export function buildMeetMlaPayload(district, cursor, fact, dateTe, contentId) {
     amount_display: c.constituency_no,
     sub_stat_te: '',
     headline_te: `${cName} ఎమ్మెల్యే ${mlaName} (${c.party})`,
-    summary_te: `${cName} నియోజకవర్గ ఎమ్మెల్యే ${mlaName} (${c.party}).${factLine}`,
-    cta_te: `${cName} లో మీరు ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి.`,
+    summary_te: `${cName} నియోజకవర్గ ఎమ్మెల్యే ${mlaName} (${c.party}).`,
+    cta_te: 'మీ ప్రాంతంలో ముందుగా ఏ పని కావాలి? కామెంట్ చేయండి.',
     disclaimer: `మూలం: Wikipedia (${c.fetched_at})`,
     source: 'Wikipedia',
     source_url: c.source_url,
-    fact_id: fact?.id || '',
-    allowed_record: { mla: c.mla_en, constituency_no: c.constituency_no, party: c.party, supporting_sentence: fact?.supporting_sentence || fact?.fact_en || '' }
+    allowed_record: { mla: c.mla_en, constituency_no: c.constituency_no, party: c.party }
   };
 }
 
@@ -269,6 +267,8 @@ export function buildVillageNextPayload(district, dateTe, contentId, req = null)
     return {
       content_id: contentId,
       slot: 'village_next',
+      village_selected: true,
+      district_te: distName,
       city: villageData.topVillage,
       bg_queries: [villageData.topVillage, `${villageData.topVillage}, Andhra Pradesh`, district.name_en],
       badge: `${distName} • మీ గ్రామం`,
@@ -281,7 +281,7 @@ export function buildVillageNextPayload(district, dateTe, contentId, req = null)
       sub_stat_te: `సరిపోలిన అభ్యర్థనలు: ${villageData.topCount}`,
       headline_te: `ఈ వారం ప్రజలు అడిగిన గ్రామం: ${villageData.topVillage}`,
       summary_te: `మీ కామెంట్ల ప్రకారం తదుపరి కవరేజ్ కోసం ${villageData.topVillage} ఎంపికైంది. ఈ ప్రాంతం యొక్క ధృవీకరించిన సమాచారాన్ని త్వరలో అందిస్తాము.`,
-      cta_te: 'వచ్చే వారం ఏ గ్రామం కావాలనేది కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.',
+      cta_te: VILLAGE_NEXT_WEEK_ASK_TE,
       disclaimer: `మూలం: Wikipedia (${district.fetched_at})`,
       source: 'Wikipedia',
       source_url: district.source_url,
@@ -292,6 +292,8 @@ export function buildVillageNextPayload(district, dateTe, contentId, req = null)
   return {
     content_id: contentId,
     slot: 'village_next',
+    village_selected: false,
+    district_te: distName,
     city: district.name_en,
     bg_queries: [district.name_en, `${district.name_en}, Andhra Pradesh`],
     badge: `${distName} • మీ గ్రామం`,
@@ -304,7 +306,7 @@ export function buildVillageNextPayload(district, dateTe, contentId, req = null)
     sub_stat_te: '',
     headline_te: 'తదుపరి ఏ గ్రామం గురించి కవర్ చేయాలి?',
     summary_te: `${distName} జిల్లాలో మీ గ్రామం లేదా పట్టణం పేరును కామెంట్ చేయండి. ఎక్కువ మంది అడిగిన గ్రామం గురించి తదుపరి ఆదివారం పోస్ట్ చేస్తాము.`,
-    cta_te: 'మీ గ్రామం పేరు కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.',
+    cta_te: VILLAGE_ASK_TE,
     disclaimer: `మూలం: Wikipedia (${district.fetched_at})`,
     source: 'Wikipedia',
     source_url: district.source_url,
@@ -377,13 +379,12 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
   }
 
   if (seriesName === 'meet_mp') {
-    const fact = pickFact(bank, { preferredDistrict: district.name_en, avoidDistricts: usedToday, excludedIds: excludedFactIds });
-    const payload = buildMeetMpPayload(district, fact, dateTe, contentId);
+    const payload = buildMeetMpPayload(district, null, dateTe, contentId);
     if (!payload) return { skip: true, reason: `No MP entry for ${district.name_en}.` };
     return {
       skip: false,
       payload,
-      pending: { factId: fact?.id || '', dateKey, district: district.name_en, lastDistrictIndex: distIdx }
+      pending: { dateKey, district: district.name_en, lastDistrictIndex: distIdx }
     };
   }
 
@@ -429,13 +430,12 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
   }
 
   if (seriesName === 'meet_mla') {
-    const fact = pickFact(bank, { preferredDistrict: district.name_en, avoidDistricts: usedToday, excludedIds: excludedFactIds });
-    const payload = buildMeetMlaPayload(district, cursor, fact, dateTe, contentId);
+    const payload = buildMeetMlaPayload(district, cursor, null, dateTe, contentId);
     if (!payload) return { skip: true, reason: `No MLA entry for ${district.name_en}.` };
     return {
       skip: false,
       payload,
-      pending: { factId: fact?.id || '', dateKey, district: district.name_en, lastDistrictIndex: distIdx }
+      pending: { dateKey, district: district.name_en, lastDistrictIndex: distIdx }
     };
   }
 
