@@ -1,5 +1,7 @@
 {
   "districtIndex": 0,
-  "deepDiveIndex": 0,
-  "postedIds": []
+  "deepDiveIndex": 1,
+  "postedIds": [
+    "long_deep_dive:mp_mla_sarpanch_pay_gap"
+  ]
 }
