@@ -17,6 +17,12 @@ import {
   renderScenesWithFallback
 } from './lib/animated_renderer.mjs';
 import { resolveSpeakerVoice } from './lib/avva_lekka.mjs';
+import {
+  DEFAULT_VOICE_CACHE_DIR,
+  assertAllScenesHaveAudio,
+  getVoiceCacheKey,
+  normalizeClipLoudness
+} from './lib/voice_engine.mjs';
 
 function getFlag(name, fallback = '') {
   const args = process.argv.slice(2);
@@ -158,7 +164,7 @@ async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
   return null;
 }
 
-/** Generate ONE Telugu sentence clip.
+/** Generate ONE Telugu sentence clip with text+voice cache and -16 LUFS loudness normalization.
  *  - narrator: EXACT locked voice settings unchanged (Charon / edge-tts MohanNeural).
  *  - avva: optional older Telugu female voice; if unavailable, falls back cleanly to narrator reading her speech bubble.
  */
@@ -167,16 +173,37 @@ async function generateSingleSentenceClip(sentenceText, outWav, outMp3, _idx = 0
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
   const avvaCfg = resolveSpeakerVoice(speaker, { avvaVoiceAvailable: true });
   const narrCfg = resolveSpeakerVoice('narrator', { avvaVoiceAvailable: false });
+  fs.mkdirSync(DEFAULT_VOICE_CACHE_DIR, { recursive: true });
 
-  // Try Avva voice first only when speaker === 'avva'
+  const tryCached = (engine, voice) => {
+    const key = getVoiceCacheKey({ engine, voice: `${speaker}:${voice}`, text: sentenceText });
+    const cached = path.join(DEFAULT_VOICE_CACHE_DIR, `${key}.wav`);
+    if (fs.existsSync(cached) && fs.statSync(cached).size > 200) {
+      fs.copyFileSync(cached, outWav);
+      return outWav;
+    }
+    return null;
+  };
+  const saveCached = (engine, voice, rawFile) => {
+    const key = getVoiceCacheKey({ engine, voice: `${speaker}:${voice}`, text: sentenceText });
+    const cached = path.join(DEFAULT_VOICE_CACHE_DIR, `${key}.wav`);
+    normalizeClipLoudness(rawFile, outWav, { ffmpegBin: 'ffmpeg' });
+    fs.copyFileSync(outWav, cached);
+    return outWav;
+  };
+
   if (speaker === 'avva' && !avvaCfg.speechBubbleFallback) {
+    const cG = tryCached('gemini', avvaCfg.geminiVoice);
+    if (cG) return cG;
     if (apiKey) {
       const wav = await synthesizePureTeluguChunk(sentenceText, apiKey, avvaCfg.geminiVoice, models);
       if (wav) {
         fs.writeFileSync(outWav, wav);
-        return outWav;
+        return saveCached('gemini', avvaCfg.geminiVoice, outWav);
       }
     }
+    const cE = tryCached('edge-tts', avvaCfg.edgeVoice);
+    if (cE) return cE;
     const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
     if (probe.status === 0) {
       const r = spawnSync(
@@ -184,24 +211,27 @@ async function generateSingleSentenceClip(sentenceText, outWav, outMp3, _idx = 0
         ['--voice', avvaCfg.edgeVoice, '--rate', avvaCfg.edgeRate, '--pitch', avvaCfg.edgePitch, '--text', sentenceText, '--write-media', outMp3],
         { stdio: 'inherit' }
       );
-      if (r.status === 0 && fs.existsSync(outMp3)) return outMp3;
+      if (r.status === 0 && fs.existsSync(outMp3)) return saveCached('edge-tts', avvaCfg.edgeVoice, outMp3);
     }
     console.log('Avva voice unavailable — falling back to narrator voice with on-screen speech bubble.');
   }
 
-  // Narrator (unchanged voice settings!)
+  // Narrator (EXACT locked voice settings unchanged!)
+  const cnG = tryCached('gemini', narrCfg.geminiVoice);
+  if (cnG) return cnG;
   if (apiKey) {
     const wav = await synthesizePureTeluguChunk(sentenceText, apiKey, narrCfg.geminiVoice, models);
     if (wav) {
       fs.writeFileSync(outWav, wav);
-      return outWav;
+      return saveCached('gemini', narrCfg.geminiVoice, outWav);
     }
   }
-
+  const cnE = tryCached('edge-tts', narrCfg.edgeVoice);
+  if (cnE) return cnE;
   const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
   if (probe.status !== 0) return null;
   const r = spawnSync('edge-tts', ['--voice', narrCfg.edgeVoice, '--text', sentenceText, '--write-media', outMp3], { stdio: 'inherit' });
-  return r.status === 0 && fs.existsSync(outMp3) ? outMp3 : null;
+  return r.status === 0 && fs.existsSync(outMp3) ? saveCached('edge-tts', narrCfg.edgeVoice, outMp3) : null;
 }
 
 /** Helper to render the legacy HTML text slide for a single chapter (used as fallback & preview). */
@@ -462,6 +492,13 @@ if (creatorVoicePath) {
     });
   }
   episode.voice_source = SILENT_MODE ? 'silent' : (chapterAudioFiles.some((a) => a.path) ? 'tts_sentence_timed' : 'silent');
+  // Requirement F28: Never publish a partly silent video!
+  if (!SILENT_MODE && chapterAudioFiles.some((a) => a.path)) {
+    const audioGate = assertAllScenesHaveAudio(chapterAudioFiles, { silentMode: false });
+    if (!audioGate.ok) {
+      throw new Error(audioGate.reason);
+    }
+  }
 }
 
 // 2. Render each scene to a 30fps MP4 (animated by DEFAULT; legacy HTML slide fallback per scene + Telegram alert!)
