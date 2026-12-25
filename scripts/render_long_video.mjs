@@ -305,7 +305,7 @@ if (bgmPath) {
       '-y',
       '-i', OUT_VIDEO,
       '-stream_loop', '-1', '-i', bgmPath,
-      '-filter_complex', `[1:a]volume=0.10,atrim=0:${finalDur.toFixed(2)},afade=t=out:st=${fadeStart}:d=2.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+      '-filter_complex', `[1:a]volume=0.15,atrim=0:${finalDur.toFixed(2)},afade=t=out:st=${fadeStart}:d=2.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
       '-map', '0:v', '-map', '[aout]',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
       '-movflags', '+faststart',
@@ -314,7 +314,7 @@ if (bgmPath) {
     { stdio: 'inherit' }
   );
   fs.renameSync(mixedOut, OUT_VIDEO);
-  console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) into long video at 10% volume.`);
+  console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) into long video at 15% volume.`);
 }
 console.log(`Generated long video: ${OUT_VIDEO} (${finalDur.toFixed(1)}s, ${episode.chapters.length} chapters)`);
 fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(chapterTimestamps, null, 2)}\n`);
