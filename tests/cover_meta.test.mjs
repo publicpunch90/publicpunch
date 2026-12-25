@@ -47,6 +47,15 @@ test('buildCoverDataFromPayload picks correct mode and disables portraits on pay
   assert.equal(mp.mode, 'number_contrast');
   assert.equal(mp.allow_portrait, false);
   assert.equal(mp.has_bg_photo, false);
+
+  const fact2 = buildCoverDataFromPayload({ slot: '1pm', district_te: 'కాకినాడ', headline_te: '24 మడ చెట్లు 120 పక్షుల జాతులు' });
+  assert.equal(fact2.badge_tag, 'కాకినాడ');
+  assert.equal(fact2.big_num, '24');
+  assert.equal(fact2.contrast_num, '120');
+
+  const fact0 = buildCoverDataFromPayload({ slot: '1pm', district_te: 'అమరావతి', headline_te: 'అమరావతి విశేషాలు' });
+  assert.equal(fact0.badge_tag, 'అమరావతి');
+  assert.equal(fact0.line1, 'అమరావతి');
 });
 
 test('vertical_cover.html keeps text inside center 1080x1080 safe square', () => {

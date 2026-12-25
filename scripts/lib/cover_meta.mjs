@@ -190,7 +190,7 @@ export function buildCoverDataFromPayload(data = {}) {
     return {
       mode: 'number_contrast',
       town,
-      badge_tag,
+      badge_tag: badgeTag,
       line1: town,
       line2: `${poster.foundNums[0]} vs ${poster.foundNums[1]}`,
       line3: data.slot === 'district_record' ? 'అరుదైన రికార్డు?' : 'ఎలా సాధ్యం?',
@@ -211,7 +211,7 @@ export function buildCoverDataFromPayload(data = {}) {
   return {
     mode: hasDigit ? 'number_contrast' : 'landmark_photo',
     town,
-    badge_tag,
+    badge_tag: badgeTag,
     line1: poster.line1,
     line2: poster.line2,
     line3: poster.line3,
