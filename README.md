@@ -101,18 +101,18 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `templates/go_card.html` | `1080×1350` dark frosted-glass Telugu-only hook card over full-bleed city background (`PUBLIC PUNCH` branding). |
 | `templates/go_reel.html` | `1080×1920` 4-slide vertical Reel template (4 rotated YPP layouts, large Slide 4 ask, on-screen-only follow pill, photo credit only — no on-video source lines). |
 | `templates/long_video.html` | `1920×1080` (`16:9`) chapter slide template for 2x/week long YouTube videos (4 rotated YPP palettes, horizontal comparison bars, progress bar, photo credit only). |
-| `templates/long_thumbnail.html` | `1280×720` high-CTR Telugu YouTube thumbnail template (max 5 words, 2 colors + white, town visible, no politician faces on pay/debt figures). |
-| `templates/vertical_cover.html` | `1080×1920` vertical Reel/Short cover template (all text strictly inside center `1080×1080` safe square for Instagram profile grid). |
-| `scripts/lib/cover_meta.mjs` | Pure cover metadata, clean word-boundary `title_te` (`≤ 60` chars), and rule validator (`number_contrast`, `landmark_photo`, `abc_boxes`). |
-| `scripts/render_covers.mjs` | Renders `output/cover.png` for IG `cover_url` & YouTube Shorts thumbnail API (plus `--samples` for 5 sample PNGs). |
+| `templates/long_thumbnail.html` | `1280×720` high-CTR Telugu YouTube thumbnail (full-width electric-yellow top headline with black outline, dramatic split left-vs-right contrast panels over real landmark photo, red/white bottom impact banner, town pill & `PUBLIC PUNCH` badge — zero politician faces or AI slop). |
+| `templates/vertical_cover.html` | `1080×1920` **viral poster** vertical Reel/Short cover (bright vivid top landmark photo + 3-line stack: yellow text on ragged red brush stroke → massive white middle word → dark ink on warm golden parchment scroll banner — strictly inside the center `1080×1080` safe square for Instagram profile grid). |
+| `scripts/lib/cover_meta.mjs` | Pure cover metadata, clean word-boundary `title_te` (`≤ 60` chars), auto-extraction of real verified numbers from fact Reels, and rule validator (`number_contrast`, `landmark_photo`, `abc_boxes`). |
+| `scripts/render_covers.mjs` | Renders `output/cover.png` **before** `npm run reel` so every Short/Reel opens on the viral poster cover frame (`Slide 1 / 0:00`) + uploads via IG `cover_url` & tries YouTube Shorts thumbnail API (`--samples` renders 5 PNGs to `output/thumbnails/`). |
 | `scripts/lib/bgm.mjs` | Auto-selects 1 of 3 royalty-free **CC BY 4.0** Incompetech MP3 tracks (`division.mp3`, `the_complex.mp3`, `unanswered_questions.mp3`) by content mood and outputs required attribution. |
-| `assets/bgm/*.mp3` | 3 bundled royalty-free **CC BY 4.0** background tracks mixed softly under the locked `Charon` voiceover (`volume=0.12` Shorts, `0.10` long videos). |
+| `assets/bgm/*.mp3` | 3 bundled royalty-free **CC BY 4.0** background tracks (`division.mp3`, `the_complex.mp3`, `unanswered_questions.mp3`) mixed softly under the locked `Charon` voiceover (`volume=0.18` Shorts/Reels, `volume=0.15` long videos) with smooth fade-out. |
 | `scripts/lib/audit_log.mjs` | Internal-audit-only logger exporting `recordAuditEntry(...)` (upserts by `content_id`, sorted newest-first, no duplicates). |
 | `data/audit_sources.json` | Internal source ledger (labels, exact URLs, covered claims — tracked in Git, never rendered on video or spoken aloud). Pre-populated with 14 verified sources for Long Video #1 (`mp_mla_sarpanch_pay_gap`). |
 | `scripts/lib/reel_script.mjs` | Pure narration script builder: category-specific asks (`mla_vote`, `village_next`, fact rotating asks), 5 rotating openings per category, safe initial splitting, 2s True/False pause, pronoun replacement, `"ఒక కోటి రూపాయలు"`, 30-word limit, 4 `layout_variant`s, and source stripping. |
 | `scripts/lib/validator.mjs` | Fail-closed validators: `validatePureTeluguScript`, `validateNoNameOnlyHook`, `validateMinConcreteFacts`, `validateNoSpokenSource`, `validateTeluguMajority`, `validatePhotoReference`, `validateAmountWordsMatch`, `validateAllowedNumbersAndNames`, `validateNoOpinionsOrComparisons`, `validateNotSampleData`. |
 | `scripts/build_long_episode.mjs` | Builds structured chapter JSON (`data/long_episode.json`) for `long_district` and `long_deep_dive` from `district_series.json`, `civic_entitlements.json`, and strict-license photos. |
-| `scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides + `1280×720` `output/thumbnail.png`, generates per-chapter locked TTS voiceover (`Charon` → `edge-tts` fallback + `loudnorm`), stitches `output/long_video.mp4`, and writes YouTube chapter timestamps (`data/long_chapters.json`). |
+| `scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides + `1280×720` `output/thumbnail.png`, generates **pure-Telugu chunked** per-chapter locked TTS voiceover (`~380`-char chunks, zero English instructions sent to TTS, `0.25s` breath pauses, `Charon` → `edge-tts` fallback + `loudnorm`), mixes mood-matched BGM (`volume=0.15`), stitches `output/long_video.mp4`, and writes YouTube chapter timestamps (`data/long_chapters.json`). |
 | `scripts/publish_youtube_long.mjs` | Resumable YouTube Data API v3 uploader for `16:9` regular videos (not `#Shorts`), auto-chapters + audit sources in description, custom thumbnail via `thumbnails.set`, and cursor advance after success only. |
 | `data/civic_entitlements.json` | Verified December 2026 official AP/India figures (`mp_india`, `mla_ap`, `local_bodies_ap`, `ap_budget_2026_27`, `citizen_rights_ap`). |
 | `data/long_video_cursor.json` | Tracks `districtIndex`, `deepDiveIndex`, and `postedIds` for 2x/week long YouTube videos (no duplicate uploads). |
@@ -237,6 +237,20 @@ All workflows are consolidated into **one fully automatic** workflow: **`.github
    - **Token expiry:** Long-lived User Access Tokens last **60 days** (current token expires **February 21, 2027**). Refresh it in Meta's Access Token Debugger and update `IG_ACCESS_TOKEN` in GitHub Secrets before expiry.
 7. **GitHub Actions Push Race Condition:**
    - Added `concurrency: { group: daily-civic-card, cancel-in-progress: false }` and `git pull --rebase origin main` before `git push` when committing `data/seen_gos.json`.
+
+8. **Long Video TTS English-Instruction Leak Fix (`render_long_video.mjs`):**
+   - On long 700–1,200 char chapters, Gemini TTS sometimes literally reads English meta-instructions aloud inside `contents[0].parts[0].text`.
+   - Fixed by sending **ONLY pure Telugu text** (zero English instructions) split into **`~380`-char sentence chunks** with `0.25s` natural breath pauses stitched cleanly into one WAV using the locked `Charon` voice.
+9. **Same-Day Re-Run `content_id` Collision Fix (`collect_district.mjs`):**
+   - Fact/record/true-false posts now include `fact.id` in `content_id` (`YYYY-MM-DD:<slot>:<fact_id>`) so re-running `1pm` or `8pm` on the same day with a new fact never skips Instagram or YouTube.
+10. **YouTube Custom Thumbnails & Shorts Opening Cover Frame:**
+    - Long video `thumbnails.set` returns `HTTP 403` until the YouTube channel completes **one-time phone verification** (*Studio → Settings → Channel → Feature eligibility → Intermediate features*).
+    - For Shorts/Reels, `render_covers.mjs` runs **before** `npm run reel` and `output/cover.png` is applied directly as **Slide 1 (`0:00`)** inside `output/reel.mp4` (and passed to Instagram via `cover_url`).
+11. **Clean Captions & CI Auto-Stash (`publish.mjs`, `publish.yml`):**
+    - Deduped identical `headline_te`/`summary_te` lines and stripped double `ఫోటో:` prefixes in captions/descriptions; required **CC BY 4.0** music attribution is appended automatically.
+    - Generated `data/long_episode.json` & `data/long_chapters.json` are gitignored/untracked, and `Save state` uses `git pull --rebase --autostash origin main`.
+12. **Meta App `5258005` (`API access blocked`) Fix:**
+    - Switching the **Public Punch** Meta Developer App from `Unpublished` (Development) to **`Published` (Live mode)** with Privacy Policy URL cleared the `OAuthException` `5258005` block across both comments and Reels publishing.
 
 ---
 
@@ -370,5 +384,9 @@ Running alongside daily Shorts/Reels/Telegram inside the same single workflow (`
 - [x] **Vertical covers (`1080×1920`, center `1080×1080` safe square)** wired via IG `cover_url` & YouTube Shorts thumbnail API.
 - [x] **3 royalty-free CC BY 4.0 BGM tracks** (`assets/bgm/`) auto-selected by content mood with automatic description attribution.
 - [x] **Internal-audit-only source ledger** (`data/audit_sources.json` + `scripts/lib/audit_log.mjs`) and strict **No Criminal Cases** rule enforced & tested.
+- [x] **Meta app switched to Live mode** (cleared `5258005`), **YouTube channel phone-verified** (custom `1280×720` thumbnails enabled via API), **Long Video #1** live with pure-Telugu chunked TTS & high-CTR split-contrast thumbnail.
+- [x] **Viral poster `1080×1920` Short/Reel cover** (vivid top landmark photo + red brush + parchment scroll, safe center square, opening `0:00` frame + IG `cover_url`).
+- [x] **Same-day unique `content_id`**, deduped captions, stripped double `ఫోటో:` prefix, and `--autostash` CI state save.
+- [x] **BGM tuned** to `18%` on Shorts/Reels and `15%` on long videos with automatic CC BY 4.0 credits.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
 - [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.
