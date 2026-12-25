@@ -274,22 +274,28 @@ try {
     slidePaths.push(sp);
   }
 
-  // 2. Render 1280x720 YouTube thumbnail
+  // 2. Render 1280x720 high-CTR YouTube thumbnail
   const thumbPage = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   await thumbPage.setContent(fs.readFileSync(THUMB_TEMPLATE, 'utf-8'), { waitUntil: 'networkidle' });
   await thumbPage.evaluate(
     ({ thumb, dist, bgUri }) => {
-      document.getElementById('town_pill').textContent = thumb.pill || dist || 'ఆంధ్రప్రదేశ్';
+      document.getElementById('town_pill').textContent = dist || 'ఆంధ్రప్రదేశ్';
       document.getElementById('headline').textContent = thumb.title || '';
-      if (thumb.big_num) {
+      document.getElementById('impact_banner').textContent = thumb.pill || '';
+
+      const rawNum = String(thumb.big_num || '');
+      const parts = rawNum.includes(' vs ') ? rawNum.split(/\s+vs\s+/i) : [rawNum, thumb.contrast_num || ''];
+      if (parts[0]) {
         const row = document.getElementById('contrast_row');
         row.classList.add('active');
-        document.getElementById('big_num').textContent = thumb.big_num;
-        if (thumb.contrast_num) {
-          document.getElementById('small_num').textContent = thumb.contrast_num;
+        document.getElementById('big_num').textContent = parts[0].trim();
+        document.getElementById('left_tag').textContent = thumb.left_tag || 'MP / నెల';
+        if (parts[1]) {
+          document.getElementById('small_num').textContent = parts[1].trim();
+          document.getElementById('right_tag').textContent = thumb.right_tag || 'సర్పంచ్ / నెల';
         } else {
           document.getElementById('vs_label').style.display = 'none';
-          document.getElementById('small_num').style.display = 'none';
+          document.querySelector('.panel-right').style.display = 'none';
         }
       }
       const bg = document.getElementById('bg-layer');

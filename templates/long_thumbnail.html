@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280, height=720, initial-scale=1.0" />
-  <title>Public Punch — Long Thumbnail (1280x720)</title>
+  <title>Public Punch — High-CTR YouTube Thumbnail (1280x720)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Noto+Sans+Telugu:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Noto+Sans+Telugu:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B1210;
-      --accent1: #FFD166;
-      --accent2: #2ECC71;
+      --bg: #05090C;
+      --accent1: #FFE500;
+      --accent2: #E50914;
       --white: #FFFFFF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,18 +29,36 @@
       inset: 0;
       background-size: cover;
       background-position: center;
+      filter: brightness(0.45) contrast(1.15);
       z-index: 0;
     }
     .bg-layer.illustrated-bg {
+      filter: none;
       background:
-        radial-gradient(circle at 84% 24%, rgba(255, 209, 102, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 16% 80%, rgba(46, 204, 113, 0.22) 0%, transparent 44%),
-        linear-gradient(135deg, #10241E 0%, #09110F 62%, #182C25 100%);
+        radial-gradient(circle at 22% 52%, rgba(255, 229, 0, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 78% 52%, rgba(229, 9, 20, 0.26) 0%, transparent 42%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 36px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 36px
+        ),
+        linear-gradient(180deg, #070D14 0%, #0A141E 50%, #06090D 100%);
     }
-    .scrim {
+    .vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(6, 12, 10, 0.94) 0%, rgba(6, 12, 10, 0.80) 64%, rgba(6, 12, 10, 0.56) 100%);
+      background:
+        radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.78) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 32%, rgba(0, 0, 0, 0.25) 68%, rgba(0, 0, 0, 0.85) 100%);
       z-index: 0;
     }
     .wrap {
@@ -48,111 +66,189 @@
       z-index: 1;
       width: 100%;
       height: 100%;
-      padding: 52px 68px;
+      padding: 26px 40px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-    .top-row {
-      display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .town-pill {
-      background-color: var(--accent1);
-      color: #0B1210;
-      font-size: 32px;
-      font-weight: 800;
-      padding: 10px 28px;
-      border-radius: 10px;
-    }
-    .brand {
-      font-family: 'Inter', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--white);
-      opacity: 0.9;
-    }
-    .center {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
+    /* TOP: Full-width electric yellow Telugu headline with heavy black outline */
     .headline {
+      width: 100%;
+      text-align: center;
       font-size: 74px;
-      font-weight: 800;
-      line-height: 1.18;
-      color: var(--white);
-      max-width: 1120px;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--accent1);
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+      text-shadow:
+        0 6px 0 #000000,
+        0 10px 28px rgba(0, 0, 0, 0.92);
+      letter-spacing: -0.01em;
     }
-    /* One visual idea: number_contrast */
+    /* CENTER: Dramatic left vs right high-contrast data panels */
     .contrast-row {
       display: none;
-      align-items: baseline;
-      gap: 36px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 8px 0;
     }
     .contrast-row.active { display: flex; }
-    .big-num {
-      font-size: 132px;
+    .panel {
+      flex: 1;
+      height: 330px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+    }
+    .panel-left {
+      background: linear-gradient(155deg, rgba(22, 42, 66, 0.92) 0%, rgba(10, 20, 34, 0.95) 100%);
+      border: 5px solid var(--accent1);
+    }
+    .panel-right {
+      background: linear-gradient(155deg, rgba(64, 16, 20, 0.92) 0%, rgba(28, 6, 8, 0.95) 100%);
+      border: 5px solid var(--accent2);
+    }
+    .panel-tag {
+      font-size: 30px;
       font-weight: 800;
+      color: #E2E8F0;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .big-num {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 104px;
+      font-weight: 900;
       line-height: 1;
       color: var(--accent1);
-      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
-    }
-    .vs-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 48px;
-      font-weight: 800;
-      color: var(--white);
-      opacity: 0.85;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
     }
     .small-num {
-      font-size: 92px;
-      font-weight: 800;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 104px;
+      font-weight: 900;
       line-height: 1;
-      color: var(--accent2);
-      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
+      color: #FFFFFF;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+    }
+    .vs-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+      color: #05090C;
+      font-family: 'Inter', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid #000000;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      flex-shrink: 0;
     }
     /* One visual idea: abc_boxes */
     .abc-row {
       display: none;
+      width: 100%;
       gap: 24px;
     }
     .abc-row.active { display: flex; }
     .abc-box {
       flex: 1;
       border: 5px solid var(--accent1);
-      background: rgba(11, 18, 16, 0.86);
-      border-radius: 18px;
-      padding: 28px 24px;
+      background: rgba(11, 18, 16, 0.90);
+      border-radius: 20px;
+      padding: 46px 24px;
       text-align: center;
-      font-size: 44px;
+      font-size: 48px;
       font-weight: 800;
       color: var(--white);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
     }
     .abc-box:nth-child(2) { border-color: var(--accent2); }
+    /* BOTTOM: Massive red punchline banner with crisp white outline */
+    .bottom-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .town-pill {
+      background-color: rgba(0, 0, 0, 0.82);
+      border: 3px solid var(--accent1);
+      color: var(--white);
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .impact-banner {
+      flex: 1;
+      text-align: center;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--accent2);
+      -webkit-text-stroke: 5px #FFFFFF;
+      paint-order: stroke fill;
+      text-shadow:
+        0 8px 0 #000000,
+        0 12px 26px rgba(0, 0, 0, 0.92);
+      letter-spacing: 0.01em;
+    }
+    .brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      padding: 10px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
   <div class="bg-layer" id="bg-layer"></div>
-  <div class="scrim"></div>
+  <div class="vignette"></div>
   <div class="wrap">
-    <div class="top-row">
-      <div class="town-pill" id="town_pill">ఆంధ్రప్రదేశ్</div>
-      <div class="brand">PUBLIC PUNCH</div>
-    </div>
-    <div class="center">
-      <div class="contrast-row" id="contrast_row">
+    <div class="headline" id="headline"></div>
+
+    <div class="contrast-row" id="contrast_row">
+      <div class="panel panel-left">
+        <div class="panel-tag" id="left_tag">MP / నెల</div>
         <div class="big-num" id="big_num"></div>
-        <div class="vs-label" id="vs_label">VS</div>
+      </div>
+      <div class="vs-badge" id="vs_label">VS</div>
+      <div class="panel panel-right">
+        <div class="panel-tag" id="right_tag">సర్పంచ్ / నెల</div>
         <div class="small-num" id="small_num"></div>
       </div>
-      <div class="abc-row" id="abc_row"></div>
-      <div class="headline" id="headline"></div>
     </div>
-    <div></div>
+
+    <div class="abc-row" id="abc_row"></div>
+
+    <div class="bottom-bar">
+      <div class="town-pill" id="town_pill">ఆంధ్రప్రదేశ్</div>
+      <div class="impact-banner" id="impact_banner"></div>
+      <div class="brand">PUBLIC PUNCH</div>
+    </div>
   </div>
 </body>
 </html>
