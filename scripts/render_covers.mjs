@@ -72,16 +72,21 @@ export async function renderVerticalCover(page, cover, bgUri, outPath) {
       if (c.accent2) document.documentElement.style.setProperty('--accent2', c.accent2);
       document.getElementById('town_pill').textContent = c.town || 'ఆంధ్రప్రదేశ్';
       document.getElementById('headline').textContent = c.headline || '';
+      const impact = document.getElementById('impact_banner');
+      if (impact) impact.textContent = c.impact_text || (c.contrast_num ? 'అసలు లెక్క!' : '');
 
       if (c.mode === 'number_contrast' && c.big_num) {
         const stack = document.getElementById('contrast_stack');
         stack.classList.add('active');
         document.getElementById('big_num').textContent = c.big_num;
+        if (c.left_tag) document.getElementById('left_tag').textContent = c.left_tag;
         if (c.contrast_num) {
           document.getElementById('small_num').textContent = c.contrast_num;
+          if (c.right_tag) document.getElementById('right_tag').textContent = c.right_tag;
         } else {
           document.getElementById('vs_label').style.display = 'none';
-          document.getElementById('small_num').style.display = 'none';
+          const rightPanel = document.querySelector('.panel-right');
+          if (rightPanel) rightPanel.style.display = 'none';
         }
       } else if (c.mode === 'abc_boxes' && Array.isArray(c.boxes)) {
         const stack = document.getElementById('abc_stack');
