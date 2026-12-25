@@ -141,8 +141,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           npm run render
-          npm run reel
           node scripts/render_covers.mjs
+          npm run reel
 
       - name: Publish reel
         if: steps.collect.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')

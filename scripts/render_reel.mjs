@@ -557,6 +557,13 @@ function verifyRenderedAudioKept(ffmpegBin, audioPath, videoPath) {
   }
 }
 
+const coverPngPath = path.join(outputDir, 'cover.png');
+if (fs.existsSync(coverPngPath) && slidePaths.length >= 1) {
+  // Use the high-CTR vertical cover as Slide 1 so YouTube Shorts / Reels / Telegram always open on the hook thumbnail
+  fs.copyFileSync(coverPngPath, slidePaths[0]);
+  console.log('Applied high-CTR output/cover.png as opening frame (Slide 1).');
+}
+
 const audioFile = await generateVoiceover(cardData, scriptParts);
 const fadeDur = 0.45;
 const audioSeconds = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) : 15;

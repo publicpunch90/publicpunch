@@ -104,15 +104,18 @@ function buildCaption(data) {
       ? `మూలం: ${data.source || 'Wikipedia'} (${data.source_url})`
       : `మూలం: ${data.source || ''}`
     : '';
-  const photoCreditLine = data.bg_credit ? `ఫోటో: ${data.bg_credit}` : '';
+  const rawCredit = String(data.bg_credit || '').replace(/^(?:ఫోటో|Photo)\s*:\s*/iu, '').trim();
+  const photoCreditLine = rawCredit ? `ఫోటో: ${rawCredit}` : '';
   const bgmCreditLine = selectBgmTrack(data).credit;
+  const headline = String(data.headline_te || data.headline_en || '').trim();
+  const summary = String(data.summary_te || data.summary_en || '').trim();
+  const bodyLines = headline && summary && headline === summary ? [headline] : [headline, summary];
 
   const parts = [
     data.hook_te || 'ఇది మీకు తెలుసా?',
     [data.badge_te || data.badge, data.date_te || data.date].filter(Boolean).join(' • '),
     '',
-    data.headline_te || data.headline_en || '',
-    data.summary_te || data.summary_en || '',
+    ...bodyLines,
     data.cta_te || '',
     '',
     sourceLine,
