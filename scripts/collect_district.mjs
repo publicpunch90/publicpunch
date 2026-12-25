@@ -335,9 +335,10 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
       slotName === '1pm'
         ? (insightsState?.preferred_1pm_format === 'true_false' || weekday % 2 === 0)
         : weekday % 2 === 1;
+    const factContentId = `${dateKey}:${slotName}:${fact.id}`;
     return {
       skip: false,
-      payload: buildFactPayload(fact, slotName, dateTe, contentId, useTf),
+      payload: buildFactPayload(fact, slotName, dateTe, factContentId, useTf),
       pending: {
         factId: fact.id,
         dateKey,
@@ -356,7 +357,7 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
     if (!fact) return { skip: true, reason: 'No unused verified fact for Mon surprising_fact.' };
     return {
       skip: false,
-      payload: buildFactPayload(fact, 'surprising_fact', dateTe, contentId, false),
+      payload: buildFactPayload(fact, 'surprising_fact', dateTe, `${dateKey}:surprising_fact:${fact.id}`, false),
       pending: { factId: fact.id, dateKey, district: fact.district, lastDistrictIndex: distIdx }
     };
   }
@@ -366,7 +367,7 @@ export function planSlot({ slotName, istDate, bank, series, cursor, slotState, i
     if (!rec) return { skip: true, reason: 'No 2-source verified record claim available for Tue district_record.' };
     return {
       skip: false,
-      payload: buildFactPayload(rec, 'district_record', dateTe, contentId, false, `${rec.district} • రికార్డు`),
+      payload: buildFactPayload(rec, 'district_record', dateTe, `${dateKey}:district_record:${rec.id}`, false, `${rec.district} • రికార్డు`),
       pending: { factId: rec.id, dateKey, district: rec.district, lastDistrictIndex: distIdx }
     };
   }
