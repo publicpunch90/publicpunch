@@ -41,8 +41,17 @@ export const BGM_TRACKS = Object.freeze({
  */
 export function selectBgmTrack(payload = {}) {
   const slot = String(payload.slot || payload.mode || '').toLowerCase();
+  const mood = String(payload.mood || '').toLowerCase();
   const id = String(payload.fact_id || payload.episode_id || payload.content_id || '').toLowerCase();
   const text = `${payload.headline_te || ''} ${payload.title_te || ''} ${payload.summary_te || ''}`;
+
+  // Requirement C16: serious mood (deaths/accidents) always gets soft, gentle music (no upbeat/tense beat)
+  if (
+    mood === 'serious' ||
+    /(మరణ|మరణాలు|ప్రమాద|ప్రమాదాలు|దుర్ఘటన|death|deaths|accident|accidents|tragedy|fatal)/iu.test(text)
+  ) {
+    return { ...BGM_TRACKS.unanswered_questions, volume: 0.09, mood: 'serious' };
+  }
 
   if (
     /^acc_(14|15|16|17|18|19|20)/.test(id) ||

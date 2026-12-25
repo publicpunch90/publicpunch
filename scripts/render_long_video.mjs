@@ -585,6 +585,7 @@ if (hasVoiceAudio) {
   const targetDur = Math.max(silentVideoDur, audioDur);
   const fadeStart = Math.max(0, targetDur - 2.5).toFixed(2);
 
+  const bgmVol = typeof bgmTrack.volume === 'number' ? bgmTrack.volume : 0.15;
   if (bgmPath) {
     execFileSync(
       ffmpegBin,
@@ -595,7 +596,7 @@ if (hasVoiceAudio) {
         '-stream_loop', '-1', '-i', bgmPath,
         '-filter_complex',
         `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}[vo];` +
-        `[2:a]volume=0.15,atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
+        `[2:a]volume=${bgmVol},atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
         `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
         '-map', '0:v', '-map', '[aout]',
         '-c:v', 'copy',

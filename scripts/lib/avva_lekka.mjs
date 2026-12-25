@@ -63,18 +63,104 @@ export function validateAvvaNeutrality(text = '', options = {}) {
   return { ok: res.ok, reason: res.reason };
 }
 
-/** Validate required signature fields for an Avva Shorts script. */
+const SERIOUS_TOPIC_RE = /(మరణ|మరణాలు|ప్రమాద|ప్రమాదాలు|దుర్ఘటన|ఆత్మహత్య|death|deaths|accident|accidents|fatal|tragedy)/iu;
+const JOKE_OR_LAUGH_RE = /(హాస్యం|జోక్|నవ్వు|నవ్వుకు|funny|joke|lol|haha)/iu;
+
+/** Detect whether text deals with deaths or accidents requiring serious mood. */
+export function requiresSeriousMood(text = '') {
+  return SERIOUS_TOPIC_RE.test(String(text || ''));
+}
+
+/** Validate required signature fields for an Avva Shorts script (including dialogue list, setting, mood).
+ *  NEVER invents or adds default lines!
+ */
 export function validateAvvaScript(script = {}, config = null) {
   const cfg = config || loadAvvaConfig();
   const errors = [];
-  const series = String(script.series || 'avva_lekka').trim();
-  if (!cfg.series[series]) {
-    errors.push(`Unknown Avva series "${series}". Expected one of: ${Object.keys(cfg.series).join(', ')}`);
+  const series = String(script.series || '').trim();
+  if (!series || !cfg.series[series]) {
+    errors.push(`Unknown or missing Avva series "${series}". Expected one of: ${Object.keys(cfg.series).join(', ')}`);
   }
 
-  for (const field of ['big_number', 'avva_line', 'closing_question']) {
-    if (script[field] === undefined || script[field] === null || String(script[field]).trim() === '') {
-      errors.push(`Missing required Avva script field "${field}".`);
+  // Requirement C15: Unknown setting is an explicit error (never falls back to plain background)
+  if (script.setting !== undefined && String(script.setting).trim() !== '') {
+    const setName = String(script.setting).trim();
+    if (!cfg.settings.includes(setName)) {
+      errors.push(`Unknown Avva setting "${setName}". Allowed: ${cfg.settings.join(', ')}`);
+    }
+  }
+
+  const hasDialogue = Array.isArray(script.dialogue) && script.dialogue.length > 0;
+  const namedEntities = Array.isArray(script.named_entities) ? script.named_entities : [];
+
+  // Collect all text to detect deaths/accidents requiring serious mood
+  const allText = [
+    script.title || '',
+    script.avva_line || '',
+    script.closing_question || '',
+    script.reaction_line || '',
+    ...(hasDialogue ? script.dialogue.map((d) => `${d.line || ''} ${d.on_screen_text || ''}`) : [])
+  ].join(' ');
+
+  const mood = String(script.mood || 'normal').trim().toLowerCase();
+  if (!['normal', 'serious'].includes(mood)) {
+    errors.push(`Invalid Avva mood "${mood}". Expected "normal" or "serious".`);
+  }
+  if (requiresSeriousMood(allText) && mood !== 'serious') {
+    errors.push('Topic involves death/accident; script must set mood="serious" (no coins, laughing, or jokes).');
+  }
+
+  if (mood === 'serious') {
+    const exprs = [
+      script.reaction_expression,
+      script.slate_expression,
+      script.punchline_expression,
+      ...(hasDialogue ? script.dialogue.map((d) => d.expression) : [])
+    ].filter(Boolean);
+    for (const ex of exprs) {
+      if (String(ex).toLowerCase() === 'laughing') {
+        errors.push('Expression "laughing" is not allowed when mood="serious". Use "worried" or "sad".');
+      }
+    }
+    const scenesUsed = [
+      script.opening_scene,
+      script.middle_scene,
+      ...(hasDialogue ? script.dialogue.map((d) => d.scene) : [])
+    ].filter(Boolean);
+    if (scenesUsed.includes('coin_counter')) {
+      errors.push('Scene "coin_counter" is not allowed when mood="serious".');
+    }
+    if (JOKE_OR_LAUGH_RE.test(allText)) {
+      errors.push('Jokes or laughing language are not allowed when mood="serious".');
+    }
+  }
+
+  if (hasDialogue) {
+    for (let i = 0; i < script.dialogue.length; i++) {
+      const d = script.dialogue[i];
+      if (!d || !['narrator', 'avva'].includes(String(d.speaker || '').toLowerCase())) {
+        errors.push(`dialogue[${i}] must have speaker "narrator" or "avva".`);
+      }
+      if (!String(d?.line || '').trim()) {
+        errors.push(`dialogue[${i}] is missing "line" (no default lines allowed).`);
+      }
+      if (d?.expression && !cfg.expressions.includes(String(d.expression).toLowerCase())) {
+        errors.push(`dialogue[${i}] has unknown expression "${d.expression}".`);
+      }
+      const nCheck = validateAvvaNeutrality(`${d?.line || ''} ${d?.on_screen_text || ''}`, { namedEntities });
+      if (!nCheck.ok) errors.push(`dialogue[${i}]: ${nCheck.reason}`);
+    }
+  } else {
+    for (const field of ['big_number', 'avva_line', 'closing_question']) {
+      if (script[field] === undefined || script[field] === null || String(script[field]).trim() === '') {
+        errors.push(`Missing required Avva script field "${field}".`);
+      }
+    }
+    for (const field of ['avva_line', 'closing_question', 'reaction_line']) {
+      if (script[field]) {
+        const check = validateAvvaNeutrality(script[field], { namedEntities });
+        if (!check.ok) errors.push(`${field}: ${check.reason}`);
+      }
     }
   }
 
@@ -85,17 +171,10 @@ export function validateAvvaScript(script = {}, config = null) {
     }
   }
 
-  for (const field of ['avva_line', 'closing_question', 'reaction_line']) {
-    if (script[field]) {
-      const check = validateAvvaNeutrality(script[field]);
-      if (!check.ok) errors.push(`${field}: ${check.reason}`);
-    }
-  }
-
   return { ok: errors.length === 0, errors };
 }
 
-/** Pick one of the 6 varied settings deterministically for an episode. */
+/** Pick one of the 12 varied settings deterministically for an episode. */
 export function pickAvvaSetting(episodeId = '', index = 0, config = null) {
   const cfg = config || loadAvvaConfig();
   const list = cfg.settings || ['tea_stall', 'bus_stop', 'bank', 'ration_shop', 'farm', 'secretariat'];
@@ -131,21 +210,128 @@ export function resolveSpeakerVoice(speaker = 'narrator', { avvaVoiceAvailable =
 }
 
 /**
- * Build the exact 5-beat signature episode structure for avva_lekka, avva_jagratta, or avva_adigindi:
- *   1. Shocking number (big_number / topic opener)
- *   2. Avva reacts (avva_reaction)
- *   3. Conversion animates on her slate (avva_slate) / tip breakdown
- *   4. Her punchline (avva_punchline)
- *   5. Question (question_ending)
+ * Build an episode from either:
+ *   (A) dialogue list: [{ speaker, line, expression, scene, on_screen_text, scene_data }] converted IN ORDER, OR
+ *   (B) classic 5-beat avva_lekka / avva_jagratta / avva_adigindi fields.
+ * Throws if validation fails or setting is unknown. NEVER invents default lines!
  */
 export function buildAvvaEpisode(script = {}, { config = null } = {}) {
   const cfg = config || loadAvvaConfig();
-  const series = String(script.series || 'avva_lekka').trim();
-  const setting = script.setting || pickAvvaSetting(script.id || script.title || 'avva', 0, cfg);
-  const seriesLabel = cfg.series[series]?.label_te || 'అవ్వ లెక్క';
+  const series = String(script.series || '').trim();
+  if (!cfg.series[series]) {
+    throw new Error(`Unknown Avva series "${series}".`);
+  }
+  if (script.setting !== undefined && String(script.setting).trim() !== '' && !cfg.settings.includes(String(script.setting).trim())) {
+    throw new Error(`Unknown Avva setting "${script.setting}".`);
+  }
+
+  const setting = String(script.setting || '').trim() || pickAvvaSetting(script.id || script.title || 'avva', 0, cfg);
+  const mood = String(script.mood || 'normal').trim().toLowerCase();
+  const seriesLabel = cfg.series[series].label_te;
   const badgeTag = script.is_sample ? `SAMPLE • ${seriesLabel}` : seriesLabel;
 
-  const bigNumDisplay = String(script.big_number_display || script.big_number || '');
+  // Path A: explicit dialogue list -> convert in exact order!
+  if (Array.isArray(script.dialogue) && script.dialogue.length > 0) {
+    const check = validateAvvaScript(script, cfg);
+    if (!check.ok) {
+      throw new Error(`Invalid Avva dialogue script "${script.id}": ${check.errors.join('; ')}`);
+    }
+    const chapters = script.dialogue.map((turn, idx) => {
+      const speaker = String(turn.speaker).toLowerCase();
+      const expr = turn.expression || (mood === 'serious' ? 'sad' : (speaker === 'avva' ? 'doubtful' : undefined));
+      const sceneName = turn.scene || (speaker === 'avva' ? (idx === script.dialogue.length - 1 ? 'question_ending' : 'avva_punchline') : 'character_talking');
+      const baseData = {
+        is_sample: Boolean(script.is_sample),
+        badge_tag: badgeTag,
+        setting,
+        mood,
+        ...(expr ? { expression: expr } : {}),
+        ...(turn.scene_data || {})
+      };
+      if (sceneName === 'avva_slate' && script.avva_conversion) {
+        baseData.formula = baseData.formula || script.avva_conversion.formula;
+        baseData.value = baseData.value ?? script.avva_conversion.value;
+        baseData.result_display = baseData.result_display || script.avva_conversion.formatted;
+        baseData.result_label = baseData.result_label || script.avva_conversion.label_te || cfg.unit.label_te;
+        baseData.title = baseData.title || turn.on_screen_text || script.title || '';
+      } else if (sceneName === 'avva_reaction' || sceneName === 'avva_punchline') {
+        baseData.line = baseData.line || turn.on_screen_text || turn.line;
+        baseData.title = baseData.title || script.title || '';
+      } else if (sceneName === 'question_ending') {
+        baseData.question = baseData.question || turn.on_screen_text || turn.line;
+      } else if (sceneName === 'character_talking') {
+        baseData.lines = baseData.lines || [turn.on_screen_text || turn.line];
+        baseData.title = baseData.title || script.title || '';
+        baseData.character = baseData.character || (speaker === 'avva' ? 'granny' : 'officer');
+      } else if (sceneName === 'big_number') {
+        baseData.display = baseData.display || turn.on_screen_text || '';
+      } else {
+        baseData.title = baseData.title || turn.on_screen_text || script.title || '';
+      }
+
+      return {
+        chapter_title: turn.chapter_title || `${seriesLabel} ${idx + 1}`,
+        title: turn.on_screen_text || script.title || '',
+        scene: sceneName,
+        speaker,
+        mood,
+        expression: expr || '',
+        narration: String(turn.line).trim(),
+        duration_sec: Number(turn.duration_sec) > 0 ? Number(turn.duration_sec) : undefined,
+        scene_data: baseData
+      };
+    });
+
+    // Ensure avva_lekka always shows its calculation on her slate
+    if (series === 'avva_lekka' && script.avva_conversion && !chapters.some((c) => c.scene === 'avva_slate')) {
+      const insertAt = Math.min(2, chapters.length);
+      chapters.splice(insertAt, 0, {
+        chapter_title: `${seriesLabel} పలక`,
+        title: script.avva_conversion.formula,
+        scene: 'avva_slate',
+        speaker: 'narrator',
+        mood,
+        expression: mood === 'serious' ? 'worried' : 'doubtful',
+        narration: `${script.avva_conversion.formula}.`,
+        scene_data: {
+          is_sample: Boolean(script.is_sample),
+          badge_tag: badgeTag,
+          setting,
+          mood,
+          expression: mood === 'serious' ? 'worried' : 'doubtful',
+          title: script.title || seriesLabel,
+          formula: script.avva_conversion.formula,
+          value: script.avva_conversion.value,
+          result_display: script.avva_conversion.formatted,
+          result_label: script.avva_conversion.label_te || cfg.unit.label_te
+        }
+      });
+    }
+
+    return {
+      episode_id: script.id || `${series}_episode`,
+      type: 'short',
+      format: series,
+      series,
+      setting,
+      mood,
+      is_sample: Boolean(script.is_sample),
+      series_badge: seriesLabel,
+      title_te: script.title || '',
+      chapters,
+      sources: Array.isArray(script.claims)
+        ? script.claims.map((c) => ({ label: c.text, url: c.source_url || '', claims: c.source_quote || String(c.value ?? '') }))
+        : []
+    };
+  }
+
+  // Path B: classic 5-beat fields (requires explicit lines, NO invented defaults!)
+  const check = validateAvvaScript(script, cfg);
+  if (!check.ok) {
+    throw new Error(`Invalid Avva script "${script.id}": ${check.errors.join('; ')}`);
+  }
+
+  const bigNumDisplay = String(script.big_number_display || script.big_number);
   const conv = script.avva_conversion || (
     script.middle_data
       ? { value: null, formatted: '', formula: '', label_te: '' }
@@ -155,16 +341,19 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         })
   );
 
+  const reactionLine = String(script.reaction_line || script.avva_line).trim();
   const baseScenes = [
     {
       chapter_title: seriesLabel,
       scene: script.opening_scene || 'big_number',
       speaker: 'narrator',
-      narration: script.opening_narration || bigNumDisplay,
+      mood,
+      narration: String(script.opening_narration || bigNumDisplay).trim(),
       duration_sec: 4.0,
       scene_data: {
         is_sample: Boolean(script.is_sample),
         badge_tag: badgeTag,
+        mood,
         title: script.title || '',
         value: script.big_number_value ?? null,
         prefix: script.big_number_prefix ?? '',
@@ -179,29 +368,33 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       chapter_title: 'అవ్వ స్పందన',
       scene: 'avva_reaction',
       speaker: 'avva',
-      narration: script.reaction_line || script.avva_line,
+      mood,
+      narration: reactionLine,
       duration_sec: 4.0,
       scene_data: {
         is_sample: Boolean(script.is_sample),
         badge_tag: badgeTag,
         setting,
-        expression: script.reaction_expression || 'shocked',
-        title: script.reaction_title || seriesLabel,
-        line: script.reaction_line || 'అరెరే! ఇది పెద్ద లెక్కే కదా!'
+        mood,
+        expression: script.reaction_expression || (mood === 'serious' ? 'sad' : 'shocked'),
+        title: script.reaction_title || '',
+        line: reactionLine
       }
     },
     {
-      chapter_title: series === 'avva_jagratta' ? 'అవ్వ జాగ్రత్తలు' : 'అవ్వ పలక లెక్క',
+      chapter_title: series === 'avva_lekka' ? 'అవ్వ పలక లెక్క' : 'వివరాలు',
       scene: script.middle_scene || 'avva_slate',
       speaker: 'narrator',
-      narration: script.middle_narration || conv.formula,
+      mood,
+      narration: String(script.middle_narration || conv.formula).trim(),
       duration_sec: 4.8,
       scene_data: script.middle_data || {
         is_sample: Boolean(script.is_sample),
         badge_tag: badgeTag,
         setting,
-        expression: script.slate_expression || 'doubtful',
-        title: script.slate_title || `${seriesLabel} — పలకపై`,
+        mood,
+        expression: script.slate_expression || (mood === 'serious' ? 'worried' : 'doubtful'),
+        title: script.slate_title || seriesLabel,
         formula: conv.formula,
         value: conv.value,
         result_display: conv.formatted,
@@ -213,15 +406,17 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       chapter_title: 'అవ్వ మాట',
       scene: 'avva_punchline',
       speaker: 'avva',
-      narration: script.avva_line,
+      mood,
+      narration: String(script.avva_line).trim(),
       duration_sec: 4.4,
       scene_data: {
         is_sample: Boolean(script.is_sample),
         badge_tag: badgeTag,
         setting,
-        expression: script.punchline_expression || 'proud',
+        mood,
+        expression: script.punchline_expression || (mood === 'serious' ? 'worried' : 'proud'),
         speaker_label: seriesLabel,
-        line: script.avva_line,
+        line: String(script.avva_line).trim(),
         sub_note: script.punchline_sub || ''
       }
     },
@@ -229,14 +424,16 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       chapter_title: 'ప్రశ్న',
       scene: 'question_ending',
       speaker: 'narrator',
-      narration: script.closing_question,
+      mood,
+      narration: String(script.closing_question).trim(),
       duration_sec: 4.2,
       scene_data: {
         is_sample: Boolean(script.is_sample),
         badge_tag: badgeTag,
+        mood,
         title: seriesLabel,
-        question: script.closing_question,
-        cta: script.cta || 'కామెంట్ చేయండి • @publicpunch90',
+        question: String(script.closing_question).trim(),
+        cta: script.cta || '@publicpunch90',
         character: 'granny'
       }
     }
@@ -248,16 +445,13 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
     format: series,
     series,
     setting,
+    mood,
     is_sample: Boolean(script.is_sample),
     series_badge: seriesLabel,
     title_te: script.title || seriesLabel,
     chapters: baseScenes,
-    sources: [
-      {
-        label: cfg.unit.source_name,
-        url: cfg.unit.source_url,
-        claims: `Unit ₹${cfg.unit.amount_inr}/month`
-      }
-    ]
+    sources: Array.isArray(script.claims)
+      ? script.claims.map((c) => ({ label: c.text, url: c.source_url || '', claims: c.source_quote || String(c.value ?? '') }))
+      : [{ label: cfg.unit.source_name, url: cfg.unit.source_url, claims: `Unit ₹${cfg.unit.amount_inr}/month` }]
   };
 }

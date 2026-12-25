@@ -12,6 +12,7 @@ import {
 } from './creator_authenticity.mjs';
 import { checkSceneDataNumbersGrounded } from './scene_selector.mjs';
 import { checkSharedNeutralityPolicy, validateDerivedClaim } from './policy_rules.mjs';
+import { buildAvvaEpisode, validateAvvaScript } from './avva_lekka.mjs';
 
 export const PERMANENT_FAILURE_STEPS = new Set(['schema', 'claims', 'policy', 'ai_fact_check', 'source_mismatch']);
 export const RETRYABLE_FAILURE_STEPS = new Set(['network', 'sources_network', 'gemini', 'ai_unavailable', 'voice', 'render']);
@@ -42,7 +43,11 @@ export function validateQueueSchema(script = {}) {
   if (!['long', 'short'].includes(String(script.type || '').toLowerCase())) {
     errors.push(`Invalid "type" (${script.type}): must be "long" or "short".`);
   }
-  if (!Array.isArray(script.scenes) || script.scenes.length === 0) {
+  const isAvva = String(script.series || '').startsWith('avva_') || Array.isArray(script.dialogue);
+  if (isAvva) {
+    const avvaCheck = validateAvvaScript(script);
+    if (!avvaCheck.ok) errors.push(...avvaCheck.errors);
+  } else if (!Array.isArray(script.scenes) || script.scenes.length === 0) {
     errors.push('Field "scenes" must be a non-empty array.');
   } else {
     for (let i = 0; i < script.scenes.length; i++) {
@@ -244,7 +249,10 @@ export function getScriptTextForChecks(script = {}) {
   return [
     script.title || '',
     script.thumbnail_text || '',
-    ...(script.scenes || []).map((s) => [s.narration || '', s.on_screen_text || ''].join(' '))
+    script.avva_line || '',
+    script.closing_question || '',
+    ...(script.scenes || []).map((s) => [s.narration || '', s.on_screen_text || ''].join(' ')),
+    ...(script.dialogue || []).map((d) => [d.line || '', d.on_screen_text || ''].join(' '))
   ]
     .filter(Boolean)
     .join('\n');
@@ -856,6 +864,26 @@ export function daysOfContentRemaining(
  * WITHOUT rewriting any narration text. Optional MY VIEW is appended verbatim only if present.
  */
 export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' } } = {}) {
+  const isAvva = String(script.series || '').startsWith('avva_') || Array.isArray(script.dialogue);
+  if (isAvva) {
+    const ep = buildAvvaEpisode(script);
+    if (myView.mode === 'text_line' && myView.text) {
+      ep.chapters.push({
+        chapter_title: 'నా అభిప్రాయం',
+        title: 'నా అభిప్రాయం',
+        scene: 'quote_card',
+        is_my_view: true,
+        speaker: 'narrator',
+        stat_label: 'క్రియేటర్ మాట',
+        bullets: [myView.text],
+        narration: myView.text
+      });
+    }
+    ep.voice_override_path = myView.mode === 'voice_file' ? myView.voicePath : '';
+    ep.my_view_mode = myView.mode;
+    return ep;
+  }
+
   const scenes = (script.scenes || []).map((scene, idx) => ({
     chapter_title: scene.title || scene.chapter_title || `భాగం ${idx + 1}`,
     title: scene.on_screen_text || scene.title || script.title,

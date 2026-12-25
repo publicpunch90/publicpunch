@@ -13,14 +13,18 @@ import {
 } from '../scripts/lib/avva_lekka.mjs';
 import { ALL_SCENES } from '../scripts/lib/scene_selector.mjs';
 
-test('config/avva_config.json defines ₹4,000 unit with official source, 3 series, 6 settings, 5 expressions', () => {
+test('config/avva_config.json defines ₹4,000 unit with official source, 3 series, 12 settings, 7 expressions, and moods', () => {
   const cfg = loadAvvaConfig();
   assert.equal(cfg.signature_series, 'avva_lekka');
   assert.equal(cfg.unit.amount_inr, 4000);
   assert.ok(/^https:\/\//.test(cfg.unit.source_url));
   assert.deepEqual(Object.keys(cfg.series).sort(), ['avva_adigindi', 'avva_jagratta', 'avva_lekka']);
-  assert.deepEqual(cfg.settings, ['tea_stall', 'bus_stop', 'bank', 'ration_shop', 'farm', 'secretariat']);
-  assert.deepEqual(cfg.expressions, ['shocked', 'doubtful', 'laughing', 'angry', 'proud']);
+  assert.deepEqual(cfg.settings, [
+    'tea_stall', 'bus_stop', 'bank', 'ration_shop', 'farm', 'secretariat',
+    'home', 'doorstep', 'village_street', 'school', 'roadside', 'office_queue'
+  ]);
+  assert.deepEqual(cfg.expressions, ['shocked', 'doubtful', 'laughing', 'angry', 'proud', 'worried', 'sad']);
+  assert.deepEqual(cfg.moods, ['normal', 'serious']);
 });
 
 test('Avva conversion is calculated deterministically in code with formula and value', () => {
@@ -95,8 +99,8 @@ test('Avva neutrality validator blocks insults, accusations, and single-party at
 
 test('settings vary deterministically across all 6 places and reusable Avva templates have no hardcoded pension figures', () => {
   const picked = new Set();
-  for (let i = 0; i < 80; i++) picked.add(pickAvvaSetting(`ep_${i}`, i));
-  assert.equal(picked.size, 6, `Got settings: ${[...picked].join(',')}`);
+  for (let i = 0; i < 120; i++) picked.add(pickAvvaSetting(`ep_${i}`, i));
+  assert.equal(picked.size, 12, `Got settings: ${[...picked].join(',')}`);
 
   for (const file of ['templates/animated/parts/scenes_avva.js', 'templates/animated/parts/settings.js']) {
     const src = fs.readFileSync(path.resolve(file), 'utf-8');

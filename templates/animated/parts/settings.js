@@ -286,19 +286,191 @@
     return floorY;
   }
 
+  function home(K, t) {
+    const { c, W, H, rr, ci, pa, PALETTE } = K;
+    const floorY = K.isVert ? H - 350 : H - 135;
+    drawSky(K, '#FCE8C8', '#F2D2A4');
+    // Warm interior wall stripe
+    c.fillStyle = 'rgba(138,75,0,.06)';
+    c.fillRect(0, 0, W, floorY * 0.45);
+    // Window with soft daylight
+    const wx = K.isVert ? W * 0.62 : W * 0.14;
+    const wy = K.isVert ? 620 : 220;
+    rr(wx, wy, 220, 260, 14, '#BFEFFF', '#7F4F24', 14);
+    pa(`M${wx + 110} ${wy} L${wx + 110} ${wy + 260} M${wx} ${wy + 130} L${wx + 220} ${wy + 130}`, null, '#7F4F24', 8);
+    // Subtle sunbeam drift
+    const beamShift = Math.sin(t * 0.6) * 14;
+    c.save();
+    c.globalAlpha = 0.14;
+    pa(`M${wx} ${wy + 260} L${wx + 220} ${wy + 260} L${wx + 310 + beamShift} ${floorY} L${wx - 40 + beamShift} ${floorY} Z`, '#FFFFFF');
+    c.restore();
+    // Shelf with brass pots
+    rr(K.isVert ? 90 : W * 0.42, K.isVert ? 740 : 300, 280, 18, 6, '#6B3E1F');
+    ci(K.isVert ? 160 : W * 0.42 + 70, (K.isVert ? 740 : 300) - 24, 24, '#D97706');
+    ci(K.isVert ? 260 : W * 0.42 + 180, (K.isVert ? 740 : 300) - 28, 28, '#B45309');
+    c.fillStyle = '#7C5335';
+    c.fillRect(0, floorY, W, H - floorY);
+    return floorY;
+  }
+
+  function doorstep(K, t) {
+    const { c, W, H, rr, ci, pa, PALETTE } = K;
+    const floorY = K.isVert ? H - 350 : H - 135;
+    drawSky(K, '#9BE0D8', '#E9FBF7');
+    clouds(K, t, 170, 2);
+    // House front wall & pitched eaves
+    const hx = K.isVert ? 48 : W * 0.08;
+    const hw = K.isVert ? W - 96 : W * 0.56;
+    const roofY = K.isVert ? 720 : 260;
+    rr(hx, roofY, hw, floorY - roofY, 10, '#FFF3D0', '#D9B98B', 4);
+    pa(`M${hx - 24} ${roofY + 12} L${hx + hw / 2} ${roofY - 96} L${hx + hw + 24} ${roofY + 12} Z`, '#C2410C');
+    // Traditional wooden door
+    const dx = hx + hw * 0.28;
+    rr(dx, floorY - 380, 180, 380, 10, '#6B3E1F', '#4A2B14', 8);
+    ci(dx + 148, floorY - 190, 10, PALETTE.gold);
+    // Rangoli-inspired geometric welcome dots on threshold
+    for (let i = -2; i <= 2; i++) {
+      ci(dx + 90 + i * 28, floorY + 34, 6, i % 2 === 0 ? PALETTE.white : PALETTE.gold);
+    }
+    c.fillStyle = '#9A6B4A';
+    c.fillRect(0, floorY, W, H - floorY);
+    return floorY;
+  }
+
+  function villageStreet(K, t) {
+    const { c, W, H, rr, ci, el, pa, PALETTE } = K;
+    const floorY = K.isVert ? H - 350 : H - 140;
+    drawSky(K, '#7FD1D9', '#E6F8F2');
+    clouds(K, t, 160, 3);
+    // Row of small colorful tiled homes
+    const houses = [
+      { x: 0.06, w: 220, h: 210, col: '#FDE68A' },
+      { x: 0.3, w: 240, h: 235, col: '#FECACA' },
+      { x: 0.58, w: 220, h: 205, col: '#BFDBFE' },
+      { x: 0.82, w: 200, h: 220, col: '#BBF7D0' }
+    ];
+    for (const h of houses) {
+      const hx = W * h.x;
+      rr(hx, floorY - h.h, h.w, h.h, 8, h.col);
+      pa(`M${hx - 14} ${floorY - h.h} L${hx + h.w / 2} ${floorY - h.h - 76} L${hx + h.w + 14} ${floorY - h.h} Z`, '#B45309');
+      rr(hx + h.w / 2 - 26, floorY - 108, 52, 108, 6, '#6B3E1F');
+    }
+    // Swaying neem tree accent
+    const sway = Math.sin(t * 1.4) * 5;
+    rr(W * 0.52 - 12, floorY - 220, 24, 220, 6, '#5B3A22');
+    ci(W * 0.52 + sway, floorY - 260, 76, '#15803D');
+    ci(W * 0.52 - 52 + sway, floorY - 230, 52, '#16A34A');
+    // Street path
+    c.fillStyle = '#A8896C';
+    c.fillRect(0, floorY, W, H - floorY);
+    el(W * 0.5, floorY + 60, W * 0.42, 14, 'rgba(255,255,255,.16)');
+    return floorY;
+  }
+
+  function school(K, t) {
+    const { c, W, H, rr, pa, ci, PALETTE } = K;
+    const floorY = K.isVert ? H - 350 : H - 135;
+    drawSky(K, '#38BDF8', '#E0F2FE');
+    clouds(K, t, 170, 3);
+    // Clean school building facade (no real logos)
+    const sx = K.isVert ? 60 : W * 0.1;
+    const sw = K.isVert ? W - 120 : W * 0.62;
+    const topY = K.isVert ? 780 : 300;
+    rr(sx, topY, sw, floorY - topY, 10, '#FFFDF5', '#CBD5E1', 4);
+    rr(sx - 18, topY - 22, sw + 36, 30, 8, PALETTE.crimson);
+    // Triangular gable with simple clock circle
+    pa(`M${sx + sw / 2 - 130} ${topY - 22} L${sx + sw / 2} ${topY - 120} L${sx + sw / 2 + 130} ${topY - 22} Z`, '#FFF3D0');
+    ci(sx + sw / 2, topY - 58, 28, '#FFFFFF', PALETTE.navy, 5);
+    pa(`M${sx + sw / 2} ${topY - 58} L${sx + sw / 2} ${topY - 76} M${sx + sw / 2} ${topY - 58} L${sx + sw / 2 + 12} ${topY - 54}`, null, PALETTE.navy, 4);
+    // Windows
+    const wins = K.isVert ? 4 : 6;
+    const gap = (sw - 64) / wins;
+    for (let i = 0; i < wins; i++) {
+      rr(sx + 32 + i * gap + 12, topY + 72, Math.max(40, gap - 28), 96, 8, '#7DD3FC', '#0B5C63', 4);
+    }
+    c.fillStyle = '#15803D';
+    c.fillRect(0, floorY, W, H - floorY);
+    return floorY;
+  }
+
+  function roadside(K, t) {
+    const { c, W, H, rr, el, ci, PALETTE } = K;
+    const roadY = K.isVert ? H - 350 : H - 150;
+    drawSky(K, '#64748B', '#CBD5E1');
+    clouds(K, t, 170, 3);
+    // Low horizon hills
+    el(W * 0.25, roadY, W * 0.5, 160, '#475569');
+    el(W * 0.78, roadY, W * 0.5, 140, '#334155');
+    // Milestone marker stone (generic, no numbers)
+    const mx = K.isVert ? 120 : W * 0.16;
+    rr(mx - 42, roadY - 120, 84, 120, 38, '#F8FAFC', '#334155', 4);
+    rr(mx - 42, roadY - 120, 84, 48, 34, PALETTE.gold);
+    // Soft moving headlamp/traffic dots in distance
+    const dotX = ((t * 110) % (W + 200)) - 100;
+    c.save();
+    c.globalAlpha = 0.25;
+    ci(dotX, roadY - 16, 10, '#FDE047');
+    c.restore();
+    // Asphalt road
+    c.fillStyle = '#1F2937';
+    c.fillRect(0, roadY, W, H - roadY);
+    c.fillStyle = '#E2E8F0';
+    for (let i = -1; i < 12; i++) {
+      c.fillRect(i * 180 - (t * 210) % 180, roadY + 64, 96, 10);
+    }
+    return roadY;
+  }
+
+  function officeQueue(K, t) {
+    const { c, W, H, rr, ci, pa, PALETTE } = K;
+    const floorY = K.isVert ? H - 350 : H - 135;
+    drawSky(K, '#1E293B', '#334155');
+    // Counter window
+    const cx = K.isVert ? 60 : W * 0.1;
+    const cw = K.isVert ? W - 120 : W * 0.56;
+    const winY = K.isVert ? 660 : 280;
+    rr(cx, winY, cw, floorY - winY, 14, '#E2E8F0');
+    rr(cx + 34, winY + 52, cw - 68, 220, 10, '#BAE6FD', '#0F172A', 6);
+    // Stanchion posts & velvet queue rope
+    const posts = K.isVert ? 3 : 4;
+    const pGap = cw / posts;
+    for (let i = 0; i < posts; i++) {
+      const px = cx + 30 + i * pGap;
+      rr(px - 8, floorY - 150, 16, 150, 4, PALETTE.gold);
+      ci(px, floorY - 154, 14, PALETTE.goldShadow);
+      if (i < posts - 1) {
+        const nx = px + pGap;
+        pa(`M${px} ${floorY - 124} Q${(px + nx) / 2} ${floorY - 82 + Math.sin(t * 2 + i) * 4} ${nx} ${floorY - 124}`, null, PALETTE.crimson, 10);
+      }
+    }
+    c.fillStyle = '#0F172A';
+    c.fillRect(0, floorY, W, H - floorY);
+    return floorY;
+  }
+
   const SETTINGS = {
     tea_stall: teaStall,
     bus_stop: busStop,
     bank,
     ration_shop: rationShop,
     farm,
-    secretariat
+    secretariat,
+    home,
+    doorstep,
+    village_street: villageStreet,
+    school,
+    roadside,
+    office_queue: officeQueue
   };
 
+  /** Unknown setting is an explicit error (NEVER silently falls back to plain background!). */
   function drawSetting(K, name, t) {
+    if (!name) return root.PP_BG.bgWarmPaper(K, t);
     const fn = SETTINGS[name];
-    if (fn) return fn(K, t);
-    return root.PP_BG.bgWarmPaper(K, t);
+    if (!fn) {
+      throw new Error(`Unknown Avva setting: "${name}". Expected one of: ${Object.keys(SETTINGS).join(', ')}`);
+    }
+    return fn(K, t);
   }
 
   root.PP_SETTINGS = {

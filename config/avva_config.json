@@ -30,14 +30,26 @@
     "bank",
     "ration_shop",
     "farm",
-    "secretariat"
+    "secretariat",
+    "home",
+    "doorstep",
+    "village_street",
+    "school",
+    "roadside",
+    "office_queue"
   ],
   "expressions": [
     "shocked",
     "doubtful",
     "laughing",
     "angry",
-    "proud"
+    "proud",
+    "worried",
+    "sad"
+  ],
+  "moods": [
+    "normal",
+    "serious"
   ],
   "voices": {
     "narrator": {
