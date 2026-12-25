@@ -750,6 +750,18 @@ if (useAnimated) {
     fs.copyFileSync(silentReel, outputVideoPath);
   }
 
+  // Requirement A4: Ensure every Short has a 1080x1920 output/cover.png for IG cover_url & YT thumbnail
+  if (!fs.existsSync(coverPngPath) && fs.existsSync(outputVideoPath)) {
+    spawnSync(
+      ffmpegBin,
+      ['-y', '-loglevel', 'error', '-ss', '0.05', '-i', outputVideoPath, '-frames:v', '1', coverPngPath],
+      { stdio: 'ignore' }
+    );
+    if (fs.existsSync(coverPngPath)) {
+      console.log(`Generated 1080x1920 Short cover at: ${coverPngPath}`);
+    }
+  }
+
   verifyRenderedAudioKept(ffmpegBin, audioFile, outputVideoPath);
   console.log(`Generated animated vertical reel at: ${outputVideoPath} (1080x1920 @ 30fps, fallbacks=${results.filter((r) => r.usedFallback).length})`);
   for (const sp of slidePaths) {

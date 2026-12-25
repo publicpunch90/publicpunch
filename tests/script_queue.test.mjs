@@ -21,12 +21,15 @@ import {
   buildEpisodeFromQueuedScript
 } from '../scripts/lib/script_queue.mjs';
 
-test('example queued script content/queue/example_rti_rights.json passes schema and claim checks', () => {
-  const scripts = loadQueuedScripts(path.resolve('content/queue'));
-  const example = scripts.find((s) => s.id === 'example_rti_rights_ap');
-  assert.ok(example, 'Example queued script missing');
+test('example script content/examples/example_rti_rights.json passes schema and claim checks and is never in live queue', () => {
+  const examples = loadQueuedScripts(path.resolve('content/examples'));
+  const example = examples.find((s) => s.id === 'example_rti_rights_ap');
+  assert.ok(example, 'Example script missing from content/examples');
   assert.equal(validateQueueSchema(example).ok, true);
   assert.equal(checkClaimsGroundScript(example).ok, true);
+
+  const liveQueue = loadQueuedScripts(path.resolve('content/queue'));
+  assert.equal(liveQueue.some((s) => s.id === 'example_rti_rights_ap'), false, 'Example script must not live in content/queue');
 });
 
 test('claim grounding blocks unmatched numbers, dates, and proper names', () => {

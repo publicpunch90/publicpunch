@@ -223,14 +223,37 @@ async function main() {
         );
       }
     } else {
-      // Short: run existing publish.mjs which saves per-platform state (telegram_reel, instagram_reel, youtube_short)
+      // Short: ensure 1080x1920 cover.png exists, pass full title/key_lines/question/sources for caption
+      const coverOut = path.resolve('output/cover.png');
+      const shortThumb = path.join(outDir, 'chapter_1.png');
+      if (fs.existsSync(shortThumb)) {
+        fs.copyFileSync(shortThumb, coverOut);
+      } else if (fs.existsSync(outVideo)) {
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '0.05', '-i', outVideo, '-frames:v', '1', coverOut]);
+      }
+
+      const keyLines = episode.chapters
+        .flatMap((ch) => [...(Array.isArray(ch.bullets) ? ch.bullets : []), ch.stat_value && ch.stat_sub ? `${ch.stat_value} ${ch.stat_sub}` : ''])
+        .map((l) => String(l || '').trim())
+        .filter(Boolean);
+
       const latestOut = path.resolve('data/latest_go.json');
       const shortPayload = {
         content_id: script.id,
         hook_te: episode.chapters[0]?.title || script.title,
+        title_te: script.title,
         headline_te: script.title,
         summary_te: episode.chapters[0]?.narration || '',
+        key_lines: [...new Set(keyLines)],
+        avva_line: script.avva_line || '',
+        closing_question: script.closing_question || '',
         badge: script.format,
+        rendered_at: new Date().toISOString(),
+        sources: (script.claims || []).map((c) => ({
+          label: c.text,
+          url: c.source_url,
+          claims: c.source_quote || c.value || ''
+        })),
         source_url: script.claims[0]?.source_url || '',
         source: script.claims[0]?.text || 'Official Source'
       };
@@ -238,15 +261,27 @@ async function main() {
       if (fs.existsSync(outVideo)) {
         fs.copyFileSync(outVideo, path.resolve('output/reel.mp4'));
       }
-      execFileSync('node', ['scripts/publish.mjs'], { stdio: 'inherit' });
+      let confirmedAny = false;
+      try {
+        execFileSync('node', ['scripts/publish.mjs'], { stdio: 'inherit' });
+      } catch (err) {
+        await sendOpsAlert(`⚠️ Publish did not finish cleanly for "${script.id}": ${err.message}`);
+      }
       const pubStatePath = path.resolve('data/publish_state.json');
       const pubState = fs.existsSync(pubStatePath) ? JSON.parse(fs.readFileSync(pubStatePath, 'utf-8')) : null;
       if (pubState?.content_id === script.id && pubState?.platforms) {
         for (const p of requiredPlatforms) {
           if (pubState.platforms[p]) {
-            markPlatformPosted(state, script.id, p, { title: script.title }, statePath);
+            markPlatformPosted(state, script.id, p, { title: script.title, confirmation: pubState.confirmations?.[p] || '' }, statePath);
+            confirmedAny = true;
           }
         }
+      }
+      if (!confirmedAny) {
+        const failMsg = `❌ Nothing was confirmed posted for "${script.id}" (${type}). Leaving history unsaved for retry.`;
+        console.error(failMsg);
+        await sendOpsAlert(failMsg);
+        process.exit(1);
       }
     }
 
