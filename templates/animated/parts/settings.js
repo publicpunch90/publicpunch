@@ -473,8 +473,24 @@
     return fn(K, t);
   }
 
+  const SETTING_BG_HEX = {
+    tea_stall: '#FFE6B0',
+    bus_stop: '#0B8F9C',
+    bank: '#102046',
+    ration_shop: '#0B5C63',
+    farm: '#FFB81C',
+    secretariat: '#24126A',
+    home: '#FCE8C8',
+    doorstep: '#9BE0D8',
+    village_street: '#7FD1D9',
+    school: '#38BDF8',
+    roadside: '#64748B',
+    office_queue: '#1E293B'
+  };
+
   root.PP_SETTINGS = {
     SETTINGS,
+    SETTING_BG_HEX,
     SETTING_NAMES: Object.keys(SETTINGS),
     drawSetting
   };

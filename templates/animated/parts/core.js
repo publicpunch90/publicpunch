@@ -208,63 +208,94 @@
       }
     };
 
-    const tx = (s, x, y, z, f, al = 'left', fam = 'Rama', maxW = 0) => {
+  /** Parse #RRGGBB into [r,g,b] in 0..255. */
+  function hexToRgb(hex = '#000000') {
+    const clean = String(hex || '#000000').replace('#', '').trim();
+    const full = clean.length === 3 ? clean.split('').map((ch) => ch + ch).join('') : clean.padEnd(6, '0').slice(0, 6);
+    const n = parseInt(full, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function relLuminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  /** Compute WCAG contrast ratio (>= 1.0, >= 4.5 for AA body/title). */
+  function contrastRatio(hexA, hexB) {
+    const l1 = relLuminance(hexA);
+    const l2 = relLuminance(hexB);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  /** Pick highest-contrast foreground color (>= 4.5:1) against bgHex. */
+  function pickContrastColor(bgHex, candidates = ['#FFFFFF', '#1C120C', '#FFC22E', '#06343A']) {
+    let best = candidates[0];
+    let bestRatio = 0;
+    for (const col of candidates) {
+      const r = contrastRatio(bgHex, col);
+      if (r > bestRatio) {
+        bestRatio = r;
+        best = col;
+      }
+    }
+    if (bestRatio >= 4.5) return best;
+    return contrastRatio(bgHex, '#FFFFFF') >= contrastRatio(bgHex, '#000000') ? '#FFFFFF' : '#000000';
+  }
+
+    const tx = (s, x, y, z, f, al = 'left', fam = 'Rama') => {
       const str = String(s ?? '');
       if (!str) return 0;
       setFont(z, fam);
       c.textAlign = al;
       c.textBaseline = 'alphabetic';
       c.fillStyle = f;
-      if (maxW > 0) {
-        const w = c.measureText(str).width;
-        if (w > maxW) {
-          c.fillText(str, x, y, maxW);
-          return maxW;
-        }
-        c.fillText(str, x, y);
-        return w;
-      }
+      // Requirement E21: NEVER pass maxWidth to fillText (never squeeze/stretch letters!)
       c.fillText(str, x, y);
       return c.measureText(str).width;
     };
 
-    /** Fit single-line text within maxW by shrinking font size down to minSize. */
+    /** Fit single-line text within maxW by shrinking font size uniformly (NEVER squeezing horizontally!).
+     *  On Shorts (1080x1920), enforces minimum 34px for small text and 52px for key main text.
+     */
     const txFit = (s, x, y, z, f, maxW, al = 'left', fam = 'Rama', minSize = 24, trackKey = false) => {
       const str = String(s ?? '');
       if (!str) return { size: z, width: 0 };
-      let sz = z;
+      const floor = safe.isVert ? Math.max(minSize, trackKey && z >= 52 ? 52 : 34) : minSize;
+      let sz = Math.max(floor, z);
       setFont(sz, fam);
       let w = c.measureText(str).width;
-      while (w > maxW && sz > minSize) {
-        sz = Math.max(minSize, sz - 2);
+      while (w > maxW && sz > floor) {
+        sz = Math.max(floor, sz - 2);
         setFont(sz, fam);
         w = c.measureText(str).width;
       }
       c.textAlign = al;
       c.textBaseline = 'alphabetic';
       c.fillStyle = f;
-      if (w > maxW) {
-        c.fillText(str, x, y, maxW);
+      // NEVER horizontally compress letters; record overflow if still wider than maxW
+      c.fillText(str, x, y);
+      if (w > maxW + 4) {
         recordOverflow(trackKey ? 'key_text' : 'fit_overflow', str, x, y, w, maxW);
-      } else {
-        c.fillText(str, x, y);
-        if (trackKey) {
-          const leftEdge = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
-          const rightEdge = leftEdge + w;
-          const m = typeof c.getTransform === 'function' ? c.getTransform() : { a: 1, d: 1, e: 0, f: 0 };
-          const gl = leftEdge * m.a + m.e;
-          const gr = rightEdge * m.a + m.e;
-          const gy = y * m.d + m.f;
-          if (gl < safe.left - 12 || gr > safe.right + 12 || gy < safe.top - 48 || gy > safe.bottom + 28) {
-            recordOverflow('safe_zone', str, gr, gy, w, maxW);
-          }
+      } else if (trackKey) {
+        const leftEdge = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+        const rightEdge = leftEdge + w;
+        const m = typeof c.getTransform === 'function' ? c.getTransform() : { a: 1, d: 1, e: 0, f: 0 };
+        const gl = leftEdge * m.a + m.e;
+        const gr = rightEdge * m.a + m.e;
+        const gy = y * m.d + m.f;
+        if (gl < safe.left - 12 || gr > safe.right + 12 || gy < safe.top - 48 || gy > safe.bottom + 28) {
+          recordOverflow('safe_zone', str, gr, gy, w, maxW);
         }
       }
-      return { size: sz, width: Math.min(w, maxW) };
+      return { size: sz, width: w };
     };
 
     /** Wrap text into multiple lines preserving Telugu/space word boundaries. */
-    const wrapLines = (s, z, maxW, fam = 'Rama', maxLines = 3) => {
+    const wrapLines = (s, z, maxW, fam = 'Rama', maxLines = 4) => {
       const str = String(s ?? '').trim();
       if (!str) return [];
       setFont(z, fam);
@@ -281,67 +312,59 @@
         }
       }
       if (cur) lines.push(cur);
-      if (lines.length > maxLines) {
-        const head = lines.slice(0, maxLines - 1);
-        const tail = lines.slice(maxLines - 1).join(' ');
-        head.push(tail);
-        return head;
-      }
-      return lines;
+      return lines.slice(0, Math.max(1, maxLines));
     };
 
-    /** Draw wrapped text block, auto-shrinking font slightly if needed so all lines fit maxLines. */
+    /** Draw wrapped text block, wrapping cleanly on word boundaries without squeezing letters. */
     const txWrap = (s, x, y, z, f, maxW, al = 'left', fam = 'Rama', opts = {}) => {
-      const maxLines = opts.maxLines ?? 3;
+      const maxLines = opts.maxLines ?? 4;
       const lineGap = opts.lineGap ?? 1.24;
-      const minSize = opts.minSize ?? 24;
+      const rawMin = opts.minSize ?? 24;
+      const minSize = safe.isVert ? Math.max(rawMin, opts.trackKey && z >= 52 ? 52 : 34) : rawMin;
       const trackKey = opts.trackKey ?? false;
       const str = String(s ?? '').trim();
       if (!str) return { lines: [], size: z, endY: y };
 
-      let sz = z;
-      let lines = wrapLines(str, sz, maxW, fam, maxLines);
+      let sz = Math.max(minSize, z);
+      let lines = wrapLines(str, sz, maxW, fam, maxLines + 2);
       const fitsAll = () => {
         setFont(sz, fam);
-        if (lines.length > maxLines) return false;
-        return lines.every((ln) => c.measureText(ln).width <= maxW);
+        return lines.length <= maxLines && lines.every((ln) => c.measureText(ln).width <= maxW);
       };
       while (!fitsAll() && sz > minSize) {
         sz = Math.max(minSize, sz - 2);
-        lines = wrapLines(str, sz, maxW, fam, maxLines + 1);
-        if (lines.length > maxLines) {
-          lines = wrapLines(str, sz, maxW, fam, maxLines);
-        }
+        lines = wrapLines(str, sz, maxW, fam, maxLines + 2);
       }
-      // If still too many words for maxLines at minSize, fit last line cleanly
+      // Always render all wrapped lines without truncating mid-sentence
+      const finalLines = wrapLines(str, sz, maxW, fam, Math.max(maxLines, lines.length));
       const step = sz * lineGap;
       let curY = y;
-      for (let i = 0; i < lines.length; i++) {
-        txFit(lines[i], x, curY, sz, f, maxW, al, fam, minSize, trackKey);
+      for (let i = 0; i < finalLines.length; i++) {
+        txFit(finalLines[i], x, curY, sz, f, maxW, al, fam, minSize, trackKey);
         curY += step;
       }
-      return { lines, size: sz, endY: curY };
+      return { lines: finalLines, size: sz, endY: curY };
     };
 
     const pop = (s, x, y, z, f, k, al = 'left', fam = 'Rama', maxW = 0) => {
-      if (k <= 0) return;
+      // Requirement E25: frame-0 hook visibility — never leave hook invisible on frame 0
+      const kk = Math.max(0.88, Math.min(1, Number(k) || 0));
       const str = String(s ?? '');
       if (!str) return;
-      at(x, y + 40 * (1 - out(k)), () => {
-        c.globalAlpha *= cl(k * 3);
-        if (maxW > 0) txFit(str, 0, 0, z, f, maxW, al, fam, Math.min(26, z * 0.6), false);
+      at(x, y + 10 * (1 - out(kk)), () => {
+        if (maxW > 0) txFit(str, 0, 0, z, f, maxW, al, fam, safe.isVert ? 34 : 24, false);
         else tx(str, 0, 0, z, f, al, fam);
-      }, 0, 0.7 + 0.3 * back(k));
+      }, 0, 0.94 + 0.06 * back(kk));
     };
 
     const popWrap = (s, x, y, z, f, k, maxW, al = 'left', fam = 'Rama', opts = {}) => {
-      if (k <= 0) return;
+      // Requirement E25: frame-0 hook visibility — show hook immediately on frame 0!
+      const kk = Math.max(0.88, Math.min(1, Number(k) || 0));
       const str = String(s ?? '').trim();
       if (!str) return;
-      at(x, y + 36 * (1 - out(k)), () => {
-        c.globalAlpha *= cl(k * 3);
+      at(x, y + 10 * (1 - out(kk)), () => {
         txWrap(str, 0, 0, z, f, maxW, al, fam, opts);
-      }, 0, 0.8 + 0.2 * back(k));
+      }, 0, 0.94 + 0.06 * back(kk));
     };
 
     /** Subtle top progress hairline for scene playback continuity. */
@@ -402,7 +425,9 @@
       pill,
       drawProgressBar,
       setFont,
-      recordOverflow
+      recordOverflow,
+      contrastRatio,
+      pickContrastColor
     };
   }
 
