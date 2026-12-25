@@ -22,8 +22,8 @@
       position: absolute;
       inset: 0;
       background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background-position: center 22%;
+      filter: contrast(1.06) saturate(1.16) brightness(1.02);
       transform: scale(1.04);
       z-index: 0;
     }
@@ -42,24 +42,24 @@
         ),
         linear-gradient(160deg, #0E231D 0%, #0B1210 55%, #162922 100%);
     }
-    /* 4 rotated layout variants for YouTube YPP visual variety */
+    /* 4 rotated layout variants for YouTube YPP visual variety (keeps Slide 2 transparent poster layout!) */
     body.layout-pay_contrast .badge { background-color: #FF6B6B; color: #0B1210; }
     body.layout-pay_contrast .hook-big { color: #FF8787; }
-    body.layout-pay_contrast .amount-card { background-color: rgba(45, 16, 20, 0.86); border-left-color: #FF6B6B; border-color: rgba(255, 107, 107, 0.42); }
-    body.layout-pay_contrast .amount-label { color: #FFA8A8; }
+    body.layout-pay_contrast .amount-label { background-color: #B91C1C; color: #FFFFFF; }
+    body.layout-pay_contrast .amount-num { background: linear-gradient(175deg, #DC2626 0%, #991B1B 100%); }
     body.layout-pay_contrast .brand-mark, body.layout-pay_contrast .cta-brand { color: #FF8787; }
 
     body.layout-budget_bars .badge { background-color: #38BDF8; color: #08121B; }
     body.layout-budget_bars .hook-big { color: #7DD3FC; }
-    body.layout-budget_bars .amount-card { background-color: rgba(12, 30, 48, 0.86); border-left-color: #38BDF8; border-color: rgba(56, 189, 248, 0.42); }
-    body.layout-budget_bars .amount-label { color: #7DD3FC; }
+    body.layout-budget_bars .amount-label { background-color: #0369A1; color: #FFFFFF; }
+    body.layout-budget_bars .amount-num { background: linear-gradient(175deg, #0284C7 0%, #075985 100%); }
     body.layout-budget_bars .chart-fill { background: linear-gradient(90deg, #38BDF8 0%, #FBBF24 100%); }
     body.layout-budget_bars .brand-mark, body.layout-budget_bars .cta-brand { color: #7DD3FC; }
 
     body.layout-citizen_action .badge { background-color: #A78BFA; color: #0F0A1E; }
     body.layout-citizen_action .hook-big { color: #C4B5FD; }
-    body.layout-citizen_action .amount-card { background-color: rgba(28, 18, 52, 0.86); border-left-color: #A78BFA; border-color: rgba(167, 139, 250, 0.42); }
-    body.layout-citizen_action .amount-label { color: #DDD6FE; }
+    body.layout-citizen_action .amount-label { background-color: #6D28D9; color: #FFFFFF; }
+    body.layout-citizen_action .amount-num { background: linear-gradient(175deg, #7C3AED 0%, #5B21B6 100%); }
     body.layout-citizen_action .follow-pill { border-color: #C4B5FD; color: #C4B5FD; background-color: rgba(167, 139, 250, 0.16); }
     body.layout-citizen_action .brand-mark, body.layout-citizen_action .cta-brand { color: #C4B5FD; }
     .bg-scrim {
@@ -67,10 +67,11 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(8, 15, 13, 0.78) 0%,
-        rgba(8, 15, 13, 0.56) 45%,
-        rgba(8, 15, 13, 0.90) 80%,
-        rgba(8, 15, 13, 0.96) 100%
+        rgba(8, 15, 13, 0.42) 0%,
+        rgba(8, 15, 13, 0.14) 26%,
+        rgba(8, 15, 13, 0.46) 50%,
+        rgba(8, 12, 10, 0.88) 76%,
+        rgba(6, 5, 4, 0.96) 100%
       );
       z-index: 0;
     }
@@ -82,7 +83,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 110px 72px 130px;
+      padding: 138px 64px 124px;
     }
     .top-bar {
       display: flex;
@@ -140,37 +141,73 @@
       color: #FFFFFF;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
+    /* Slide 2 upgraded to viral poster style so YouTube Shorts grid ALWAYS looks high-CTR! */
+    #slide-2 {
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      padding-bottom: 36px;
+    }
     .amount-card {
-      background-color: rgba(12, 42, 30, 0.84);
-      border-left: 14px solid #2ECC71;
-      border-radius: 16px;
-      padding: 58px 54px;
-      border-top: 1px solid rgba(46, 204, 113, 0.4);
-      border-right: 1px solid rgba(46, 204, 113, 0.4);
-      border-bottom: 1px solid rgba(46, 204, 113, 0.4);
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
     }
     .amount-label {
-      font-size: 34px;
-      font-weight: 700;
-      color: #6EE7B7;
-      margin-bottom: 18px;
+      display: inline-block;
+      background: #D90429;
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 10px 30px;
+      border-radius: 8px;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78);
+      margin-bottom: 0;
     }
     .amount-num {
-      font-size: 118px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #FFFFFF;
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      padding: 18px 46px 22px;
+      background: linear-gradient(175deg, #E50914 0%, #B8001F 100%);
+      border-radius: 12px 24px 14px 22px;
+      transform: rotate(-0.8deg);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1.12;
+      color: #FFE500;
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 7px 0 #000000, 0 12px 24px rgba(0, 0, 0, 0.9);
     }
     .amount-num.statement-mode {
-      font-size: 52px;
-      line-height: 1.45;
+      font-size: 46px;
+      line-height: 1.38;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 4px 0 #000000, 0 8px 18px rgba(0, 0, 0, 0.9);
     }
     .amount-sub {
-      font-size: 36px;
-      font-weight: 700;
-      color: #FFD166;
-      margin-top: 26px;
-      line-height: 1.4;
+      width: 96%;
+      max-width: 940px;
+      padding: 24px 36px 28px;
+      background: linear-gradient(180deg, #F7DFA4 0%, #E7C278 55%, #D4A753 100%);
+      border: 4px solid #6B4416;
+      border-radius: 10px 26px 12px 24px / 22px 10px 24px 12px;
+      box-shadow: inset 0 0 24px rgba(107, 68, 22, 0.35), 0 16px 36px rgba(0, 0, 0, 0.85);
+      transform: rotate(0.5deg);
+      font-size: 42px;
+      font-weight: 900;
+      color: #1A0F05;
+      margin-top: 0;
+      line-height: 1.36;
     }
     .summary-card {
       background-color: rgba(11, 18, 16, 0.82);
