@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import {
   VOICE_DIR,
@@ -10,6 +11,14 @@ import {
   sanitizeProofScreen
 } from './creator_authenticity.mjs';
 import { checkSceneDataNumbersGrounded } from './scene_selector.mjs';
+import { checkSharedNeutralityPolicy, validateDerivedClaim } from './policy_rules.mjs';
+
+export const PERMANENT_FAILURE_STEPS = new Set(['schema', 'claims', 'policy', 'ai_fact_check', 'source_mismatch']);
+export const RETRYABLE_FAILURE_STEPS = new Set(['network', 'sources_network', 'gemini', 'ai_unavailable', 'voice', 'render']);
+
+export function isPermanentFailure(step = '') {
+  return PERMANENT_FAILURE_STEPS.has(String(step || '').trim());
+}
 
 export const QUEUE_DIR = path.resolve('content/queue');
 export const MY_VIEWS_PATH = path.resolve('data/my_views.json');
@@ -48,8 +57,15 @@ export function validateQueueSchema(script = {}) {
   } else {
     for (let i = 0; i < script.claims.length; i++) {
       const c = script.claims[i];
-      if (!String(c?.text || '').trim() || !String(c?.source_url || '').trim()) {
-        errors.push(`Claim ${i + 1} must include "text" and "source_url".`);
+      if (!String(c?.text || '').trim()) {
+        errors.push(`Claim ${i + 1} must include "text".`);
+        continue;
+      }
+      if (c?.type === 'derived') {
+        const dCheck = validateDerivedClaim(c);
+        if (!dCheck.ok) errors.push(`Claim ${i + 1} (derived): ${dCheck.reason}`);
+      } else if (!String(c?.source_url || '').trim()) {
+        errors.push(`Claim ${i + 1} must include "source_url".`);
       }
     }
   }
@@ -139,18 +155,27 @@ export function loadMyViews(myViewsPath = MY_VIEWS_PATH) {
   }
 }
 
-export function resolveMyView(scriptId, { voiceDir = VOICE_DIR, myViewsPath = MY_VIEWS_PATH } = {}) {
+export function resolveMyView(scriptId, { topic = '', voiceDir = VOICE_DIR, myViewsPath = MY_VIEWS_PATH } = {}) {
   const voicePath = findCreatorVoicePath(scriptId, voiceDir);
   if (voicePath) {
     return { mode: 'voice_file', voicePath, text: '' };
   }
   const views = loadMyViews(myViewsPath);
-  const match = views.find(
-    (v) => v && (String(v.id || '').trim() === scriptId || String(v.content_id || '').trim() === scriptId)
-  );
+  const topicClean = String(topic || '').trim().toLowerCase();
+  const match = views.find((v) => {
+    if (!v) return false;
+    const vid = String(v.id || '').trim();
+    const vcid = String(v.content_id || '').trim();
+    if (vid === scriptId || vcid === scriptId) return true;
+    if (topicClean) {
+      const vTopic = String(v.topic || vid).trim().toLowerCase();
+      if (vTopic === topicClean) return true;
+    }
+    return false;
+  });
   const text = String(match?.text || match?.line || match?.my_opinion || match?.my_example || '').trim();
   if (text) {
-    return { mode: 'text_line', voicePath: null, text };
+    return { mode: 'text_line', voicePath: null, text, matchedBy: String(match?.id || match?.topic || '') };
   }
   return { mode: 'none', voicePath: null, text: '' };
 }
@@ -301,11 +326,92 @@ function stripHtmlToText(html = '') {
     .trim();
 }
 
-function sourceSupportsClaim(pageText = '', claim = {}) {
-  const hay = pageText.toLowerCase();
+/** Extract text from PDF Buffer using pdftotext when available, falling back to basic literal stream extraction. */
+export function extractTextFromPdfBuffer(pdfBuffer) {
+  if (!pdfBuffer || !pdfBuffer.length) return '';
+  const hasPdftotext = spawnSync('pdftotext', ['-v'], { stdio: 'ignore' }).status === 0 ||
+    spawnSync('pdftotext', ['-v'], { stdio: 'ignore' }).status === 99;
+  if (hasPdftotext) {
+    const tmpPdf = path.join('/tmp', `pp_src_${Date.now()}_${Math.random().toString(36).slice(2)}.pdf`);
+    try {
+      fs.writeFileSync(tmpPdf, pdfBuffer);
+      const res = spawnSync('pdftotext', ['-layout', tmpPdf, '-'], { encoding: 'utf-8', maxBuffer: 20 * 1024 * 1024 });
+      if (res.status === 0 && (res.stdout || '').trim().length > 10) {
+        return res.stdout.replace(/\s+/g, ' ').trim();
+      }
+    } finally {
+      fs.rmSync(tmpPdf, { force: true });
+    }
+  }
+  // Pure-JS fallback: pull parenthesized PDF text tokens + FlateDecode streams
+  const raw = pdfBuffer.toString('latin1');
+  const pieces = [];
+  for (const m of raw.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)) {
+    try {
+      const inflated = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
+      for (const t of inflated.matchAll(/\(([^()]*)\)/g)) pieces.push(t[1]);
+    } catch {
+      // non-deflate stream
+    }
+  }
+  if (pieces.length === 0) {
+    for (const t of raw.matchAll(/\(([^()]{2,})\)/g)) pieces.push(t[1]);
+  }
+  return pieces.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+const CONTEXT_STOPWORDS = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'are', 'was', 'were', 'has', 'have', 'per', 'under', 'all', 'its', 'rs', 'inr']);
+
+/**
+ * Source passes ONLY when BOTH the number (if any) AND its context words appear
+ * CLOSE together (within proximityChars, default 220). A number alone NEVER passes!
+ */
+export function sourceSupportsClaim(pageText = '', claim = {}, { proximityChars = 220 } = {}) {
+  const hay = String(pageText || '').toLowerCase();
   if (!hay || hay.length < 20) return false;
 
+  const valRaw = String(claim.value ?? '').trim().toLowerCase().replace(/[,₹\s]/g, '');
   const quote = String(claim.source_quote || '').trim().toLowerCase();
+  const contextText = [quote, ...(Array.isArray(claim.context_keywords) ? claim.context_keywords : []), claim.text || ''].join(' ');
+  const contextTokens = [...new Set(
+    contextText
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}\s]+/gu, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3 && !CONTEXT_STOPWORDS.has(t) && t !== valRaw)
+  )];
+
+  // If claim has a numeric value, require BOTH number AND context within proximity window!
+  if (valRaw && /^\d+(?:\.\d+)?$/.test(valRaw)) {
+    const escaped = valRaw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const numRe = new RegExp(`(?<!\\d)${escaped}(?!\\d)`, 'g');
+    const normalizedHay = hay.replace(/,/g, '');
+    const positions = [];
+    for (const m of normalizedHay.matchAll(numRe)) {
+      positions.push(m.index);
+    }
+    if (positions.length === 0) return false;
+
+    // A number alone (zero context keywords) must NEVER pass
+    if (contextTokens.length === 0) return false;
+
+    // Check if quote itself appears near/containing the number
+    for (const pos of positions) {
+      const start = Math.max(0, pos - proximityChars);
+      const end = Math.min(normalizedHay.length, pos + valRaw.length + proximityChars);
+      const windowStr = normalizedHay.slice(start, end);
+      if (quote && quote.length >= 4 && windowStr.includes(quote.replace(/,/g, ''))) {
+        return true;
+      }
+      const matchedCtx = contextTokens.filter((t) => windowStr.includes(t)).length;
+      if (matchedCtx >= Math.min(2, contextTokens.length)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // Non-numeric claims require exact/fuzzy quote match
   if (quote) {
     if (hay.includes(quote)) return true;
     const tokens = quote
@@ -317,12 +423,6 @@ function sourceSupportsClaim(pageText = '', claim = {}) {
       if (matched / tokens.length >= 0.7) return true;
     }
   }
-
-  const val = String(claim.value || '').trim().toLowerCase().replace(/[,₹\s]/g, '');
-  if (val && hay.replace(/[,₹\s]/g, '').includes(val)) {
-    return true;
-  }
-
   return false;
 }
 
@@ -338,8 +438,17 @@ async function fetchWithRetry(url, { fetchFn = globalThis.fetch, retries = 2, ti
       });
       clearTimeout(timer);
       if (res.ok) {
-        const body = await res.text();
-        return { ok: true, status: res.status, text: stripHtmlToText(body), attempts: attempt + 1 };
+        const ct = String(res.headers?.get?.('content-type') || '').toLowerCase();
+        const isPdf = ct.includes('application/pdf') || /\.pdf(?:[?#]|$)/i.test(url);
+        let text = '';
+        if (isPdf && typeof res.arrayBuffer === 'function') {
+          const buf = Buffer.from(await res.arrayBuffer());
+          text = extractTextFromPdfBuffer(buf);
+        } else {
+          const body = await res.text();
+          text = body.startsWith('%PDF-') ? extractTextFromPdfBuffer(Buffer.from(body, 'latin1')) : stripHtmlToText(body);
+        }
+        return { ok: true, status: res.status, text, isPdf, attempts: attempt + 1 };
       }
       lastError = `HTTP ${res.status}`;
     } catch (err) {
@@ -347,13 +456,13 @@ async function fetchWithRetry(url, { fetchFn = globalThis.fetch, retries = 2, ti
       lastError = err.message || 'network error';
     }
   }
-  return { ok: false, status: 0, text: '', error: lastError, attempts: retries + 1 };
+  return { ok: false, status: 0, text: '', error: lastError, networkError: true, attempts: retries + 1 };
 }
 
 /**
- * Fetch every claim's source_url and verify it supports the claim.
- * If primary is unreachable after retries, requires a second working source
- * (backup_source_url on the claim OR another claim's reachable source URL matching the same value).
+ * Fetch every non-derived claim's source_url and verify number + context appear close together.
+ * Derived claims are validated deterministically in code via validateDerivedClaim.
+ * Distinguishes retryable network errors from permanent content mismatches.
  */
 export async function verifyClaimSources(claims = [], options = {}) {
   const results = [];
@@ -362,6 +471,12 @@ export async function verifyClaimSources(claims = [], options = {}) {
 
   for (let i = 0; i < claims.length; i++) {
     const claim = claims[i];
+    if (claim?.type === 'derived') {
+      const d = validateDerivedClaim(claim);
+      results.push({ claimIndex: i, ok: d.ok, derived: true, retryable: false, primaryError: d.ok ? '' : d.reason });
+      continue;
+    }
+
     const primaryUrl = String(claim.source_url || '').trim();
     const backupUrl = String(claim.backup_source_url || '').trim();
 
@@ -373,11 +488,10 @@ export async function verifyClaimSources(claims = [], options = {}) {
 
     if (primary.ok && sourceSupportsClaim(primary.text, claim)) {
       workingUrls.push({ url: primaryUrl, text: primary.text, claimText: claim.text });
-      results.push({ claimIndex: i, ok: true, usedUrl: primaryUrl, fallbackUsed: false });
+      results.push({ claimIndex: i, ok: true, usedUrl: primaryUrl, fallbackUsed: false, isPdf: Boolean(primary.isPdf) });
       continue;
     }
 
-    // Primary unreachable OR didn't match -> try backup_source_url if provided
     if (backupUrl) {
       let backup = fetchedCache.get(backupUrl);
       if (!backup) {
@@ -395,13 +509,12 @@ export async function verifyClaimSources(claims = [], options = {}) {
           ok: true,
           usedUrl: backupUrl,
           fallbackUsed: true,
-          primaryError: primary.ok ? 'source content did not support claim' : primary.error
+          primaryError: primary.ok ? 'source content did not support claim (number+context proximity failed)' : primary.error
         });
         continue;
       }
     }
 
-    // If primary was simply unreachable (not content mismatch), accept a second distinct already-verified URL that supports this claim
     if (!primary.ok) {
       const alt = workingUrls.find((w) => w.url !== primaryUrl && sourceSupportsClaim(w.text, claim));
       if (alt) {
@@ -420,14 +533,17 @@ export async function verifyClaimSources(claims = [], options = {}) {
       claimIndex: i,
       ok: false,
       primaryUrl,
-      primaryError: primary.ok ? 'source page fetched but does not support claim quote/value' : primary.error,
+      retryable: !primary.ok,
+      primaryError: primary.ok ? 'source page fetched but number+context proximity did not support claim' : primary.error,
       backupTried: Boolean(backupUrl)
     });
   }
 
   const failed = results.filter((r) => !r.ok);
+  const allRetryable = failed.length > 0 && failed.every((f) => f.retryable);
   return {
     ok: failed.length === 0,
+    retryable: allRetryable,
     results,
     fetchedSources: workingUrls.map((w) => ({ url: w.url, excerpt: w.text.slice(0, 4000) })),
     reason:
@@ -512,6 +628,7 @@ export async function runAiFactCheck(
   return {
     ok: false,
     skipped: false,
+    retryable: true,
     verdict: 'FAIL',
     issues: ['AI fact-check service unreachable across all fallback models.'],
     reason: 'AI fact-check service failed.'
@@ -547,21 +664,11 @@ export function checkScriptPolicy(
   }
 
   const text = getScriptTextForChecks(script);
-
-  for (const re of PARTY_OPINION_PATTERNS) {
-    const m = text.match(re);
-    if (m) {
-      issues.push(`Party opinion or voting advice detected: "${m[0]}".`);
-      break;
-    }
-  }
-
-  for (const re of ACCUSATION_PATTERNS) {
-    const m = text.match(re);
-    if (m) {
-      issues.push(`Accusation phrasing detected: "${m[0]}".`);
-      break;
-    }
+  const neutrality = checkSharedNeutralityPolicy(text, {
+    namedEntities: Array.isArray(script.named_entities) ? script.named_entities : []
+  });
+  if (!neutrality.ok) {
+    issues.push(...neutrality.issues);
   }
 
   // Similarity against last 20 scripts

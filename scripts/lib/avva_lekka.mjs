@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { hashSeed } from './scene_selector.mjs';
+import { checkSharedNeutralityPolicy } from './policy_rules.mjs';
 
 export const AVVA_CONFIG_PATH = path.resolve('config/avva_config.json');
 
@@ -39,7 +40,6 @@ export function calculateAvvaConversion(bigNumberInput, { unitAmount = null, uni
     value = months / 12;
     formula = `₹${fmtIn(amount)} ÷ ₹${fmtIn(unit)} ÷ 12 = ${fmtIn(value, value < 10 ? 1 : 0)}`;
   } else {
-    // Default: count of monthly units (₹amount / ₹unit)
     if (!(unit > 0)) throw new Error('Unit amount must be > 0');
     value = amount / unit;
     formula = `₹${fmtIn(amount)} ÷ ₹${fmtIn(unit)} = ${fmtIn(value, Number.isInteger(value) ? 0 : 1)}`;
@@ -57,25 +57,10 @@ export function calculateAvvaConversion(bigNumberInput, { unitAmount = null, uni
   };
 }
 
-// Neutrality check: questions & lines must apply equally to every party — NO insults or accusations!
-const DISALLOWED_PATTERNS = [
-  /\b(corrupt|thief|looted|scammer|fraudster|idiot|stupid|useless|traitor|cheat|criminal|vote for|don't vote|do not vote)\b/i,
-  /\b(?:tdp|ysrcp|bjp|jsp|congress|ycp)\s+(?:is\s+)?(?:worst|bad|corrupt|failed|useless|best|great)\b/i,
-  /(దొంగ|అవినీతిపరుడు|మోసగాడు|చేతగాని|చెత్త|మూర్ఖుడు|ఓటు వేయండి|ఓటు వేయవద్దు|ఓటు వేయకండి)/u
-];
-
-export function validateAvvaNeutrality(text = '') {
-  const s = String(text || '').trim();
-  for (const re of DISALLOWED_PATTERNS) {
-    const m = s.match(re);
-    if (m) {
-      return {
-        ok: false,
-        reason: `Non-neutral or insulting phrasing blocked: "${m[0]}". Avva questions must apply equally to every party.`
-      };
-    }
-  }
-  return { ok: true };
+/** Shared neutrality rule delegated to scripts/lib/policy_rules.mjs. */
+export function validateAvvaNeutrality(text = '', options = {}) {
+  const res = checkSharedNeutralityPolicy(text, options);
+  return { ok: res.ok, reason: res.reason };
 }
 
 /** Validate required signature fields for an Avva Shorts script. */

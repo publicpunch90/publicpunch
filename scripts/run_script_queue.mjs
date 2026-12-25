@@ -20,6 +20,7 @@ import {
   runAiFactCheck,
   checkScriptPolicy,
   verifyRenderedMedia,
+  isPermanentFailure,
   buildEpisodeFromQueuedScript
 } from './lib/script_queue.mjs';
 
@@ -39,24 +40,29 @@ function hasFlag(name) {
 async function runChecksForScript(script, history, { skipSourceFetch, skipAiFactCheck }) {
   const schema = validateQueueSchema(script);
   if (!schema.ok) {
-    return { ok: false, step: 'schema', reason: schema.errors.join('; ') };
+    return { ok: false, step: 'schema', retryable: false, reason: schema.errors.join('; ') };
   }
 
   const claimCheck = checkClaimsGroundScript(script);
   if (!claimCheck.ok) {
-    return { ok: false, step: 'claims', reason: claimCheck.reason };
+    return { ok: false, step: 'claims', retryable: false, reason: claimCheck.reason };
   }
 
   const policy = checkScriptPolicy(script, history, { maxMatchRatio: 0.3 });
   if (!policy.ok) {
-    return { ok: false, step: 'policy', reason: policy.reason };
+    return { ok: false, step: 'policy', retryable: false, reason: policy.reason };
   }
 
   let fetchedSources = [];
   if (!skipSourceFetch) {
     const srcCheck = await verifyClaimSources(script.claims);
     if (!srcCheck.ok) {
-      return { ok: false, step: 'sources', reason: srcCheck.reason };
+      return {
+        ok: false,
+        step: srcCheck.retryable ? 'sources_network' : 'source_mismatch',
+        retryable: Boolean(srcCheck.retryable),
+        reason: srcCheck.reason
+      };
     }
     fetchedSources = srcCheck.fetchedSources;
   }
@@ -64,7 +70,12 @@ async function runChecksForScript(script, history, { skipSourceFetch, skipAiFact
   if (!skipAiFactCheck) {
     const aiCheck = await runAiFactCheck(script, fetchedSources);
     if (!aiCheck.ok) {
-      return { ok: false, step: 'ai_fact_check', reason: aiCheck.reason };
+      return {
+        ok: false,
+        step: aiCheck.retryable ? 'ai_unavailable' : 'ai_fact_check',
+        retryable: Boolean(aiCheck.retryable),
+        reason: aiCheck.reason
+      };
     }
   }
 
@@ -118,17 +129,22 @@ async function main() {
     console.log(`Checking candidate script: ${script.id} (${script.format})`);
     const check = await runChecksForScript(script, history, { skipSourceFetch, skipAiFactCheck });
     if (!check.ok) {
-      const msg = `⏭️ Skipped "${script.id}" (failed ${check.step}): ${check.reason}`;
+      const permanent = !check.retryable && isPermanentFailure(check.step);
+      const msg = permanent
+        ? `⏭️ Permanently skipped "${script.id}" (content failure: ${check.step}): ${check.reason}`
+        : `🔄 Will retry "${script.id}" next run (transient failure: ${check.step}): ${check.reason}`;
       console.log(msg);
       if (!dryRun) {
-        markScriptSkipped(state, script.id, `${check.step}: ${check.reason}`, statePath);
+        if (permanent) {
+          markScriptSkipped(state, script.id, `${check.step}: ${check.reason}`, statePath);
+        }
         await sendOpsAlert(msg);
       }
-      continue; // Automatically try next valid evergreen script!
+      continue;
     }
 
-    // Optional MY VIEW (never blocks, never invented)
-    const myView = resolveMyView(script.id, { myViewsPath });
+    // Optional MY VIEW (never blocks, matches voice MP3 -> id -> topic)
+    const myView = resolveMyView(script.id, { topic: script.topic || script.series || '', myViewsPath });
     console.log(`MY VIEW resolution for ${script.id}: ${myView.mode}`);
 
     const episode = buildEpisodeFromQueuedScript(script, { myView });
@@ -143,7 +159,6 @@ async function main() {
     fs.writeFileSync(epPath, `${JSON.stringify(episode, null, 2)}\n`);
 
     if (!skipRender) {
-      // Keep canonical long_episode.json updated when running type=long
       if (type === 'long') {
         fs.writeFileSync(path.resolve('data/long_episode.json'), `${JSON.stringify(episode, null, 2)}\n`);
       }
@@ -164,10 +179,10 @@ async function main() {
           { stdio: 'inherit' }
         );
       } catch (err) {
-        const msg = `⏭️ Skipped "${script.id}" (render failed): ${err.message}`;
+        // Requirement B7: render/voice failures MUST be retried on the next run (NOT permanently skipped!)
+        const msg = `🔄 Will retry "${script.id}" next run (render/voice failed): ${err.message}`;
         console.log(msg);
         if (!dryRun) {
-          markScriptSkipped(state, script.id, `render: ${err.message}`, statePath);
           await sendOpsAlert(msg);
         }
         continue;

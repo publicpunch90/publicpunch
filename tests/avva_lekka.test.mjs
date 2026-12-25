@@ -78,6 +78,7 @@ test('dual voice keeps narrator unchanged and falls back to narrator speech bubb
 
 test('Avva neutrality validator blocks insults, accusations, and single-party attacks', () => {
   assert.equal(validateAvvaNeutrality('ఏ పార్టీ అధికారంలో ఉన్నా, ప్రతి ఖర్చు వివరాలు చూపాలా?').ok, true);
+  assert.equal(validateAvvaNeutrality('చిన్నప్పుడు ఆడిన దొంగ పోలీసు ఆటలా ఉంది.').ok, true);
   assert.equal(validateAvvaNeutrality('వీళ్ళు దొంగలు, ఓటు వేయకండి.').ok, false);
   assert.equal(validateAvvaNeutrality('TDP is worst').ok, false);
   assert.equal(validateAvvaNeutrality('The minister is corrupt').ok, false);
@@ -86,7 +87,7 @@ test('Avva neutrality validator blocks insults, accusations, and single-party at
     series: 'avva_lekka',
     big_number: '₹40,000',
     avva_conversion: { value: 10, formula: '40000 ÷ 4000 = 10' },
-    avva_line: 'అవినీతిపరుడు!',
+    avva_line: 'ఆ మంత్రి అవినీతిపరుడు!',
     closing_question: 'ఏ పార్టీ అయినా వివరాలు చెప్పాలా?'
   };
   assert.equal(validateAvvaScript(badScript).ok, false);
