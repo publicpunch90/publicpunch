@@ -269,11 +269,32 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
 
       if (response.ok) {
         const payload = await response.json();
-        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) {
-          throw new Error(`Gemini API (${model}) returned an empty response.`);
+        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText
+          .trim()
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/\s*```$/i, '')
+          .replace(/,\s*([}\]])/g, '$1');
+        let parsed;
+        try {
+          parsed = JSON.parse(cleaned);
+        } catch (parseErr) {
+          const start = cleaned.indexOf('{');
+          const end = cleaned.lastIndexOf('}');
+          if (start >= 0 && end > start) {
+            try {
+              parsed = JSON.parse(cleaned.slice(start, end + 1));
+            } catch (err2) {
+              lastError = new Error(`Gemini API (${model}) returned invalid JSON: ${err2.message}`);
+              console.log(`Retrying after invalid JSON on ${model} (attempt ${attempt}/2)...`);
+              continue;
+            }
+          } else {
+            lastError = new Error(`Gemini API (${model}) returned invalid JSON: ${parseErr.message}`);
+            console.log(`Retrying after invalid JSON on ${model} (attempt ${attempt}/2)...`);
+            continue;
+          }
         }
-        const parsed = JSON.parse(rawText);
         // Lock deterministic series metadata fields so formatting stays 100% consistent
         return {
           ...parsed,
