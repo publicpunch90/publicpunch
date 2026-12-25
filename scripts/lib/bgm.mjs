@@ -1,0 +1,72 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const BGM_DIR = path.resolve('assets/bgm');
+
+export const BGM_TRACKS = Object.freeze({
+  unanswered_questions: {
+    id: 'unanswered_questions',
+    title: 'Unanswered Questions',
+    file: 'unanswered_questions.mp3',
+    artist: 'Kevin MacLeod',
+    source: 'incompetech.com',
+    license: 'CC BY 4.0',
+    credit: 'Music: "Unanswered Questions" Kevin MacLeod (incompetech.com) • Licensed under CC BY 4.0'
+  },
+  the_complex: {
+    id: 'the_complex',
+    title: 'The Complex',
+    file: 'the_complex.mp3',
+    artist: 'Kevin MacLeod',
+    source: 'incompetech.com',
+    license: 'CC BY 4.0',
+    credit: 'Music: "The Complex" Kevin MacLeod (incompetech.com) • Licensed under CC BY 4.0'
+  },
+  division: {
+    id: 'division',
+    title: 'Division',
+    file: 'division.mp3',
+    artist: 'Kevin MacLeod',
+    source: 'incompetech.com',
+    license: 'CC BY 4.0',
+    credit: 'Music: "Division" Kevin MacLeod (incompetech.com) • Licensed under CC BY 4.0'
+  }
+});
+
+/**
+ * Select the most fitting royalty-free CC BY 4.0 BGM track based on content.
+ * - `division`: debt, budget deficit, unspent MPLADS, Polavaram CAG, RTI penalty
+ * - `the_complex`: long-form deep dives, district reports, town receipts, record claims
+ * - `unanswered_questions`: MP/MLA profiles, votes, general facts, true/false
+ */
+export function selectBgmTrack(payload = {}) {
+  const slot = String(payload.slot || payload.mode || '').toLowerCase();
+  const id = String(payload.fact_id || payload.episode_id || payload.content_id || '').toLowerCase();
+  const text = `${payload.headline_te || ''} ${payload.title_te || ''} ${payload.summary_te || ''}`;
+
+  if (
+    /^acc_(14|15|16|17|18|19|20)/.test(id) ||
+    /(అప్పు|బడ్జెట్|లోటు|జరిమానా|ఖర్చు కాలేదు|CAG|పోలవరం|RTI|సమాచార హక్కు)/iu.test(text)
+  ) {
+    return BGM_TRACKS.division;
+  }
+
+  if (
+    slot === 'long_district' ||
+    slot === 'long_deep_dive' ||
+    slot === 'district_record' ||
+    slot === 'town_receipt' ||
+    slot === 'public_money'
+  ) {
+    return BGM_TRACKS.the_complex;
+  }
+
+  return BGM_TRACKS.unanswered_questions;
+}
+
+/** Resolve local MP3 path for a selected track (returns null if file missing). */
+export function resolveBgmPath(track) {
+  if (!track?.file) return null;
+  const full = path.join(BGM_DIR, track.file);
+  return fs.existsSync(full) ? full : null;
+}

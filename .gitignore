@@ -3,6 +3,9 @@ output/
 .env
 .env.local
 data/latest_go.json
+data/long_episode.json
+data/long_chapters.json
+data/bg_image_long.*
 data/bg_image.png
 data/bg_image.jpg
 data/media_manifest.json

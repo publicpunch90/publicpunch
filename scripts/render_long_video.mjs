@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 
 const EPISODE_PATH = path.resolve('data/long_episode.json');
 const CHAPTERS_OUT_PATH = path.resolve('data/long_chapters.json');
@@ -293,5 +294,27 @@ fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/'
 execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', '-movflags', '+faststart', OUT_VIDEO], { stdio: 'inherit' });
 
 const finalDur = probeDurationSeconds(ffmpegBin, OUT_VIDEO);
+const bgmTrack = selectBgmTrack(episode);
+const bgmPath = resolveBgmPath(bgmTrack);
+if (bgmPath) {
+  const mixedOut = path.join(OUTPUT_DIR, 'long_video_bgm.mp4');
+  const fadeStart = Math.max(0, finalDur - 2.5).toFixed(2);
+  execFileSync(
+    ffmpegBin,
+    [
+      '-y',
+      '-i', OUT_VIDEO,
+      '-stream_loop', '-1', '-i', bgmPath,
+      '-filter_complex', `[1:a]volume=0.10,atrim=0:${finalDur.toFixed(2)},afade=t=out:st=${fadeStart}:d=2.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+      '-map', '0:v', '-map', '[aout]',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+      '-movflags', '+faststart',
+      mixedOut
+    ],
+    { stdio: 'inherit' }
+  );
+  fs.renameSync(mixedOut, OUT_VIDEO);
+  console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) into long video at 10% volume.`);
+}
 console.log(`Generated long video: ${OUT_VIDEO} (${finalDur.toFixed(1)}s, ${episode.chapters.length} chapters)`);
 fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(chapterTimestamps, null, 2)}\n`);

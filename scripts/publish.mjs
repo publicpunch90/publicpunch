@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import { validateNotSampleData } from './lib/validator.mjs';
 import { checkInstagramTokenExpiry, sendOpsAlert } from './lib/ops_alert.mjs';
 import { buildCleanTitleTe } from './lib/cover_meta.mjs';
+import { selectBgmTrack } from './lib/bgm.mjs';
+import { recordAuditEntry } from './lib/audit_log.mjs';
 
 const coverPath = path.resolve('output/cover.png');
 
@@ -94,12 +96,16 @@ function loadActiveGoData() {
   return JSON.parse(fs.readFileSync(latestPath, 'utf-8'));
 }
 
-/** Format a Telugu-only engaging caption with both source and photo credit. */
+/** Format a Telugu-only engaging caption (Internal-Audit-Only: hides source URLs unless INCLUDE_DESCRIPTION_SOURCES=true). */
 function buildCaption(data) {
-  const sourceLine = data.source_url
-    ? `మూలం: ${data.source || 'Wikipedia'} (${data.source_url})`
-    : `మూలం: ${data.source || 'goir.ap.gov.in'}`;
+  const includeSources = process.env.INCLUDE_DESCRIPTION_SOURCES === 'true';
+  const sourceLine = includeSources
+    ? data.source_url
+      ? `మూలం: ${data.source || 'Wikipedia'} (${data.source_url})`
+      : `మూలం: ${data.source || ''}`
+    : '';
   const photoCreditLine = data.bg_credit ? `ఫోటో: ${data.bg_credit}` : '';
+  const bgmCreditLine = selectBgmTrack(data).credit;
 
   const parts = [
     data.hook_te || 'ఇది మీకు తెలుసా?',
@@ -111,6 +117,7 @@ function buildCaption(data) {
     '',
     sourceLine,
     photoCreditLine,
+    bgmCreditLine,
     '@publicpunch90 ను ఫాలో అవ్వండి'
   ];
 
@@ -691,8 +698,17 @@ async function main() {
     console.log('Skipping YouTube Short: already published for this content.');
   }
 
-  // Advance cursors / mark fact used ONLY if at least one reel platform actually published in THIS run
+  // Advance cursors / mark fact used & log internal audit trail ONLY if at least one reel platform published
   if (publishedAnyThisRun) {
+    recordAuditEntry({
+      content_id: contentId,
+      format: 'short_reel_9x16',
+      title_te: data.title_te || data.headline_te || data.hook_te || '',
+      published_at: new Date().toISOString(),
+      audit_sources: data.source_url
+        ? [{ label: data.source || 'Public Record', url: data.source_url, claims: data.headline_te || '' }]
+        : []
+    });
     commitPendingState();
   } else {
     console.log('No reel platform published in this run; leaving pending cursor/fact state untouched.');

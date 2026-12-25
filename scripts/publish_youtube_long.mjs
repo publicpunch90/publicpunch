@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
+import { selectBgmTrack } from './lib/bgm.mjs';
+import { recordAuditEntry } from './lib/audit_log.mjs';
 
 const EPISODE_PATH = path.resolve('data/long_episode.json');
 const CHAPTERS_PATH = path.resolve('data/long_chapters.json');
@@ -62,19 +64,23 @@ async function main() {
 
   const chapters = readJson(CHAPTERS_PATH, []);
   const chapterLines = chapters.map((c) => `${c.timestamp} ${c.title}`).join('\n');
-  const sourceLines = (episode.sources || []).map((s) => `• ${s}`).join('\n');
+  const includeSources = process.env.INCLUDE_DESCRIPTION_SOURCES === 'true';
+  const sourceLines = includeSources
+    ? (episode.sources || []).map((s) => `• ${typeof s === 'string' ? s : `${s.label} — ${s.url}`}`).join('\n')
+    : '';
   const description = [
     episode.title_te,
     '',
     '📌 చాప్టర్లు:',
     chapterLines,
-    '',
-    'ఆధారాలు / Public Sources:',
-    sourceLines,
+    includeSources && sourceLines ? '' : '',
+    includeSources && sourceLines ? 'ఆధారాలు / Public Sources:' : '',
+    includeSources && sourceLines ? sourceLines : '',
     '',
     episode.bg_credit ? `ఫోటో క్రెడిట్: ${episode.bg_credit}` : '',
+    selectBgmTrack(episode).credit,
     '',
-    '#PublicPunch #AndhraPradesh #Telugu #CivicTransparency'
+    '#PublicPunch #AndhraPradesh #Telugu #CivicTransparency @publicpunch90'
   ]
     .filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''))
     .join('\n')
@@ -146,7 +152,14 @@ async function main() {
     }
   }
 
-  // Advance cursor ONLY after successful upload
+  // Record internal audit entry + advance cursor ONLY after successful upload
+  recordAuditEntry({
+    content_id: episode.episode_id,
+    format: 'youtube_long_16x9',
+    title_te: episode.title_te,
+    published_at: new Date().toISOString(),
+    audit_sources: episode.sources
+  });
   const nextCursor = {
     districtIndex: episode.mode === 'long_district' ? Number(cursor.districtIndex || 0) + 1 : Number(cursor.districtIndex || 0),
     deepDiveIndex: episode.mode === 'long_deep_dive' ? Number(cursor.deepDiveIndex || 0) + 1 : Number(cursor.deepDiveIndex || 0),

@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 import { buildReelScriptParts, pickLayoutVariant } from './lib/reel_script.mjs';
+import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -572,6 +573,12 @@ for (const sp of slidePaths) {
 if (audioFile) {
   ffmpegArgs.push('-i', audioFile);
 }
+const bgmTrack = selectBgmTrack(cardData);
+const bgmPath = audioFile ? resolveBgmPath(bgmTrack) : null;
+if (bgmPath) {
+  ffmpegArgs.push('-stream_loop', '-1', '-i', bgmPath);
+  console.log(`Mixing royalty-free BGM (${bgmTrack.title}, ${bgmTrack.license}) at 12% volume.`);
+}
 
 // Cinematic Option 1 motion: gentle Ken Burns zoom + dynamic slide transitions + animated progress bar
 const filterParts = [
@@ -586,18 +593,28 @@ const filterParts = [
   `[vbase][bar]overlay=x='-w+(w*min(t/${reelDuration},1))':y=0:shortest=1,format=yuv420p[vout]`
 ];
 
-ffmpegArgs.push('-filter_complex', filterParts.join(';'), '-map', '[vout]');
-if (audioFile) {
-  ffmpegArgs.push(
-    '-map',
-    '4:a',
-    '-af',
-    'loudnorm=I=-16:TP=-1.5:LRA=11',
-    '-c:a',
-    'aac',
-    '-b:a',
-    '192k'
+if (audioFile && bgmPath) {
+  const fadeStart = Math.max(0, Number(reelDuration) - 1.2).toFixed(2);
+  filterParts.push(
+    `[4:a]loudnorm=I=-16:TP=-1.5:LRA=11[vo]`,
+    `[5:a]volume=0.12,atrim=0:${reelDuration},afade=t=out:st=${fadeStart}:d=1.2[bgm]`,
+    `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`
   );
+  ffmpegArgs.push('-filter_complex', filterParts.join(';'), '-map', '[vout]', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k');
+} else {
+  ffmpegArgs.push('-filter_complex', filterParts.join(';'), '-map', '[vout]');
+  if (audioFile) {
+    ffmpegArgs.push(
+      '-map',
+      '4:a',
+      '-af',
+      'loudnorm=I=-16:TP=-1.5:LRA=11',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k'
+    );
+  }
 }
 ffmpegArgs.push('-c:v', 'libx264', '-r', '30', '-movflags', '+faststart', outputVideoPath);
 

@@ -1,0 +1,81 @@
+[
+  {
+    "content_id": "long_deep_dive:mp_mla_sarpanch_pay_gap",
+    "format": "youtube_long_16x9",
+    "title_te": "ఎంపీ vs ఎమ్మెల్యే vs సర్పంచ్: 95 రెట్లు జీతాల తేడా, ట్యాక్స్ మినహాయింపులు & డబుల్ పెన్షన్ అసలు లెక్క!",
+    "verified_date": "2026-12-25",
+    "published_at": "2026-12-25T16:29:35.108Z",
+    "audit_sources": [
+      {
+        "label": "Rajya Sabha Secretariat — Entitlement of Sitting MPs (June 2025)",
+        "url": "https://sansad.in/uploads/Entitlement_of_Sitting_M_Ps_f26b9a63ba.pdf",
+        "claims": "MP basic ₹1,24,000 + constituency ₹87,000 + office ₹75,000 = ₹2,86,000/mo; ₹2,500/day DA; 34 flights, 50,000 electricity units, 4,000 KL water, ₹1.25L furniture, ₹2.5L IT"
+      },
+      {
+        "label": "Livemint — MP 24% Pay & Pension Revision (Mar 24, 2025)",
+        "url": "https://www.livemint.com/news/salary-allowance-and-pensions-of-mps-and-ex-mps-to-increase-from-april-1-check-new-pay-here-11742814342710.html",
+        "claims": "24% CII-indexed hike w.e.f. Apr 1, 2023; MP lifetime pension ₹31,000/mo + ₹2,500/extra year"
+      },
+      {
+        "label": "Income Tax Act, 1961 — Section 10(17) (Indian Kanoon)",
+        "url": "https://indiankanoon.org/doc/200374/",
+        "claims": "100% income-tax exemption on MP/MLA daily allowance and constituency allowance"
+      },
+      {
+        "label": "AP Payment of Salaries & Pension Act, 1953 (Act 2 of 1954), Sec. 11 & 11D",
+        "url": "https://indiankanoon.org/doc/3699254/",
+        "claims": "AP MLA ₹1,25,000/mo statutory base; ex-MLA pension ₹30,000–₹50,000/mo; Sec. 11D(2) Explanation II dual-pension rule"
+      },
+      {
+        "label": "ADR 2024 AP Assembly Winning Candidates Report",
+        "url": "https://adrindia.org/sites/default/files/Andhra_Pradesh_Assembly_Elections_2024_Criminal_and_Financial_background_details_of_Winning_Candidates_Finalver_English.pdf",
+        "claims": "93% (162/174) crorepati MLAs; avg assets ₹18.67 Cr (2014) -> ₹27.87 Cr (2019) -> ₹65.07 Cr (2024); re-elected avg ₹120.90 Cr"
+      },
+      {
+        "label": "AP G.O.Ms.No. 89 (07.09.2015) — PRI Honorarium",
+        "url": "https://teachernews.in/ap-go-89-enhancement-of-honorarium-to/",
+        "claims": "AP Sarpanch ₹3,000/mo frozen 11+ years; ZP Chair ₹40,000; ZPTC/MPP ₹6,000"
+      },
+      {
+        "label": "Samayam Telugu (Nov 4, 2026) — AP Local Body Honorarium",
+        "url": "https://telugu.samayam.com/andhra-pradesh/news/do-you-know-how-much-salary-for-mayor-municipal-chairman-zp-chairman-mpp-sarpanch-get-in-andhra-pradesh/articleshow/135477696.cms",
+        "claims": "AP Ward Member honorarium ₹0"
+      },
+      {
+        "label": "AP Socio-Economic Survey 2024–25 (Per Capita Income)",
+        "url": "https://carpediemias.com/nw/ap-socio-economic-survey-2024-25-notes",
+        "claims": "AP Per Capita Income ₹2,68,653/yr (₹22,388/mo)"
+      },
+      {
+        "label": "PIB (July 2, 2026) — VB-G RAM G Wage Notification",
+        "url": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2280463&reg=6&lang=1",
+        "claims": "AP rural employment daily wage ₹312/day (125 days guaranteed)"
+      },
+      {
+        "label": "AP 5th State Finance Commission Report (2025–30)",
+        "url": "https://apfinance.gov.in/images/V_SFC_report_2025_2030.pdf",
+        "claims": "1.16% of State Own Tax Revenue devolved to local bodies; 10 of 29 subjects devolved; 17.51% own revenue"
+      },
+      {
+        "label": "The Hindu (Aug 20, 2026) — 16th Finance Commission AP Allocation",
+        "url": "https://www.thehindu.com/news/national/andhra-pradesh/local-body-polls-in-andhra-pradesh-a-race-against-time-for-funds-constitutional-compliance-explainer/article71367848.ece",
+        "claims": "₹28,785 Cr recommended for AP local bodies (2026–31): ₹16,627 Cr rural + ₹12,158 Cr urban"
+      },
+      {
+        "label": "AP Panchayat Raj Act, 1994 — Section 6 (Gram Sabha)",
+        "url": "https://indiacode.ecourtsindia.com/andhra-pradesh-panchayat-raj-act-1994/section/6/",
+        "claims": "Every voter is a Gram Sabha member; 2 mandatory meetings/year to audit accounts & works"
+      },
+      {
+        "label": "AP RTI Fee & Penalty Rules (G.O.Ms.No. 454)",
+        "url": "https://filemyrti.com/rti-guide/andhra-pradesh",
+        "claims": "₹0 village/White Card, ₹5 mandal, ₹10 state; 30-day deadline; up to ₹25,000 PIO penalty u/s 20"
+      },
+      {
+        "label": "PIB — eGramSwaraj (Dec 22, 2026) & MPLADS/eSAKSHI (Aug 11, 2025)",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155040",
+        "claims": "₹5 Cr/yr MP fund tracking on eSAKSHI; online panchayat vouchers on eGramSwaraj"
+      }
+    ]
+  }
+]

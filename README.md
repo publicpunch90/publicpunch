@@ -27,7 +27,9 @@ Government spending records in India (daily Government Orders, budget proposals,
   - *Never Publish Sample Data:* `render_card.mjs`, `render_reel.mjs`, and `publish.mjs` **never** fall back to `data/sample_data.json` (sample data requires an explicit `--sample` flag via `npm run demo` / `npm run reel:demo`).
   - *Fail Loudly on Fetch Errors:* `fetch` exits non-zero on missing `GEMINI_API_KEY`, empty feeds, or API errors so downstream steps never run with stale data.
   - *No Duplicate Reposts:* `data/seen_gos.json` is tracked in Git and auto-committed back by GitHub Actions after every successful publish (using `git pull --rebase` to prevent push conflicts).
-  - **No On-Video or Spoken Source Lines:** `templates/go_reel.html` and `templates/go_card.html` contain **no** `#source` / `ఆధారం:` element, and spoken narration never reads URLs or source labels aloud. Photo credit appears subtly on Slide 4; `source` / `source_url` stay stored internally in JSON and included in IG/YT captions.
+  - **Internal-Audit-Only Sources (Strict):** Verified source labels, exact URLs, and covered claims are maintained internally in `data/audit_sources.json` via `scripts/lib/audit_log.mjs` for every post. Never render `#source`, `ఆధారం:`, source names, or URLs on any video frame, never speak them aloud, and omit source URLs from public YouTube/IG captions unless `INCLUDE_DESCRIPTION_SOURCES=true` is explicitly set.
+- **No Criminal Cases Rule (Strict):** Never mention criminal cases, FIRs, or court cases for any MP or MLA anywhere in scripts, bullets, or templates. Focus strictly on taxpayer pay/perks, official work/fund utilization, and real constituency problems.
+- **No On-Video or Spoken Source Lines:** `templates/go_reel.html`, `templates/go_card.html`, and `templates/long_video.html` contain **no** `#source` / `ఆధారం:` element, and spoken narration never reads URLs or source labels aloud. Photo credit appears subtly on Slide 4.
 - **3-Fact Accountability Formula & Civic Entitlements (`data/civic_entitlements.json`):** Verified Dec 2026 official figures (`mp_india`, `mla_ap`, `local_bodies_ap`, `ap_budget_2026_27`, `citizen_rights_ap`). MP/MLA hooks lead with concrete taxpayer pay/MPLADS numbers (never name-only intros), followed by 2–3 verified facts and a local accountability + DM-share CTA.
 - **YouTube YPP Visual Variety (4 Rotated Layouts):** Every card and Reel rotates `layout_variant` (`taxpayer_receipt`, `pay_contrast`, `budget_bars`, `citizen_action`) with distinct accent colors and card framing (zero AI avatars).
 - **Audio Integrity (`render_reel.mjs`):** Video duration is calculated as `audioSeconds + 1.0` (`perSlide = (total + 3 * fadeDur) / 4`), `'-shortest'` is removed, and `ffprobe` verifies full audio is preserved.
@@ -99,7 +101,14 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `templates/go_card.html` | `1080×1350` dark frosted-glass Telugu-only hook card over full-bleed city background (`PUBLIC PUNCH` branding). |
 | `templates/go_reel.html` | `1080×1920` 4-slide vertical Reel template (4 rotated YPP layouts, large Slide 4 ask, on-screen-only follow pill, photo credit only — no on-video source lines). |
 | `templates/long_video.html` | `1920×1080` (`16:9`) chapter slide template for 2x/week long YouTube videos (4 rotated YPP palettes, horizontal comparison bars, progress bar, photo credit only). |
-| `templates/long_thumbnail.html` | `1280×720` high-CTR Telugu YouTube thumbnail template (bold title, contrast number, real city/landmark background or illustrated CSS fallback). |
+| `templates/long_thumbnail.html` | `1280×720` high-CTR Telugu YouTube thumbnail template (max 5 words, 2 colors + white, town visible, no politician faces on pay/debt figures). |
+| `templates/vertical_cover.html` | `1080×1920` vertical Reel/Short cover template (all text strictly inside center `1080×1080` safe square for Instagram profile grid). |
+| `scripts/lib/cover_meta.mjs` | Pure cover metadata, clean word-boundary `title_te` (`≤ 60` chars), and rule validator (`number_contrast`, `landmark_photo`, `abc_boxes`). |
+| `scripts/render_covers.mjs` | Renders `output/cover.png` for IG `cover_url` & YouTube Shorts thumbnail API (plus `--samples` for 5 sample PNGs). |
+| `scripts/lib/bgm.mjs` | Auto-selects 1 of 3 royalty-free **CC BY 4.0** Incompetech MP3 tracks (`division.mp3`, `the_complex.mp3`, `unanswered_questions.mp3`) by content mood and outputs required attribution. |
+| `assets/bgm/*.mp3` | 3 bundled royalty-free **CC BY 4.0** background tracks mixed softly under the locked `Charon` voiceover (`volume=0.12` Shorts, `0.10` long videos). |
+| `scripts/lib/audit_log.mjs` | Internal-audit-only logger exporting `recordAuditEntry(...)` (upserts by `content_id`, sorted newest-first, no duplicates). |
+| `data/audit_sources.json` | Internal source ledger (labels, exact URLs, covered claims — tracked in Git, never rendered on video or spoken aloud). Pre-populated with 14 verified sources for Long Video #1 (`mp_mla_sarpanch_pay_gap`). |
 | `scripts/lib/reel_script.mjs` | Pure narration script builder: category-specific asks (`mla_vote`, `village_next`, fact rotating asks), 5 rotating openings per category, safe initial splitting, 2s True/False pause, pronoun replacement, `"ఒక కోటి రూపాయలు"`, 30-word limit, 4 `layout_variant`s, and source stripping. |
 | `scripts/lib/validator.mjs` | Fail-closed validators: `validatePureTeluguScript`, `validateNoNameOnlyHook`, `validateMinConcreteFacts`, `validateNoSpokenSource`, `validateTeluguMajority`, `validatePhotoReference`, `validateAmountWordsMatch`, `validateAllowedNumbersAndNames`, `validateNoOpinionsOrComparisons`, `validateNotSampleData`. |
 | `scripts/build_long_episode.mjs` | Builds structured chapter JSON (`data/long_episode.json`) for `long_district` and `long_deep_dive` from `district_series.json`, `civic_entitlements.json`, and strict-license photos. |
@@ -356,7 +365,10 @@ Running alongside daily Shorts/Reels/Telegram inside the same single workflow (`
 - [x] Single unified automatic workflow (`.github/workflows/publish.yml`) with per-platform idempotent `data/publish_state.json`.
 - [x] Verified December 2026 `data/civic_entitlements.json`, **3-Fact Accountability Formula**, **4 rotated YPP layout variants**, and **116 pure-Telugu facts** in `data/fact_bank.json` (led by 20 high-impact accountability facts).
 - [x] Removed on-video and spoken source lines (stored internally in JSON & added to IG/YT captions).
-- [x] **43/43** unit tests passing (`npm test`) and **116/116** facts passing fail-closed validation.
-- [x] **2x/week `16:9` long YouTube videos** (`long_district` Thu 7 PM IST, `long_deep_dive` Sun 11 AM IST) with per-chapter locked TTS, auto-chapters, and custom `1280×720` thumbnails.
+- [x] **50/50** unit tests passing (`npm test`) and **116/116** facts passing fail-closed validation.
+- [x] **2x/week `16:9` long YouTube videos** (`long_district` Thu 7 PM IST, `long_deep_dive` Sun 11 AM IST) with upgraded 6-chapter `mp_mla_sarpanch_pay_gap` script, per-chapter locked TTS, auto-chapters, and custom `1280×720` thumbnails.
+- [x] **Vertical covers (`1080×1920`, center `1080×1080` safe square)** wired via IG `cover_url` & YouTube Shorts thumbnail API.
+- [x] **3 royalty-free CC BY 4.0 BGM tracks** (`assets/bgm/`) auto-selected by content mood with automatic description attribution.
+- [x] **Internal-audit-only source ledger** (`data/audit_sources.json` + `scripts/lib/audit_log.mjs`) and strict **No Criminal Cases** rule enforced & tested.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
 - [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.

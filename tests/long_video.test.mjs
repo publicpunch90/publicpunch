@@ -36,5 +36,26 @@ test('long video and thumbnail templates have NO on-video source line', () => {
   const tHtml = fs.readFileSync('templates/long_thumbnail.html', 'utf-8');
   assert.equal(vHtml.includes('id="source"'), false);
   assert.equal(vHtml.includes('ఆధారం:'), false);
+  assert.equal(vHtml.includes('http://'), false);
   assert.equal(tHtml.includes('id="source"'), false);
+});
+
+test('data/audit_sources.json has 14 valid URLs for mp_mla_sarpanch_pay_gap and zero criminal-case mentions in script', () => {
+  const audit = JSON.parse(fs.readFileSync('data/audit_sources.json', 'utf-8'));
+  const entry = audit.find((e) => e.content_id === 'long_deep_dive:mp_mla_sarpanch_pay_gap');
+  assert.ok(entry, 'Missing audit record for long_deep_dive:mp_mla_sarpanch_pay_gap');
+  assert.equal(entry.audit_sources.length, 14);
+  for (const s of entry.audit_sources) {
+    assert.ok(/^https?:\/\//i.test(s.url), `Invalid audit URL: ${s.url}`);
+    assert.ok(s.label && s.claims);
+  }
+
+  const payGap = DEEP_DIVE_TOPICS.find((t) => t.id === 'mp_mla_sarpanch_pay_gap');
+  assert.equal(payGap.chapters.length, 6);
+  const crimeRe = /\b(criminal|fir|firs|court case|convicted)\b|(క్రిమినల్|ఎఫ్ఐఆర్|కోర్టు కేసు|నేర కేసులు)/iu;
+  for (const ch of payGap.chapters) {
+    const combined = [ch.chapter_title, ch.title, ch.narration, ...(ch.bullets || [])].join(' ');
+    assert.equal(/https?:\/\/|ఆధారం:|#source/i.test(combined), false, `Source leaked in "${ch.chapter_title}"`);
+    assert.equal(crimeRe.test(combined), false, `Criminal-case mention found in "${ch.chapter_title}"`);
+  }
 });

@@ -202,7 +202,7 @@ jobs:
       - name: Save state
         if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         run: |
-          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/long_video_cursor.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
+          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/long_video_cursor.json data/audit_sources.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
