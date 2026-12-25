@@ -129,11 +129,17 @@ export function rankScenesForChapter(chapter = {}, { isFirst = false, isLast = f
   const nums = extractNumericValues(`${chapter.stat_value || ''} ${chapter.title || ''} ${chapter.narration || ''}`);
   const uniqueVals = new Set(nums.map((n) => n.value));
   const hasOneFigure = !hasComparison && !hasSteps && (uniqueVals.size === 1 || (Boolean(chapter.stat_value) && !hasBars));
+  const isSerious = String(chapter.mood || '').toLowerCase() === 'serious';
+  const isMoneyText = /(₹|రూ\.?|rupee|rupees|fee|penalty|fine|ఫీజు|జరిమానా|ఖర్చు|డబ్బు|అడ్వాన్స్|బిల్లు|బడ్జెట్|కోట్|లక్ష)/iu.test(text);
   if (hasOneFigure) {
     bump('big_number', 80);
-    if (/₹|రూ|కోట్|లక్ష|rupee|fee|penalty|fine|ఫీజు|జరిమానా|ఖర్చు|డబ్బు/iu.test(text)) {
+    // Requirement D19: use coins ONLY for money and NEVER when serious
+    if (isMoneyText && !isSerious) {
       bump('coin_counter', 62);
     }
+  }
+  if (!isMoneyText || isSerious) {
+    scores.delete('coin_counter');
   }
 
   // Topic-specific signals
@@ -224,77 +230,88 @@ export function buildSceneData(sceneName, chapter = {}, episode = {}) {
   switch (sceneName) {
     case 'coin_counter':
     case 'big_number': {
-      const m = String(chapter.stat_value || '').match(/^([₹$€]?)([\d,]+(?:\.\d+)?)\s*(.*)$/);
-      const prefix = m ? m[1] : (String(chapter.stat_value || '').includes('₹') ? '₹' : '');
-      const value = m ? Number(m[2].replace(/,/g, '')) : (bars[0]?.value ?? null);
-      const unit = m ? m[3].trim() : (chapter.stat_sub || '');
+      // Requirement D20: big_number shows ONLY the number and unit, NEVER a whole sentence!
+      const rawStat = String(chapter.stat_value || '').trim();
+      const m = rawStat.match(/^([₹$€]?)([\d,]+(?:\.\d+)?)\s*(.*)$/);
+      const prefix = m ? m[1] : (rawStat.includes('₹') ? '₹' : '');
+      const value = m ? Number(m[2].replace(/,/g, '')) : null;
+      const unitCandidate = m ? m[3].trim() : String(chapter.stat_sub || '').trim();
+      // Keep unit short (never dump a full sentence onto a big_number screen)
+      const shortUnit = unitCandidate.length <= 28 && !/[.?!]/.test(unitCandidate) ? unitCandidate : '';
+      const shortTitle = String(chapter.stat_label || '').trim();
       return {
         ...base,
+        title: shortTitle && shortTitle.length <= 36 ? shortTitle : '',
         prefix,
         value,
-        unit,
-        subtitle: chapter.stat_label || chapter.stat_sub || bullets[0] || sentences[0] || '',
-        display: chapter.stat_value || (value !== null ? String(value) : chapter.title || '')
+        unit: shortUnit,
+        subtitle: '',
+        display: value !== null ? `${prefix}${rawStat.replace(/^[₹$€]/, '').trim()}` : ''
       };
     }
 
     case 'bar_race': {
-      const mappedBars = bars.map((b) => ({
-        label: b.label || '',
-        sub: b.sub || '',
-        value: Number(b.value) || 0,
-        display: b.display ?? String(b.value ?? '')
-      }));
+      // Requirement D17/D18: NEVER invent i+1 values! Require real numeric chart_bars.
+      const mappedBars = bars
+        .filter((b) => b && String(b.label || '').trim() && Number.isFinite(Number(b.value)))
+        .map((b) => ({
+          label: b.label,
+          sub: b.sub || '',
+          value: Number(b.value),
+          display: b.display ?? String(b.value)
+        }));
       return {
         ...base,
-        bars: mappedBars.length > 0 ? mappedBars : bullets.slice(0, 3).map((b, i) => ({ label: b, value: i + 1, display: '' }))
+        bars: mappedBars
       };
     }
 
     case 'split_card': {
       const b0 = bars[0];
       const b1 = bars[1];
-      const v0 = Number(b0?.value) || 0;
-      const v1 = Number(b1?.value) || 0;
+      const v0 = Number(b0?.value);
+      const v1 = Number(b1?.value);
+      const hasBoth = Number.isFinite(v0) && Number.isFinite(v1) && v0 + v1 > 0;
       return {
         ...base,
-        total_value: v0 + v1,
+        total_value: hasBoth ? v0 + v1 : 0,
         total_display: chapter.stat_value || '',
-        left_value: v0,
-        right_value: v1,
-        left_label: b0 ? `${b0.label} ${b0.display ?? b0.value}` : (bullets[0] || ''),
-        right_label: b1 ? `${b1.label} ${b1.display ?? b1.value}` : (bullets[1] || ''),
-        callout: chapter.stat_sub || bullets[2] || ''
+        left_value: hasBoth ? v0 : 0,
+        right_value: hasBoth ? v1 : 0,
+        left_label: b0 ? `${b0.label} ${b0.display ?? b0.value}` : '',
+        right_label: b1 ? `${b1.label} ${b1.display ?? b1.value}` : '',
+        callout: chapter.stat_sub || ''
       };
     }
 
     case 'people_grid': {
+      // Requirement D17: NEVER default to 20 people!
       const numMatch = String(chapter.stat_value || '').match(/[\d,]+(?:\.\d+)?/);
-      const total = numMatch ? Number(numMatch[0].replace(/,/g, '')) : 20;
+      const total = numMatch ? Number(numMatch[0].replace(/,/g, '')) : 0;
       return {
         ...base,
-        total_value: total,
-        total_icons: Math.min(40, Math.max(12, Math.round(total))),
+        total_value: total > 0 ? total : null,
+        total_icons: total > 0 ? Math.min(40, Math.max(1, Math.round(total))) : 0,
         drop_value: 0,
         unit: chapter.stat_sub || '',
         legend: bullets[0] || '',
-        bubble_text: sentences[sentences.length - 1] || ''
+        bubble_text: ''
       };
     }
 
     case 'court_case':
       return {
         ...base,
-        left_label: bullets[0] || sentences[0] || 'పౌరుడి హక్కు',
-        right_label: bullets[1] || sentences[1] || 'చట్టపరమైన గడువు',
-        status_badge: chapter.stat_value || 'నిబంధన',
-        subtitle: chapter.stat_sub || bullets[2] || ''
+        left_label: bullets[0] || '',
+        right_label: bullets[1] || '',
+        status_badge: chapter.stat_value || '',
+        subtitle: chapter.stat_sub || ''
       };
 
     case 'checklist':
       return {
         ...base,
-        items: (bullets.length > 0 ? bullets : sentences).slice(0, 5).map((txt) => ({ text: txt }))
+        items: bullets.slice(0, 5).map((txt) => ({ text: txt }))
       };
 
     case 'document_check': {
@@ -302,11 +319,11 @@ export function buildSceneData(sceneName, chapter = {}, episode = {}) {
       const rows = Array.isArray(ps.rows) ? ps.rows.map((r) => `${r.label}: ${r.value}`) : [];
       return {
         ...base,
-        doc_header: ps.proof_title || chapter.chapter_title || 'పత్రం పరిశీలన',
+        doc_header: ps.proof_title || chapter.chapter_title || '',
         subtitle: ps.proof_source_label || chapter.stat_sub || '',
-        lines: (rows.length > 0 ? rows : (bullets.length > 0 ? bullets : sentences)).slice(0, 5),
+        lines: (rows.length > 0 ? rows : bullets).slice(0, 5),
         redacted: Boolean(ps.redacted),
-        stamp_text: chapter.stat_value || 'సరిచూడండి',
+        stamp_text: chapter.stat_value || '',
         stamp_ok: true
       };
     }
@@ -314,94 +331,110 @@ export function buildSceneData(sceneName, chapter = {}, episode = {}) {
     case 'phone_scam':
       return {
         ...base,
-        caller_label: chapter.stat_label || 'అపరిచిత కాల్',
-        alert_sub: chapter.stat_value || 'హెచ్చరిక',
+        caller_label: chapter.stat_label || '',
+        alert_sub: chapter.stat_value || '',
         stop_label: 'ఆగండి',
-        tips: (bullets.length > 0 ? bullets : sentences).slice(0, 3)
+        tips: bullets.slice(0, 3)
       };
 
     case 'bill_breakdown':
+      // Requirement D17/D18: NEVER invent i+1 values! Require real numeric items.
       return {
         ...base,
-        header: chapter.chapter_title || 'బిల్లు వివరాలు',
-        items: bars.length > 0
-          ? bars.slice(0, 6).map((b) => ({ label: b.label, value: Number(b.value) || 0, display: b.display ?? String(b.value) }))
-          : (bullets.length > 0 ? bullets : sentences).slice(0, 4).map((t, i) => ({ label: t, value: i + 1, display: '' })),
-        total_label: 'మొత్తం',
+        header: chapter.chapter_title || '',
+        items: bars
+          .filter((b) => b && String(b.label || '').trim() && Number.isFinite(Number(b.value)))
+          .slice(0, 6)
+          .map((b) => ({ label: b.label, value: Number(b.value), display: b.display ?? String(b.value) })),
+        total_label: chapter.stat_value ? 'మొత్తం' : '',
         total_display: chapter.stat_value || ''
       };
 
     case 'map_location':
       return {
         ...base,
-        location: episode.district_te || 'ఆంధ్రప్రదేశ్',
+        location: episode.district_te || '',
         stats: bars.length > 0
           ? bars.slice(0, 3).map((b) => ({ label: b.label, value: b.display ?? String(b.value) }))
-          : (bullets.length > 0 ? bullets : sentences).slice(0, 3).map((t) => ({ label: chapter.stat_label || 'వివరం', value: t }))
+          : bullets.slice(0, 3).map((t) => ({ label: chapter.stat_label || '', value: t }))
       };
 
     case 'question_ending':
       return {
         ...base,
         question: chapter.title || sentences[0] || '',
-        cta: chapter.stat_value || bullets[0] || '@publicpunch90'
+        cta: chapter.stat_value || ''
       };
 
     case 'before_after':
       return {
         ...base,
-        before_label: bars[0]?.label || 'ముందు',
-        before_value: bars[0]?.display ?? String(bars[0]?.value ?? bullets[0] ?? ''),
+        before_label: bars[0]?.label || '',
+        before_value: bars[0] ? String(bars[0].display ?? bars[0].value ?? '') : '',
         before_sub: bars[0]?.sub || '',
-        after_label: bars[1]?.label || 'తర్వాత',
-        after_value: bars[1]?.display ?? String(bars[1]?.value ?? bullets[1] ?? ''),
+        after_label: bars[1]?.label || '',
+        after_value: bars[1] ? String(bars[1].display ?? bars[1].value ?? '') : '',
         after_sub: bars[1]?.sub || ''
       };
 
-    case 'timeline':
+    case 'timeline': {
+      // Requirement D17/D18: NEVER invent "దశ 1"! Require 2+ events with explicit date/label!
+      const rawEvents = Array.isArray(chapter.events) ? chapter.events : [];
       return {
         ...base,
-        events: (bullets.length > 0 ? bullets : sentences).slice(0, 4).map((txt, idx) => ({
-          label: `దశ ${idx + 1}`,
-          title: txt
-        }))
+        events: rawEvents
+          .filter((ev) => ev && String(ev.label || ev.date || '').trim() && String(ev.title || ev.text || '').trim())
+          .slice(0, 5)
+          .map((ev) => ({
+            label: String(ev.label || ev.date).trim(),
+            title: String(ev.title || ev.text).trim()
+          }))
       };
+    }
 
-    case 'step_by_step':
+    case 'step_by_step': {
+      const rawSteps = Array.isArray(chapter.steps) ? chapter.steps : bullets;
       return {
         ...base,
-        steps: (bullets.length > 0 ? bullets : sentences).slice(0, 4).map((txt) => ({ title: txt }))
+        steps: rawSteps
+          .filter((s) => (typeof s === 'string' ? s.trim() : String(s?.title || s?.text || '').trim()))
+          .slice(0, 5)
+          .map((s) => (typeof s === 'string' ? { title: s.trim() } : s))
       };
+    }
 
     case 'myth_vs_fact':
       return {
         ...base,
-        myth: bullets[0] || sentences[0] || '',
-        fact: bullets[1] || sentences[1] || chapter.title || ''
+        myth: bullets[0] || '',
+        fact: bullets[1] || ''
       };
 
     case 'question_answer':
       return {
         ...base,
-        question: chapter.title || sentences[0] || '',
-        answer: bullets[0] || sentences.slice(1).join(' ') || sentences[0] || ''
+        question: chapter.title || '',
+        answer: bullets[0] || ''
       };
 
     case 'quote_card':
       return {
         ...base,
-        quote: chapter.narration || bullets[0] || chapter.title || '',
-        speaker: chapter.stat_label || 'క్రియేటర్ మాట',
+        quote: chapter.narration || bullets[0] || '',
+        speaker: chapter.stat_label || '',
         role_label: chapter.chapter_title || ''
       };
 
     case 'character_talking':
-    default:
+    default: {
+      // Requirement D20: show each sentence ONCE per scene
+      const uniqueLines = [...new Set(sentences.map((s) => s.trim()).filter(Boolean))];
       return {
         ...base,
         speaker_label: chapter.chapter_title || '',
-        lines: sentences.length > 0 ? sentences : [chapter.title || '']
+        lines: uniqueLines.length > 0 ? uniqueLines : (chapter.title ? [chapter.title] : [])
       };
+    }
   }
 }
 
@@ -423,11 +456,15 @@ export function validateSceneData(sceneName, data = {}) {
         return { ok: false, reason: `${sceneName} requires "value" or "display".` };
       }
       return { ok: true };
-    case 'bar_race':
-      if (!Array.isArray(data.bars) || data.bars.length === 0) {
-        return { ok: false, reason: 'bar_race requires non-empty "bars" array.' };
+    case 'bar_race': {
+      const realBars = Array.isArray(data.bars)
+        ? data.bars.filter((b) => b && nonEmpty(b.label) && Number.isFinite(Number(b.value)))
+        : [];
+      if (realBars.length < 2) {
+        return { ok: false, reason: 'bar_race requires 2+ bars with real numeric values.' };
       }
       return { ok: true };
+    }
     case 'split_card':
       if (!(Number(data.total_value) > 0) && !nonEmpty(data.total_display)) {
         return { ok: false, reason: 'split_card requires "total_value" > 0 or "total_display".' };
@@ -435,29 +472,41 @@ export function validateSceneData(sceneName, data = {}) {
       return { ok: true };
     case 'people_grid':
       if (!(Number(data.total_value ?? data.total_count) > 0)) {
-        return { ok: false, reason: 'people_grid requires "total_value" > 0.' };
+        return { ok: false, reason: 'people_grid requires real "total_value" > 0 (no default 20).' };
       }
       return { ok: true };
     case 'checklist':
-      if (!Array.isArray(data.items) || data.items.length === 0) {
-        return { ok: false, reason: 'checklist requires non-empty "items".' };
+      if (!Array.isArray(data.items) || data.items.length < 2) {
+        return { ok: false, reason: 'checklist requires 2+ real items.' };
       }
       return { ok: true };
-    case 'bill_breakdown':
-      if (!Array.isArray(data.items) || data.items.length === 0) {
-        return { ok: false, reason: 'bill_breakdown requires non-empty "items".' };
+    case 'bill_breakdown': {
+      const realItems = Array.isArray(data.items)
+        ? data.items.filter((it) => it && nonEmpty(it.label) && Number.isFinite(Number(it.value)))
+        : [];
+      if (realItems.length < 2) {
+        return { ok: false, reason: 'bill_breakdown requires 2+ items with real numeric values.' };
       }
       return { ok: true };
-    case 'timeline':
-      if (!Array.isArray(data.events) || data.events.length === 0) {
-        return { ok: false, reason: 'timeline requires non-empty "events".' };
+    }
+    case 'timeline': {
+      const realEvents = Array.isArray(data.events)
+        ? data.events.filter((ev) => ev && nonEmpty(ev.label || ev.date) && nonEmpty(ev.title || ev.text))
+        : [];
+      if (realEvents.length < 2) {
+        return { ok: false, reason: 'timeline requires 2+ dated events with explicit label/date.' };
       }
       return { ok: true };
-    case 'step_by_step':
-      if (!Array.isArray(data.steps) || data.steps.length === 0) {
-        return { ok: false, reason: 'step_by_step requires non-empty "steps".' };
+    }
+    case 'step_by_step': {
+      const realSteps = Array.isArray(data.steps)
+        ? data.steps.filter((s) => (typeof s === 'string' ? nonEmpty(s) : nonEmpty(s?.title || s?.text)))
+        : [];
+      if (realSteps.length < 2) {
+        return { ok: false, reason: 'step_by_step requires 2+ real steps.' };
       }
       return { ok: true };
+    }
     case 'quote_card':
       if (!nonEmpty(data.quote) && !nonEmpty(data.text)) {
         return { ok: false, reason: 'quote_card requires "quote" text.' };
