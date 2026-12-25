@@ -525,7 +525,7 @@
       "secondary_source_url": "https://www.wikidata.org/wiki/Q15691218",
       "source_label": "Wikipedia + Wikidata",
       "is_record_claim": false,
-      "used": false,
+      "used": true,
       "fetched_at": "2026-12-24",
       "true_false_variant": null,
       "district_te": "అనకాపల్లి",
