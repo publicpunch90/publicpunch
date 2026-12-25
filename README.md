@@ -3,11 +3,16 @@
 ## Vision & Problem
 Government spending records in India (daily Government Orders, budget proposals, MP/MLA funds, and state allocations) are scattered across clunky portals and dense PDFs. **Public Punch** turns verified public spending updates into clean, neutral, **Telugu-only hook-driven** social media **cards (`1080×1350`)** and **narrated Reels (`1080×1920`)** over real city/town photo backgrounds — running **100% in GitHub Actions at $0/month** with zero local PC or server maintenance.
 
-## Live Channels
-- **Telegram:** [`@publicpunch90`](https://t.me/publicpunch90) — Image card (`sendPhoto`) + narrated Reel video (`sendVideo`), both **without captions**.
-- **Instagram:** `@publicpunch90` — Image card + **Reel (`share_to_feed=true`)** with Telugu-only hook caption via Meta Graph API `v21.0`.
+## Live Channels (Reels-Only Publishing)
+- **Telegram:** [`@publicpunch90`](https://t.me/publicpunch90) — Narrated Reel video (`sendVideo`, **no caption**). *(Image card posting is commented out in `scripts/publish.mjs`.)*
+- **Instagram:** [`@publicpunch90`](https://www.instagram.com/publicpunch90/reels/) — **Reels (`share_to_feed=true`)** with Telugu caption (includes source & photo credit) via Meta Graph API `v21.0`. Meta app **Public Punch** is in **Live (Published) mode**.
+- **YouTube Shorts:** Automated resumable upload via **YouTube Data API v3** (`categoryId: "25"`, Telugu metadata, `YOUTUBE_PRIVACY_STATUS=public`).
 - **Repository:** `https://github.com/publicpunch90/publicpunch` (public repo; rolling GitHub Release `latest-reel` hosts the MP4 for Meta Reels).
-- **Schedule:** Daily at **8:00 PM IST** (`30 14 * * *` UTC) via GitHub Actions + manual `workflow_dispatch`.
+- **Schedule (100% Automatic):**
+  - **1:00 PM IST (`30 7 * * *` UTC):** Fact or True/False Reel (from verified Fact Bank)
+  - **6:00 PM IST (`30 12 * * *` UTC):** Third Reel *(only when effective `REELS_PER_DAY === 3` and ≥ 60 unused facts)*
+  - **8:00 PM IST (`30 14 * * *` UTC):** Daily district/representative series (finishes unposted `data/mla_queue.json` first)
+  - **Sunday 4:00 AM IST (`30 22 * * 6` UTC):** Weekly Fact Bank refresh + Instagram Insights report
 
 ---
 
@@ -20,7 +25,13 @@ Government spending records in India (daily Government Orders, budget proposals,
   - *Never Publish Sample Data:* `render_card.mjs`, `render_reel.mjs`, and `publish.mjs` **never** fall back to `data/sample_data.json` (sample data requires an explicit `--sample` flag via `npm run demo` / `npm run reel:demo`).
   - *Fail Loudly on Fetch Errors:* `fetch` exits non-zero on missing `GEMINI_API_KEY`, empty feeds, or API errors so downstream steps never run with stale data.
   - *No Duplicate Reposts:* `data/seen_gos.json` is tracked in Git and auto-committed back by GitHub Actions after every successful publish (using `git pull --rebase` to prevent push conflicts).
-  - *Voice Lock (Do Not Modify):* Do **not** modify any voice/TTS settings, model names, prompts, narration script formatting, or audio filters in `scripts/render_reel.mjs` during future changes unless explicitly requested.
+  - **No On-Video or Spoken Source Lines:** `templates/go_reel.html` and `templates/go_card.html` contain **no** `#source` / `ఆధారం:` element, and spoken narration never reads URLs or source labels aloud. Photo credit appears subtly on Slide 4; `source` / `source_url` stay stored internally in JSON and included in IG/YT captions.
+- **3-Fact Accountability Formula & Civic Entitlements (`data/civic_entitlements.json`):** Verified Dec 2026 official figures (`mp_india`, `mla_ap`, `local_bodies_ap`, `ap_budget_2026_27`, `citizen_rights_ap`). MP/MLA hooks lead with concrete taxpayer pay/MPLADS numbers (never name-only intros), followed by 2–3 verified facts and a local accountability + DM-share CTA.
+- **YouTube YPP Visual Variety (4 Rotated Layouts):** Every card and Reel rotates `layout_variant` (`taxpayer_receipt`, `pay_contrast`, `budget_bars`, `citizen_action`) with distinct accent colors and card framing (zero AI avatars).
+- **Audio Integrity (`render_reel.mjs`):** Video duration is calculated as `audioSeconds + 1.0` (`perSlide = (total + 3 * fadeDur) / 4`), `'-shortest'` is removed, and `ffprobe` verifies full audio is preserved.
+- **Script Rules (`scripts/lib/reel_script.mjs`):** Pure Telugu script (zero Devanagari/Tamil/Kannada/Malayalam/Hangul), safe sentence splitting around initials (`టి. జి. భరత్`, `వై. బాలనాగి రెడ్డి`), 5 rotating openings per category, 2-second silence pause in True/False (hiding place name early), single-ask village reels (<15s), exact `"A, B, C లో మీది ఏది? కామెంట్ చేయండి."` for vote reels, and `"ఒక కోటి రూపాయలు"` speech normalization.
+- **Strengthened Fail-Closed Validators (`scripts/lib/validator.mjs`):** `validatePureTeluguScript`, `validateNoNameOnlyHook`, `validateMinConcreteFacts`, `validateNoSpokenSource`, `validateTeluguMajority`, `validatePhotoReference`, `validateAmountWordsMatch`, `validateAllowedNumbersAndNames`, `validateNoOpinionsOrComparisons`, and `validateNotSampleData`.
+- **Voice Lock (Do Not Modify):** Do **not** modify any voice/TTS settings, model names, prompts, or audio filters in `scripts/render_reel.mjs` unless explicitly requested.
 
 ---
 
@@ -308,11 +319,13 @@ node scripts/fetch_city_bg.mjs "Kurnool"
 - [x] Isolated local Git config (`publicpunch90`) separate from global Git account.
 - [x] Production bug fixes (no sample fallback, fail loud on fetch errors, track `data/seen_gos.json`).
 - [x] 100% cloud Google News RSS + Gemini fallback chain (`fetch_ap_funds_feed.mjs`).
-- [x] Free Wikipedia/Wikimedia city/town background photo fetcher (`fetch_city_bg.mjs`).
-- [x] Telugu-only hook card (`1080×1350`) and 4-slide vertical Reel (`1080×1920`).
-- [x] Natural deep male Telugu voiceover via Gemini native TTS (`Charon` + `"MEE-ku"` cue + `loudnorm`).
-- [x] Automated Telegram (`sendPhoto` + `sendVideo`, no captions) & Instagram (Card + Reel via rolling GitHub Release `latest-reel`).
-- [x] Auto-commit `data/seen_gos.json` with `git pull --rebase` in GitHub Actions.
+- [x] Free Wikipedia/Wikimedia/Openverse strict-license background photo pipeline (`scripts/lib/image_pipeline.mjs`) + designed illustrated CSS fallback.
+- [x] Telugu-only hook card (`1080×1350` with auto-fit) and 4-slide vertical Reel (`1080×1920`).
+- [x] Natural deep male Telugu voiceover via Gemini native TTS (`Charon` + `"MEE-ku"` cue + `loudnorm`) with `ffprobe` full-audio check.
+- [x] Automated **Reels-only** publishing to Telegram (`sendVideo`), Instagram Reels (Meta app in **Live/Published** mode, rolling GitHub Release `latest-reel`), and **YouTube Shorts** (`YOUTUBE_PRIVACY_STATUS=public`).
+- [x] Single unified automatic workflow (`.github/workflows/publish.yml`) with per-platform idempotent `data/publish_state.json`.
+- [x] Verified December 2026 `data/civic_entitlements.json`, **3-Fact Accountability Formula**, **4 rotated YPP layout variants**, and **116 pure-Telugu facts** in `data/fact_bank.json` (led by 20 high-impact accountability facts).
+- [x] Removed on-video and spoken source lines (stored internally in JSON & added to IG/YT captions).
+- [x] **40/40** unit tests passing (`npm test`) and **116/116** facts passing fail-closed validation.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
 - [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.
-- [ ] Optional: Add **YouTube Shorts** auto-upload via YouTube Data API v3.
