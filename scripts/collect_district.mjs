@@ -484,7 +484,12 @@ async function main() {
     }
     if (fs.existsSync(LATEST_GO_PATH)) {
       const payload = JSON.parse(fs.readFileSync(LATEST_GO_PATH, 'utf-8'));
-      payload.content_id = `${istDate.dateKey}:8pm`;
+      const epNum = payload.episode || Number(mlaCursor.nextIndex || 0) + 1;
+      const slug = String(payload.name_en || istDate.dateKey)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      payload.content_id = `mla_queue:${epNum}:${slug}`;
       fs.writeFileSync(LATEST_GO_PATH, `${JSON.stringify(payload, null, 2)}\n`);
       // Pending cursor advances ONLY after successful publish
       fs.writeFileSync(

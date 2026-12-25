@@ -578,12 +578,15 @@ async function main() {
   //   console.log('Skipping Instagram card: already published for this content.');
   // }
 
+  let publishedAnyThisRun = false;
+
   if (!state.platforms.telegram_reel) {
     try {
       await publishReelToTelegram();
       if (process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_CHAT_ID?.trim() && fs.existsSync(reelPath)) {
         state.platforms.telegram_reel = true;
         savePublishState(state);
+        publishedAnyThisRun = true;
       }
     } catch (err) {
       console.log(`Reel Telegram publish skipped: ${err.message}`);
@@ -603,6 +606,7 @@ async function main() {
           state.platforms.instagram_reel = true;
           savePublishState(state);
           published = true;
+          publishedAnyThisRun = true;
         }
         break;
       } catch (err) {
@@ -626,6 +630,7 @@ async function main() {
       if (uploaded) {
         state.platforms.youtube_short = true;
         savePublishState(state);
+        publishedAnyThisRun = true;
       }
     } catch (err) {
       console.log(`YouTube Shorts publish skipped: ${err.message}`);
@@ -635,9 +640,11 @@ async function main() {
     console.log('Skipping YouTube Short: already published for this content.');
   }
 
-  // Advance cursors / mark fact used ONLY if at least one reel platform succeeded
-  if (state.platforms.telegram_reel || state.platforms.instagram_reel || state.platforms.youtube_short) {
+  // Advance cursors / mark fact used ONLY if at least one reel platform actually published in THIS run
+  if (publishedAnyThisRun) {
     commitPendingState();
+  } else {
+    console.log('No reel platform published in this run; leaving pending cursor/fact state untouched.');
   }
 }
 
