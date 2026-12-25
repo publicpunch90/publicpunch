@@ -1,0 +1,84 @@
+{
+  "id": "draft_06_avva_lekka_school_repair",
+  "is_draft": true,
+  "is_sample": true,
+  "type": "short",
+  "format": "avva_lekka",
+  "series": "avva_lekka",
+  "setting": "school",
+  "mood": "normal",
+  "topic": "education",
+  "title": "₹8 లక్షల స్కూల్ బెంచీలు",
+  "thumbnail_text": "₹8 లక్షల లెక్క",
+  "claims": [
+    {
+      "text": "నమూనా ఉదాహరణ: ఊరి పాఠశాల బెంచీల మరమ్మతుకు ₹8,00,000 (8 లక్షలు) కేటాయింపు.",
+      "value": 800000,
+      "source_url": "https://sspensions.ap.gov.in/",
+      "source_note": "DRAFT illustrative figure for visual review only"
+    },
+    {
+      "text": "నెలవారీ పెన్షన్ పోలిక యూనిట్ ₹4,000.",
+      "value": 4000,
+      "source_url": "https://sspensions.ap.gov.in/",
+      "source_note": "Configured unit in config/avva_config.json"
+    },
+    {
+      "type": "derived",
+      "text": "₹8,00,000 అనేది 200 నెలవారీ పెన్షన్లకు సమానం.",
+      "formula": "800000 / 4000",
+      "inputs": { "amount": 800000, "unit": 4000 },
+      "rounding": "exact",
+      "value": 200
+    }
+  ],
+  "avva_conversion": {
+    "value": 200,
+    "formatted": "200",
+    "formula": "₹8,00,000 ÷ ₹4,000 = 200",
+    "label_te": "నెలవారీ పెన్షన్లు"
+  },
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఊరి పాఠశాల బెంచీలకు ₹8,00,000 ఖర్చు అని చెప్పారు.",
+      "on_screen_text": "₹8 లక్షలు",
+      "scene_data": {
+        "title": "పాఠశాల బెంచీల ఖర్చు",
+        "prefix": "₹",
+        "value": 800000,
+        "display": "₹8,00,000",
+        "unit": "ఖర్చు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఎనిమిది లక్షలతో ఎన్ని బెంచీలు వచ్చాయో బోర్డు మీద రాయలేదా?",
+      "on_screen_text": "ఎన్ని బెంచీలు వచ్చాయి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "expression": "doubtful",
+      "line": "₹4,000 నెలవారీ పెన్షన్ లెక్కన ఇది 200 నెలలకు సమానం.",
+      "on_screen_text": "200 నెలల పెన్షన్"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "పిల్లలు నేర్చుకునే బడిలో లెక్క కూడా పాఠంలా స్పష్టంగా ఉండాలి.",
+      "on_screen_text": "బడి లెక్క స్పష్టంగా ఉండాలి!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఊరి బడి ఖర్చు వివరాలు తల్లిదండ్రులకి చూపిస్తున్నారా?",
+      "on_screen_text": "మీ బడి ఖర్చు కనిపిస్తుందా?"
+    }
+  ]
+}

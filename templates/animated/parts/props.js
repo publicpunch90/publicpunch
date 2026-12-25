@@ -156,25 +156,25 @@
       pa(`M${w / 2 - fold} ${-h / 2} L${w / 2 - fold} ${-h / 2 + fold} L${w / 2} ${-h / 2 + fold} Z`, '#E6DEC4');
 
       // Header bar
-      rr(-w / 2 + 30, -h / 2 + 30, w - fold - 50, 56, 12, PALETTE.tealDark);
+      rr(-w / 2 + 30, -h / 2 + 30, w - fold - 50, 64, 12, PALETTE.tealDark);
       if (header) {
-        txFit(header, -w / 2 + 52, -h / 2 + 69, 32, PALETTE.white, w - fold - 94, 'left', 'Noto', 20);
+        txFit(header, -w / 2 + 52, -h / 2 + 73, K.isVert ? 36 : 32, PALETTE.white, w - fold - 94, 'left', 'Noto', K.isVert ? 30 : 20);
       }
 
       // Lines
-      const topY = -h / 2 + 126;
-      const rowStep = Math.min(76, (h - 190) / Math.max(4, lines.length));
+      const topY = -h / 2 + 150;
+      const rowStep = Math.min(K.isVert ? 118 : 76, (h - 210) / Math.max(4, lines.length));
       const innerW = w - 84;
       const count = Math.max(4, lines.length);
       for (let i = 0; i < count; i++) {
         const ly = topY + i * rowStep;
         if (i === highlightIdx && highlightP > 0) {
-          rr(-w / 2 + 32, ly - 32, (innerW + 20) * K.out(highlightP), Math.max(48, rowStep - 12), 10, 'rgba(255,194,46,.42)');
+          rr(-w / 2 + 32, ly - 38, (innerW + 20) * K.out(highlightP), Math.max(62, rowStep - 16), 10, 'rgba(255,194,46,.42)');
         }
         const lineText = lines[i];
         if (typeof lineText === 'string' && lineText.trim()) {
-          ci(-w / 2 + 48, ly - 8, 8, i === highlightIdx ? PALETTE.crimson : PALETTE.teal);
-          txFit(lineText, -w / 2 + 72, ly + 4, Math.min(34, rowStep * 0.48), PALETTE.ink, innerW - 36, 'left', 'Noto', 20);
+          ci(-w / 2 + 50, ly - 8, 10, i === highlightIdx ? PALETTE.crimson : PALETTE.teal);
+          txFit(lineText, -w / 2 + 76, ly + 6, K.isVert ? Math.min(44, rowStep * 0.48) : Math.min(34, rowStep * 0.48), PALETTE.ink, innerW - 36, 'left', 'Noto', K.isVert ? 34 : 20);
         } else {
           const bw = innerW * (0.58 + K.R(i * 7 + 3) * 0.36);
           rr(-w / 2 + 42, ly - 16, bw, 18, 9, 'rgba(11,92,99,.18)');
@@ -418,10 +418,10 @@
       const txX = bx + boxSz + 26;
       const availW = w - txX - 28;
       if (sub) {
-        txFit(label, txX, h * 0.44, Math.min(38, h * 0.34), PALETTE.ink, availW, 'left', 'Rama', 22, true);
-        txFit(sub, txX, h * 0.78, Math.min(26, h * 0.23), PALETTE.tealDark, availW, 'left', 'Noto', 18);
+        txFit(label, txX, h * 0.44, K.isVert ? Math.min(46, h * 0.34) : Math.min(38, h * 0.34), PALETTE.ink, availW, 'left', 'Rama', K.isVert ? 34 : 22, true);
+        txFit(sub, txX, h * 0.78, K.isVert ? Math.min(34, h * 0.24) : Math.min(26, h * 0.23), PALETTE.tealDark, availW, 'left', 'Noto', K.isVert ? 30 : 18);
       } else {
-        txFit(label, txX, h * 0.62, Math.min(40, h * 0.36), PALETTE.ink, availW, 'left', 'Rama', 22, true);
+        txFit(label, txX, h * 0.62, K.isVert ? Math.min(48, h * 0.36) : Math.min(40, h * 0.36), PALETTE.ink, availW, 'left', 'Rama', K.isVert ? 34 : 22, true);
       }
     });
   }

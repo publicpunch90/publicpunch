@@ -376,20 +376,25 @@
       c.fillRect(0, 0, W * cl(progress), h);
     };
 
-    /** Subtle pill badge helper. */
+    /** Subtle pill badge helper (auto-sized, auto-contrast >= 4.5:1). */
     const pill = (s, x, y, z, bg, fg, al = 'left', maxW = 0) => {
       const str = String(s ?? '').trim();
       if (!str) return 0;
+      const safeBg = /^#[0-9a-f]{3,6}$/i.test(String(bg || '')) ? bg : PALETTE.gold;
+      const safeFg = /^#[0-9a-f]{3,6}$/i.test(String(fg || '')) && contrastRatio(safeBg, fg) >= 4.5
+        ? fg
+        : pickContrastColor(safeBg, ['#FFFFFF', '#1C120C', '#FFC22E', '#06343A']);
       setFont(z, 'Noto');
-      const padX = z * 0.75;
-      const padY = z * 0.42;
+      const padX = z * 0.72;
+      const padY = z * 0.36;
       const rawW = c.measureText(str).width;
-      const txtW = maxW > 0 ? Math.min(rawW, maxW - padX * 2) : rawW;
+      const maxAllowed = maxW > 0 ? Math.max(maxW, Math.min(safe.width, rawW + padX * 2 + 8)) : safe.width;
+      const txtW = Math.min(rawW, maxAllowed - padX * 2);
       const bw = txtW + padX * 2;
       const bh = z + padY * 1.9;
       const bx = al === 'center' ? x - bw / 2 : al === 'right' ? x - bw : x;
-      rr(bx, y - bh / 2, bw, bh, bh / 2, bg);
-      txFit(str, bx + bw / 2, y + z * 0.34, z, fg, bw - padX * 1.6, 'center', 'Noto', 18);
+      rr(bx, y - bh / 2, bw, bh, bh / 2, safeBg);
+      txFit(str, bx + bw / 2, y + z * 0.34, z, safeFg, bw - padX * 1.4, 'center', 'Noto', Math.min(z, safe.isVert ? 30 : 18));
       return bw;
     };
 

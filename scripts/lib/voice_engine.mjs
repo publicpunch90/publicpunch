@@ -73,7 +73,7 @@ export async function synthesizeSpeakerConsistent({
         fs.copyFileSync(cachedPath, targetPath);
         fromCache = true;
       } else {
-        const rawOut = path.join(outDir, `${speaker}_${i}_raw.media`);
+        const rawOut = path.join(outDir, `${speaker}_${i}_raw.wav`);
         const produced = await engineFn(text, rawOut);
         if (!produced || !fs.existsSync(produced) || fs.statSync(produced).size < 100) {
           return null; // Fail this entire engine pass so ALL lines switch cleanly to backup!

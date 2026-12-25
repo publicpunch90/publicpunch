@@ -1,0 +1,69 @@
+{
+  "id": "draft_08_avva_adigindi_road_accident_serious",
+  "is_draft": true,
+  "is_sample": true,
+  "type": "short",
+  "format": "avva_adigindi",
+  "series": "avva_adigindi",
+  "setting": "roadside",
+  "mood": "serious",
+  "topic": "road_safety",
+  "title": "ప్రమాద మలుపులో బోర్డు ఎక్కడ?",
+  "thumbnail_text": "రోడ్డు భద్రత ప్రశ్న",
+  "claims": [
+    {
+      "text": "నమూనా ఉదాహరణ: గత 6 నెలల్లో ఒకే మలుపులో 3 రోడ్డు ప్రమాదాలు జరిగాయి.",
+      "value": 3,
+      "source_url": "https://morth.nic.in/",
+      "source_note": "DRAFT illustrative serious mood sample"
+    },
+    {
+      "text": "నమూనా ఉదాహరణ: 6 నెలల వ్యవధిలో హెచ్చరిక బోర్డు లేదు.",
+      "value": 6,
+      "source_url": "https://morth.nic.in/",
+      "source_note": "DRAFT illustrative serious mood sample"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "గత 6 నెలల్లో ఒకే మలుపులో 3 రోడ్డు ప్రమాదాలు జరిగాయి.",
+      "on_screen_text": "3 ప్రమాదాలు",
+      "scene_data": {
+        "title": "6 నెలల్లో ప్రమాదాలు",
+        "prefix": "",
+        "value": 3,
+        "display": "3",
+        "unit": "ప్రమాదాలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "ప్రమాదాలు జరుగుతున్నాయని తెలిసినా హెచ్చరిక బోర్డు పెట్టడం ఎందుకు ఆలస్యం?",
+      "on_screen_text": "హెచ్చరిక బోర్డు ఎక్కడ?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "మలుపు దగ్గర రిఫ్లెక్టర్లు, స్పీడ్ బ్రేకర్లు ఉంటే ప్రాణాలు నిలుస్తాయి.",
+      "on_screen_text": "ప్రాణ రక్షణ ముఖ్యం"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "sad",
+      "line": "మరణం జరిగిన తర్వాత కాదు, ప్రమాదం రాకముందే జాగ్రత్త తీసుకోవాలి.",
+      "on_screen_text": "ప్రమాదం రాకముందే జాగ్రత్త"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "worried",
+      "line": "మీ ప్రాంతంలో ప్రమాదకరమైన మలుపుల దగ్గర హెచ్చరిక బోర్డులు ఉన్నాయా?",
+      "on_screen_text": "మీ రోడ్డు మీద బోర్డు ఉందా?"
+    }
+  ]
+}

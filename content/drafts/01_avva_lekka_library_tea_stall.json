@@ -1,0 +1,84 @@
+{
+  "id": "draft_01_avva_lekka_library",
+  "is_draft": true,
+  "is_sample": true,
+  "type": "short",
+  "format": "avva_lekka",
+  "series": "avva_lekka",
+  "setting": "tea_stall",
+  "mood": "normal",
+  "topic": "budget",
+  "title": "₹20 లక్షల లెక్క ఎంత?",
+  "thumbnail_text": "₹20 లక్షల లెక్క",
+  "claims": [
+    {
+      "text": "నమూనా ఉదాహరణ: ఊరి గ్రంథాలయ మరమ్మతుకు ₹20,00,000 (20 లక్షలు) ఖర్చు.",
+      "value": 2000000,
+      "source_url": "https://sspensions.ap.gov.in/",
+      "source_note": "DRAFT illustrative figure for visual review only"
+    },
+    {
+      "text": "నెలవారీ పెన్షన్ పోలిక యూనిట్ ₹4,000.",
+      "value": 4000,
+      "source_url": "https://sspensions.ap.gov.in/",
+      "source_note": "Configured unit in config/avva_config.json"
+    },
+    {
+      "type": "derived",
+      "text": "₹20,00,000 అనేది 500 నెలవారీ పెన్షన్లకు సమానం.",
+      "formula": "2000000 / 4000",
+      "inputs": { "amount": 2000000, "unit": 4000 },
+      "rounding": "exact",
+      "value": 500
+    }
+  ],
+  "avva_conversion": {
+    "value": 500,
+    "formatted": "500",
+    "formula": "₹20,00,000 ÷ ₹4,000 = 500",
+    "label_te": "నెలవారీ పెన్షన్లు"
+  },
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఊరి గ్రంథాలయ పనికి ₹20,00,000 ఖర్చు అని రాశారు.",
+      "on_screen_text": "₹20 లక్షలు",
+      "scene_data": {
+        "title": "గ్రంథాలయ ఖర్చు",
+        "prefix": "₹",
+        "value": 2000000,
+        "display": "₹20,00,000",
+        "unit": "ఖర్చు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఇరవై లక్షలా? అది మన లెక్కలో ఎంత అవుతుందో చూద్దాం.",
+      "on_screen_text": "ఇరవై లక్షలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "expression": "doubtful",
+      "line": "₹4,000 నెలవారీ పెన్షన్‌తో భాగిస్తే 500 నెలలు వస్తుంది.",
+      "on_screen_text": "అవ్వ పలక లెక్క"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "పెద్ద అంకె చూసి భయపడకు, మన పలక మీద వేస్తే అసలు లెక్క తేలుతుంది.",
+      "on_screen_text": "పలక మీద లెక్క తేలుతుంది!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఊరి పని బిల్లులన్నీ ప్రజలకి అర్థమయ్యేలా కనిపిస్తున్నాయా?",
+      "on_screen_text": "మీ ఊరి బిల్లు కనిపిస్తుందా?"
+    }
+  ]
+}

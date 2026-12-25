@@ -22,7 +22,7 @@
   function drawSeriesTag(K, data) {
     const tag = data.badge_tag || (data.is_sample ? 'SAMPLE' : '');
     if (!tag) return;
-    K.pill(tag, K.safe.left, K.isVert ? 80 : 54, K.isVert ? 26 : 24, K.PALETTE.gold, K.PALETTE.brown, 'left', 400);
+    K.pill(tag, K.safe.left, K.isVert ? 82 : 54, K.isVert ? 34 : 26, K.PALETTE.gold, K.PALETTE.brown, 'left', K.safe.width);
   }
 
   function titleColorForSetting(K, setting) {
@@ -108,7 +108,7 @@
         rr(-w / 2 + 54, -h / 2 + 74, (w - 108) * formulaProg, 5, 3, 'rgba(255,255,255,.35)');
 
         if (formulaProg > 0 && hasText(formula)) {
-          txFit(formula, 0, -h * 0.14, isVert ? 48 : 56, '#E8F5E9', w - 100, 'center', 'Noto', isVert ? 34 : 24, true);
+          txFit(formula, 0, -h * 0.14, isVert ? 54 : 56, '#E8F5E9', w - 90, 'center', 'Noto', isVert ? 34 : 24, true);
         }
 
         if (resProg > 0) {
@@ -120,15 +120,15 @@
             ? C.fmt(resultVal * resProg, Number.isInteger(resultVal) ? 0 : 1)
             : resultDisplay;
           at(0, h * 0.19, () => {
-            txFit(shownNum, 0, 0, isVert ? 104 : 122, PALETTE.gold, w - 100, 'center', 'Rama', isVert ? 52 : 40, true);
+            txFit(shownNum, 0, 0, isVert ? 116 : 122, PALETTE.gold, w - 90, 'center', 'Rama', isVert ? 52 : 40, true);
           }, 0, chalkPulse * (0.8 + 0.2 * back(resProg)));
         }
 
         if (hasText(resultLabel) && resProg > 0.2) {
-          txFit(resultLabel, 0, h * 0.33, isVert ? 40 : 44, '#FFFFFF', w - 100, 'center', 'Rama', isVert ? 34 : 24, true);
+          txFit(resultLabel, 0, h * 0.35, isVert ? 48 : 44, '#FFFFFF', w - 90, 'center', 'Rama', isVert ? 34 : 24, true);
         }
         if (hasText(unitNote) && resProg > 0.4) {
-          txFit(unitNote, 0, h * 0.42, isVert ? 34 : 28, '#A7F3D0', w - 100, 'center', 'Noto', isVert ? 34 : 20);
+          txFit(unitNote, 0, h * 0.44, isVert ? 34 : 28, '#A7F3D0', w - 90, 'center', 'Noto', isVert ? 34 : 20);
         }
 
         if (resProg > 0.05 && resProg < 0.98) {
@@ -142,7 +142,7 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 64, titleCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      drawSlateBoard(safe.cx, 665, safe.width, 620);
+      drawSlateBoard(safe.cx, 665, safe.width, 670);
       CH.granny(K, safe.cx, floorY + 12, 0.94, t, { expression: expr, sari: PALETTE.teal, bor: PALETTE.gold });
     } else {
       if (hasText(title)) popWrap(title, 110, 175, 74, titleCol, p(t, 0, 0.35), 1180, 'left', 'Rama', { maxLines: 1, trackKey: true });
@@ -165,12 +165,13 @@
 
     if (isVert) {
       K.at(safe.cx, 540, () => {
-        rr(-safe.width / 2 + 10, -255, safe.width, 510, 36, 'rgba(0,0,0,.22)');
-        rr(-safe.width / 2, -267, safe.width, 510, 36, PALETTE.cream, PALETTE.crimson, 8);
-        if (hasText(tag)) K.pill(tag, 0, -210, 34, PALETTE.crimson, PALETTE.white, 'center', 420);
-        K.txWrap(line, 0, -56, 54, PALETTE.ink, safe.width - 80, 'center', 'Rama', { maxLines: 5, lineGap: 1.28, minSize: 52, trackKey: true });
+        const cardH = String(line).length > 36 ? 440 : 350;
+        rr(-safe.width / 2 + 10, -cardH / 2 + 12, safe.width, cardH, 36, 'rgba(0,0,0,.22)');
+        rr(-safe.width / 2, -cardH / 2, safe.width, cardH, 36, PALETTE.cream, PALETTE.crimson, 8);
+        if (hasText(tag)) K.pill(tag, 0, -cardH / 2 + 48, 34, PALETTE.crimson, PALETTE.white, 'center', 420);
+        K.txWrap(line, 0, tag ? 8 : -20, 62, PALETTE.ink, safe.width - 76, 'center', 'Rama', { maxLines: 4, lineGap: 1.24, minSize: 52, trackKey: true });
       }, 0, kCard);
-      CH.granny(K, safe.cx, floorY + 12, 1.18, t, {
+      CH.granny(K, safe.cx, floorY + 12, 1.22, t, {
         expression: expr,
         talk: data.talk ? 1 : 0,
         wave: expr === 'proud' && data.mood !== 'serious' ? 1 : 0,

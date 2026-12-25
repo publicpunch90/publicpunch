@@ -35,8 +35,8 @@
     const tag = data && (data.badge_tag || (data.is_sample ? 'SAMPLE' : ''));
     if (!tag) return;
     const x = K.safe.left;
-    const y = K.isVert ? 80 : 54;
-    K.pill(tag, x, y, K.isVert ? 26 : 24, fallbackColor || K.PALETTE.gold, K.PALETTE.brown, 'left', 340);
+    const y = K.isVert ? 82 : 54;
+    K.pill(tag, x, y, K.isVert ? 34 : 26, fallbackColor || K.PALETTE.gold, K.PALETTE.brown, 'left', K.safe.width);
   }
 
   function hasText(v) {
@@ -397,18 +397,18 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.left, 195, 68, PALETTE.gold, p(t, 0.05, 0.5), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
-      const topY = 360;
-      const maxItemsH = Math.max(500, safe.bottom - topY - 120);
-      const rowGap = Math.min(168, maxItemsH / Math.max(1, items.length));
-      const rowH = Math.min(132, rowGap - 22);
+      const topY = 340;
+      const availH = Math.max(540, 1080 - topY);
+      const rowGap = Math.min(220, availH / Math.max(1, items.length));
+      const rowH = Math.min(168, rowGap - 28);
       items.forEach((it, i) => {
         const label = typeof it === 'string' ? it : (it.text || it.title || '');
         const sub = typeof it === 'object' ? (it.sub || '') : '';
-        const st = sTime(cues, i, dur, 0.1 + (i / Math.max(1, items.length)) * 0.65);
-        PR.checklistRow(K, safe.left, topY + i * rowGap, safe.width, rowH, label, sub, p(t, st, st + 0.35), p(t, st + 0.25, st + 0.6));
+        const st = sTime(cues, i, dur, 0.06 + (i / Math.max(1, items.length)) * 0.42);
+        PR.checklistRow(K, safe.left, topY + i * rowGap, safe.width, rowH, label, sub, p(t, st, st + 0.35), p(t, st + 0.2, st + 0.52));
       });
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, safe.right - 65, K.H - 350, 0.68, t, { mood: 1, wave: 1 });
+        CH.roleCharacter(K, role, safe.cx, K.H - 220, 0.94, t, { mood: 1, wave: 1 });
       }
     } else {
       if (hasText(title)) popWrap(title, 120, 180, 82, PALETTE.gold, p(t, 0.05, 0.5), 1220, 'left', 'Rama', { maxLines: 2, trackKey: true });
@@ -431,8 +431,11 @@
   SCENES.document_check = (K, t, dur, data = {}, cues = {}) => {
     const { PALETTE, p, io, popWrap, isVert, safe } = K;
     const title = data.title || '';
-    const docHeader = data.doc_header || '';
-    const lines = Array.isArray(data.lines) ? data.lines : [];
+    const docHeader = data.doc_header || title || '';
+    const rawLines = Array.isArray(data.lines) && data.lines.length > 0
+      ? data.lines
+      : (Array.isArray(data.items) ? data.items.map((x) => (typeof x === 'string' ? x : x?.title || x?.text || '')) : []);
+    const lines = rawLines.filter(Boolean);
     const stampText = data.stamp_text || '';
     const stampColor = data.stamp_ok ? PALETTE.green : PALETTE.crimson;
     const hiIdx = Number.isInteger(data.highlight_index) ? data.highlight_index : Math.min(1, Math.max(0, lines.length - 1));
@@ -446,10 +449,10 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 68, PALETTE.tealDark, p(t, 0.05, 0.5), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      const docW = safe.width * 0.94;
+      const docW = safe.width * 0.96;
       const docH = 740;
       const docX = safe.cx;
-      const docY = 790 + (1 - K.out(p(t, 0.05, 0.45))) * 120;
+      const docY = 740 + (1 - K.out(p(t, 0.05, 0.45))) * 100;
       PR.documentPage(K, docX, docY, docW, docH, lines, {
         header: docHeader,
         redacted: Boolean(data.redacted),
@@ -461,6 +464,9 @@
       const magY = docY - 120 + Math.cos(t * 1.4) * 32 + magProg * 140;
       PR.magnifyingGlass(K, magX, magY, 82, 0.72);
       if (hasText(stampText)) PR.stampMark(K, docX + 70, docY + 230, stampText, stampColor, p(t, tStamp, tStamp + 0.3), -0.14);
+      if (data.show_character !== false) {
+        CH.roleCharacter(K, role, safe.cx, K.H - 220, 0.92, t, { mood: data.stamp_ok ? 1 : 0 });
+      }
     } else {
       if (hasText(title)) popWrap(title, 110, 185, 80, PALETTE.tealDark, p(t, 0.05, 0.5), 760, 'left', 'Rama', { maxLines: 3, trackKey: true });
       if (hasText(data.subtitle)) popWrap(data.subtitle, 110, 420, 46, PALETTE.ink, p(t, 0.2, 0.65), 620, 'left', 'Noto', { maxLines: 3, trackKey: true });
@@ -501,25 +507,25 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 70, PALETTE.gold, p(t, 0.05, 0.45), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      PR.smartphone(K, safe.cx, 660, 390, 620, { t, ringing: !blocked, blocked, title: caller, sub: alertSub, alertColor: blocked ? PALETTE.green : PALETTE.crimson });
+      PR.smartphone(K, safe.cx, 585, 360, 540, { t, ringing: !blocked, blocked, title: caller, sub: alertSub, alertColor: blocked ? PALETTE.green : PALETTE.crimson });
       if (blocked) {
-        PR.shieldIcon(K, safe.cx + 150, 440, back(p(t, tStop, tStop + 0.38)) * 0.92, PALETTE.green, stopLabel);
+        PR.shieldIcon(K, safe.cx + 145, 390, back(p(t, tStop, tStop + 0.38)) * 0.9, PALETTE.green, stopLabel);
       } else {
-        CH.shadowCaller(K, safe.right - 95, 430, 0.62, t);
+        CH.shadowCaller(K, safe.right - 95, 385, 0.62, t);
       }
       tips.forEach((tip, i) => {
-        const st = sTime(cues, i, dur, 0.18 + i * 0.22);
-        const k = p(t, st, st + 0.35);
+        const st = 0.08 + i * 0.16;
+        const k = p(t, st, st + 0.32);
         if (k <= 0) return;
-        const y = 1020 + i * 108;
+        const y = 925 + i * 126;
         K.c.save();
         K.c.globalAlpha = K.cl(k * 3);
-        rr(safe.left, y, safe.width, 88, 22, PALETTE.crimsonDark, PALETTE.gold, 3);
-        txFit(String(tip), safe.left + 32, y + 56, 36, PALETTE.white, safe.width - 64, 'left', 'Rama', 22, true);
+        rr(safe.left, y, safe.width, 108, 24, PALETTE.crimsonDark, PALETTE.gold, 4);
+        txFit(String(tip), safe.left + 36, y + 68, 44, PALETTE.white, safe.width - 72, 'left', 'Rama', 34, true);
         K.c.restore();
       });
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, safe.right - 72, K.H - 220, 0.56, t, { mood: blocked ? 1 : -1 });
+        CH.roleCharacter(K, role, safe.cx, K.H - 140, 0.66, t, { mood: blocked ? 1 : -1 });
       }
     } else {
       if (hasText(title)) popWrap(title, 120, 185, 82, PALETTE.gold, p(t, 0.05, 0.45), 980, 'left', 'Rama', { maxLines: 2, trackKey: true });
@@ -636,17 +642,17 @@
     drawTag(K, data, PALETTE.crimson);
 
     if (isVert) {
-      PR.questionMarkBurst(K, safe.cx, 390, 1.05, t, PALETTE.white);
-      if (hasText(question)) popWrap(question, safe.cx, 690, 68, PALETTE.brown, p(t, 0.08, 0.52), safe.width, 'center', 'Rama', { maxLines: 4, trackKey: true });
+      PR.questionMarkBurst(K, safe.cx, 400, 1.15, t, PALETTE.white);
+      if (hasText(question)) popWrap(question, safe.cx, 735, 74, PALETTE.brown, p(t, 0.08, 0.52), safe.width, 'center', 'Rama', { maxLines: 4, trackKey: true });
       const kc = p(t, tCta, tCta + 0.4);
       if (kc > 0 && hasText(cta)) {
         K.at(safe.cx, 1140, () => {
           rr(-safe.width / 2, -62, safe.width, 124, 62, PALETTE.crimson);
-          txFit(cta, 0, 18, 46, PALETTE.white, safe.width - 72, 'center', 'Rama', 24, true);
+          txFit(cta, 0, 18, 46, PALETTE.white, safe.width - 72, 'center', 'Rama', 34, true);
         }, 0, back(kc));
       }
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, safe.cx, floorY + 8, 0.86, t, { wave: 1, mood: 1, sari: PALETTE.indigo, bor: PALETTE.gold });
+        CH.roleCharacter(K, role, safe.cx, floorY + 8, 1.04, t, { wave: 1, mood: 1, sari: PALETTE.indigo, bor: PALETTE.gold });
       }
     } else {
       PR.questionMarkBurst(K, 380, 480, 1.28, t, PALETTE.white);

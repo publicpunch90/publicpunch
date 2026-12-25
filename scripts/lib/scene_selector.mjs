@@ -182,11 +182,16 @@ export function rankScenesForChapter(chapter = {}, { isFirst = false, isLast = f
   }
 
   // Ensure every scene has a tiny deterministic baseline tie-breaker so videos vary
-  const ordered = ALL_SCENES.map((name, idx) => {
-    const base = scores.get(name) || (isFirst && name === 'character_talking' ? 28 : 10);
-    const jitter = seededRand(seed + chapterIndex * 31, idx) * 8;
-    return { name, score: base + jitter };
-  });
+  const ordered = ALL_SCENES
+    .filter((name) => {
+      if (name === 'coin_counter' && (!isMoneyText || isSerious)) return false;
+      return true;
+    })
+    .map((name, idx) => {
+      const base = scores.get(name) || (isFirst && name === 'character_talking' ? 28 : 10);
+      const jitter = seededRand(seed + chapterIndex * 31, idx) * 8;
+      return { name, score: base + jitter };
+    });
 
   ordered.sort((a, b) => b.score - a.score);
   return ordered.map((x) => x.name);

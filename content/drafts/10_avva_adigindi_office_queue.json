@@ -1,0 +1,77 @@
+{
+  "id": "draft_10_avva_adigindi_office_queue",
+  "is_draft": true,
+  "is_sample": true,
+  "type": "short",
+  "format": "avva_adigindi",
+  "series": "avva_adigindi",
+  "setting": "office_queue",
+  "mood": "normal",
+  "topic": "rti",
+  "title": "RTI జవాబు గడువు ఎంత?",
+  "thumbnail_text": "30 రోజుల గడువు",
+  "claims": [
+    {
+      "text": "RTI చట్టం ప్రకారం సాధారణ సమాచారానికి గడువు 30 రోజులు.",
+      "value": 30,
+      "source_url": "https://rti.gov.in/",
+      "source_note": "RTI Act 2005 Section 7(1)"
+    },
+    {
+      "text": "కేంద్ర ప్రభుత్వ శాఖల RTI దరఖాస్తు ఫీజు ₹10.",
+      "value": 10,
+      "source_url": "https://rtionline.gov.in/",
+      "source_note": "Standard RTI fee"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "RTI చట్టం ప్రకారం సాధారణ సమాచారానికి 30 రోజుల గడువు ఉంటుంది.",
+      "on_screen_text": "30 రోజులు",
+      "scene_data": {
+        "title": "RTI జవాబు గడువు",
+        "prefix": "",
+        "value": 30,
+        "display": "30",
+        "unit": "రోజులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "దరఖాస్తుకు ₹10 ఫీజు కట్టాం, మరి రశీదు తీసుకున్నారా?",
+      "on_screen_text": "రశీదు తీసుకున్నారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "జవాబు రాకపోతే రశీదు చూపి మొదటి అప్పీల్ చేయవచ్చు.",
+      "on_screen_text": "అప్పీల్ దశలు",
+      "scene_data": {
+        "title": "సమస్య ఉంటే?",
+        "steps": [
+          { "title": "రశీదు భద్రపరచండి" },
+          { "title": "30 రోజులు చూడండి" },
+          { "title": "మొదటి అప్పీల్ చేయండి" }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "ప్రభుత్వం ఏదైనా సరే, ప్రజలు అడిగిన ప్రశ్నకు సమయానికి జవాబు రావాలి.",
+      "on_screen_text": "సమయానికి జవాబు రావాలి!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీరు ఎప్పుడైనా RTI దరఖాస్తు వేసి సమాచారం పొందారా?",
+      "on_screen_text": "మీరు RTI వాడారా?"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "draft_09_avva_jagratta_village_street",
+  "is_draft": true,
+  "is_sample": true,
+  "type": "short",
+  "format": "avva_jagratta",
+  "series": "avva_jagratta",
+  "setting": "village_street",
+  "mood": "normal",
+  "topic": "scam",
+  "title": "లింక్ నొక్కకండి!",
+  "thumbnail_text": "ఫేక్ లింక్ జాగ్రత్త",
+  "claims": [
+    {
+      "text": "నమూనా ఉదాహరణ: నకిలీ మెసేజ్‌లో 24 గంటల్లో ఖాతా ఆగుతుందని భయపెడతారు.",
+      "value": 24,
+      "source_url": "https://cybercrime.gov.in/",
+      "source_note": "DRAFT illustrative cyber safety alert"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "myth_vs_fact",
+      "line": "24 గంటల్లో ఖాతా ఆగిపోతుందని వచ్చే మెసేజ్ నమ్మవద్దు.",
+      "on_screen_text": "అపోహ vs వాస్తవం",
+      "scene_data": {
+        "title": "ఫేక్ మెసేజ్ జాగ్రత్త",
+        "myth": "24 గంటల్లో ఖాతా బ్లాక్",
+        "fact": "బ్యాంక్ SMS లింక్ పంపదు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "ఎవరైనా తొందరపెడితే, అక్కడే ఆగండి!",
+      "on_screen_text": "తొందరపెడితే ఆగండి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "అనుమానం ఉంటే నేరుగా బ్యాంకుకు వెళ్లి అడగండి.",
+      "on_screen_text": "సురక్షిత పద్ధతి",
+      "scene_data": {
+        "title": "ఏం చేయాలి?",
+        "items": [
+          "తెలియని లింక్ నొక్కకండి",
+          "బ్యాంకుకు నేరుగా వెళ్లండి",
+          "కుటుంబంతో చర్చించండి"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "ఒక్క నిమిషం ఆగి ఆలోచిస్తే నెల జీతం నష్టపోకుండా ఉంటుంది.",
+      "on_screen_text": "నిమిషం ఆగండి, సేఫ్‌గా ఉండండి!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ వాట్సాప్‌లో కూడా ఇలాంటి నకిలీ లింకులు వస్తున్నాయా?",
+      "on_screen_text": "మీకు నకిలీ లింకులు వచ్చాయా?"
+    }
+  ]
+}
