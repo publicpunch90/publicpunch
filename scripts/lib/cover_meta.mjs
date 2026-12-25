@@ -61,22 +61,56 @@ export function validateCoverRules(cover = {}, titleTe = '') {
   return { ok: errors.length === 0, errors };
 }
 
+/** Derive a compact Telugu 3-line poster stack from a fact headline/town. */
+function buildFactPosterLines(data, town) {
+  const text = `${data.headline_te || ''} ${data.summary_te || ''}`;
+  const foundNums = [...new Set((text.match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2))];
+
+  if (foundNums.length >= 2) {
+    return {
+      line1: town,
+      line2: `${foundNums[0]} & ${foundNums[1]}`,
+      line3: data.slot === 'district_record' ? 'అరుదైన రికార్డు?' : 'ఎలా సాధ్యం?',
+      foundNums
+    };
+  }
+  if (foundNums.length === 1) {
+    return {
+      line1: town,
+      line2: `${foundNums[0]} వెనుక`,
+      line3: 'అసలు కథ ఏంటి?',
+      foundNums
+    };
+  }
+  return {
+    line1: town,
+    line2: 'వెనుక ఉన్న',
+    line3: 'నిజం తెలుసా?',
+    foundNums
+  };
+}
+
 /** Derive vertical cover metadata automatically from a Reel/Short payload. */
 export function buildCoverDataFromPayload(data = {}) {
   const town = String(data.district_te || data.city || 'ఆంధ్రప్రదేశ్').replace(/\s*జిల్లా\s*$/u, '').trim() || 'ఆంధ్రప్రదేశ్';
   const slot = String(data.slot || '').toLowerCase();
   const titleTe = buildCleanTitleTe(data.title_te || data.headline_te || data.hook_te || town, 60);
+  const badgeTag = String(data.badge_tag || '').trim() || town;
 
   if (slot === 'mla_vote') {
     return {
       mode: 'abc_boxes',
       town,
+      badge_tag: `${town} • ఓటు`,
+      line1: 'ఒక కోటి!',
+      line2: 'మీ ఊరికి',
+      line3: 'ఏ పని కావాలి?',
       headline: capWords('ఒక కోటి ఏ పని?', 5),
       big_num: '₹1 కోటి',
       contrast_num: '',
       boxes: ['A రోడ్లు', 'B నీరు', 'C స్కూళ్లు'],
-      accent: '#FFD166',
-      accent2: '#2ECC71',
+      accent: '#FFE500',
+      accent2: '#D90429',
       has_bg_photo: Boolean(data.has_bg_photo),
       title_te: titleTe
     };
@@ -86,12 +120,16 @@ export function buildCoverDataFromPayload(data = {}) {
     return {
       mode: 'landmark_photo',
       town,
+      badge_tag: `${town} • నిజమా?`,
+      line1: town,
+      line2: 'ఇది నిజమా',
+      line3: 'లేక అబద్ధమా?',
       headline: capWords('నిజమా లేక అబద్ధమా?', 5),
-      big_num: '?',
+      big_num: '',
       contrast_num: '',
       boxes: [],
-      accent: '#FFD166',
-      accent2: '#2ECC71',
+      accent: '#FFE500',
+      accent2: '#D90429',
       has_bg_photo: Boolean(data.has_bg_photo),
       title_te: titleTe
     };
@@ -101,12 +139,19 @@ export function buildCoverDataFromPayload(data = {}) {
     return {
       mode: 'number_contrast',
       town,
+      badge_tag: `${town} • MP`,
+      line1: '₹2.86L vs ₹3,000',
+      line2: '95 రెట్లు',
+      line3: 'తేడా ఎందుకు?',
       headline: capWords('నెలకు ఎంపీ జీతభత్యాలు', 5),
       big_num: '₹2.86L',
       contrast_num: '₹3,000',
+      left_tag: 'MP / నెల',
+      right_tag: 'సర్పంచ్ / నెల',
+      impact_text: '95 రెట్లు తేడా!',
       boxes: [],
-      accent: '#FFD166',
-      accent2: '#FF6B6B',
+      accent: '#FFE500',
+      accent2: '#D90429',
       // Never put politician faces beside pay/debt figures
       allow_portrait: false,
       has_bg_photo: false,
@@ -118,12 +163,19 @@ export function buildCoverDataFromPayload(data = {}) {
     return {
       mode: 'number_contrast',
       town,
+      badge_tag: `${town} • MLA`,
+      line1: '₹1.25L vs ₹3,000',
+      line2: 'ఎమ్మెల్యే జీతం',
+      line3: 'అసలు లెక్క!',
       headline: capWords('ఎమ్మెల్యే జీతం vs సర్పంచ్', 5),
       big_num: '₹1.25L',
       contrast_num: '₹3,000',
+      left_tag: 'MLA / నెల',
+      right_tag: 'సర్పంచ్ / నెల',
+      impact_text: '41 రెట్లు తేడా!',
       boxes: [],
-      accent: '#FFD166',
-      accent2: '#FF6B6B',
+      accent: '#FFE500',
+      accent2: '#D90429',
       allow_portrait: false,
       has_bg_photo: false,
       title_te: titleTe
@@ -132,38 +184,45 @@ export function buildCoverDataFromPayload(data = {}) {
 
   const rawNum = String(data.amount_display || '').trim();
   const hasDigit = /\d/.test(rawNum);
-  const textForNums = `${data.headline_te || ''} ${data.summary_te || ''}`;
-  const foundNums = [...new Set((textForNums.match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2))];
+  const poster = buildFactPosterLines(data, town);
 
-  if (foundNums.length >= 2) {
+  if (poster.foundNums.length >= 2) {
     return {
       mode: 'number_contrast',
       town,
+      badge_tag,
+      line1: town,
+      line2: `${poster.foundNums[0]} vs ${poster.foundNums[1]}`,
+      line3: data.slot === 'district_record' ? 'అరుదైన రికార్డు?' : 'ఎలా సాధ్యం?',
       headline: capWords(data.cover_headline_te || `${town} అరుదైన వాస్తవం`, 5),
-      big_num: foundNums[0],
-      contrast_num: foundNums[1],
-      left_tag: 'సంఖ్య 1',
-      right_tag: 'సంఖ్య 2',
-      impact_text: 'అసలు నిజం!',
+      big_num: poster.foundNums[0],
+      contrast_num: poster.foundNums[1],
+      left_tag: '',
+      right_tag: '',
+      impact_text: data.slot === 'district_record' ? 'అరుదైన రికార్డు!' : 'అసలు నిజం!',
       boxes: [],
       accent: '#FFE500',
-      accent2: '#E50914',
+      accent2: '#D90429',
       has_bg_photo: Boolean(data.has_bg_photo),
       title_te: titleTe
     };
   }
 
   return {
-    mode: hasDigit || foundNums.length === 1 ? 'number_contrast' : 'landmark_photo',
+    mode: hasDigit ? 'number_contrast' : 'landmark_photo',
     town,
-    headline: capWords(data.cover_headline_te || (hasDigit ? 'మీ పన్ను లెక్క ఇదే' : 'ఇది మీకు తెలుసా?'), 5),
-    big_num: hasDigit ? rawNum.slice(0, 14) : foundNums[0] || town,
+    badge_tag,
+    line1: poster.line1,
+    line2: poster.line2,
+    line3: poster.line3,
+    headline: capWords(data.cover_headline_te || (hasDigit ? 'మీ పన్ను లెక్క ఇదే' : `${town} తెలుసా?`), 5),
+    big_num: hasDigit ? rawNum.slice(0, 14) : poster.foundNums[0] || '',
     contrast_num: '',
     left_tag: town,
     impact_text: 'అసలు నిజం!',
     boxes: [],
     accent: '#FFE500',
-    accent2: '#E50914',
+    accent2: '#D90429',
     has_bg_photo: Boolean(data.has_bg_photo),
     title_te: titleTe
   };
