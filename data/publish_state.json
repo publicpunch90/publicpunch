@@ -1,10 +1,10 @@
 {
-  "content_id": "2026-12-24:8pm",
+  "content_id": "mla_queue:6:dr-p-v-parthasarathi",
   "platforms": {
     "telegram_card": false,
     "instagram_card": false,
     "telegram_reel": true,
-    "instagram_reel": true,
+    "instagram_reel": false,
     "youtube_short": true
   }
 }
