@@ -12,6 +12,8 @@ Government spending records in India (daily Government Orders, budget proposals,
   - **1:00 PM IST (`30 7 * * *` UTC):** Fact or True/False Reel (from verified Fact Bank)
   - **6:00 PM IST (`30 12 * * *` UTC):** Third Reel *(only when effective `REELS_PER_DAY === 3` and ≥ 60 unused facts)*
   - **8:00 PM IST (`30 14 * * *` UTC):** Daily district/representative series (finishes unposted `data/mla_queue.json` first)
+  - **Thursday 7:00 PM IST (`30 13 * * 4` UTC):** **Long Video #1 (`16:9`)** — Full District Accountability Report (`long_district`, regular YouTube video + custom thumbnail)
+  - **Sunday 11:00 AM IST (`30 5 * * 0` UTC):** **Long Video #2 (`16:9`)** — AP Public Money & Citizen Rights Deep Dive (`long_deep_dive`, regular YouTube video + custom thumbnail)
   - **Sunday 4:00 AM IST (`30 22 * * 6` UTC):** Weekly Fact Bank refresh + Instagram Insights report
 
 ---
@@ -95,7 +97,18 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `scripts/publish.mjs` | Publishes card + Reel to Telegram (no captions) and Instagram (`imgbb` for PNG, rolling GitHub Release `latest-reel` for MP4). Skips cleanly if `data/latest_go.json` is missing. |
 | `scripts/run_daily.ps1` | Optional Windows local runner (loads `.env`, runs `fetch → render → reel → publish`, commits `data/seen_gos.json`). |
 | `templates/go_card.html` | `1080×1350` dark frosted-glass Telugu-only hook card over full-bleed city background (`PUBLIC PUNCH` branding). |
-| `templates/go_reel.html` | `1080×1920` 4-slide vertical Reel template (Hook → Big Number → Summary → Source & `@publicpunch90` CTA). |
+| `templates/go_reel.html` | `1080×1920` 4-slide vertical Reel template (4 rotated YPP layouts, large Slide 4 ask, on-screen-only follow pill, photo credit only — no on-video source lines). |
+| `templates/long_video.html` | `1920×1080` (`16:9`) chapter slide template for 2x/week long YouTube videos (4 rotated YPP palettes, horizontal comparison bars, progress bar, photo credit only). |
+| `templates/long_thumbnail.html` | `1280×720` high-CTR Telugu YouTube thumbnail template (bold title, contrast number, real city/landmark background or illustrated CSS fallback). |
+| `scripts/lib/reel_script.mjs` | Pure narration script builder: category-specific asks (`mla_vote`, `village_next`, fact rotating asks), 5 rotating openings per category, safe initial splitting, 2s True/False pause, pronoun replacement, `"ఒక కోటి రూపాయలు"`, 30-word limit, 4 `layout_variant`s, and source stripping. |
+| `scripts/lib/validator.mjs` | Fail-closed validators: `validatePureTeluguScript`, `validateNoNameOnlyHook`, `validateMinConcreteFacts`, `validateNoSpokenSource`, `validateTeluguMajority`, `validatePhotoReference`, `validateAmountWordsMatch`, `validateAllowedNumbersAndNames`, `validateNoOpinionsOrComparisons`, `validateNotSampleData`. |
+| `scripts/build_long_episode.mjs` | Builds structured chapter JSON (`data/long_episode.json`) for `long_district` and `long_deep_dive` from `district_series.json`, `civic_entitlements.json`, and strict-license photos. |
+| `scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides + `1280×720` `output/thumbnail.png`, generates per-chapter locked TTS voiceover (`Charon` → `edge-tts` fallback + `loudnorm`), stitches `output/long_video.mp4`, and writes YouTube chapter timestamps (`data/long_chapters.json`). |
+| `scripts/publish_youtube_long.mjs` | Resumable YouTube Data API v3 uploader for `16:9` regular videos (not `#Shorts`), auto-chapters + audit sources in description, custom thumbnail via `thumbnails.set`, and cursor advance after success only. |
+| `data/civic_entitlements.json` | Verified December 2026 official AP/India figures (`mp_india`, `mla_ap`, `local_bodies_ap`, `ap_budget_2026_27`, `citizen_rights_ap`). |
+| `data/long_video_cursor.json` | Tracks `districtIndex`, `deepDiveIndex`, and `postedIds` for 2x/week long YouTube videos (no duplicate uploads). |
+| `data/fact_bank.json` | 116 verified pure-Telugu facts (led by 20 high-impact accountability facts from `civic_entitlements.json`, 0 non-Telugu Indic leaks, 0 unresolved pronouns). |
+| `tests/long_video.test.mjs` | Tests `long_district` and `long_deep_dive` builders, pure Telugu narration, zero spoken sources, and zero on-video `#source`. |
 | `data/seen_gos.json` | Deduplication list (tracked in Git; auto-committed by GitHub Actions). |
 | `data/sample_data.json` | Sample payload used **only** with explicit `--sample` flag (`npm run demo` / `npm run reel:demo`). |
 | `data/latest_go.json` | Active run payload (gitignored). |
@@ -119,6 +132,11 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `npm run render` | `node scripts/render_card.mjs` | Renders `output/card.png` from `data/latest_go.json` only (optional `#chart-block`). |
 | `npm run reel` | `node scripts/render_reel.mjs` | Renders `output/reel.mp4` (or leaves 4 slide PNGs if full FFmpeg is absent locally). |
 | `npm run publish` | `node scripts/publish.mjs` | Publishes card + Reel to Telegram & Instagram (skips if `latest_go.json` missing). |
+| `npm run yt:auth` | `node scripts/get_youtube_token.mjs` | One-time local OAuth helper to generate `YOUTUBE_REFRESH_TOKEN`. |
+| `npm run long:build` | `node scripts/build_long_episode.mjs` | Builds `data/long_episode.json` (`--mode district` or `--mode deep_dive`). |
+| `npm run long:render` | `node scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides, `1280×720` thumbnail, and `output/long_video.mp4`. |
+| `npm run long:publish` | `node scripts/publish_youtube_long.mjs` | Uploads `16:9` long video + custom thumbnail + chapter timestamps to YouTube. |
+| `npm test` | `node --test tests/*.test.mjs` | Runs all 43 unit tests (validators, scripts, image pipeline, fact bank, long videos). |
 | `npm run demo` | `node scripts/render_card.mjs --sample` | Renders sample card locally (never publishes). |
 | `npm run reel:demo` | `node scripts/render_reel.mjs --sample` | Renders sample Reel slides/MP4 locally (never publishes). |
 
@@ -315,6 +333,18 @@ node scripts/fetch_city_bg.mjs "Kurnool"
 
 ---
 
+## 2x/Week Long YouTube Videos (`16:9`, 5–8 min)
+Running alongside daily Shorts/Reels/Telegram inside the same single workflow (`.github/workflows/publish.yml`) using **zero extra secrets** and the **same locked TTS voice (`Charon` → `edge-tts` `te-IN-MohanNeural` + `loudnorm`)**:
+
+1. **Thursday 7:00 PM IST (`long_district`):** *Full District Accountability Report* — rotates district by district through `data/district_series.json`.
+   - Chapters: Hook (MP ₹2.86L vs Sarpanch ₹3,000 + ₹1.32L debt/citizen) → District MP (pay, DA, MPLADS ₹5 Cr/yr, 71.8% AP unspent) → District MLAs (2 per slide, neutral, BNS Sec. 356 safe) → AP Budget ₹100 breakdown & 16th FC ₹28,785 Cr local grants → Citizen Rights (RTI ₹0/₹10 + ₹25k penalty, Gram Sabha Sec. 6) → Closing CTA.
+2. **Sunday 11:00 AM IST (`long_deep_dive`):** *Evergreen AP Public Money & Citizen Rights Deep Dives* — high-searchability Telugu explainers (*MP vs MLA vs Sarpanch 95x pay gap*, *AP Budget 2026–27 ₹100 breakdown*, etc.).
+3. **Per-Chapter Locked Audio:** Each chapter is synthesized separately (20–60s so Gemini TTS never loops), stitched with FFmpeg, and timed into `data/long_chapters.json` for automatic YouTube chapter timestamps (`00:00`, `00:34`, ...).
+4. **Custom Thumbnail & Metadata:** Renders a bold `1280×720` PNG thumbnail (`templates/long_thumbnail.html`), uploads via `thumbnails.set`, puts chapter timestamps + public sources in the YouTube description, and keeps **no on-video or spoken source lines**.
+5. **Idempotent Cursor:** `data/long_video_cursor.json` (`districtIndex`, `deepDiveIndex`, `postedIds`) advances **only** after a successful YouTube upload.
+
+---
+
 ## Completed Milestones & Backlog
 - [x] Isolated local Git config (`publicpunch90`) separate from global Git account.
 - [x] Production bug fixes (no sample fallback, fail loud on fetch errors, track `data/seen_gos.json`).
@@ -326,6 +356,7 @@ node scripts/fetch_city_bg.mjs "Kurnool"
 - [x] Single unified automatic workflow (`.github/workflows/publish.yml`) with per-platform idempotent `data/publish_state.json`.
 - [x] Verified December 2026 `data/civic_entitlements.json`, **3-Fact Accountability Formula**, **4 rotated YPP layout variants**, and **116 pure-Telugu facts** in `data/fact_bank.json` (led by 20 high-impact accountability facts).
 - [x] Removed on-video and spoken source lines (stored internally in JSON & added to IG/YT captions).
-- [x] **40/40** unit tests passing (`npm test`) and **116/116** facts passing fail-closed validation.
+- [x] **43/43** unit tests passing (`npm test`) and **116/116** facts passing fail-closed validation.
+- [x] **2x/week `16:9` long YouTube videos** (`long_district` Thu 7 PM IST, `long_deep_dive` Sun 11 AM IST) with per-chapter locked TTS, auto-chapters, and custom `1280×720` thumbnails.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
 - [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.
