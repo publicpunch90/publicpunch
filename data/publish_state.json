@@ -1,9 +1,9 @@
 {
-  "content_id": "2026-12-25:8pm",
+  "content_id": "2026-12-25:1pm",
   "platforms": {
     "telegram_card": false,
     "instagram_card": false,
-    "telegram_reel": true,
+    "telegram_reel": false,
     "instagram_reel": true,
     "youtube_short": true
   }

@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "2026-12-25:1pm",
+    "format": "short_reel_9x16",
+    "title_te": "విశాఖపట్నం పోర్టు భారతదేశంలోని పన్నెండు ప్రధాన ఓడరేవులలో ఒకటి మరియు ఆంధ్రప్రదేశ్‌లో ఉన్న ఏకైక ప్రధాన ఓడరేవు.",
+    "verified_date": "2026-12-25",
+    "published_at": "2026-12-25T16:36:52.380Z",
+    "audit_sources": [
+      {
+        "label": "Wikipedia + Wikidata",
+        "url": "https://en.wikipedia.org/wiki/Visakhapatnam_Port",
+        "claims": "విశాఖపట్నం పోర్టు భారతదేశంలోని పన్నెండు ప్రధాన ఓడరేవులలో ఒకటి మరియు ఆంధ్రప్రదేశ్‌లో ఉన్న ఏకైక ప్రధాన ఓడరేవు."
+      }
+    ]
+  },
+  {
     "content_id": "long_deep_dive:mp_mla_sarpanch_pay_gap",
     "format": "youtube_long_16x9",
     "title_te": "ఎంపీ vs ఎమ్మెల్యే vs సర్పంచ్: 95 రెట్లు జీతాల తేడా, ట్యాక్స్ మినహాయింపులు & డబుల్ పెన్షన్ అసలు లెక్క!",

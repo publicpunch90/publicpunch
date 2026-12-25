@@ -414,7 +414,7 @@
       "secondary_source_url": "https://www.wikidata.org/wiki/Q7935583",
       "source_label": "Wikipedia + Wikidata",
       "is_record_claim": true,
-      "used": false,
+      "used": true,
       "fetched_at": "2026-12-24",
       "true_false_variant": {
         "statement_te": "విశాఖపట్నం పోర్టు భారతదేశంలోని పన్నెండు ప్రధాన ఓడరేవులలో ఒకటి మరియు ఆంధ్రప్రదేశ్‌లో ఉన్న ఏకైక ప్రధాన ఓడరేవు.",
