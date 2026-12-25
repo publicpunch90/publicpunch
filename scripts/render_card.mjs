@@ -128,23 +128,31 @@ await page.evaluate(
   { data: cardData, bgUri: bgDataUri, credit: bgCredit }
 );
 
-// Pre-publish check: verify visible text fits within 1080x1350 card viewport
-const layoutIssues = await page.evaluate(() => {
-  const issues = [];
-  const checkIds = ['badge', 'date', 'hook_te', 'headline_te', 'summary_te', 'amount_display', 'source'];
-  for (const id of checkIds) {
-    const el = document.getElementById(id);
-    if (!el || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;
-    const rect = el.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) {
-      issues.push(`Element #${id} has zero visible size.`);
+// Auto-fit: if long Telugu copy pushes footer past 1350px, step down to compact / ultra-compact layout
+const measureIssues = () =>
+  page.evaluate(() => {
+    const issues = [];
+    const checkIds = ['badge', 'date', 'hook_te', 'headline_te', 'summary_te', 'amount_display', 'source'];
+    for (const id of checkIds) {
+      const el = document.getElementById(id);
+      if (!el || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        issues.push(`Element #${id} has zero visible size.`);
+      }
+      if (rect.bottom > 1350 || rect.right > 1080 || rect.top < 0 || rect.left < 0) {
+        issues.push(`Element #${id} overflows card bounds (${Math.round(rect.left)},${Math.round(rect.top)}..${Math.round(rect.right)},${Math.round(rect.bottom)}).`);
+      }
     }
-    if (rect.bottom > 1350 || rect.right > 1080 || rect.top < 0 || rect.left < 0) {
-      issues.push(`Element #${id} overflows card bounds (${Math.round(rect.left)},${Math.round(rect.top)}..${Math.round(rect.right)},${Math.round(rect.bottom)}).`);
-    }
-  }
-  return issues;
-});
+    return issues;
+  });
+
+let layoutIssues = await measureIssues();
+for (const mode of ['compact', 'ultra-compact']) {
+  if (layoutIssues.length === 0) break;
+  await page.evaluate((cls) => document.body.classList.add(cls), mode);
+  layoutIssues = await measureIssues();
+}
 
 if (layoutIssues.length > 0) {
   await browser.close();
