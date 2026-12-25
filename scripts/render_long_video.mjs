@@ -82,49 +82,107 @@ function formatTimestamp(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-/** Generate per-chapter Telugu voiceover using the exact same locked TTS voice (Charon -> edge-tts fallback). */
+/** Split a long Telugu chapter into ~360-char sentence chunks so TTS never loops or garbles. */
+function chunkTeluguScript(text = '', maxChars = 380) {
+  const sentences = String(text || '')
+    .split(/(?<=[.?!])\s+/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const chunks = [];
+  let buf = '';
+  for (const s of sentences) {
+    if (!buf) {
+      buf = s;
+    } else if (`${buf} ${s}`.length <= maxChars) {
+      buf = `${buf} ${s}`;
+    } else {
+      chunks.push(buf);
+      buf = s;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length > 0 ? chunks : [String(text || '').trim()];
+}
+
+/** Synthesize a single short pure-Telugu chunk (NO English prompt instructions so TTS never reads English aloud!). */
+async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
+  const maxExpectedSeconds = Math.max(12, Math.ceil(chunkText.length / 9.5) + 5);
+  for (const model of models) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: chunkText }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+              }
+            })
+          }
+        );
+        if (!res.ok) break;
+        const data = await res.json();
+        const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+        if (!audioPart) continue;
+        const raw = Buffer.from(audioPart.inlineData.data, 'base64');
+        const mime = audioPart.inlineData.mimeType || '';
+        const wav = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
+        const dur = getWavDurationSeconds(wav, 24000);
+        if (dur > maxExpectedSeconds) {
+          console.log(`TTS chunk (${model}) too long (${dur.toFixed(1)}s > ${maxExpectedSeconds}s); retrying.`);
+          continue;
+        }
+        return wav;
+      } catch {
+        // try next
+      }
+    }
+  }
+  return null;
+}
+
+/** Extract raw PCM bytes from a WAV buffer. */
+function stripWavHeader(buf) {
+  if (!buf || buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF') return buf;
+  let offset = 12;
+  while (offset + 8 <= buf.length) {
+    const chunkId = buf.toString('ascii', offset, offset + 4);
+    const chunkSize = buf.readUInt32LE(offset + 4);
+    if (chunkId === 'data') return buf.subarray(offset + 8, offset + 8 + chunkSize);
+    offset += 8 + chunkSize + (chunkSize % 2);
+  }
+  return buf.subarray(44);
+}
+
+/** Generate per-chapter Telugu voiceover using the locked Charon voice (pure Telugu text only -> zero English leaks!). */
 async function generateChapterAudio(scriptText, outWav, outMp3) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
-  const prompt =
-    'Speak the following Telugu script EXACTLY ONCE from start to finish in a warm, deep, natural, confident male voice — like a real human Telugu journalist casually explaining an interesting fact to a friend. Natural breathing, smooth everyday conversational flow, clear pronunciation, never robotic or textbook-formal. Say numbers and decimal amounts naturally the way Telugu people actually speak (NEVER say "రూపాయి" before a number or read currency symbols literally). Do NOT repeat, restart, or re-read any sentence or phrase, and do NOT add extra words. Pronounce "మీకు" strictly with the long "ee" sound ("MEE-ku"), never as "మాకు" ("maa-ku"):\n\n' +
-    scriptText;
-  const maxExpectedSeconds = Math.max(15, Math.ceil(scriptText.length / 9.0) + 6);
 
   if (apiKey) {
-    for (const model of models) {
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-                  responseModalities: ['AUDIO'],
-                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-                }
-              })
-            }
-          );
-          if (!res.ok) break;
-          const data = await res.json();
-          const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-          if (!audioPart) continue;
-          const raw = Buffer.from(audioPart.inlineData.data, 'base64');
-          const mime = audioPart.inlineData.mimeType || '';
-          const wav = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
-          const dur = getWavDurationSeconds(wav, 24000);
-          if (dur > maxExpectedSeconds) continue;
-          fs.writeFileSync(outWav, wav);
-          return outWav;
-        } catch {
-          // try next
-        }
+    const chunks = chunkTeluguScript(scriptText, 380);
+    const pcmParts = [];
+    let allOk = true;
+    for (let i = 0; i < chunks.length; i++) {
+      const wav = await synthesizePureTeluguChunk(chunks[i], apiKey, voiceName, models);
+      if (!wav) {
+        allOk = false;
+        break;
       }
+      pcmParts.push(stripWavHeader(wav));
+      if (i < chunks.length - 1) {
+        // Tiny 0.25s natural breath pause between chunks
+        pcmParts.push(Buffer.alloc(24000 * 2 * 0.25));
+      }
+    }
+    if (allOk && pcmParts.length > 0) {
+      fs.writeFileSync(outWav, pcmToWav(Buffer.concat(pcmParts), 24000));
+      return outWav;
     }
   }
 
