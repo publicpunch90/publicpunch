@@ -119,6 +119,40 @@ export function validateNoOpinionsOrComparisons(text = '') {
   return { ok: true };
 }
 
+const CREATOR_NOTE_BLOCKED_PATTERNS = [
+  // Voting advice
+  /\b(vote for|don't vote|do not vote|never vote|cast your vote for|support (?:tdp|ysrcp|bjp|jsp|congress))\b/i,
+  /(ఓటు వేయండి|ఓటు వేయవద్దు|ఓటు వేయకండి|ఎన్నికల్లో గెలిపించండి|ఓడించండి)/u,
+  // Party opinions / endorsements / partisan attacks
+  /\b(?:tdp|ysrcp|bjp|jsp|congress|ycp)\s+(?:is\s+)?(?:best|worst|better|worse|corrupt|failed|useless|great|good|bad|scam)\b/i,
+  /(మెరుగైన పార్టీ|చెత్త పార్టీ|మంచి పార్టీ|పార్టీకి ఓటు|పార్టీని గెలిపించండి|పార్టీని ఓడించండి|విఫలమయ్యారు|అవినీతి పార్టీ)/u,
+  // Direct accusations / defamatory labels
+  /\b(corrupt|scam|scammer|thief|looted|cheated|betrayed|criminal leader|bribe taker|fraudster)\b/i,
+  /(అవినీతి|అవినీతిపరుడు|దొంగ|దోపిడీ|మోసం చేశారు|మోసగాడు|లంచం తీసుకున్నారు|చెత్త నాయకుడు)/u
+];
+
+/**
+ * Validate creator's own opinion/example note:
+ * - Allows practical civic advice (RTI, Gram Sabha, checking portals, billing audits, etc.)
+ * - Strictly blocks party opinions, accusations, and voting advice.
+ */
+export function validateCreatorNote(note = {}) {
+  const combined = [note?.my_opinion, note?.my_example].filter(Boolean).join(' ').trim();
+  if (!combined) {
+    return { ok: false, reason: 'Creator note is empty (missing my_opinion and my_example).' };
+  }
+  for (const re of CREATOR_NOTE_BLOCKED_PATTERNS) {
+    const match = combined.match(re);
+    if (match) {
+      return {
+        ok: false,
+        reason: `Creator note blocked (party opinion / accusation / voting advice): "${match[0]}".`
+      };
+    }
+  }
+  return { ok: true };
+}
+
 /** Ensure a work/source record is verified with URL and date. */
 export function validateSourceRecord(record = {}) {
   if (record.verified !== true) {

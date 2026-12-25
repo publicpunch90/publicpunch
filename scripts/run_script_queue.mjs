@@ -1,0 +1,266 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { sendOpsAlert } from './lib/ops_alert.mjs';
+import { loadScriptHistory, recordScriptHistory, getEpisodeFullScript } from './lib/creator_authenticity.mjs';
+import {
+  QUEUE_DIR,
+  MY_VIEWS_PATH,
+  QUEUE_STATE_PATH,
+  validateQueueSchema,
+  loadQueuedScripts,
+  loadQueueState,
+  markPlatformPosted,
+  markScriptSkipped,
+  getEligibleCandidates,
+  daysOfContentRemaining,
+  resolveMyView,
+  checkClaimsGroundScript,
+  verifyClaimSources,
+  runAiFactCheck,
+  checkScriptPolicy,
+  verifyRenderedMedia,
+  buildEpisodeFromQueuedScript
+} from './lib/script_queue.mjs';
+
+function getFlag(name, fallback = '') {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === `--${name}` && args[i + 1]) return args[i + 1];
+    if (args[i].startsWith(`--${name}=`)) return args[i].slice(name.length + 3);
+  }
+  return fallback;
+}
+
+function hasFlag(name) {
+  return process.argv.slice(2).includes(`--${name}`);
+}
+
+async function runChecksForScript(script, history, { skipSourceFetch, skipAiFactCheck }) {
+  const schema = validateQueueSchema(script);
+  if (!schema.ok) {
+    return { ok: false, step: 'schema', reason: schema.errors.join('; ') };
+  }
+
+  const claimCheck = checkClaimsGroundScript(script);
+  if (!claimCheck.ok) {
+    return { ok: false, step: 'claims', reason: claimCheck.reason };
+  }
+
+  const policy = checkScriptPolicy(script, history, { maxMatchRatio: 0.3 });
+  if (!policy.ok) {
+    return { ok: false, step: 'policy', reason: policy.reason };
+  }
+
+  let fetchedSources = [];
+  if (!skipSourceFetch) {
+    const srcCheck = await verifyClaimSources(script.claims);
+    if (!srcCheck.ok) {
+      return { ok: false, step: 'sources', reason: srcCheck.reason };
+    }
+    fetchedSources = srcCheck.fetchedSources;
+  }
+
+  if (!skipAiFactCheck) {
+    const aiCheck = await runAiFactCheck(script, fetchedSources);
+    if (!aiCheck.ok) {
+      return { ok: false, step: 'ai_fact_check', reason: aiCheck.reason };
+    }
+  }
+
+  return { ok: true, fetchedSources };
+}
+
+async function main() {
+  if (process.env.PAUSE_POSTING === 'true') {
+    console.log('PAUSE_POSTING=true — skipping automatic script queue run.');
+    return;
+  }
+
+  const type = getFlag('type', process.env.QUEUE_TYPE || 'long').trim().toLowerCase();
+  const queueDir = path.resolve(getFlag('queue-dir', QUEUE_DIR));
+  const statePath = path.resolve(getFlag('state-path', QUEUE_STATE_PATH));
+  const myViewsPath = path.resolve(getFlag('my-views-path', MY_VIEWS_PATH));
+  const dryRun = hasFlag('dry-run') || process.env.DRY_RUN === 'true';
+  const skipRender = hasFlag('skip-render');
+  const skipSourceFetch = hasFlag('skip-source-fetch');
+  const skipAiFactCheck = hasFlag('skip-ai-fact-check');
+
+  if (!['long', 'short'].includes(type)) {
+    throw new Error(`Invalid --type "${type}". Expected "long" or "short".`);
+  }
+
+  const requiredPlatforms = type === 'long'
+    ? ['youtube_long']
+    : ['telegram_reel', 'instagram_reel', 'youtube_short'];
+
+  const scripts = loadQueuedScripts(queueDir);
+  const state = loadQueueState(statePath);
+  const history = loadScriptHistory();
+
+  // Check remaining days of valid content (< 7 days -> Telegram alert)
+  const stock = daysOfContentRemaining(scripts, state, { thresholdDays: 7 });
+  if (stock.lowStock) {
+    const alertMsg = `⚠️ Public Punch queue low stock: ${stock.longCount} long (${stock.longDays}d), ${stock.shortCount} short (${stock.shortDays}d). Under 7 days of content remain.`;
+    console.log(alertMsg);
+    if (!dryRun) await sendOpsAlert(alertMsg);
+  }
+
+  const candidates = getEligibleCandidates(scripts, state, { type, requiredPlatforms });
+  if (candidates.length === 0) {
+    const msg = `ℹ️ Public Punch queue empty for type="${type}". Posting nothing.`;
+    console.log(msg);
+    if (!dryRun) await sendOpsAlert(msg);
+    return;
+  }
+
+  for (const script of candidates) {
+    console.log(`Checking candidate script: ${script.id} (${script.format})`);
+    const check = await runChecksForScript(script, history, { skipSourceFetch, skipAiFactCheck });
+    if (!check.ok) {
+      const msg = `⏭️ Skipped "${script.id}" (failed ${check.step}): ${check.reason}`;
+      console.log(msg);
+      if (!dryRun) {
+        markScriptSkipped(state, script.id, `${check.step}: ${check.reason}`, statePath);
+        await sendOpsAlert(msg);
+      }
+      continue; // Automatically try next valid evergreen script!
+    }
+
+    // Optional MY VIEW (never blocks, never invented)
+    const myView = resolveMyView(script.id, { myViewsPath });
+    console.log(`MY VIEW resolution for ${script.id}: ${myView.mode}`);
+
+    const episode = buildEpisodeFromQueuedScript(script, { myView });
+    const outDir = path.resolve('output/queue', script.id.replace(/[^a-zA-Z0-9._-]/g, '_'));
+    fs.mkdirSync(outDir, { recursive: true });
+    const epPath = path.join(outDir, 'episode.json');
+    const outVideo = path.join(outDir, 'video.mp4');
+    const outThumb = path.join(outDir, 'thumbnail.png');
+    const chaptersOut = path.join(outDir, 'chapters.json');
+    const fitReportPath = path.join(outDir, 'fit_report.json');
+
+    fs.writeFileSync(epPath, `${JSON.stringify(episode, null, 2)}\n`);
+
+    if (!skipRender) {
+      // Keep canonical long_episode.json updated when running type=long
+      if (type === 'long') {
+        fs.writeFileSync(path.resolve('data/long_episode.json'), `${JSON.stringify(episode, null, 2)}\n`);
+      }
+
+      try {
+        execFileSync(
+          'node',
+          [
+            'scripts/render_long_video.mjs',
+            '--episode', epPath,
+            '--out-dir', outDir,
+            '--out-video', outVideo,
+            '--out-thumb', outThumb,
+            '--chapters-out', chaptersOut,
+            '--fit-report', fitReportPath
+          ],
+          { stdio: 'inherit' }
+        );
+      } catch (err) {
+        const msg = `⏭️ Skipped "${script.id}" (render failed): ${err.message}`;
+        console.log(msg);
+        if (!dryRun) {
+          markScriptSkipped(state, script.id, `render: ${err.message}`, statePath);
+          await sendOpsAlert(msg);
+        }
+        continue;
+      }
+
+      const slidePaths = episode.chapters.map((_, idx) => path.join(outDir, `chapter_${idx + 1}.png`));
+      const fitReport = fs.existsSync(fitReportPath) ? JSON.parse(fs.readFileSync(fitReportPath, 'utf-8')) : null;
+      const qa = verifyRenderedMedia({
+        videoPath: fs.existsSync(outVideo) ? outVideo : '',
+        slidePaths,
+        fitReport,
+        toleranceSec: 2.5
+      });
+
+      if (!qa.ok) {
+        const msg = `⏭️ Skipped "${script.id}" (post-render QA failed): ${qa.reason}`;
+        console.log(msg);
+        if (!dryRun) {
+          markScriptSkipped(state, script.id, `qa: ${qa.reason}`, statePath);
+          await sendOpsAlert(msg);
+        }
+        continue;
+      }
+    }
+
+    if (dryRun) {
+      console.log(`[DRY RUN] Script "${script.id}" passed all checks and is ready to publish.`);
+      return;
+    }
+
+    // Publish per platform & save state immediately after each platform succeeds
+    if (type === 'long') {
+      if (!state.posted[script.id]?.youtube_long) {
+        fs.copyFileSync(outVideo, path.resolve('output/long_video.mp4'));
+        if (fs.existsSync(outThumb)) fs.copyFileSync(outThumb, path.resolve('output/thumbnail.png'));
+        if (fs.existsSync(chaptersOut)) fs.copyFileSync(chaptersOut, path.resolve('data/long_chapters.json'));
+        execFileSync('node', ['scripts/publish_youtube_long.mjs'], { stdio: 'inherit' });
+        markPlatformPosted(state, script.id, 'youtube_long', { title: script.title }, statePath);
+      }
+      // Also derive 2-3 Shorts metadata alongside the long video
+      if (fs.existsSync(chaptersOut)) {
+        execFileSync(
+          'node',
+          [
+            'scripts/cut_shorts_from_long.mjs',
+            '--episode', epPath,
+            '--chapters', chaptersOut,
+            '--video', outVideo,
+            '--out-dir', path.join(outDir, 'shorts'),
+            '--manifest', path.join(outDir, 'shorts_queue.json')
+          ],
+          { stdio: 'inherit' }
+        );
+      }
+    } else {
+      // Short: run existing publish.mjs which saves per-platform state (telegram_reel, instagram_reel, youtube_short)
+      const latestOut = path.resolve('data/latest_go.json');
+      const shortPayload = {
+        content_id: script.id,
+        hook_te: episode.chapters[0]?.title || script.title,
+        headline_te: script.title,
+        summary_te: episode.chapters[0]?.narration || '',
+        badge: script.format,
+        source_url: script.claims[0]?.source_url || '',
+        source: script.claims[0]?.text || 'Official Source'
+      };
+      fs.writeFileSync(latestOut, `${JSON.stringify(shortPayload, null, 2)}\n`);
+      if (fs.existsSync(outVideo)) {
+        fs.copyFileSync(outVideo, path.resolve('output/reel.mp4'));
+      }
+      execFileSync('node', ['scripts/publish.mjs'], { stdio: 'inherit' });
+      const pubStatePath = path.resolve('data/publish_state.json');
+      const pubState = fs.existsSync(pubStatePath) ? JSON.parse(fs.readFileSync(pubStatePath, 'utf-8')) : null;
+      if (pubState?.content_id === script.id && pubState?.platforms) {
+        for (const p of requiredPlatforms) {
+          if (pubState.platforms[p]) {
+            markPlatformPosted(state, script.id, p, { title: script.title }, statePath);
+          }
+        }
+      }
+    }
+
+    recordScriptHistory({ episode_id: script.id, format: script.format }, getEpisodeFullScript(episode));
+    console.log(`✅ Completed automatic queue run for "${script.id}" (${type}).`);
+    return;
+  }
+
+  const noneMsg = `❌ No valid script passed automatic checks for type="${type}". Nothing published.`;
+  console.log(noneMsg);
+  if (!dryRun) await sendOpsAlert(noneMsg);
+}
+
+main().catch(async (err) => {
+  console.error(err.message);
+  await sendOpsAlert(`❌ Public Punch automatic script queue failed: ${err.message}`);
+  process.exit(1);
+});

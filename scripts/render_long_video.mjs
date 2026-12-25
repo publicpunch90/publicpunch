@@ -3,14 +3,25 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
+import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authenticity.mjs';
 
-const EPISODE_PATH = path.resolve('data/long_episode.json');
-const CHAPTERS_OUT_PATH = path.resolve('data/long_chapters.json');
+function getFlag(name, fallback = '') {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === `--${name}` && args[i + 1]) return args[i + 1];
+    if (args[i].startsWith(`--${name}=`)) return args[i].slice(name.length + 3);
+  }
+  return fallback;
+}
+
+const EPISODE_PATH = path.resolve(getFlag('episode', process.env.LONG_EPISODE_PATH || 'data/long_episode.json'));
+const OUTPUT_DIR = path.resolve(getFlag('out-dir', process.env.LONG_OUT_DIR || 'output/long'));
+const CHAPTERS_OUT_PATH = path.resolve(getFlag('chapters-out', process.env.LONG_CHAPTERS_OUT_PATH || 'data/long_chapters.json'));
+const FIT_REPORT_PATH = getFlag('fit-report', process.env.LONG_FIT_REPORT_PATH || '');
 const VIDEO_TEMPLATE = path.resolve('templates/long_video.html');
 const THUMB_TEMPLATE = path.resolve('templates/long_thumbnail.html');
-const OUTPUT_DIR = path.resolve('output/long');
-const OUT_VIDEO = path.resolve('output/long_video.mp4');
-const OUT_THUMB = path.resolve('output/thumbnail.png');
+const OUT_VIDEO = path.resolve(getFlag('out-video', process.env.LONG_OUT_VIDEO || 'output/long_video.mp4'));
+const OUT_THUMB = path.resolve(getFlag('out-thumb', process.env.LONG_OUT_THUMB || 'output/thumbnail.png'));
 
 if (!fs.existsSync(EPISODE_PATH)) {
   console.log(`Skipping long video render: ${EPISODE_PATH} not found.`);
@@ -18,6 +29,9 @@ if (!fs.existsSync(EPISODE_PATH)) {
 }
 
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+fs.mkdirSync(path.dirname(OUT_VIDEO), { recursive: true });
+fs.mkdirSync(path.dirname(OUT_THUMB), { recursive: true });
+fs.mkdirSync(path.dirname(CHAPTERS_OUT_PATH), { recursive: true });
 fs.rmSync(OUT_VIDEO, { force: true });
 fs.rmSync(OUT_THUMB, { force: true });
 
@@ -212,7 +226,7 @@ try {
     const ch = episode.chapters[i];
     await page.setContent(videoHtml, { waitUntil: 'networkidle' });
     await page.evaluate(
-      ({ ch, idx, total, badge, layout, bgUri, credit }) => {
+      ({ ch, proof, idx, total, badge, layout, bgUri, credit }) => {
         document.body.classList.add(`layout-${layout || 'taxpayer_receipt'}`);
         document.getElementById('series_badge').textContent = badge;
         document.getElementById('chapter_pill').textContent = `${idx + 1} / ${total}`;
@@ -259,6 +273,55 @@ try {
           chartBlock.style.display = 'flex';
         }
 
+        const proofCard = document.getElementById('proof_card');
+        if (proofCard && proof && proof.proof_title) {
+          const typeLabels = {
+            order_excerpt: 'అధికారిక ఉత్తర్వు భాగం',
+            official_page: 'అధికారిక వెబ్ పేజీ',
+            form: 'దరఖాస్తు ఫారం నమూనా',
+            chart: 'అధికారిక డేటా'
+          };
+          document.getElementById('proof_type_badge').textContent = typeLabels[proof.proof_type] || 'ఆధార పత్రం';
+          document.getElementById('proof_redacted_badge').textContent = proof.redacted ? 'PII REDACTED' : '';
+          document.getElementById('proof_title').textContent = proof.proof_title || '';
+
+          const excerptEl = document.getElementById('proof_excerpt');
+          excerptEl.textContent = '';
+          const excerptText = String(proof.proof_excerpt || '');
+          const highlightText = String(proof.proof_highlight || '');
+          if (excerptText && highlightText && excerptText.includes(highlightText)) {
+            const idxH = excerptText.indexOf(highlightText);
+            excerptEl.append(document.createTextNode(excerptText.slice(0, idxH)));
+            const mark = document.createElement('mark');
+            mark.textContent = highlightText;
+            excerptEl.append(mark);
+            excerptEl.append(document.createTextNode(excerptText.slice(idxH + highlightText.length)));
+          } else if (excerptText) {
+            excerptEl.textContent = excerptText;
+          } else {
+            excerptEl.style.display = 'none';
+          }
+
+          const rowsEl = document.getElementById('proof_rows');
+          rowsEl.textContent = '';
+          for (const r of (proof.rows || []).slice(0, 4)) {
+            const row = document.createElement('div');
+            row.className = 'proof-row';
+            const rl = document.createElement('span');
+            rl.className = 'proof-row-label';
+            rl.textContent = r.label || '';
+            const rv = document.createElement('span');
+            rv.className = 'proof-row-value';
+            rv.textContent = r.value || '';
+            row.append(rl, rv);
+            rowsEl.appendChild(row);
+          }
+
+          const metaParts = [proof.proof_source_label || ''].filter(Boolean);
+          document.getElementById('proof_meta').textContent = metaParts.join(' • ');
+          proofCard.style.display = 'flex';
+        }
+
         const bg = document.getElementById('bg-layer');
         if (bgUri) {
           bg.style.backgroundImage = `url("${bgUri}")`;
@@ -267,11 +330,45 @@ try {
         }
         return document.fonts.ready;
       },
-      { ch, idx: i, total, badge: episode.series_badge, layout: episode.layout_variant, bgUri: bgDataUri, credit: photoCreditOnly }
+      {
+        ch,
+        proof: ch.proof_screen ? sanitizeProofScreen(ch.proof_screen) : null,
+        idx: i,
+        total,
+        badge: episode.series_badge,
+        layout: episode.format || episode.layout_variant,
+        bgUri: bgDataUri,
+        credit: photoCreditOnly
+      }
     );
+    const slideOverflows = await page.evaluate((slideNum) => {
+      const issues = [];
+      const maxW = 1920;
+      const maxH = 1080;
+      const selectors = ['#series_badge', '#chapter_title', '#bullet_list', '#stat_card', '#chart_block', '#proof_card', '.footer'];
+      for (const sel of selectors) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        if (rect.right > maxW + 2 || rect.bottom > maxH + 2 || rect.left < -2 || rect.top < -2) {
+          issues.push({ slide: slideNum, selector: sel, right: Math.round(rect.right), bottom: Math.round(rect.bottom) });
+        }
+      }
+      return issues;
+    }, i + 1);
+    if (!globalThis.__ppFitOverflows) globalThis.__ppFitOverflows = [];
+    globalThis.__ppFitOverflows.push(...slideOverflows);
+
     const sp = path.join(OUTPUT_DIR, `chapter_${i + 1}.png`);
     await page.screenshot({ path: sp, type: 'png' });
     slidePaths.push(sp);
+  }
+  if (FIT_REPORT_PATH) {
+    fs.mkdirSync(path.dirname(path.resolve(FIT_REPORT_PATH)), { recursive: true });
+    fs.writeFileSync(path.resolve(FIT_REPORT_PATH), `${JSON.stringify({ ok: (globalThis.__ppFitOverflows || []).length === 0, overflows: globalThis.__ppFitOverflows || [] }, null, 2)}\n`);
   }
 
   // 2. Render 1280x720 high-CTR YouTube thumbnail
@@ -325,37 +422,93 @@ if (!ffmpegBin || !supportsMp4(ffmpegBin)) {
   process.exit(0);
 }
 
-// 3. Encode each chapter clip with its own locked TTS audio + stitch via concat demuxer
+// 3. Encode each chapter clip: prefer creator's own MP3 recording if present, else locked TTS unchanged
+const creatorVoicePath =
+  episode.voice_override_path && fs.existsSync(episode.voice_override_path)
+    ? episode.voice_override_path
+    : findCreatorVoicePath(episode.episode_id);
 const segmentPaths = [];
 const chapterTimestamps = [];
 let cursorSec = 0;
 
-for (let i = 0; i < episode.chapters.length; i++) {
-  const ch = episode.chapters[i];
-  const sp = slidePaths[i];
-  const outWav = path.join(OUTPUT_DIR, `ch_${i + 1}.wav`);
-  const outMp3 = path.join(OUTPUT_DIR, `ch_${i + 1}.mp3`);
-  const audioFile = await generateChapterAudio(ch.narration, outWav, outMp3);
-  const segSec = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) + 1.0 : 12;
-  const segPath = path.join(OUTPUT_DIR, `seg_${i + 1}.mp4`);
-
-  chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title });
-  cursorSec += segSec;
-
-  const args = ['-y', '-loop', '1', '-i', sp];
-  if (audioFile) {
-    args.push('-i', audioFile, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2');
-  } else {
-    args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-c:a', 'aac', '-b:a', '128k');
+if (creatorVoicePath) {
+  const totalVoiceDur = probeDurationSeconds(ffmpegBin, creatorVoicePath);
+  const weights = episode.chapters.map((ch) => Math.max(20, String(ch.narration || '').length));
+  const totalWeight = weights.reduce((a, b) => a + b, 0);
+  const minSlideSec = 3.0;
+  let durations = weights.map((w) => Math.max(minSlideSec, (w / totalWeight) * totalVoiceDur));
+  const durSum = durations.reduce((a, b) => a + b, 0);
+  if (durSum > 0) {
+    durations = durations.map((d) => (d / durSum) * totalVoiceDur);
   }
-  args.push('-t', segSec.toFixed(2), '-vf', 'scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-r', '30', '-pix_fmt', 'yuv420p', segPath);
-  execFileSync(ffmpegBin, args, { stdio: 'inherit' });
-  segmentPaths.push(segPath);
-}
+  console.log(`Using creator voice recording: ${creatorVoicePath} (${totalVoiceDur.toFixed(1)}s synced across ${episode.chapters.length} slides)`);
 
-const listPath = path.join(OUTPUT_DIR, 'concat.txt');
-fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
-execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', '-movflags', '+faststart', OUT_VIDEO], { stdio: 'inherit' });
+  for (let i = 0; i < episode.chapters.length; i++) {
+    const ch = episode.chapters[i];
+    const sp = slidePaths[i];
+    const segSec = durations[i];
+    const segPath = path.join(OUTPUT_DIR, `seg_${i + 1}.mp4`);
+
+    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title });
+    cursorSec += segSec;
+
+    execFileSync(
+      ffmpegBin,
+      ['-y', '-loop', '1', '-i', sp, '-t', segSec.toFixed(2), '-vf', 'scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-r', '30', '-pix_fmt', 'yuv420p', '-an', segPath],
+      { stdio: 'inherit' }
+    );
+    segmentPaths.push(segPath);
+  }
+
+  const listPath = path.join(OUTPUT_DIR, 'concat.txt');
+  const silentVideo = path.join(OUTPUT_DIR, 'silent_video.mp4');
+  fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
+  execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', silentVideo], { stdio: 'inherit' });
+  execFileSync(
+    ffmpegBin,
+    [
+      '-y',
+      '-i', silentVideo,
+      '-i', creatorVoicePath,
+      '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+      '-c:v', 'copy',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
+      '-shortest',
+      '-movflags', '+faststart',
+      OUT_VIDEO
+    ],
+    { stdio: 'inherit' }
+  );
+  episode.voice_source = 'creator_recording';
+} else {
+  for (let i = 0; i < episode.chapters.length; i++) {
+    const ch = episode.chapters[i];
+    const sp = slidePaths[i];
+    const outWav = path.join(OUTPUT_DIR, `ch_${i + 1}.wav`);
+    const outMp3 = path.join(OUTPUT_DIR, `ch_${i + 1}.mp3`);
+    const audioFile = await generateChapterAudio(ch.narration, outWav, outMp3);
+    const segSec = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) + 1.0 : 8;
+    const segPath = path.join(OUTPUT_DIR, `seg_${i + 1}.mp4`);
+
+    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title });
+    cursorSec += segSec;
+
+    const args = ['-y', '-loop', '1', '-i', sp];
+    if (audioFile) {
+      args.push('-i', audioFile, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2');
+    } else {
+      args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-c:a', 'aac', '-b:a', '128k');
+    }
+    args.push('-t', segSec.toFixed(2), '-vf', 'scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-r', '30', '-pix_fmt', 'yuv420p', segPath);
+    execFileSync(ffmpegBin, args, { stdio: 'inherit' });
+    segmentPaths.push(segPath);
+  }
+
+  const listPath = path.join(OUTPUT_DIR, 'concat.txt');
+  fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
+  execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', '-movflags', '+faststart', OUT_VIDEO], { stdio: 'inherit' });
+  episode.voice_source = 'tts';
+}
 
 const finalDur = probeDurationSeconds(ffmpegBin, OUT_VIDEO);
 const bgmTrack = selectBgmTrack(episode);
@@ -380,5 +533,5 @@ if (bgmPath) {
   fs.renameSync(mixedOut, OUT_VIDEO);
   console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) into long video at 15% volume.`);
 }
-console.log(`Generated long video: ${OUT_VIDEO} (${finalDur.toFixed(1)}s, ${episode.chapters.length} chapters)`);
+console.log(`Generated long video: ${OUT_VIDEO} (${finalDur.toFixed(1)}s, ${episode.chapters.length} chapters, voice_source=${episode.voice_source})`);
 fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(chapterTimestamps, null, 2)}\n`);

@@ -1,0 +1,62 @@
+{
+  "id": "example_rti_rights_ap",
+  "type": "long",
+  "format": "step_by_step",
+  "publish_date": "2026-12-29",
+  "expires_on": "2028-12-31",
+  "evergreen": true,
+  "district_te": "ఆంధ్రప్రదేశ్",
+  "series_badge": "దశలవారీ మార్గదర్శి",
+  "title": "ఆంధ్రప్రదేశ్‌లో RTI దరఖాస్తు ఫీజు ₹10 & 30 రోజుల గడువు",
+  "thumbnail_text": "RTI ఫీజు ₹10 • 30 రోజుల్లో జవాబు",
+  "scenes": [
+    {
+      "title": "సమాచార హక్కు పరిచయం",
+      "on_screen_text": "RTI దరఖాస్తు గడువు 30 రోజులు",
+      "visual": "RTI Act 2005 official portal screen highlight",
+      "narration": "సమాచార హక్కు చట్టం కింద ప్రతి పౌరుడు ప్రభుత్వ రికార్డులను అడగవచ్చు. సాధారణ దరఖాస్తుకు 30 రోజులలోపు సమాచారం అందించాలి."
+    },
+    {
+      "title": "ఫీజు వివరాలు",
+      "on_screen_text": "రాష్ట్రం ₹10 • ఆలస్య జరిమానా ₹25,000",
+      "visual": "Fee table graphic showing ₹10 fee and ₹25,000 penalty",
+      "narration": "సాధారణ దరఖాస్తు ఫీజు ₹10 మాత్రమే. సరైన కారణం లేకుండా జవాబు ఆలస్యం చేస్తే అధికారికి ₹25,000 వరకు జరిమానా విధించే అధికారం ఉంది."
+    },
+    {
+      "title": "ఎలా దరఖాస్తు చేయాలి?",
+      "on_screen_text": "స్పష్టమైన ప్రశ్నలతో దరఖాస్తు పంపండి",
+      "visual": "Checklist of application form fields (personal details redacted)",
+      "narration": "దరఖాస్తులో మీకు కావాల్సిన పత్రం లేదా పని వివరాలను స్పష్టంగా రాయండి. రశీదును భద్రంగా ఉంచుకుంటే గడువు తేదీని సులభంగా గమనించవచ్చు."
+    }
+  ],
+  "shorts": [
+    {
+      "hook": "RTI దరఖాస్తుకు జవాబు రాకపోతే ఏం జరుగుతుంది?",
+      "point": "30 రోజులలోపు జవాబు రాకపోతే అధికారికి ₹25,000 వరకు జరిమానా పడుతుంది."
+    },
+    {
+      "hook": "ప్రభుత్వ లెక్కలు అడగడానికి ఫీజు ఎంత?",
+      "point": "సాధారణ దరఖాస్తు ఫీజు ₹10 మాత్రమే."
+    }
+  ],
+  "claims": [
+    {
+      "text": "RTI response deadline is 30 days under the Right to Information Act",
+      "value": "30",
+      "source_url": "https://rtionline.gov.in/guidelines.php",
+      "source_quote": "30 days"
+    },
+    {
+      "text": "Standard RTI application fee is ₹10",
+      "value": "10",
+      "source_url": "https://rtionline.gov.in/guidelines.php",
+      "source_quote": "Rs. 10"
+    },
+    {
+      "text": "Penalty for PIO delay or refusal is up to ₹25,000",
+      "value": "25000",
+      "source_url": "https://cic.gov.in/right-to-information-act-2005",
+      "source_quote": "twenty-five thousand rupees"
+    }
+  ]
+}

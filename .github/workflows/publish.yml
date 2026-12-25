@@ -1,37 +1,23 @@
-name: Public Punch — Publish
+name: Public Punch — Automatic Script Queue
 
 on:
   schedule:
-    # 1 PM IST (07:30 UTC): fact or true/false
-    - cron: '30 7 * * *'
-    # 6 PM IST (12:30 UTC): third reel (only when REELS_PER_DAY=3)
-    - cron: '30 12 * * *'
-    # 8 PM IST (14:30 UTC): daily series
+    # Long videos: Tue & Sat 7:00 PM IST (13:30 UTC)
+    - cron: '30 13 * * 2,6'
+    # Daily Short: Every day 8:00 PM IST (14:30 UTC)
     - cron: '30 14 * * *'
-    # Weekly Sunday 4:00 AM IST (Sat 22:30 UTC): refresh Fact Bank & Instagram Insights
-    - cron: '30 22 * * 6'
-    # Weekly Thursday 7:00 PM IST (13:30 UTC): 16:9 Long District Accountability Report
-    - cron: '30 13 * * 4'
-    # Weekly Sunday 11:00 AM IST (05:30 UTC): 16:9 Long Deep Dive Explainer
-    - cron: '30 5 * * 0'
   workflow_dispatch:
     inputs:
-      slot:
-        description: 'Slot to run (auto detects from cron time)'
+      type:
+        description: 'Queue type to publish'
         required: false
         type: choice
-        default: auto
+        default: short
         options:
-          - auto
-          - 1pm
-          - 6pm
-          - 8pm
-          - long_district
-          - long_deep_dive
-          - refresh_facts
-          - insights
+          - long
+          - short
       dry_run:
-        description: 'Dry run (collect, validate, and render without publishing or saving state)'
+        description: 'Dry run (run all checks & render without publishing or saving state)'
         required: false
         type: boolean
         default: false
@@ -44,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pipeline:
+  queue:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -55,101 +41,41 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Resolve slot
+      - name: Resolve queue type
         id: resolve
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              '30 7 * * *') echo "slot=1pm" >> "$GITHUB_OUTPUT" ;;
-              '30 12 * * *') echo "slot=6pm" >> "$GITHUB_OUTPUT" ;;
-              '30 14 * * *') echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
-              '30 22 * * 6') echo "slot=weekly" >> "$GITHUB_OUTPUT" ;;
-              '30 13 * * 4') echo "slot=long_district" >> "$GITHUB_OUTPUT" ;;
-              '30 5 * * 0') echo "slot=long_deep_dive" >> "$GITHUB_OUTPUT" ;;
-              *) echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
+              '30 13 * * 2,6') echo "type=long" >> "$GITHUB_OUTPUT" ;;
+              '30 14 * * *') echo "type=short" >> "$GITHUB_OUTPUT" ;;
+              *) echo "type=short" >> "$GITHUB_OUTPUT" ;;
             esac
           else
-            IN="${{ github.event.inputs.slot || '8pm' }}"
-            if [ "$IN" = "auto" ]; then
-              echo "slot=8pm" >> "$GITHUB_OUTPUT"
-            else
-              echo "slot=$IN" >> "$GITHUB_OUTPUT"
-            fi
+            echo "type=${{ github.event.inputs.type || 'short' }}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Weekly Fact Bank refresh
-        if: steps.resolve.outputs.slot == 'weekly' || steps.resolve.outputs.slot == 'refresh_facts'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-        run: node scripts/collect_facts.mjs
-
-      - name: Weekly Instagram Insights report
-        if: steps.resolve.outputs.slot == 'weekly' || steps.resolve.outputs.slot == 'insights'
-        env:
-          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-        run: node scripts/fetch_ig_insights.mjs
-
-      - name: Install dependencies (reel slots)
-        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
+      - name: Install dependencies
         run: npm install
 
-      - name: Install Playwright Chromium (reel slots)
-        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
+      - name: Install Playwright Chromium
         run: npx playwright install chromium
 
-      - name: Install FFmpeg and edge-tts (reel slots)
-        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
+      - name: Install FFmpeg and edge-tts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-pip
           pip3 install --break-system-packages edge-tts || pip3 install edge-tts
 
-      - name: Scan Instagram comments against known villages
-        if: steps.resolve.outputs.slot == '8pm'
+      - name: Run automatic script queue
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: node scripts/fetch_ig_comments.mjs
-
-      - name: Collect slot content
-        id: collect
-        if: steps.resolve.outputs.slot == '1pm' || steps.resolve.outputs.slot == '6pm' || steps.resolve.outputs.slot == '8pm'
-        env:
-          SLOT: ${{ steps.resolve.outputs.slot }}
-          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-        run: node scripts/collect_district.mjs
-
-      - name: Validate (fail closed)
-        if: steps.collect.outputs.has_content == 'true'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-        run: node scripts/validate_payload.mjs
-
-      - name: Render card and reel
-        if: steps.collect.outputs.has_content == 'true'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          npm run render
-          node scripts/render_covers.mjs
-          npm run reel
-
-      - name: Publish reel
-        if: steps.collect.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
-        env:
+          QUEUE_TYPE: ${{ steps.resolve.outputs.type }}
           PAUSE_POSTING: ${{ vars.PAUSE_POSTING }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' && 'true' || 'false' }}
+          REQUIRE_AI_FACT_CHECK: 'true'
+          INCLUDE_DESCRIPTION_SOURCES: ${{ vars.INCLUDE_DESCRIPTION_SOURCES || 'true' }}
           IG_TOKEN_EXPIRES_AT: ${{ vars.IG_TOKEN_EXPIRES_AT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
@@ -160,49 +86,12 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
-        run: npm run publish
+        run: node scripts/run_script_queue.mjs --type "${{ steps.resolve.outputs.type }}"
 
-      - name: Install dependencies (long video)
-        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
-        run: npm install
-
-      - name: Install Playwright Chromium (long video)
-        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
-        run: npx playwright install chromium
-
-      - name: Install FFmpeg and edge-tts (long video)
-        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-pip
-          pip3 install --break-system-packages edge-tts || pip3 install edge-tts
-
-      - name: Build long video episode
-        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
-        run: node scripts/build_long_episode.mjs --mode "${{ steps.resolve.outputs.slot }}"
-
-      - name: Render 16:9 long video & thumbnail
-        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/render_long_video.mjs
-
-      - name: Publish long video to YouTube
-        if: (steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive') && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
-        env:
-          PAUSE_POSTING: ${{ vars.PAUSE_POSTING }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
-        run: node scripts/publish_youtube_long.mjs
-
-      - name: Save state
+      - name: Save queue & per-platform state
         if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         run: |
-          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/long_video_cursor.json data/audit_sources.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
+          for f in data/queue_state.json data/publish_state.json data/long_script_history.json data/long_video_cursor.json data/audit_sources.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -210,21 +99,23 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: save pipeline state (${{ steps.resolve.outputs.slot }})"
+            git commit -m "chore: save automatic queue state (${{ steps.resolve.outputs.type }})"
             git pull --rebase --autostash origin main
             git push
           fi
 
       - name: Upload artifacts
-        if: steps.collect.outputs.has_content == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: publicpunch-${{ steps.resolve.outputs.slot }}
+          name: publicpunch-queue-${{ steps.resolve.outputs.type }}
           if-no-files-found: ignore
           path: |
-            output/card.png
+            output/queue/**
+            output/long_video.mp4
             output/reel.mp4
-            data/latest_go.json
+            output/thumbnail.png
+            data/queue_state.json
             data/publish_state.json
 
       - name: Alert on failure
@@ -233,4 +124,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
         run: |
-          node -e "import('./scripts/lib/ops_alert.mjs').then(m => m.sendOpsAlert('❌ Public Punch workflow failed (${{ steps.resolve.outputs.slot }}): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'))"
+          node -e "import('./scripts/lib/ops_alert.mjs').then(m => m.sendOpsAlert('❌ Public Punch automatic queue failed (${{ steps.resolve.outputs.type }}): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'))"
+

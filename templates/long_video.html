@@ -67,6 +67,37 @@
     body.layout-citizen_action .stat-label, body.layout-citizen_action .brand-mark { color: #C4B5FD; }
     body.layout-citizen_action .chart-fill { background: linear-gradient(90deg, #A78BFA 0%, #34D399 100%); }
 
+    /* 5 distinct long-video format themes */
+    body.layout-explainer .badge { background-color: #2ECC71; color: #06140D; }
+    body.layout-explainer .stat-card { border-left-color: #2ECC71; background-color: rgba(12, 42, 30, 0.86); }
+    body.layout-explainer .stat-label, body.layout-explainer .brand-mark { color: #6EE7B7; }
+    body.layout-explainer .chart-fill { background: linear-gradient(90deg, #2ECC71 0%, #FFD166 100%); }
+
+    body.layout-step_by_step .badge { background-color: #38BDF8; color: #06131F; }
+    body.layout-step_by_step .stat-card { border-left-color: #38BDF8; background-color: rgba(10, 32, 52, 0.88); }
+    body.layout-step_by_step .stat-label, body.layout-step_by_step .brand-mark { color: #7DD3FC; }
+    body.layout-step_by_step .chart-fill { background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%); }
+    body.layout-step_by_step .content-grid { grid-template-columns: 1.05fr 0.95fr; }
+    body.layout-step_by_step .bullet-item { border-left: 6px solid #38BDF8; }
+
+    body.layout-myth_vs_fact .badge { background-color: #FB7185; color: #1A080C; }
+    body.layout-myth_vs_fact .stat-card { border-left-color: #FB7185; background-color: rgba(48, 16, 26, 0.88); }
+    body.layout-myth_vs_fact .stat-label, body.layout-myth_vs_fact .brand-mark { color: #FDA4AF; }
+    body.layout-myth_vs_fact .chart-fill { background: linear-gradient(90deg, #FB7185 0%, #4ADE80 100%); }
+    body.layout-myth_vs_fact .bullet-item { border-left: 6px solid #FB7185; }
+
+    body.layout-comparison .badge { background-color: #FBBF24; color: #1B1204; }
+    body.layout-comparison .stat-card { border-left-color: #FBBF24; background-color: rgba(44, 32, 10, 0.88); }
+    body.layout-comparison .stat-label, body.layout-comparison .brand-mark { color: #FDE68A; }
+    body.layout-comparison .chart-fill { background: linear-gradient(90deg, #FBBF24 0%, #60A5FA 100%); }
+    body.layout-comparison .content-grid { grid-template-columns: 0.95fr 1.05fr; }
+
+    body.layout-qa .badge { background-color: #C084FC; color: #12071F; }
+    body.layout-qa .stat-card { border-left-color: #C084FC; background-color: rgba(34, 16, 56, 0.88); }
+    body.layout-qa .stat-label, body.layout-qa .brand-mark { color: #E9D5FF; }
+    body.layout-qa .chart-fill { background: linear-gradient(90deg, #C084FC 0%, #38BDF8 100%); }
+    body.layout-qa .bullet-item { border-radius: 18px; border-left: 6px solid #C084FC; }
+
     .chrome {
       position: relative;
       z-index: 1;
@@ -215,6 +246,91 @@
       background: linear-gradient(90deg, #2ECC71 0%, #FFD166 100%);
       border-radius: 999px;
     }
+    .proof-card {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      background-color: rgba(10, 18, 24, 0.92);
+      border: 2px solid rgba(255, 209, 102, 0.52);
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .proof-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 12px;
+    }
+    .proof-type-badge {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: #FFD166;
+      color: #0B1210;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .proof-redacted-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #86EFAC;
+      background-color: rgba(20, 83, 45, 0.55);
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .proof-title {
+      font-size: 27px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.32;
+    }
+    .proof-excerpt {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #E2E8F0;
+      background-color: rgba(255, 255, 255, 0.06);
+      border-left: 5px solid #FFD166;
+      padding: 14px 18px;
+      border-radius: 8px;
+    }
+    .proof-excerpt mark {
+      background-color: rgba(255, 209, 102, 0.34);
+      color: #FFFBEB;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .proof-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .proof-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 14px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-size: 21px;
+    }
+    .proof-row-label { color: #CBD5E1; font-weight: 600; }
+    .proof-row-value { color: #FFD166; font-weight: 800; text-align: right; }
+    .proof-meta {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 18px;
+      color: #94A3B8;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    }
     .footer {
       border-top: 2px solid rgba(255, 255, 255, 0.2);
       padding-top: 18px;
@@ -267,6 +383,16 @@
           <div class="stat-sub" id="stat_sub"></div>
         </div>
         <div class="chart-block" id="chart_block"></div>
+        <div class="proof-card" id="proof_card">
+          <div class="proof-header">
+            <span class="proof-type-badge" id="proof_type_badge"></span>
+            <span class="proof-redacted-badge" id="proof_redacted_badge"></span>
+          </div>
+          <div class="proof-title" id="proof_title"></div>
+          <div class="proof-excerpt" id="proof_excerpt"></div>
+          <div class="proof-rows" id="proof_rows"></div>
+          <div class="proof-meta" id="proof_meta"></div>
+        </div>
       </div>
     </div>
 

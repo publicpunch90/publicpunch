@@ -3,6 +3,20 @@ import path from 'node:path';
 import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { LAYOUT_VARIANTS } from './lib/reel_script.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
+import { sendOpsAlert } from './lib/ops_alert.mjs';
+import { validateCreatorNote } from './lib/validator.mjs';
+import {
+  CREATOR_NOTES_PATH,
+  SCRIPT_HISTORY_PATH,
+  findCreatorNote,
+  attachCreatorNoteVerbatim,
+  validateProofScreens,
+  loadScriptHistory,
+  checkScriptSimilarity,
+  isRepeatedRepProfile,
+  getEpisodeFullScript
+} from './lib/creator_authenticity.mjs';
+import { LONG_FORMATS, pickNextFormat, buildFormatEpisode } from './lib/long_formats.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const ENTITLEMENTS_PATH = path.resolve('data/civic_entitlements.json');
@@ -380,32 +394,54 @@ export const DEEP_DIVE_TOPICS = [
   }
 ];
 
-function getArgMode() {
+function getFlag(name, fallback = '') {
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--mode' && args[i + 1]) return args[i + 1].trim().toLowerCase();
-    if (args[i].startsWith('--mode=')) return args[i].slice('--mode='.length).trim().toLowerCase();
+    if (args[i] === `--${name}` && args[i + 1]) return args[i + 1];
+    if (args[i].startsWith(`--${name}=`)) return args[i].slice(name.length + 3);
   }
-  return (process.env.LONG_MODE || 'deep_dive').trim().toLowerCase();
+  return fallback;
+}
+
+function hasFlag(name) {
+  return process.argv.slice(2).includes(`--${name}`);
+}
+
+function getArgMode() {
+  return getFlag('mode', process.env.LONG_MODE || 'format').trim().toLowerCase();
 }
 
 async function main() {
   const mode = getArgMode();
+  const requestedFormat = getFlag('format', process.env.LONG_FORMAT || '').trim().toLowerCase();
+  const outPath = path.resolve(getFlag('out', process.env.LONG_EPISODE_OUT || OUT_PATH));
+  const skipBg = hasFlag('skip-bg');
+  const isSample = hasFlag('sample');
+  const notesPath = process.env.CREATOR_NOTES_PATH ? path.resolve(process.env.CREATOR_NOTES_PATH) : CREATOR_NOTES_PATH;
+  const historyPath = process.env.SCRIPT_HISTORY_PATH ? path.resolve(process.env.SCRIPT_HISTORY_PATH) : SCRIPT_HISTORY_PATH;
+
   const series = readJson(SERIES_PATH, { districts: [] });
   const ent = readJson(ENTITLEMENTS_PATH, {});
-  const cursor = readJson(CURSOR_PATH, { districtIndex: 0, deepDiveIndex: 0, postedIds: [] });
+  const cursor = readJson(CURSOR_PATH, { districtIndex: 0, deepDiveIndex: 0, postedIds: [], postedRepIds: [], lastFormat: '' });
+  const history = loadScriptHistory(historyPath);
 
   let episode;
   if (mode === 'district' || mode === 'long_district') {
     const idx = Number(cursor.districtIndex || 0) % Math.max(1, series.districts.length);
     const dist = series.districts[idx] || series.districts[0];
     episode = buildDistrictLongEpisode(dist, ent, cursor);
-  } else {
+    if (!isSample && isRepeatedRepProfile(episode.episode_id, cursor, history)) {
+      console.log(`Blocked repeated MP/MLA district profile video: ${episode.episode_id}`);
+      process.exit(1);
+    }
+  } else if (mode === 'deep_dive' || mode === 'long_deep_dive') {
     const idx = Number(cursor.deepDiveIndex || 0) % DEEP_DIVE_TOPICS.length;
     const topic = DEEP_DIVE_TOPICS[idx];
+    const fmt = pickNextFormat(cursor.lastFormat, requestedFormat || topic.layout_variant);
     episode = {
       episode_id: `long_deep_dive:${topic.id}`,
       mode: 'long_deep_dive',
+      format: LONG_FORMATS.includes(fmt) ? fmt : 'explainer',
       layout_variant: topic.layout_variant,
       bg_queries: topic.bg_queries,
       series_badge: topic.series_badge,
@@ -418,24 +454,75 @@ async function main() {
       chapters: topic.chapters,
       sources: topic.sources
     };
+  } else {
+    const fmt = isSample && requestedFormat && LONG_FORMATS.includes(requestedFormat)
+      ? requestedFormat
+      : pickNextFormat(cursor.lastFormat, requestedFormat);
+    episode = buildFormatEpisode(fmt);
   }
 
-  fs.rmSync(BG_JPG_PATH, { force: true });
-  const bgMeta = await fetchStrictBackgroundImage(episode.bg_queries, BG_JPG_PATH);
-  episode.has_bg_photo = Boolean(bgMeta);
-  episode.bg_credit = bgMeta?.credit || '';
-  episode.bg_path = bgMeta ? BG_JPG_PATH : '';
+  // Block repeated MP/MLA profile videos if rep_id is set
+  if (!isSample && episode.rep_id && isRepeatedRepProfile(episode.rep_id, cursor, history)) {
+    console.log(`Blocked repeated MP/MLA profile video: ${episode.rep_id}`);
+    process.exit(1);
+  }
 
-  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-  fs.writeFileSync(OUT_PATH, `${JSON.stringify(episode, null, 2)}\n`);
-  recordAuditEntry({
-    content_id: episode.episode_id,
-    format: 'youtube_long_16x9',
-    title_te: episode.title_te,
-    verified_date: new Date().toISOString().slice(0, 10),
-    audit_sources: episode.sources
-  });
-  console.log(`Built long episode (${episode.mode}, ${episode.chapters.length} chapters): ${episode.title_te}`);
+  // Optional MY VIEW (never blocks): attach verbatim only if present and valid
+  const creatorNote = findCreatorNote(episode.episode_id, notesPath);
+  if (creatorNote) {
+    const noteCheck = validateCreatorNote(creatorNote);
+    if (noteCheck.ok) {
+      episode = attachCreatorNoteVerbatim(episode, creatorNote);
+    } else {
+      console.log(`Omitting creator note for ${episode.episode_id} (policy check): ${noteCheck.reason}`);
+    }
+  }
+
+  // Gate 3: Proof screens (>= 3 required on long format videos)
+  if (episode.mode === 'long_format' || !isSample) {
+    const proofCheck = validateProofScreens(episode, 3);
+    if (!proofCheck.ok) {
+      console.error(`Proof screen gate failed for ${episode.episode_id}: ${proofCheck.reason}`);
+      process.exit(1);
+    }
+  }
+
+  // Gate 4: Script similarity vs last 20 scripts (block if > 30% near-identical sentences)
+  if (!isSample) {
+    const simCheck = checkScriptSimilarity(getEpisodeFullScript(episode), history, {
+      maxMatchRatio: 0.3,
+      excludeContentId: episode.episode_id
+    });
+    if (!simCheck.ok) {
+      console.error(`Similarity gate failed for ${episode.episode_id}: ${simCheck.reason}`);
+      process.exit(1);
+    }
+  }
+
+  if (!skipBg) {
+    fs.rmSync(BG_JPG_PATH, { force: true });
+    const bgMeta = await fetchStrictBackgroundImage(episode.bg_queries, BG_JPG_PATH);
+    episode.has_bg_photo = Boolean(bgMeta);
+    episode.bg_credit = bgMeta?.credit || '';
+    episode.bg_path = bgMeta ? BG_JPG_PATH : '';
+  } else {
+    episode.has_bg_photo = false;
+    episode.bg_credit = '';
+    episode.bg_path = '';
+  }
+
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, `${JSON.stringify(episode, null, 2)}\n`);
+  if (!isSample) {
+    recordAuditEntry({
+      content_id: episode.episode_id,
+      format: episode.format || 'youtube_long_16x9',
+      title_te: episode.title_te,
+      verified_date: new Date().toISOString().slice(0, 10),
+      audit_sources: episode.sources
+    });
+  }
+  console.log(`Built long episode (${episode.mode}, format=${episode.format || 'default'}, ${episode.chapters.length} chapters): ${episode.title_te}`);
 }
 
 if (process.argv[1]?.endsWith('build_long_episode.mjs')) {

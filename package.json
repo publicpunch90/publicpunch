@@ -22,6 +22,9 @@
     "long:build": "node scripts/build_long_episode.mjs",
     "long:render": "node scripts/render_long_video.mjs",
     "long:publish": "node scripts/publish_youtube_long.mjs",
+    "long:shorts": "node scripts/cut_shorts_from_long.mjs",
+    "queue:long": "node scripts/run_script_queue.mjs --type long",
+    "queue:short": "node scripts/run_script_queue.mjs --type short",
     "demo": "node scripts/render_card.mjs --sample"
   },
   "dependencies": {

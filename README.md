@@ -142,12 +142,51 @@ GitHub Actions (Daily 8:00 PM IST / workflow_dispatch)
 | `npm run reel` | `node scripts/render_reel.mjs` | Renders `output/reel.mp4` (or leaves 4 slide PNGs if full FFmpeg is absent locally). |
 | `npm run publish` | `node scripts/publish.mjs` | Publishes card + Reel to Telegram & Instagram (skips if `latest_go.json` missing). |
 | `npm run yt:auth` | `node scripts/get_youtube_token.mjs` | One-time local OAuth helper to generate `YOUTUBE_REFRESH_TOKEN`. |
-| `npm run long:build` | `node scripts/build_long_episode.mjs` | Builds `data/long_episode.json` (`--mode district` or `--mode deep_dive`). |
-| `npm run long:render` | `node scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides, `1280×720` thumbnail, and `output/long_video.mp4`. |
-| `npm run long:publish` | `node scripts/publish_youtube_long.mjs` | Uploads `16:9` long video + custom thumbnail + chapter timestamps to YouTube. |
-| `npm test` | `node --test tests/*.test.mjs` | Runs all 43 unit tests (validators, scripts, image pipeline, fact bank, long videos). |
+| `npm run long:build` | `node scripts/build_long_episode.mjs` | Builds `data/long_episode.json` (`--mode format --format <name>`, `district`, or `deep_dive`). |
+| `npm run long:render` | `node scripts/render_long_video.mjs` | Renders `1920×1080` chapter slides (with proof screens), `1280×720` thumbnail, and `output/long_video.mp4`. Uses `assets/voice/<content_id>.mp3` if present, else locked TTS unchanged. |
+| `npm run long:publish` | `node scripts/publish_youtube_long.mjs` | Uploads `16:9` long video + custom thumbnail + chapter timestamps + sources (enabled by default). |
+| `npm run long:shorts` | `node scripts/cut_shorts_from_long.mjs` | Cuts 2–3 distinct `9:16` Shorts per long video with unique hooks and parent video link. |
+| `npm run queue:long` | `node scripts/run_script_queue.mjs --type long` | Runs the fully automatic queue for long videos (Tue & Sat 7 PM IST). |
+| `npm run queue:short` | `node scripts/run_script_queue.mjs --type short` | Runs the fully automatic queue for daily Shorts (8 PM IST). |
+| `npm test` | `node --test tests/*.test.mjs` | Runs all unit tests (validators, scripts, image pipeline, fact bank, long videos, automatic script queue). |
 | `npm run demo` | `node scripts/render_card.mjs --sample` | Renders sample card locally (never publishes). |
 | `npm run reel:demo` | `node scripts/render_reel.mjs --sample` | Renders sample Reel slides/MP4 locally (never publishes). |
+
+---
+
+## Fully Automatic Script Queue (`content/queue/*.json`)
+
+**Zero approval, review, or manual holds block publishing.** All old fact, MP/MLA, 1 PM, 6 PM, Thursday/Sunday long, and weekly cron schedules are turned off. `.github/workflows/publish.yml` now runs **only**:
+- **Long videos:** Tuesday & Saturday **7:00 PM IST** (`30 13 * * 2,6` UTC)
+- **Daily Short:** Every day **8:00 PM IST** (`30 14 * * *` UTC)
+
+### Queue Schema (`content/queue/*.json`)
+See [`content/queue/example_rti_rights.json`](content/queue/example_rti_rights.json):
+- `id`, `type` (`"long"` | `"short"`), `format` (`"explainer"` | `"step_by_step"` | `"myth_vs_fact"` | `"comparison"` | `"qa"`)
+- `publish_date`, `expires_on`, `evergreen`
+- `title`, `thumbnail_text`
+- `scenes`: array of `{ title, on_screen_text, visual, narration, proof_screen? }` (**narration is never rewritten with AI**)
+- `shorts`: array of Short hooks/points
+- `claims`: array of `{ text, value, source_url, source_quote, backup_source_url?, backup_source_quote? }`
+
+### Automatic Checks (Replace Manual Review)
+1. **Claim Grounding:** Every number, date, and proper name in `title`, `thumbnail_text`, and `scenes` must match a claim.
+2. **Live Source Verification:** Fetches each `source_url` (with retry) and verifies it supports the claim. If unreachable, requires a second working source.
+3. **Separate AI Fact Check:** Compares the script strictly against fetched sources only (never memory, never rewriting narration).
+4. **Policy & Similarity:** Blocks expired scripts, party opinions, accusations about named people, and scripts `> 30%` similar to the last 20 (`data/long_script_history.json`).
+5. **Post-Render QA:** Checks that audio is complete, text fits inside bounds (`fit_report.json`), visuals aren't blank, and video length matches audio length.
+6. **Automatic Evergreen Fallback:** If any check fails, that video is skipped, logged in `data/queue_state.json`, Telegram is alerted, and the next valid evergreen script is published instead.
+
+### Optional MY VIEW (Never Blocks)
+1. Uses `assets/voice/<id>.mp3` if present (syncing slides proportionally).
+2. Otherwise uses a matching line from `data/my_views.json` **word for word**.
+3. If neither exists, leaves the scene out completely. Never invents opinions. Existing TTS voice settings remain unchanged.
+
+### Operations
+- **Per-platform state (`data/queue_state.json`):** Saved immediately after each platform succeeds so nothing is posted twice.
+- **Kill switch:** `PAUSE_POSTING=true` pauses all runs immediately.
+- **Low-stock alert:** Sends a Telegram alert when **< 7 days** of valid content remain (if queue is empty, posts nothing).
+- **Description sources:** `INCLUDE_DESCRIPTION_SOURCES` defaults to **`true`**.
 
 ---
 

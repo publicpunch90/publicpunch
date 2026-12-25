@@ -3,6 +3,7 @@ import path from 'node:path';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
+import { recordScriptHistory, getEpisodeFullScript } from './lib/creator_authenticity.mjs';
 
 const EPISODE_PATH = path.resolve('data/long_episode.json');
 const CHAPTERS_PATH = path.resolve('data/long_chapters.json');
@@ -64,7 +65,7 @@ async function main() {
 
   const chapters = readJson(CHAPTERS_PATH, []);
   const chapterLines = chapters.map((c) => `${c.timestamp} ${c.title}`).join('\n');
-  const includeSources = process.env.INCLUDE_DESCRIPTION_SOURCES === 'true';
+  const includeSources = process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false';
   const sourceLines = includeSources
     ? (episode.sources || []).map((s) => `• ${typeof s === 'string' ? s : `${s.label} — ${s.url}`}`).join('\n')
     : '';
@@ -163,9 +164,15 @@ async function main() {
   const nextCursor = {
     districtIndex: episode.mode === 'long_district' ? Number(cursor.districtIndex || 0) + 1 : Number(cursor.districtIndex || 0),
     deepDiveIndex: episode.mode === 'long_deep_dive' ? Number(cursor.deepDiveIndex || 0) + 1 : Number(cursor.deepDiveIndex || 0),
-    postedIds: [...new Set([...(cursor.postedIds || []), episode.episode_id])]
+    formatIndex: episode.mode === 'long_format' ? Number(cursor.formatIndex || 0) + 1 : Number(cursor.formatIndex || 0),
+    lastFormat: episode.format || cursor.lastFormat || '',
+    postedIds: [...new Set([...(cursor.postedIds || []), episode.episode_id])],
+    postedRepIds: episode.rep_id
+      ? [...new Set([...(cursor.postedRepIds || []), String(episode.rep_id)])]
+      : cursor.postedRepIds || []
   };
   fs.writeFileSync(CURSOR_PATH, `${JSON.stringify(nextCursor, null, 2)}\n`);
+  recordScriptHistory(episode, getEpisodeFullScript(episode));
   await sendOpsAlert(`🎬 Public Punch long video published: https://youtube.com/watch?v=${videoId} (${episode.mode})`);
 }
 

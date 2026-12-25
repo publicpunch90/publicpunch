@@ -908,11 +908,10 @@ async function main() {
       fs.mkdirSync(path.dirname(LATEST_GO_PATH), { recursive: true });
       fs.writeFileSync(LATEST_GO_PATH, `${JSON.stringify(cardPayload, null, 2)}\n`);
 
-      // Build-only: never publish from run_editorial_workflow.mjs
-      stats.pending_approval++;
+      // Fully automatic: never hold stories for manual approval
       queue.push(story);
       console.log(
-        `[BUILD ONLY] Built story "${story.title}" -> ${LATEST_GO_PATH}. Publishing is handled by the publish job.`
+        `[AUTO READY] Built story "${story.title}" -> ${LATEST_GO_PATH}.`
       );
     }
 
