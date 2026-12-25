@@ -126,7 +126,7 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
       source: sourceLabel,
       source_url: fact.source_url,
       fact_id: fact.id,
-      allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id, supporting_sentence: fact.supporting_sentence || fact.fact_en }
+      allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id, fact_en: fact.fact_en || '', supporting_sentence: fact.supporting_sentence || fact.fact_en || '' }
     };
   }
 
@@ -152,7 +152,7 @@ export function buildFactPayload(fact, slot, dateTe, contentId, asTrueFalse = fa
     source: sourceLabel,
     source_url: fact.source_url,
     fact_id: fact.id,
-    allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id, supporting_sentence: fact.supporting_sentence || fact.fact_en }
+    allowed_record: { district, district_te: distTe, town: fact.town, fact_id: fact.id, fact_en: fact.fact_en || '', supporting_sentence: fact.supporting_sentence || fact.fact_en || '' }
   };
 }
 
