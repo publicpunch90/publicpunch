@@ -3,7 +3,7 @@
   "platforms": {
     "telegram_card": false,
     "instagram_card": false,
-    "telegram_reel": false,
+    "telegram_reel": true,
     "instagram_reel": true,
     "youtube_short": true
   }
