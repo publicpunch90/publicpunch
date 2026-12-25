@@ -219,19 +219,29 @@ try {
   const thumbPage = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   await thumbPage.setContent(fs.readFileSync(THUMB_TEMPLATE, 'utf-8'), { waitUntil: 'networkidle' });
   await thumbPage.evaluate(
-    ({ thumb, bgUri }) => {
-      document.getElementById('thumb_pill').textContent = thumb.pill || 'ఆంధ్రప్రదేశ్';
-      document.getElementById('thumb_num').textContent = thumb.big_num || '';
-      document.getElementById('thumb_title').textContent = thumb.title || '';
+    ({ thumb, dist, bgUri }) => {
+      document.getElementById('town_pill').textContent = thumb.pill || dist || 'ఆంధ్రప్రదేశ్';
+      document.getElementById('headline').textContent = thumb.title || '';
+      if (thumb.big_num) {
+        const row = document.getElementById('contrast_row');
+        row.classList.add('active');
+        document.getElementById('big_num').textContent = thumb.big_num;
+        if (thumb.contrast_num) {
+          document.getElementById('small_num').textContent = thumb.contrast_num;
+        } else {
+          document.getElementById('vs_label').style.display = 'none';
+          document.getElementById('small_num').style.display = 'none';
+        }
+      }
       const bg = document.getElementById('bg-layer');
-      if (bgUri) {
+      if (bgUri && thumb.allow_portrait !== false) {
         bg.style.backgroundImage = `url("${bgUri}")`;
       } else {
         bg.classList.add('illustrated-bg');
       }
       return document.fonts.ready;
     },
-    { thumb: episode.thumbnail || {}, bgUri: bgDataUri }
+    { thumb: episode.thumbnail || {}, dist: episode.district_te || '', bgUri: bgDataUri }
   );
   await thumbPage.screenshot({ path: OUT_THUMB, type: 'png' });
   console.log(`Generated YouTube thumbnail: ${OUT_THUMB}`);

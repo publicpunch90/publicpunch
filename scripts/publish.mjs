@@ -3,6 +3,9 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { validateNotSampleData } from './lib/validator.mjs';
 import { checkInstagramTokenExpiry, sendOpsAlert } from './lib/ops_alert.mjs';
+import { buildCleanTitleTe } from './lib/cover_meta.mjs';
+
+const coverPath = path.resolve('output/cover.png');
 
 const latestPath = path.resolve('data/latest_go.json');
 const imagePath = path.resolve('output/card.png');
@@ -361,6 +364,26 @@ async function publishReelToInstagram(caption) {
   const publicVideoUrl = await uploadReelToGitHubRelease(videoBuffer);
   console.log(`Uploaded reel to GitHub Release: ${publicVideoUrl}`);
 
+  // Optional custom vertical cover (output/cover.png -> imgbb -> cover_url)
+  let coverUrl = '';
+  const imgbbKey = process.env.IMGBB_API_KEY?.trim();
+  if (imgbbKey && fs.existsSync(coverPath)) {
+    try {
+      const form = new URLSearchParams({
+        key: imgbbKey,
+        image: fs.readFileSync(coverPath).toString('base64')
+      });
+      const r = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: form });
+      if (r.ok) {
+        const j = await r.json();
+        coverUrl = j?.data?.url || '';
+        if (coverUrl) console.log(`Uploaded Reel cover: ${coverUrl}`);
+      }
+    } catch (err) {
+      console.log(`Reel cover upload skipped: ${err.message}`);
+    }
+  }
+
   const createParams = new URLSearchParams({
     media_type: 'REELS',
     video_url: publicVideoUrl,
@@ -368,6 +391,9 @@ async function publishReelToInstagram(caption) {
     share_to_feed: 'true',
     access_token: igAccessToken
   });
+  if (coverUrl) {
+    createParams.set('cover_url', coverUrl);
+  }
 
   const createRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media`, {
     method: 'POST',
@@ -457,10 +483,8 @@ async function publishReelToYouTube(data, caption) {
     throw new Error('YouTube OAuth token response missing access_token.');
   }
 
-  const baseTitle = String(data.headline_te || data.hook_te || 'Public Punch')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const shortTitle = `${baseTitle.slice(0, 92).trim()} #Shorts`;
+  const baseTitle = buildCleanTitleTe(data.title_te || data.headline_te || data.hook_te || 'Public Punch', 60);
+  const shortTitle = `${baseTitle} #Shorts`;
   const description = `${caption}\n\n#Shorts #PublicPunch #AndhraPradesh`;
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
 
@@ -519,7 +543,34 @@ async function publishReelToYouTube(data, caption) {
   }
 
   const videoJson = await uploadRes.json();
-  console.log(`Published YouTube Short: https://youtube.com/shorts/${videoJson.id} (${privacyStatus})`);
+  const videoId = videoJson.id;
+  console.log(`Published YouTube Short: https://youtube.com/shorts/${videoId} (${privacyStatus})`);
+
+  // Attempt custom vertical cover via YouTube thumbnail API for Shorts (non-fatal if unsupported)
+  if (fs.existsSync(coverPath)) {
+    try {
+      const thumbBuf = fs.readFileSync(coverPath);
+      const thRes = await fetch(
+        `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'image/png',
+            'Content-Length': String(thumbBuf.length)
+          },
+          body: thumbBuf
+        }
+      );
+      if (thRes.ok) {
+        console.log(`Uploaded custom YouTube Short thumbnail for ${videoId}.`);
+      } else {
+        console.log(`YouTube Short custom thumbnail not applied (HTTP ${thRes.status}); channel/API default used.`);
+      }
+    } catch (err) {
+      console.log(`YouTube Short thumbnail upload skipped: ${err.message}`);
+    }
+  }
   return true;
 }
 

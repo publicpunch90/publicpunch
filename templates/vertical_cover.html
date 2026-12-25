@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Public Punch — Vertical Cover (1080x1920)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Noto+Sans+Telugu:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1210;
+      --accent1: #FFD166;
+      --accent2: #2ECC71;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .bg-layer.illustrated-bg {
+      background:
+        radial-gradient(circle at 75% 28%, rgba(255, 209, 102, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 25% 72%, rgba(46, 204, 113, 0.24) 0%, transparent 42%),
+        linear-gradient(160deg, #10241E 0%, #09110F 55%, #182C25 100%);
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 12, 10, 0.80) 0%, rgba(6, 12, 10, 0.86) 50%, rgba(6, 12, 10, 0.90) 100%);
+      z-index: 0;
+    }
+    /* Safe center 1080x1080 square so Instagram profile grid NEVER crops any text */
+    .safe-square {
+      position: absolute;
+      top: 420px;
+      left: 0;
+      width: 1080px;
+      height: 1080px;
+      padding: 64px 72px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 44px;
+    }
+    .town-pill {
+      background-color: var(--accent1);
+      color: #0B1210;
+      font-size: 42px;
+      font-weight: 800;
+      padding: 14px 38px;
+      border-radius: 14px;
+    }
+    .big-num {
+      font-size: 158px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent1);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.75);
+    }
+    .contrast-stack {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .contrast-stack.active { display: flex; }
+    .vs-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--white);
+      opacity: 0.85;
+    }
+    .small-num {
+      font-size: 106px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent2);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+    .abc-stack {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .abc-stack.active { display: flex; }
+    .abc-box {
+      width: 100%;
+      border: 6px solid var(--accent1);
+      background: rgba(11, 18, 16, 0.88);
+      border-radius: 20px;
+      padding: 26px 32px;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .abc-box:nth-child(2) { border-color: var(--accent2); }
+    .headline {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--white);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.8);
+    }
+    .brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      opacity: 0.82;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bg-layer"></div>
+  <div class="scrim"></div>
+  <div class="safe-square">
+    <div class="town-pill" id="town_pill">ఆంధ్రప్రదేశ్</div>
+    <div class="contrast-stack" id="contrast_stack">
+      <div class="big-num" id="big_num"></div>
+      <div class="vs-label" id="vs_label">VS</div>
+      <div class="small-num" id="small_num"></div>
+    </div>
+    <div class="abc-stack" id="abc_stack"></div>
+    <div class="headline" id="headline"></div>
+    <div class="brand">PUBLIC PUNCH</div>
+  </div>
+</body>
+</html>

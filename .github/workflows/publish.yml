@@ -142,6 +142,7 @@ jobs:
         run: |
           npm run render
           npm run reel
+          node scripts/render_covers.mjs
 
       - name: Publish reel
         if: steps.collect.outputs.has_content == 'true' && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
