@@ -625,7 +625,7 @@
       "secondary_source_url": "https://www.wikidata.org/wiki/Q4946548",
       "source_label": "Wikipedia + Wikidata",
       "is_record_claim": false,
-      "used": false,
+      "used": true,
       "fetched_at": "2026-12-24",
       "true_false_variant": {
         "statement_te": "బొర్రా గుహలు ఆంధ్రప్రదేశ్ లోని అల్లూరి సీతారామ రాజు జిల్లా అరకు లోయలోని అనంతగిరి కొండల్లో ఉన్న సున్నపురాతి గుహల వ్యవస్థ.",
