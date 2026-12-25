@@ -19,6 +19,9 @@
     "reel:demo": "node scripts/render_reel.mjs --sample",
     "publish": "node scripts/publish.mjs",
     "yt:auth": "node scripts/get_youtube_token.mjs",
+    "long:build": "node scripts/build_long_episode.mjs",
+    "long:render": "node scripts/render_long_video.mjs",
+    "long:publish": "node scripts/publish_youtube_long.mjs",
     "demo": "node scripts/render_card.mjs --sample"
   },
   "dependencies": {

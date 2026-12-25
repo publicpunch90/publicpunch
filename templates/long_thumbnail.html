@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=720, initial-scale=1.0" />
+  <title>Public Punch — YouTube Thumbnail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Sans+Telugu:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background-color: #0B1210;
+      color: #FFFFFF;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .bg-layer.illustrated-bg {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 209, 102, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, #0E231D 0%, #09110F 60%, #192E26 100%);
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 12, 10, 0.94) 0%, rgba(6, 12, 10, 0.78) 60%, rgba(6, 12, 10, 0.45) 100%);
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 58px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #FFD166;
+      color: #0B1210;
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 26px;
+      border-radius: 10px;
+    }
+    .big-num {
+      font-size: 112px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #FFD166;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+    .title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #FFFFFF;
+      max-width: 920px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+    .brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #6EE7B7;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bg-layer"></div>
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="top-pill" id="thumb_pill">ఆంధ్రప్రదేశ్</div>
+    <div>
+      <div class="big-num" id="thumb_num"></div>
+      <div class="title" id="thumb_title"></div>
+    </div>
+    <div class="brand">PUBLIC PUNCH • @publicpunch90</div>
+  </div>
+</body>
+</html>

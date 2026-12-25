@@ -10,6 +10,10 @@ on:
     - cron: '30 14 * * *'
     # Weekly Sunday 4:00 AM IST (Sat 22:30 UTC): refresh Fact Bank & Instagram Insights
     - cron: '30 22 * * 6'
+    # Weekly Thursday 7:00 PM IST (13:30 UTC): 16:9 Long District Accountability Report
+    - cron: '30 13 * * 4'
+    # Weekly Sunday 11:00 AM IST (05:30 UTC): 16:9 Long Deep Dive Explainer
+    - cron: '30 5 * * 0'
   workflow_dispatch:
     inputs:
       slot:
@@ -22,6 +26,8 @@ on:
           - 1pm
           - 6pm
           - 8pm
+          - long_district
+          - long_deep_dive
           - refresh_facts
           - insights
       dry_run:
@@ -58,6 +64,8 @@ jobs:
               '30 12 * * *') echo "slot=6pm" >> "$GITHUB_OUTPUT" ;;
               '30 14 * * *') echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
               '30 22 * * 6') echo "slot=weekly" >> "$GITHUB_OUTPUT" ;;
+              '30 13 * * 4') echo "slot=long_district" >> "$GITHUB_OUTPUT" ;;
+              '30 5 * * 0') echo "slot=long_deep_dive" >> "$GITHUB_OUTPUT" ;;
               *) echo "slot=8pm" >> "$GITHUB_OUTPUT" ;;
             esac
           else
@@ -153,10 +161,47 @@ jobs:
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
         run: npm run publish
 
+      - name: Install dependencies (long video)
+        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
+        run: npm install
+
+      - name: Install Playwright Chromium (long video)
+        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
+        run: npx playwright install chromium
+
+      - name: Install FFmpeg and edge-tts (long video)
+        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages edge-tts || pip3 install edge-tts
+
+      - name: Build long video episode
+        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
+        run: node scripts/build_long_episode.mjs --mode "${{ steps.resolve.outputs.slot }}"
+
+      - name: Render 16:9 long video & thumbnail
+        if: steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/render_long_video.mjs
+
+      - name: Publish long video to YouTube
+        if: (steps.resolve.outputs.slot == 'long_district' || steps.resolve.outputs.slot == 'long_deep_dive') && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
+        env:
+          PAUSE_POSTING: ${{ vars.PAUSE_POSTING }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPS_CHAT_ID: ${{ secrets.TELEGRAM_OPS_CHAT_ID }}
+        run: node scripts/publish_youtube_long.mjs
+
       - name: Save state
         if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         run: |
-          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
+          for f in data/mla_cursor.json data/mp_cursor.json data/district_cursor.json data/long_video_cursor.json data/publish_state.json data/slot_state.json data/fact_bank.json data/insights_state.json data/seen_gos.json data/story_queue.json data/village_requests.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi

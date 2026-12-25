@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Public Punch — Long Video Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: #0B1210;
+      color: #F8FAFC;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      overflow: hidden;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      z-index: 0;
+    }
+    .bg-layer.illustrated-bg {
+      transform: none;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(255, 209, 102, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(46, 204, 113, 0.20) 0%, transparent 44%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 32px
+        ),
+        linear-gradient(145deg, #0E231D 0%, #0B1210 55%, #162922 100%);
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(8, 15, 13, 0.90) 0%,
+        rgba(8, 15, 13, 0.72) 55%,
+        rgba(8, 15, 13, 0.88) 100%
+      );
+      z-index: 0;
+    }
+    /* 4 rotated layout palettes for YPP visual variety */
+    body.layout-pay_contrast .badge { background-color: #FF6B6B; color: #0B1210; }
+    body.layout-pay_contrast .stat-card { border-left-color: #FF6B6B; background-color: rgba(45, 16, 20, 0.84); }
+    body.layout-pay_contrast .stat-label, body.layout-pay_contrast .brand-mark { color: #FF8787; }
+    body.layout-pay_contrast .chart-fill { background: linear-gradient(90deg, #FF6B6B 0%, #FFD166 100%); }
+
+    body.layout-budget_bars .badge { background-color: #38BDF8; color: #08121B; }
+    body.layout-budget_bars .stat-card { border-left-color: #38BDF8; background-color: rgba(12, 30, 48, 0.84); }
+    body.layout-budget_bars .stat-label, body.layout-budget_bars .brand-mark { color: #7DD3FC; }
+    body.layout-budget_bars .chart-fill { background: linear-gradient(90deg, #38BDF8 0%, #FBBF24 100%); }
+
+    body.layout-citizen_action .badge { background-color: #A78BFA; color: #0F0A1E; }
+    body.layout-citizen_action .stat-card { border-left-color: #A78BFA; background-color: rgba(28, 18, 52, 0.84); }
+    body.layout-citizen_action .stat-label, body.layout-citizen_action .brand-mark { color: #C4B5FD; }
+    body.layout-citizen_action .chart-fill { background: linear-gradient(90deg, #A78BFA 0%, #34D399 100%); }
+
+    .chrome {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 86px 52px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 22px;
+    }
+    .left-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .badge {
+      background-color: #FFD166;
+      color: #0B1210;
+      font-size: 26px;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 8px;
+    }
+    .chapter-pill {
+      font-size: 24px;
+      font-weight: 700;
+      color: #E2E8F0;
+      background-color: rgba(15, 23, 21, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      padding: 9px 22px;
+      border-radius: 999px;
+    }
+    .brand-mark {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFD166;
+    }
+    .content-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 54px;
+      align-items: center;
+      padding: 36px 0;
+    }
+    .content-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .chapter-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: #FFFFFF;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .bullet-item {
+      background-color: rgba(11, 18, 16, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 22px 28px;
+      font-size: 31px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #F1F5F9;
+    }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .stat-card {
+      background-color: rgba(12, 42, 30, 0.84);
+      border-left: 12px solid #2ECC71;
+      border-radius: 14px;
+      padding: 40px 44px;
+    }
+    .stat-label {
+      font-size: 26px;
+      font-weight: 700;
+      color: #6EE7B7;
+      margin-bottom: 14px;
+    }
+    .stat-value {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #FFFFFF;
+    }
+    .stat-sub {
+      font-size: 26px;
+      font-weight: 600;
+      color: #FFD166;
+      margin-top: 16px;
+      line-height: 1.4;
+    }
+    .chart-block {
+      display: none;
+      background-color: rgba(11, 18, 16, 0.82);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 28px 34px;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .chart-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chart-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .chart-val { color: #FFD166; }
+    .chart-track {
+      width: 100%;
+      height: 22px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2ECC71 0%, #FFD166 100%);
+      border-radius: 999px;
+    }
+    .footer {
+      border-top: 2px solid rgba(255, 255, 255, 0.2);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      color: #CBD5E1;
+    }
+    .photo-credit {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 18px;
+      color: #94A3B8;
+    }
+    .progress-track {
+      width: 360px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #FFD166;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bg-layer"></div>
+  <div class="bg-scrim"></div>
+
+  <div class="chrome">
+    <div class="top-bar">
+      <div class="left-meta">
+        <div class="badge" id="series_badge">ఆంధ్రప్రదేశ్</div>
+        <div class="chapter-pill" id="chapter_pill">1 / 6</div>
+      </div>
+      <div class="brand-mark">PUBLIC PUNCH</div>
+    </div>
+
+    <div class="content-grid" id="content_grid">
+      <div class="left-col">
+        <div class="chapter-title" id="chapter_title"></div>
+        <div class="bullet-list" id="bullet_list"></div>
+      </div>
+      <div class="right-col" id="right_col">
+        <div class="stat-card" id="stat_card">
+          <div class="stat-label" id="stat_label"></div>
+          <div class="stat-value" id="stat_value"></div>
+          <div class="stat-sub" id="stat_sub"></div>
+        </div>
+        <div class="chart-block" id="chart_block"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="photo-credit" id="photo_credit_only"></div>
+      <div class="progress-track"><div class="progress-fill" id="progress_fill"></div></div>
+      <div>@publicpunch90</div>
+    </div>
+  </div>
+</body>
+</html>
