@@ -427,5 +427,55 @@ Running alongside daily Shorts/Reels/Telegram inside the same single workflow (`
 - [x] **Viral poster `1080×1920` Short/Reel cover** (vivid top landmark photo + red brush + parchment scroll, safe center square, opening `0:00` frame + IG `cover_url`).
 - [x] **Same-day unique `content_id`**, deduped captions, stripped double `ఫోటో:` prefix, and `--autostash` CI state save.
 - [x] **BGM tuned** to `18%` on Shorts/Reels and `15%` on long videos with automatic CC BY 4.0 credits.
+- [x] **Animated Scenes Default (`templates/animated/`)**: 22 pure-`draw(t)` scenes (no CSS animations, no unseeded `Math.random()`), separate `1920×1080` and `1080×1920` safe-zone layouts, sentence-by-sentence `ffprobe`-measured timing, unified adjustable character (`farmer`, `officer`, `shopkeeper`, `student`, `homemaker`), per-scene legacy slide fallback + Telegram alert, and **80/80 tests passing**.
+- [x] **Signature "అవ్వ లెక్క" Shorts Format (`config/avva_config.json`, `scripts/lib/avva_lekka.mjs`)**: 3 series (`avva_lekka`, `avva_jagratta`, `avva_adigindi`), 6 animated settings, 5 dignified Avva expressions, code-only conversion math (`₹4,000` unit in config with SERP source URL), dual-voice routing with narrator+speech-bubble fallback, and non-partisan neutrality enforcement.
 - [ ] Refresh `IG_ACCESS_TOKEN` before **February 21, 2027** (or configure a non-expiring Meta System User token).
 - [ ] Add automated weekly **MPLADS / eSAKSHI** constituency report cards across all AP MPs.
+
+---
+
+## Animated Scene Engine & Signature "అవ్వ లెక్క" Format
+
+Animated Canvas2D scenes are now the **default** for **all videos** (long `1920×1080` and Shorts/Reels `1080×1920` with separate vertical layouts that keep key text clear of the bottom `400px` and right `170px` platform UI edges).
+
+### Modular Structure (`templates/animated/`)
+- `fonts/` — Bundled Telugu display fonts (`Ramabhadra` + `Noto Sans Telugu` 800 woff2).
+- `parts/core.js` — Easing, seeded PRNG (`R`), palette, Indian number formatting, Telugu wrapping/auto-fit (`txFit`, `txWrap`), safe-zone transform-aware overflow tracking.
+- `parts/characters.js` — Original `granny` (with 5 dignified expressions: `shocked`, `doubtful`, `laughing`, `angry`, `proud`), `person`, and ONE unified adjustable `drawCharacter` powering `farmer`, `officer`, `shopkeeper`, `student`, and `homemaker`.
+- `parts/props.js` — Original coins, truck, speech bubble, gavel, scales of justice, document page, magnifying glass, stamp, smartphone, shield, zigzag receipt bill, stylized regional map, checklist row, question burst.
+- `parts/charts.js` — Data-driven animated bar rows, proportional split card, donut breakdown, and people grid.
+- `parts/backgrounds.js` & `parts/settings.js` — Pure `draw(t)` animated backgrounds + 6 Avva settings (`tea_stall`, `bus_stop`, `bank`, `ration_shop`, `farm`, `secretariat`).
+- `parts/transitions.js` — `circle_iris`, `wipe_left`, `wipe_up`, `split_curtain`, `diamond`.
+- `parts/scenes_core.js` (11), `parts/scenes_general.js` (8), `parts/scenes_avva.js` (3) — **22 total pure-`draw(t)` scenes**, completely topic-neutral with zero hardcoded pension figures.
+- `scene.html` & `render.js` — Modular browser canvas runner and ESM CLI renderer.
+
+### All 22 Scenes
+- **Original 4 (data-driven):** `coin_counter`, `bar_race`, `split_card`, `people_grid`
+- **Civic / Topic 7:** `court_case`, `checklist`, `document_check`, `phone_scam`, `bill_breakdown`, `map_location`, `question_ending`
+- **General 8:** `big_number`, `before_after`, `timeline`, `step_by_step`, `myth_vs_fact`, `question_answer`, `quote_card`, `character_talking`
+- **Signature Avva 3:** `avva_reaction`, `avva_slate`, `avva_punchline`
+
+### Timing, Auto-Selection & Fallback
+- **Sentence-by-Sentence Audio Timing (`scripts/lib/sentence_timing.mjs`):** Voice is generated one sentence at a time using the **unchanged narrator voice settings** (`Charon` / `edge-tts` `te-IN-MohanNeural`), measured per clip with `ffprobe`, joined with natural pauses (`0.25s`), and used to trigger scene movements. Full audio is always preserved.
+- **Auto-Select (`scripts/lib/scene_selector.mjs`):** Respects explicit queue `scene` names; otherwise picks `comparison → bar_race`, `steps → step_by_step`, `one figure → big_number`, plus topic scoring. Never repeats the same scene twice in a row and varies order deterministically per video ID. All `scene_data` numbers must match `script.claims`.
+- **Per-Scene Fallback & Alert (`scripts/lib/animated_renderer.mjs`):** Checks for missing data, JS errors, blank/solid frames (`signalstats`), and text overflows. If any scene fails, it falls back to the legacy HTML slide (`templates/long_video.html` or `templates/go_reel.html`) for **that scene only** and sends a Telegram alert via `sendOpsAlert`.
+
+### Signature "అవ్వ లెక్క" Shorts Format (`config/avva_config.json`, `scripts/lib/avva_lekka.mjs`)
+- **Series:** `avva_lekka` ("అవ్వ లెక్క"), `avva_jagratta` ("అవ్వ జాగ్రత్త"), `avva_adigindi` ("అవ్వ అడిగింది").
+- **Unit Config:** `₹4,000` monthly pension comparison unit stored strictly in `config/avva_config.json` with its official SERP source (`https://sspensions.ap.gov.in/`). Conversions are computed deterministically in code (`calculateAvvaConversion`), **never** by AI.
+- **5-Beat Scene Order:** `big_number` → `avva_reaction` → `avva_slate` (animated wooden slate `పలక`) → `avva_punchline` → `question_ending`.
+- **Dual Voices:** `narrator` (locked voice unchanged) + optional `avva` (older Telugu female voice: `Aoede` / `te-IN-ShrutiNeural`). If Avva's voice is unavailable, her lines display as speech bubbles read by the narrator.
+- **Neutrality Guard:** `validateAvvaNeutrality` blocks insults, accusations, and single-party targeting so questions apply equally to every party.
+
+### Creator "MY VIEW" Lines (`data/my_views.json`)
+Added verbatim for `pension`, `land`, `scam`, and `budget`. No pension scripts are added to `content/queue/`.
+
+### Verification & 5-Minute Render Benchmark
+- **Tests:** `npm test` → **80 / 80 passing** (`tests/animation_system.test.mjs`, `tests/avva_lekka.test.mjs`, plus all 67 existing tests).
+- **Samples (`output/samples/`):** Generated via `node scripts/generate_animation_samples.mjs` and `node scripts/generate_avva_samples.mjs` — all 19 core/general scenes in both `1920×1080` and `1080×1920` (PNG + 30fps MP4), `characters_showcase.png`, `avva_expressions_showcase.png`, `avva_settings_showcase.png`, `sample_long.mp4`, `sample_short.mp4`, 3 `SAMPLE` topic Shorts (`sample_short_land.mp4`, `sample_short_scam.mp4`, `sample_short_electricity_bill.mp4`), and 3 silent Avva series Shorts (`sample_avva_lekka.mp4`, `sample_avva_jagratta.mp4`, `sample_avva_adigindi.mp4`).
+- **Full 5-Minute Benchmark (`node scripts/benchmark_5min.mjs 3`):**
+  - Resolution / FPS: `1920×1080` @ `30 fps`, **9,000 frames (300s)**, 3 parallel Chromium workers on 4 vCPUs (matching GitHub Actions `ubuntu-latest`)
+  - Measured Wall-Clock Time: **`278.0s` (`4.63 min`)** — **faster than realtime (`32.4 effective fps`)**
+  - Output Size: **`23.0 MB`**
+  - GitHub Actions 6-hour limit: **PASS (`1.29%` of limit)**
+

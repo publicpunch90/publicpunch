@@ -158,7 +158,8 @@ async function main() {
             '--out-video', outVideo,
             '--out-thumb', outThumb,
             '--chapters-out', chaptersOut,
-            '--fit-report', fitReportPath
+            '--fit-report', fitReportPath,
+            '--size', type === 'short' ? '1080x1920' : '1920x1080'
           ],
           { stdio: 'inherit' }
         );

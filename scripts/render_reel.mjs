@@ -5,8 +5,18 @@ import { chromium } from 'playwright';
 import { fetchRelevantBackground } from './fetch_city_bg.mjs';
 import { buildReelScriptParts, pickLayoutVariant } from './lib/reel_script.mjs';
 import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
+import { sendOpsAlert } from './lib/ops_alert.mjs';
+import { assignScenesForEpisode } from './lib/scene_selector.mjs';
+import {
+  DEFAULT_SENTENCE_PAUSE_SEC,
+  estimateSentenceTimings,
+  generateSentenceTimedAudio
+} from './lib/sentence_timing.mjs';
+import { concatSceneClips, renderScenesWithFallback } from './lib/animated_renderer.mjs';
 
 const useSample = process.argv.includes('--sample');
+const useSilent = process.argv.includes('--silent');
+const useAnimated = !process.argv.includes('--no-animate') && process.env.USE_ANIMATED_SCENES !== 'false';
 const latestPath = path.resolve('data/latest_go.json');
 const samplePath = path.resolve('data/sample_data.json');
 const bgPngPath = path.resolve('data/bg_image.png');
@@ -564,7 +574,62 @@ if (fs.existsSync(coverPngPath) && slidePaths.length >= 1) {
   console.log('Applied high-CTR output/cover.png as opening frame (Slide 1).');
 }
 
-const audioFile = await generateVoiceover(cardData, scriptParts);
+// Helper to render one legacy HTML slide PNG into a 30fps MP4 segment (fallback if any animated scene fails)
+const encodeLegacySlideSeg = (slideIdx, segDur, outSeg) => {
+  const sp = slidePaths[Math.min(slideIdx, slidePaths.length - 1)];
+  const frames = Math.max(15, Math.ceil(segDur * 30));
+  execFileSync(
+    ffmpegBin,
+    [
+      '-y', '-loglevel', 'error',
+      '-loop', '1', '-i', sp,
+      '-vf', `zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30,format=yuv420p`,
+      '-t', segDur.toFixed(2),
+      '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-r', '30', '-pix_fmt', 'yuv420p', '-an',
+      outSeg
+    ],
+    { stdio: 'inherit' }
+  );
+  return true;
+};
+
+let audioFile = null;
+let sentenceTimings = [];
+const ffprobeBin = ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe|-win64\.exe|-linux|-mac)?$/, 'ffprobe$1');
+
+if (!useSilent) {
+  // Generate sentence-by-sentence voice (same voice settings: Charon / edge-tts MohanNeural) measured with ffprobe
+  const timed = await generateSentenceTimedAudio(scriptParts.fullScript, {
+    outDir: path.join(outputDir, 'reel_tts'),
+    prefix: 'reel',
+    pauseSec: DEFAULT_SENTENCE_PAUSE_SEC,
+    ffmpegBin,
+    ffprobeBin,
+    generateSentenceClip: async (sentence, outWav, outMp3) => {
+      const prevWav = fs.existsSync(voiceWavPath) ? fs.readFileSync(voiceWavPath) : null;
+      const g = await generateGeminiVoiceover(sentence);
+      if (g && fs.existsSync(voiceWavPath)) {
+        fs.copyFileSync(voiceWavPath, outWav);
+        if (prevWav) fs.writeFileSync(voiceWavPath, prevWav);
+        return outWav;
+      }
+      const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
+      if (probe.status !== 0) return null;
+      const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
+      const r = spawnSync('edge-tts', ['--voice', voice, '--text', sentence, '--write-media', outMp3], { stdio: 'inherit' });
+      return r.status === 0 && fs.existsSync(outMp3) ? outMp3 : null;
+    }
+  });
+  if (timed.audioPath && timed.totalDurationSec > 0) {
+    audioFile = timed.audioPath;
+    sentenceTimings = timed.sentenceTimings;
+    fs.copyFileSync(audioFile, voiceWavPath);
+    audioFile = voiceWavPath;
+  } else {
+    audioFile = await generateVoiceover(cardData, scriptParts);
+  }
+}
+
 const fadeDur = 0.45;
 const audioSeconds = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) : 15;
 const totalSeconds = Math.max(12, audioSeconds + 1.0);
@@ -572,6 +637,130 @@ const perSlide = ((totalSeconds + 3 * fadeDur) / slidePaths.length).toFixed(2);
 const step = Number(perSlide) - fadeDur;
 const slideFrames = Math.ceil(Number(perSlide) * 30);
 const reelDuration = (step * 3 + Number(perSlide)).toFixed(2);
+
+if (useAnimated) {
+  // Build 4 native 1080x1920 vertical animated scenes mapped to measured sentence timings
+  const sd = scriptParts.slideData;
+  const pseudoEpisode = {
+    episode_id: cardData.content_id || cardData.go_number || cardData.headline_en || 'reel',
+    is_sample: useSample || Boolean(cardData.is_sample),
+    district_te: cardData.district_te || cardData.city || 'ఆంధ్రప్రదేశ్',
+    title_te: cardData.headline_te || cardData.headline_en || '',
+    chapters: [
+      {
+        chapter_title: sd.slide1Badge || cardData.badge || '',
+        title: sd.slide1Hook || cardData.hook_te || 'ఇది మీకు తెలుసా?',
+        stat_value: sd.slide1Chip1 || '',
+        stat_sub: sd.slide1Chip2 || '',
+        bullets: [sd.slide1Headline].filter(Boolean),
+        narration: sentenceTimings[0]?.text || sd.slide1Headline || ''
+      },
+      {
+        chapter_title: sd.slide2Label || '',
+        title: sd.slide1Headline || sd.slide2Label || '',
+        stat_label: sd.slide2Label || '',
+        stat_value: sd.slide2Main || '',
+        stat_sub: sd.slide2Sub || '',
+        chart_bars: Array.isArray(cardData.chart_bars) ? cardData.chart_bars : [],
+        bullets: [sd.slide2Main, sd.slide2Sub].filter(Boolean),
+        narration: sentenceTimings[1]?.text || sd.slide2Main || ''
+      },
+      {
+        chapter_title: sd.slide3Title || '',
+        title: sd.slide3Title || '',
+        bullets: [sd.slide3Body].filter(Boolean),
+        narration: sentenceTimings[2]?.text || sd.slide3Body || ''
+      },
+      {
+        chapter_title: sd.slide4Ask || '',
+        title: sd.slide4Ask || '',
+        stat_value: partsFollowFallback(scriptParts),
+        bullets: [sd.slide4Ask, partsFollowFallback(scriptParts)].filter(Boolean),
+        narration: sentenceTimings.slice(3).map((s) => s.text).join(' ') || sd.slide4Ask || ''
+      }
+    ]
+  };
+  const assignments = assignScenesForEpisode(pseudoEpisode);
+  const segCount = assignments.length;
+  const segDur = totalSeconds / segCount;
+  const sceneSpecs = assignments.map((a, idx) => ({
+    index: idx,
+    scene: a.scene,
+    data: a.data,
+    transition: a.transition,
+    durationSec: segDur,
+    cues: { sentences: estimateSentenceTimings(pseudoEpisode.chapters[idx].narration, segDur, DEFAULT_SENTENCE_PAUSE_SEC) }
+  }));
+
+  const animDir = path.join(outputDir, 'reel_anim');
+  const results = await renderScenesWithFallback({
+    sceneSpecs,
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    outDir: animDir,
+    ffmpegBin,
+    ffprobeBin,
+    workers: 1,
+    renderFallbackSlide: async (spec, segOut) => encodeLegacySlideSeg(spec.index, spec.durationSec, segOut),
+    alertFn: sendOpsAlert
+  });
+
+  const silentReel = path.join(animDir, 'reel_silent.mp4');
+  concatSceneClips(results.map((r) => r.videoPath), silentReel, ffmpegBin);
+
+  const bgmTrack = selectBgmTrack(cardData);
+  const bgmPath = audioFile ? resolveBgmPath(bgmTrack) : null;
+  if (audioFile && bgmPath) {
+    const fadeStart = Math.max(0, totalSeconds - 1.2).toFixed(2);
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y', '-loglevel', 'error',
+        '-i', silentReel,
+        '-i', audioFile,
+        '-stream_loop', '-1', '-i', bgmPath,
+        '-filter_complex',
+        `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${totalSeconds.toFixed(2)}[vo];` +
+        `[2:a]volume=0.18,atrim=0:${totalSeconds.toFixed(2)},afade=t=out:st=${fadeStart}:d=1.2[bgm];` +
+        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+        '-map', '0:v', '-map', '[aout]',
+        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+        '-movflags', '+faststart',
+        outputVideoPath
+      ],
+      { stdio: 'inherit' }
+    );
+  } else if (audioFile) {
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y', '-loglevel', 'error',
+        '-i', silentReel,
+        '-i', audioFile,
+        '-af', `loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${totalSeconds.toFixed(2)}`,
+        '-map', '0:v', '-map', '1:a',
+        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+        '-movflags', '+faststart',
+        outputVideoPath
+      ],
+      { stdio: 'inherit' }
+    );
+  } else {
+    fs.copyFileSync(silentReel, outputVideoPath);
+  }
+
+  verifyRenderedAudioKept(ffmpegBin, audioFile, outputVideoPath);
+  console.log(`Generated animated vertical reel at: ${outputVideoPath} (1080x1920 @ 30fps, fallbacks=${results.filter((r) => r.usedFallback).length})`);
+  for (const sp of slidePaths) {
+    fs.rmSync(sp, { force: true });
+  }
+  process.exit(0);
+}
+
+function partsFollowFallback(parts) {
+  return parts.onScreenFollowTe || '@publicpunch90';
+}
 
 const ffmpegArgs = ['-y'];
 for (const sp of slidePaths) {
@@ -587,7 +776,7 @@ if (bgmPath) {
   console.log(`Mixing royalty-free BGM (${bgmTrack.title}, ${bgmTrack.license}) at 18% volume.`);
 }
 
-// Cinematic Option 1 motion: gentle Ken Burns zoom + dynamic slide transitions + animated progress bar
+// Legacy fallback motion (--no-animate): gentle Ken Burns zoom + dynamic slide transitions + animated progress bar
 const filterParts = [
   `[0:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s0]`,
   `[1:v]zoompan=z='min(zoom+0.00045,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${slideFrames}:s=1080x1920:fps=30,setpts=PTS-STARTPTS[s1]`,

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Rama;font-weight:800;src:url(fonts/ramabhadra-telugu-400-normal.woff2);unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+@font-face{font-family:Noto;font-weight:800;src:url(fonts/noto-sans-telugu-telugu-800-normal.woff2);unicode-range:U+0C00-0C7F,U+200C-200D,U+20B9}
+@font-face{font-family:Noto;font-weight:800;src:url(fonts/noto-sans-telugu-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Noto;font-weight:800;src:url(fonts/noto-sans-telugu-latin-ext-800-normal.woff2);unicode-range:U+20A0-20C0}
+html,body{margin:0;padding:0;overflow:hidden;background:#000}
+canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="parts/core.js"></script>
+<script src="parts/characters.js"></script>
+<script src="parts/props.js"></script>
+<script src="parts/charts.js"></script>
+<script src="parts/backgrounds.js"></script>
+<script src="parts/settings.js"></script>
+<script src="parts/transitions.js"></script>
+<script src="parts/scenes_core.js"></script>
+<script src="parts/scenes_general.js"></script>
+<script src="parts/scenes_avva.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const CORE = window.PP_CORE;
+  const SCENES = window.PP_SCENES;
+  const TRANS = window.PP_TRANSITIONS;
+
+  let state = {
+    scene: 'big_number',
+    width: 1920,
+    height: 1080,
+    duration: 6,
+    data: {},
+    cues: {},
+    transition: 'circle_iris',
+    transitionDur: 0.45,
+    prevScene: null,
+    prevData: null,
+    prevDuration: 6,
+    showProgress: true,
+    overflows: []
+  };
+
+  window.SCENE_NAMES = Object.keys(SCENES);
+  window.DUR = state.duration;
+
+  window.configureScene = function (cfg = {}) {
+    const W = Math.max(100, Number(cfg.width) || 1920);
+    const H = Math.max(100, Number(cfg.height) || 1080);
+    canvas.width = W;
+    canvas.height = H;
+    state = {
+      scene: cfg.scene || 'big_number',
+      width: W,
+      height: H,
+      duration: Math.max(0.5, Number(cfg.duration) || 6),
+      data: cfg.data && typeof cfg.data === 'object' ? cfg.data : {},
+      cues: cfg.cues && typeof cfg.cues === 'object' ? cfg.cues : {},
+      transition: cfg.transition || 'circle_iris',
+      transitionDur: typeof cfg.transitionDur === 'number' ? cfg.transitionDur : 0.45,
+      prevScene: cfg.prevScene || null,
+      prevData: cfg.prevData || null,
+      prevDuration: Number(cfg.prevDuration) || 6,
+      showProgress: cfg.showProgress !== false,
+      overflows: []
+    };
+    window.DUR = state.duration;
+    return { ok: Boolean(SCENES[state.scene]), scene: state.scene, width: W, height: H, duration: state.duration };
+  };
+
+  window.getOverflowReport = function () {
+    // Deduplicate identical overflow records
+    const seen = new Set();
+    const out = [];
+    for (const item of state.overflows) {
+      const key = `${item.kind}|${item.text}|${item.maxW || 0}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item);
+    }
+    return out;
+  };
+
+  function drawOne(name, t, dur, data, cues, trackOverflows) {
+    const fn = SCENES[name];
+    if (!fn) {
+      throw new Error(`Unknown animated scene: "${name}"`);
+    }
+    const K = CORE.createDrawKit(ctx, state.width, state.height, trackOverflows ? state.overflows : null);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    fn(K, t, dur, data, cues);
+    if (state.showProgress) {
+      K.drawProgressBar(dur > 0 ? t / dur : 0);
+    }
+  }
+
+  /** Pure function of time t (seconds). Zero CSS animations, zero unseeded randomness. */
+  window.draw = function (t) {
+    const safeT = Math.max(0, Number(t) || 0);
+    state.overflows = [];
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+
+    const transK = state.prevScene && state.transitionDur > 0
+      ? CORE.io(CORE.p(safeT, 0, state.transitionDur))
+      : 1;
+
+    if (state.prevScene && transK < 1 && SCENES[state.prevScene]) {
+      TRANS.applyTransition(
+        state.transition,
+        ctx,
+        state.width,
+        state.height,
+        transK,
+        () => drawOne(state.prevScene, state.prevDuration, state.prevDuration, state.prevData || {}, {}, false),
+        () => drawOne(state.scene, safeT, state.duration, state.data, state.cues, true)
+      );
+    } else {
+      drawOne(state.scene, safeT, state.duration, state.data, state.cues, true);
+    }
+    return true;
+  };
+
+  /** Fast direct JPEG capture from canvas (avoids full compositor round-trip). */
+  window.captureFrameJpegBase64 = function (quality = 0.9) {
+    return canvas.toDataURL('image/jpeg', quality).slice(23);
+  };
+
+  window.ready = Promise.all([
+    document.fonts.load('800 100px Rama', 'తె₹A1?'),
+    document.fonts.load('800 100px Noto', 'తె₹A1?')
+  ]).then(() => document.fonts.ready);
+})();
+</script>
+</body>
+</html>

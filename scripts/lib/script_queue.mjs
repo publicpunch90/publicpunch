@@ -9,6 +9,7 @@ import {
   checkScriptSimilarity,
   sanitizeProofScreen
 } from './creator_authenticity.mjs';
+import { checkSceneDataNumbersGrounded } from './scene_selector.mjs';
 
 export const QUEUE_DIR = path.resolve('content/queue');
 export const MY_VIEWS_PATH = path.resolve('data/my_views.json');
@@ -263,6 +264,11 @@ export function checkClaimsGroundScript(script = {}) {
     if (!claimCorpusLower.includes(name.toLowerCase())) {
       unmatchedNames.push(name);
     }
+  }
+
+  const sdCheck = checkSceneDataNumbersGrounded(script);
+  for (const n of sdCheck.unmatched) {
+    if (!unmatchedNumbers.includes(n)) unmatchedNumbers.push(n);
   }
 
   const ok = unmatchedNumbers.length === 0 && unmatchedDates.length === 0 && unmatchedNames.length === 0;
@@ -746,6 +752,10 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
   const scenes = (script.scenes || []).map((scene, idx) => ({
     chapter_title: scene.title || scene.chapter_title || `భాగం ${idx + 1}`,
     title: scene.on_screen_text || scene.title || script.title,
+    scene: scene.scene || scene.scene_name || '',
+    scene_data: scene.scene_data || scene.data || undefined,
+    character: scene.character || '',
+    speaker: scene.speaker || 'narrator',
     stat_label: scene.stat_label || '',
     stat_value: scene.stat_value || '',
     stat_sub: scene.stat_sub || '',
@@ -761,6 +771,7 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
     scenes.push({
       chapter_title: 'నా అభిప్రాయం',
       title: 'నా అభిప్రాయం',
+      scene: 'quote_card',
       is_my_view: true,
       stat_label: 'క్రియేటర్ మాట',
       stat_value: '',
@@ -775,6 +786,7 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
     episode_id: script.id,
     mode: 'script_queue',
     type: script.type,
+    is_sample: Boolean(script.is_sample),
     format: script.format,
     layout_variant: script.format,
     district_te: script.district_te || 'ఆంధ్రప్రదేశ్',

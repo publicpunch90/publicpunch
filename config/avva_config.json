@@ -1,0 +1,62 @@
+{
+  "signature_series": "avva_lekka",
+  "series": {
+    "avva_lekka": {
+      "label_te": "అవ్వ లెక్క",
+      "description": "Large verified public figures converted into simple everyday units on Avva's slate using deterministic code math."
+    },
+    "avva_jagratta": {
+      "label_te": "అవ్వ జాగ్రత్త",
+      "description": "Practical citizen caution tips on scams, advance payments, documents, and urgent phone calls."
+    },
+    "avva_adigindi": {
+      "label_te": "అవ్వ అడిగింది",
+      "description": "Respectful, non-partisan civic questions that apply equally to every party."
+    }
+  },
+  "unit": {
+    "id": "ap_monthly_pension_unit",
+    "label_te": "నెలవారీ పెన్షన్",
+    "amount_inr": 4000,
+    "period": "month",
+    "source_name": "Andhra Pradesh NTR Bharosa Social Security Pensions (SERP)",
+    "source_url": "https://sspensions.ap.gov.in/",
+    "source_note": "Standard old-age / widow monthly pension unit of ₹4,000 used strictly as a transparent comparison ruler. Update amount_inr only when backed by an updated official Government Order.",
+    "verified_date": "2026-12-25"
+  },
+  "settings": [
+    "tea_stall",
+    "bus_stop",
+    "bank",
+    "ration_shop",
+    "farm",
+    "secretariat"
+  ],
+  "expressions": [
+    "shocked",
+    "doubtful",
+    "laughing",
+    "angry",
+    "proud"
+  ],
+  "voices": {
+    "narrator": {
+      "note": "Keep current narrator voice unchanged.",
+      "gemini_env": "GEMINI_TTS_VOICE",
+      "gemini_default": "Charon",
+      "edge_env": "REEL_VOICE",
+      "edge_default": "te-IN-MohanNeural"
+    },
+    "avva": {
+      "note": "Older Telugu female voice. If unavailable, Avva lines stay on-screen as speech bubbles read by the narrator.",
+      "enabled_env": "AVVA_VOICE_ENABLED",
+      "gemini_env": "AVVA_GEMINI_TTS_VOICE",
+      "gemini_default": "Aoede",
+      "edge_env": "AVVA_EDGE_VOICE",
+      "edge_default": "te-IN-ShrutiNeural",
+      "edge_rate": "-8%",
+      "edge_pitch": "-4Hz",
+      "fallback_to_narrator_bubble": true
+    }
+  }
+}

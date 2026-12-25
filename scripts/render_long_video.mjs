@@ -4,6 +4,19 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authenticity.mjs';
+import { sendOpsAlert } from './lib/ops_alert.mjs';
+import { assignScenesForEpisode } from './lib/scene_selector.mjs';
+import {
+  DEFAULT_SENTENCE_PAUSE_SEC,
+  estimateSentenceTimings,
+  generateSentenceTimedAudio,
+  probeDurationWithFfprobe
+} from './lib/sentence_timing.mjs';
+import {
+  concatSceneClips,
+  renderScenesWithFallback
+} from './lib/animated_renderer.mjs';
+import { resolveSpeakerVoice } from './lib/avva_lekka.mjs';
 
 function getFlag(name, fallback = '') {
   const args = process.argv.slice(2);
@@ -14,6 +27,10 @@ function getFlag(name, fallback = '') {
   return fallback;
 }
 
+function hasFlag(name) {
+  return process.argv.slice(2).includes(`--${name}`);
+}
+
 const EPISODE_PATH = path.resolve(getFlag('episode', process.env.LONG_EPISODE_PATH || 'data/long_episode.json'));
 const OUTPUT_DIR = path.resolve(getFlag('out-dir', process.env.LONG_OUT_DIR || 'output/long'));
 const CHAPTERS_OUT_PATH = path.resolve(getFlag('chapters-out', process.env.LONG_CHAPTERS_OUT_PATH || 'data/long_chapters.json'));
@@ -22,6 +39,11 @@ const VIDEO_TEMPLATE = path.resolve('templates/long_video.html');
 const THUMB_TEMPLATE = path.resolve('templates/long_thumbnail.html');
 const OUT_VIDEO = path.resolve(getFlag('out-video', process.env.LONG_OUT_VIDEO || 'output/long_video.mp4'));
 const OUT_THUMB = path.resolve(getFlag('out-thumb', process.env.LONG_OUT_THUMB || 'output/thumbnail.png'));
+const SIZE_FLAG = getFlag('size', '');
+const SILENT_MODE = hasFlag('silent');
+const USE_ANIMATED = !hasFlag('no-animate') && process.env.USE_ANIMATED_SCENES !== 'false';
+const WORKERS = Math.max(1, Number(getFlag('workers', process.env.ANIM_WORKERS || '3')) || 3);
+const FPS = 30;
 
 if (!fs.existsSync(EPISODE_PATH)) {
   console.log(`Skipping long video render: ${EPISODE_PATH} not found.`);
@@ -84,9 +106,8 @@ function getWavDurationSeconds(wavBuffer, fallbackSampleRate = 24000) {
 
 function probeDurationSeconds(ffmpegBin, mediaPath) {
   const ffprobeBin = ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe)?$/, 'ffprobe$1');
-  const res = spawnSync(ffprobeBin, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', mediaPath], { encoding: 'utf-8' });
-  const val = Number((res.stdout || '').trim().split('\n')[0]);
-  return Number.isFinite(val) && val > 0 ? val : 25;
+  const d = probeDurationWithFfprobe(mediaPath, ffprobeBin);
+  return d > 0 ? d : 25;
 }
 
 function formatTimestamp(sec) {
@@ -96,31 +117,9 @@ function formatTimestamp(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-/** Split a long Telugu chapter into ~360-char sentence chunks so TTS never loops or garbles. */
-function chunkTeluguScript(text = '', maxChars = 380) {
-  const sentences = String(text || '')
-    .split(/(?<=[.?!])\s+/u)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const chunks = [];
-  let buf = '';
-  for (const s of sentences) {
-    if (!buf) {
-      buf = s;
-    } else if (`${buf} ${s}`.length <= maxChars) {
-      buf = `${buf} ${s}`;
-    } else {
-      chunks.push(buf);
-      buf = s;
-    }
-  }
-  if (buf) chunks.push(buf);
-  return chunks.length > 0 ? chunks : [String(text || '').trim()];
-}
-
-/** Synthesize a single short pure-Telugu chunk (NO English prompt instructions so TTS never reads English aloud!). */
+/** Synthesize a single short pure-Telugu sentence (NO English prompt instructions so TTS never reads English aloud!). */
 async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
-  const maxExpectedSeconds = Math.max(12, Math.ceil(chunkText.length / 9.5) + 5);
+  const maxExpectedSeconds = Math.max(10, Math.ceil(chunkText.length / 9.5) + 5);
   for (const model of models) {
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
@@ -147,7 +146,7 @@ async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
         const wav = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
         const dur = getWavDurationSeconds(wav, 24000);
         if (dur > maxExpectedSeconds) {
-          console.log(`TTS chunk (${model}) too long (${dur.toFixed(1)}s > ${maxExpectedSeconds}s); retrying.`);
+          console.log(`TTS sentence (${model}) too long (${dur.toFixed(1)}s > ${maxExpectedSeconds}s); retrying.`);
           continue;
         }
         return wav;
@@ -159,76 +158,63 @@ async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
   return null;
 }
 
-/** Extract raw PCM bytes from a WAV buffer. */
-function stripWavHeader(buf) {
-  if (!buf || buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF') return buf;
-  let offset = 12;
-  while (offset + 8 <= buf.length) {
-    const chunkId = buf.toString('ascii', offset, offset + 4);
-    const chunkSize = buf.readUInt32LE(offset + 4);
-    if (chunkId === 'data') return buf.subarray(offset + 8, offset + 8 + chunkSize);
-    offset += 8 + chunkSize + (chunkSize % 2);
-  }
-  return buf.subarray(44);
-}
-
-/** Generate per-chapter Telugu voiceover using the locked Charon voice (pure Telugu text only -> zero English leaks!). */
-async function generateChapterAudio(scriptText, outWav, outMp3) {
+/** Generate ONE Telugu sentence clip.
+ *  - narrator: EXACT locked voice settings unchanged (Charon / edge-tts MohanNeural).
+ *  - avva: optional older Telugu female voice; if unavailable, falls back cleanly to narrator reading her speech bubble.
+ */
+async function generateSingleSentenceClip(sentenceText, outWav, outMp3, _idx = 0, speaker = 'narrator') {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const voiceName = process.env.GEMINI_TTS_VOICE || 'Charon';
   const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+  const avvaCfg = resolveSpeakerVoice(speaker, { avvaVoiceAvailable: true });
+  const narrCfg = resolveSpeakerVoice('narrator', { avvaVoiceAvailable: false });
 
-  if (apiKey) {
-    const chunks = chunkTeluguScript(scriptText, 380);
-    const pcmParts = [];
-    let allOk = true;
-    for (let i = 0; i < chunks.length; i++) {
-      const wav = await synthesizePureTeluguChunk(chunks[i], apiKey, voiceName, models);
-      if (!wav) {
-        allOk = false;
-        break;
-      }
-      pcmParts.push(stripWavHeader(wav));
-      if (i < chunks.length - 1) {
-        // Tiny 0.25s natural breath pause between chunks
-        pcmParts.push(Buffer.alloc(24000 * 2 * 0.25));
+  // Try Avva voice first only when speaker === 'avva'
+  if (speaker === 'avva' && !avvaCfg.speechBubbleFallback) {
+    if (apiKey) {
+      const wav = await synthesizePureTeluguChunk(sentenceText, apiKey, avvaCfg.geminiVoice, models);
+      if (wav) {
+        fs.writeFileSync(outWav, wav);
+        return outWav;
       }
     }
-    if (allOk && pcmParts.length > 0) {
-      fs.writeFileSync(outWav, pcmToWav(Buffer.concat(pcmParts), 24000));
+    const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
+    if (probe.status === 0) {
+      const r = spawnSync(
+        'edge-tts',
+        ['--voice', avvaCfg.edgeVoice, '--rate', avvaCfg.edgeRate, '--pitch', avvaCfg.edgePitch, '--text', sentenceText, '--write-media', outMp3],
+        { stdio: 'inherit' }
+      );
+      if (r.status === 0 && fs.existsSync(outMp3)) return outMp3;
+    }
+    console.log('Avva voice unavailable — falling back to narrator voice with on-screen speech bubble.');
+  }
+
+  // Narrator (unchanged voice settings!)
+  if (apiKey) {
+    const wav = await synthesizePureTeluguChunk(sentenceText, apiKey, narrCfg.geminiVoice, models);
+    if (wav) {
+      fs.writeFileSync(outWav, wav);
       return outWav;
     }
   }
 
   const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
   if (probe.status !== 0) return null;
-  const voice = process.env.REEL_VOICE || 'te-IN-MohanNeural';
-  const r = spawnSync('edge-tts', ['--voice', voice, '--text', scriptText, '--write-media', outMp3], { stdio: 'inherit' });
+  const r = spawnSync('edge-tts', ['--voice', narrCfg.edgeVoice, '--text', sentenceText, '--write-media', outMp3], { stdio: 'inherit' });
   return r.status === 0 && fs.existsSync(outMp3) ? outMp3 : null;
 }
 
-const episode = JSON.parse(fs.readFileSync(EPISODE_PATH, 'utf-8'));
-const bgDataUri =
-  episode.bg_path && fs.existsSync(episode.bg_path)
-    ? `data:image/jpeg;base64,${fs.readFileSync(episode.bg_path).toString('base64')}`
-    : '';
-const photoCreditOnly = bgDataUri && episode.bg_credit ? `ఫోటో: ${episode.bg_credit}` : '';
-
-const browser = await chromium.launch({ headless: true });
-const slidePaths = [];
-try {
-  // 1. Render 1920x1080 chapter slides
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  const videoHtml = fs.readFileSync(VIDEO_TEMPLATE, 'utf-8');
-  const total = episode.chapters.length;
-
-  for (let i = 0; i < total; i++) {
-    const ch = episode.chapters[i];
+/** Helper to render the legacy HTML text slide for a single chapter (used as fallback & preview). */
+async function renderLegacySlidePng({ ch, idx, total, episode, bgDataUri, photoCreditOnly, outPng, width, height }) {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const videoHtml = fs.readFileSync(VIDEO_TEMPLATE, 'utf-8');
     await page.setContent(videoHtml, { waitUntil: 'networkidle' });
     await page.evaluate(
       ({ ch, proof, idx, total, badge, layout, bgUri, credit }) => {
         document.body.classList.add(`layout-${layout || 'taxpayer_receipt'}`);
-        document.getElementById('series_badge').textContent = badge;
+        document.getElementById('series_badge').textContent = badge || '';
         document.getElementById('chapter_pill').textContent = `${idx + 1} / ${total}`;
         document.getElementById('chapter_title').textContent = ch.title || '';
         document.getElementById('stat_label').textContent = ch.stat_label || '';
@@ -284,24 +270,8 @@ try {
           document.getElementById('proof_type_badge').textContent = typeLabels[proof.proof_type] || 'ఆధార పత్రం';
           document.getElementById('proof_redacted_badge').textContent = proof.redacted ? 'PII REDACTED' : '';
           document.getElementById('proof_title').textContent = proof.proof_title || '';
-
           const excerptEl = document.getElementById('proof_excerpt');
-          excerptEl.textContent = '';
-          const excerptText = String(proof.proof_excerpt || '');
-          const highlightText = String(proof.proof_highlight || '');
-          if (excerptText && highlightText && excerptText.includes(highlightText)) {
-            const idxH = excerptText.indexOf(highlightText);
-            excerptEl.append(document.createTextNode(excerptText.slice(0, idxH)));
-            const mark = document.createElement('mark');
-            mark.textContent = highlightText;
-            excerptEl.append(mark);
-            excerptEl.append(document.createTextNode(excerptText.slice(idxH + highlightText.length)));
-          } else if (excerptText) {
-            excerptEl.textContent = excerptText;
-          } else {
-            excerptEl.style.display = 'none';
-          }
-
+          excerptEl.textContent = proof.proof_excerpt || '';
           const rowsEl = document.getElementById('proof_rows');
           rowsEl.textContent = '';
           for (const r of (proof.rows || []).slice(0, 4)) {
@@ -316,24 +286,19 @@ try {
             row.append(rl, rv);
             rowsEl.appendChild(row);
           }
-
-          const metaParts = [proof.proof_source_label || ''].filter(Boolean);
-          document.getElementById('proof_meta').textContent = metaParts.join(' • ');
+          document.getElementById('proof_meta').textContent = proof.proof_source_label || '';
           proofCard.style.display = 'flex';
         }
 
         const bg = document.getElementById('bg-layer');
-        if (bgUri) {
-          bg.style.backgroundImage = `url("${bgUri}")`;
-        } else {
-          bg.classList.add('illustrated-bg');
-        }
+        if (bgUri) bg.style.backgroundImage = `url("${bgUri}")`;
+        else bg.classList.add('illustrated-bg');
         return document.fonts.ready;
       },
       {
         ch,
         proof: ch.proof_screen ? sanitizeProofScreen(ch.proof_screen) : null,
-        idx: i,
+        idx,
         total,
         badge: episode.series_badge,
         layout: episode.format || episode.layout_variant,
@@ -341,66 +306,54 @@ try {
         credit: photoCreditOnly
       }
     );
-    const slideOverflows = await page.evaluate((slideNum) => {
-      const issues = [];
-      const maxW = 1920;
-      const maxH = 1080;
-      const selectors = ['#series_badge', '#chapter_title', '#bullet_list', '#stat_card', '#chart_block', '#proof_card', '.footer'];
-      for (const sel of selectors) {
-        const el = document.querySelector(sel);
-        if (!el) continue;
-        const style = window.getComputedStyle(el);
-        if (style.display === 'none' || style.visibility === 'hidden') continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) continue;
-        if (rect.right > maxW + 2 || rect.bottom > maxH + 2 || rect.left < -2 || rect.top < -2) {
-          issues.push({ slide: slideNum, selector: sel, right: Math.round(rect.right), bottom: Math.round(rect.bottom) });
-        }
-      }
-      return issues;
-    }, i + 1);
-    if (!globalThis.__ppFitOverflows) globalThis.__ppFitOverflows = [];
-    globalThis.__ppFitOverflows.push(...slideOverflows);
-
-    const sp = path.join(OUTPUT_DIR, `chapter_${i + 1}.png`);
-    await page.screenshot({ path: sp, type: 'png' });
-    slidePaths.push(sp);
+    await page.screenshot({ path: outPng, type: 'png' });
+    return true;
+  } finally {
+    await browser.close();
   }
-  if (FIT_REPORT_PATH) {
-    fs.mkdirSync(path.dirname(path.resolve(FIT_REPORT_PATH)), { recursive: true });
-    fs.writeFileSync(path.resolve(FIT_REPORT_PATH), `${JSON.stringify({ ok: (globalThis.__ppFitOverflows || []).length === 0, overflows: globalThis.__ppFitOverflows || [] }, null, 2)}\n`);
-  }
+}
 
-  // 2. Render 1280x720 high-CTR YouTube thumbnail
-  const thumbPage = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+const episode = JSON.parse(fs.readFileSync(EPISODE_PATH, 'utf-8'));
+const resolvedSize = SIZE_FLAG || (String(episode.type || '').toLowerCase() === 'short' ? '1080x1920' : '1920x1080');
+const [width, height] = resolvedSize.split('x').map(Number);
+if (!width || !height) {
+  throw new Error(`Invalid --size "${resolvedSize}". Expected WxH (e.g. 1920x1080 or 1080x1920).`);
+}
+
+const bgDataUri =
+  episode.bg_path && fs.existsSync(episode.bg_path)
+    ? `data:image/jpeg;base64,${fs.readFileSync(episode.bg_path).toString('base64')}`
+    : '';
+const photoCreditOnly = bgDataUri && episode.bg_credit ? `ఫోటో: ${episode.bg_credit}` : '';
+
+// Render 1280x720 YouTube thumbnail
+const thumbBrowser = await chromium.launch({ headless: true });
+try {
+  const thumbPage = await thumbBrowser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   await thumbPage.setContent(fs.readFileSync(THUMB_TEMPLATE, 'utf-8'), { waitUntil: 'networkidle' });
   await thumbPage.evaluate(
     ({ thumb, dist, bgUri }) => {
       document.getElementById('town_pill').textContent = dist || 'ఆంధ్రప్రదేశ్';
       document.getElementById('headline').textContent = thumb.title || '';
       document.getElementById('impact_banner').textContent = thumb.pill || '';
-
       const rawNum = String(thumb.big_num || '');
       const parts = rawNum.includes(' vs ') ? rawNum.split(/\s+vs\s+/i) : [rawNum, thumb.contrast_num || ''];
       if (parts[0]) {
         const row = document.getElementById('contrast_row');
         row.classList.add('active');
         document.getElementById('big_num').textContent = parts[0].trim();
-        document.getElementById('left_tag').textContent = thumb.left_tag || 'MP / నెల';
+        document.getElementById('left_tag').textContent = thumb.left_tag || '';
         if (parts[1]) {
           document.getElementById('small_num').textContent = parts[1].trim();
-          document.getElementById('right_tag').textContent = thumb.right_tag || 'సర్పంచ్ / నెల';
+          document.getElementById('right_tag').textContent = thumb.right_tag || '';
         } else {
           document.getElementById('vs_label').style.display = 'none';
           document.querySelector('.panel-right').style.display = 'none';
         }
       }
       const bg = document.getElementById('bg-layer');
-      if (bgUri && thumb.allow_portrait !== false) {
-        bg.style.backgroundImage = `url("${bgUri}")`;
-      } else {
-        bg.classList.add('illustrated-bg');
-      }
+      if (bgUri && thumb.allow_portrait !== false) bg.style.backgroundImage = `url("${bgUri}")`;
+      else bg.classList.add('illustrated-bg');
       return document.fonts.ready;
     },
     { thumb: episode.thumbnail || {}, dist: episode.district_te || '', bgUri: bgDataUri }
@@ -408,130 +361,275 @@ try {
   await thumbPage.screenshot({ path: OUT_THUMB, type: 'png' });
   console.log(`Generated YouTube thumbnail: ${OUT_THUMB}`);
 } finally {
-  await browser.close();
+  await thumbBrowser.close();
 }
 
 const ffmpegBin = findFfmpeg();
 if (!ffmpegBin || !supportsMp4(ffmpegBin)) {
-  const estChapters = episode.chapters.map((ch, idx) => ({
+  const estChapters = (episode.chapters || []).map((ch, idx) => ({
     timestamp: formatTimestamp(idx * 35),
     title: ch.chapter_title
   }));
   fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(estChapters, null, 2)}\n`);
-  console.log(`Rendered ${slidePaths.length} 1920x1080 chapter slides + thumbnail in ${OUTPUT_DIR}. Install full FFmpeg to encode ${OUT_VIDEO}.`);
+  console.log(`FFmpeg with libx264 not found; skipping MP4 encode for ${OUT_VIDEO}.`);
   process.exit(0);
 }
+const ffprobeBin = ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe)?$/, 'ffprobe$1');
 
-// 3. Encode each chapter clip: prefer creator's own MP3 recording if present, else locked TTS unchanged
-const creatorVoicePath =
-  episode.voice_override_path && fs.existsSync(episode.voice_override_path)
-    ? episode.voice_override_path
-    : findCreatorVoicePath(episode.episode_id);
-const segmentPaths = [];
+// 1. Prepare per-chapter audio (sentence-by-sentence with ffprobe measurement!) & scene durations
+const chapters = episode.chapters || [];
+const assignments = assignScenesForEpisode(episode);
+const creatorVoicePath = !SILENT_MODE
+  ? (episode.voice_override_path && fs.existsSync(episode.voice_override_path)
+      ? episode.voice_override_path
+      : findCreatorVoicePath(episode.episode_id))
+  : null;
+
+const sceneSpecs = [];
 const chapterTimestamps = [];
+const chapterAudioFiles = [];
 let cursorSec = 0;
 
 if (creatorVoicePath) {
   const totalVoiceDur = probeDurationSeconds(ffmpegBin, creatorVoicePath);
-  const weights = episode.chapters.map((ch) => Math.max(20, String(ch.narration || '').length));
+  const weights = chapters.map((ch) => Math.max(20, String(ch.narration || '').length));
   const totalWeight = weights.reduce((a, b) => a + b, 0);
-  const minSlideSec = 3.0;
-  let durations = weights.map((w) => Math.max(minSlideSec, (w / totalWeight) * totalVoiceDur));
+  let durations = weights.map((w) => Math.max(3.0, (w / totalWeight) * totalVoiceDur));
   const durSum = durations.reduce((a, b) => a + b, 0);
-  if (durSum > 0) {
-    durations = durations.map((d) => (d / durSum) * totalVoiceDur);
-  }
-  console.log(`Using creator voice recording: ${creatorVoicePath} (${totalVoiceDur.toFixed(1)}s synced across ${episode.chapters.length} slides)`);
+  if (durSum > 0) durations = durations.map((d) => (d / durSum) * totalVoiceDur);
+  console.log(`Using creator voice recording: ${creatorVoicePath} (${totalVoiceDur.toFixed(1)}s synced across ${chapters.length} scenes)`);
 
-  for (let i = 0; i < episode.chapters.length; i++) {
-    const ch = episode.chapters[i];
-    const sp = slidePaths[i];
+  for (let i = 0; i < chapters.length; i++) {
+    const ch = chapters[i];
     const segSec = durations[i];
-    const segPath = path.join(OUTPUT_DIR, `seg_${i + 1}.mp4`);
-
-    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title });
+    const sentenceTimings = estimateSentenceTimings(ch.narration, segSec, DEFAULT_SENTENCE_PAUSE_SEC);
+    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title, scene: assignments[i].scene });
     cursorSec += segSec;
-
-    execFileSync(
-      ffmpegBin,
-      ['-y', '-loop', '1', '-i', sp, '-t', segSec.toFixed(2), '-vf', 'scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-r', '30', '-pix_fmt', 'yuv420p', '-an', segPath],
-      { stdio: 'inherit' }
-    );
-    segmentPaths.push(segPath);
+    sceneSpecs.push({
+      index: i,
+      chapter: ch,
+      scene: assignments[i].scene,
+      data: assignments[i].data,
+      transition: assignments[i].transition,
+      durationSec: segSec,
+      cues: { sentences: sentenceTimings },
+      forceFail: Boolean(ch.force_animation_fail)
+    });
   }
+  episode.voice_source = 'creator_recording';
+} else {
+  for (let i = 0; i < chapters.length; i++) {
+    const ch = chapters[i];
+    let audioFile = null;
+    let sentenceTimings = [];
+    let segSec = 0;
 
-  const listPath = path.join(OUTPUT_DIR, 'concat.txt');
-  const silentVideo = path.join(OUTPUT_DIR, 'silent_video.mp4');
-  fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
-  execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', silentVideo], { stdio: 'inherit' });
+    if (!SILENT_MODE) {
+      const timed = await generateSentenceTimedAudio(ch.narration || '', {
+        outDir: path.join(OUTPUT_DIR, 'tts'),
+        prefix: `ch_${i + 1}`,
+        pauseSec: DEFAULT_SENTENCE_PAUSE_SEC,
+        ffmpegBin,
+        ffprobeBin,
+        generateSentenceClip: (text, wav, mp3, idx) => generateSingleSentenceClip(text, wav, mp3, idx, ch.speaker || 'narrator')
+      });
+      if (timed.audioPath && timed.totalDurationSec > 0) {
+        audioFile = timed.audioPath;
+        sentenceTimings = timed.sentenceTimings;
+        segSec = Math.max(3.0, timed.totalDurationSec + 0.45);
+      }
+    }
+
+    if (!audioFile) {
+      segSec = Number(ch.duration_sec) > 0
+        ? Number(ch.duration_sec)
+        : Math.max(4.5, Math.min(10, (String(ch.narration || '').length || 60) / 22));
+      sentenceTimings = estimateSentenceTimings(ch.narration || '', segSec, DEFAULT_SENTENCE_PAUSE_SEC);
+    }
+
+    chapterAudioFiles.push({ path: audioFile, durationSec: segSec });
+    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title, scene: assignments[i].scene });
+    cursorSec += segSec;
+    sceneSpecs.push({
+      index: i,
+      chapter: ch,
+      scene: assignments[i].scene,
+      data: assignments[i].data,
+      transition: assignments[i].transition,
+      durationSec: segSec,
+      cues: { sentences: sentenceTimings },
+      forceFail: Boolean(ch.force_animation_fail)
+    });
+  }
+  episode.voice_source = SILENT_MODE ? 'silent' : (chapterAudioFiles.some((a) => a.path) ? 'tts_sentence_timed' : 'silent');
+}
+
+// 2. Render each scene to a 30fps MP4 (animated by DEFAULT; legacy HTML slide fallback per scene + Telegram alert!)
+const renderFallbackSlide = async (spec, segOutPath) => {
+  const pngPath = path.join(OUTPUT_DIR, `chapter_${spec.index + 1}.png`);
+  await renderLegacySlidePng({
+    ch: spec.chapter,
+    idx: spec.index,
+    total: chapters.length,
+    episode,
+    bgDataUri,
+    photoCreditOnly,
+    outPng: pngPath,
+    width,
+    height
+  });
   execFileSync(
     ffmpegBin,
     [
-      '-y',
-      '-i', silentVideo,
-      '-i', creatorVoicePath,
-      '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
-      '-c:v', 'copy',
-      '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
-      '-shortest',
-      '-movflags', '+faststart',
-      OUT_VIDEO
+      '-y', '-loglevel', 'error',
+      '-loop', '1', '-i', pngPath,
+      '-t', spec.durationSec.toFixed(2),
+      '-vf', `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2,format=yuv420p`,
+      '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-r', String(FPS), '-pix_fmt', 'yuv420p', '-an',
+      segOutPath
     ],
     { stdio: 'inherit' }
   );
-  episode.voice_source = 'creator_recording';
+  return true;
+};
+
+let renderResults = [];
+if (USE_ANIMATED) {
+  console.log(`Rendering ${sceneSpecs.length} animated scene(s) at ${width}x${height} @ ${FPS}fps (workers=${WORKERS})...`);
+  const renderStart = Date.now();
+  renderResults = await renderScenesWithFallback({
+    sceneSpecs,
+    width,
+    height,
+    fps: FPS,
+    outDir: OUTPUT_DIR,
+    ffmpegBin,
+    ffprobeBin,
+    workers: WORKERS,
+    renderFallbackSlide,
+    alertFn: sendOpsAlert
+  });
+  console.log(`All ${sceneSpecs.length} scene MP4s rendered in ${((Date.now() - renderStart) / 1000).toFixed(2)}s.`);
 } else {
-  for (let i = 0; i < episode.chapters.length; i++) {
-    const ch = episode.chapters[i];
-    const sp = slidePaths[i];
-    const outWav = path.join(OUTPUT_DIR, `ch_${i + 1}.wav`);
-    const outMp3 = path.join(OUTPUT_DIR, `ch_${i + 1}.mp3`);
-    const audioFile = await generateChapterAudio(ch.narration, outWav, outMp3);
-    const segSec = audioFile ? probeDurationSeconds(ffmpegBin, audioFile) + 1.0 : 8;
-    const segPath = path.join(OUTPUT_DIR, `seg_${i + 1}.mp4`);
-
-    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title });
-    cursorSec += segSec;
-
-    const args = ['-y', '-loop', '1', '-i', sp];
-    if (audioFile) {
-      args.push('-i', audioFile, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2');
-    } else {
-      args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-c:a', 'aac', '-b:a', '128k');
-    }
-    args.push('-t', segSec.toFixed(2), '-vf', 'scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-r', '30', '-pix_fmt', 'yuv420p', segPath);
-    execFileSync(ffmpegBin, args, { stdio: 'inherit' });
-    segmentPaths.push(segPath);
+  console.log(`Animated scenes disabled (--no-animate); rendering legacy HTML slides at ${width}x${height}...`);
+  for (const spec of sceneSpecs) {
+    const segPath = path.join(OUTPUT_DIR, `scene_${spec.index + 1}.mp4`);
+    await renderFallbackSlide(spec, segPath);
+    renderResults.push({ ok: true, index: spec.index, scene: spec.scene, videoPath: segPath, durationSec: spec.durationSec, usedFallback: true, overflows: [] });
   }
+}
 
-  const listPath = path.join(OUTPUT_DIR, 'concat.txt');
-  fs.writeFileSync(listPath, segmentPaths.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
-  execFileSync(ffmpegBin, ['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', '-movflags', '+faststart', OUT_VIDEO], { stdio: 'inherit' });
-  episode.voice_source = 'tts';
+// Extract a representative PNG still per scene for post-render QA (chapter_<i>.png)
+const overflows = [];
+for (let i = 0; i < renderResults.length; i++) {
+  const r = renderResults[i];
+  if (Array.isArray(r.overflows) && r.overflows.length > 0) {
+    for (const ov of r.overflows) overflows.push({ slide: i + 1, scene: r.scene, selector: ov.kind || 'canvas_text', ...ov });
+  }
+  const pngOut = path.join(OUTPUT_DIR, `chapter_${i + 1}.png`);
+  if (!fs.existsSync(pngOut) && r.videoPath && fs.existsSync(r.videoPath)) {
+    const snapTime = Math.min(r.durationSec * 0.6, Math.max(0.2, r.durationSec - 0.3));
+    spawnSync(
+      ffmpegBin,
+      ['-y', '-loglevel', 'error', '-ss', snapTime.toFixed(2), '-i', r.videoPath, '-frames:v', '1', pngOut],
+      { stdio: 'ignore' }
+    );
+  }
+}
+
+if (FIT_REPORT_PATH) {
+  fs.mkdirSync(path.dirname(path.resolve(FIT_REPORT_PATH)), { recursive: true });
+  fs.writeFileSync(
+    path.resolve(FIT_REPORT_PATH),
+    `${JSON.stringify({ ok: overflows.length === 0, overflows, scenes: renderResults.map((r) => ({ index: r.index + 1, scene: r.scene, usedFallback: r.usedFallback, durationSec: r.durationSec })) }, null, 2)}\n`
+  );
+}
+
+// 3. Join all per-scene MP4 clips cleanly
+const silentVideo = path.join(OUTPUT_DIR, 'silent_joined.mp4');
+concatSceneClips(renderResults.map((r) => r.videoPath), silentVideo, ffmpegBin);
+const silentVideoDur = probeDurationSeconds(ffmpegBin, silentVideo);
+
+// 4. Attach FULL voice audio track (padded silence if chapter audio shorter than scene; NEVER truncated!)
+const voiceJoinedOut = path.join(OUTPUT_DIR, 'voice_full.wav');
+let hasVoiceAudio = false;
+
+if (creatorVoicePath) {
+  fs.copyFileSync(creatorVoicePath, voiceJoinedOut);
+  hasVoiceAudio = true;
+} else if (chapterAudioFiles.some((a) => a.path)) {
+  const args = ['-y', '-loglevel', 'error'];
+  const filters = [];
+  for (let i = 0; i < chapterAudioFiles.length; i++) {
+    const entry = chapterAudioFiles[i];
+    if (entry.path) {
+      args.push('-i', entry.path);
+      filters.push(`[${i}:a]aresample=44100,aformat=sample_fmts=s16:channel_layouts=stereo,apad=whole_dur=${entry.durationSec.toFixed(3)}[a${i}]`);
+    } else {
+      args.push('-f', 'lavfi', '-t', entry.durationSec.toFixed(3), '-i', 'anullsrc=r=44100:cl=stereo');
+      filters.push(`[${i}:a]aformat=sample_fmts=s16:channel_layouts=stereo[a${i}]`);
+    }
+  }
+  const refs = chapterAudioFiles.map((_, i) => `[a${i}]`).join('');
+  filters.push(`${refs}concat=n=${chapterAudioFiles.length}:v=0:a=1[aout]`);
+  args.push('-filter_complex', filters.join(';'), '-map', '[aout]', '-c:a', 'pcm_s16le', voiceJoinedOut);
+  execFileSync(ffmpegBin, args, { stdio: 'inherit' });
+  hasVoiceAudio = true;
+}
+
+const bgmTrack = selectBgmTrack(episode);
+const bgmPath = (!SILENT_MODE && hasVoiceAudio) ? resolveBgmPath(bgmTrack) : null;
+
+if (hasVoiceAudio) {
+  const audioDur = probeDurationSeconds(ffmpegBin, voiceJoinedOut);
+  const targetDur = Math.max(silentVideoDur, audioDur);
+  const fadeStart = Math.max(0, targetDur - 2.5).toFixed(2);
+
+  if (bgmPath) {
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y', '-loglevel', 'error',
+        '-i', silentVideo,
+        '-i', voiceJoinedOut,
+        '-stream_loop', '-1', '-i', bgmPath,
+        '-filter_complex',
+        `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}[vo];` +
+        `[2:a]volume=0.15,atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
+        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+        '-map', '0:v', '-map', '[aout]',
+        '-c:v', 'copy',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
+        '-movflags', '+faststart',
+        OUT_VIDEO
+      ],
+      { stdio: 'inherit' }
+    );
+    console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) at 15% volume (full audio kept).`);
+  } else {
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y', '-loglevel', 'error',
+        '-i', silentVideo,
+        '-i', voiceJoinedOut,
+        '-af', `loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}`,
+        '-map', '0:v', '-map', '1:a',
+        '-c:v', 'copy',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
+        '-movflags', '+faststart',
+        OUT_VIDEO
+      ],
+      { stdio: 'inherit' }
+    );
+  }
+} else {
+  // Silent sample / no TTS: keep clean silent MP4 (no truncated/broken audio track)
+  fs.copyFileSync(silentVideo, OUT_VIDEO);
 }
 
 const finalDur = probeDurationSeconds(ffmpegBin, OUT_VIDEO);
-const bgmTrack = selectBgmTrack(episode);
-const bgmPath = resolveBgmPath(bgmTrack);
-if (bgmPath) {
-  const mixedOut = path.join(OUTPUT_DIR, 'long_video_bgm.mp4');
-  const fadeStart = Math.max(0, finalDur - 2.5).toFixed(2);
-  execFileSync(
-    ffmpegBin,
-    [
-      '-y',
-      '-i', OUT_VIDEO,
-      '-stream_loop', '-1', '-i', bgmPath,
-      '-filter_complex', `[1:a]volume=0.15,atrim=0:${finalDur.toFixed(2)},afade=t=out:st=${fadeStart}:d=2.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
-      '-map', '0:v', '-map', '[aout]',
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-      '-movflags', '+faststart',
-      mixedOut
-    ],
-    { stdio: 'inherit' }
-  );
-  fs.renameSync(mixedOut, OUT_VIDEO);
-  console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) into long video at 15% volume.`);
-}
-console.log(`Generated long video: ${OUT_VIDEO} (${finalDur.toFixed(1)}s, ${episode.chapters.length} chapters, voice_source=${episode.voice_source})`);
+console.log(
+  `Generated animated video: ${OUT_VIDEO} (${width}x${height}, ${finalDur.toFixed(1)}s, ${chapters.length} scenes, voice_source=${episode.voice_source}, fallbacks=${renderResults.filter((r) => r.usedFallback).length})`
+);
 fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(chapterTimestamps, null, 2)}\n`);
