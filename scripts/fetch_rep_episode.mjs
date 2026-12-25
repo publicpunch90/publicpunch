@@ -1,6 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { discoverMediaAssets } from './discover_media.mjs';
+import { pickLayoutVariant, ACCOUNTABILITY_CTA_TE } from './lib/reel_script.mjs';
+
+const CIVIC_ENTITLEMENTS_PATH = path.resolve('data/civic_entitlements.json');
+function loadCivicEntitlements() {
+  try {
+    return JSON.parse(fs.readFileSync(CIVIC_ENTITLEMENTS_PATH, 'utf-8'));
+  } catch {
+    return null;
+  }
+}
 
 const CONFIG = {
   userAgent: 'PublicPunchCivicBot/1.0 (https://github.com/publicpunch90/publicpunch)',
@@ -198,12 +208,21 @@ async function fixForeignScriptWithGemini(summary, badFields, apiKey) {
 async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, apiKey) {
   const isMp = entry.role === 'MP';
   const roleTe = isMp ? 'ఎంపీ' : 'ఎమ్మెల్యే';
+  const entitlements = loadCivicEntitlements();
   const badge = `${entry.district_te} జిల్లా ${entry.role} సిరీస్ • Ep ${entry.episode}/${entry.total_episodes}`;
-  const hookTe = `${entry.district_te} జిల్లా సిరీస్‌లో భాగంగా, ఈరోజు మనం ${entry.constituency_te} ${roleTe} గురించి తెలుసుకుందాం.`;
+  const hookTe = isMp
+    ? `నెలకు ₹2,86,000 జీతభత్యాలు + ₹5 కోట్ల MPLADS — ${entry.constituency_te} ఎంపీ వివరాలు తెలుసా?`
+    : `నెలకు ₹1,25,000 జీతభత్యాలు + ₹50,000 HRA — ${entry.constituency_te} ఎమ్మెల్యే వివరాలు తెలుసా?`;
   const goNumber = `${entry.constituency_te} ${roleTe} • ${entry.party}`;
-  const sourceNote = 'మూలం: Wikipedia';
-  const disclaimer = bgMeta?.credit ? `${sourceNote} | ${bgMeta.credit}` : sourceNote;
+  const sourceNote = 'మూలం: Wikipedia & అధికారిక ప్రజా రికార్డులు';
+  const disclaimer = bgMeta?.credit ? bgMeta.credit : '';
   const dateTe = getTeluguDateToday();
+  const layoutVariant = pickLayoutVariant({ content_id: `${entry.role}:${entry.episode}:${entry.name_en}` });
+  const roleCtaTe = `${ACCOUNTABILITY_CTA_TE} 👇`;
+
+  const entitlementBlock = entitlements
+    ? JSON.stringify(isMp ? { mp_india: entitlements.mp_india, ap_mplads: entitlements.ap_budget_2026_27 } : { mla_ap: entitlements.mla_ap, local_bodies_ap: entitlements.local_bodies_ap })
+    : '';
 
   const newsBlock =
     newsItems.length > 0
@@ -214,33 +233,34 @@ async function generateProfileWithGemini(entry, wikiSummary, newsItems, bgMeta, 
     ? `Title: ${wikiSummary.title}\nDescription: ${wikiSummary.description}\nExtract: ${wikiSummary.extract}`
     : 'No Wikipedia summary found.';
 
-  const roleCtaTe = `మీ ${entry.constituency_te} లో ముందుగా పరిష్కరించాలని కోరుకునే సమస్య ఏమిటి? కామెంట్ చేయండి — @publicpunch90 ను ఫాలో అవ్వండి.`;
-
   const prompt = [
-    'You are a strictly neutral, non-partisan civic transparency journalist creating a Telugu profile card and Reel.',
+    'You are a strictly neutral, non-partisan, BNS Section 356 safe civic transparency journalist creating a Telugu profile card and 28-38s Reel.',
     `Role: ${entry.role} (${entry.constituency_en}, ${entry.constituency_no}) in ${entry.district_en} District, Andhra Pradesh.`,
     `Representative: ${entry.name_en} (${entry.name_te}) | Party: ${entry.party}.`,
-    'Rules:',
-    '- Strictly neutral, factual, respectful tone. Zero political opinion, zero praise/criticism, zero synthetic ratings or scores, zero comparisons.',
-    '- NEVER invent, estimate, or guess any rupee amounts, assets, attendance, questions, portfolios, or terms elected. Only state facts explicitly verified in the provided sources below.',
-    '- Introduce clearly: as part of this district series, this is your leader, elected as part of their party.',
-    '- If the provided sources confirm this representative is CURRENTLY a Minister (State or Union), explicitly state that they are a Minister (and include their verified portfolio in Telugu if stated).',
-    '- If expenditure / MPLADS / CDF details are NOT present in the provided sources, DO NOT mention or complain that those details are unavailable or not published online. Simply focus on introducing the leader, constituency, party, verified background, and current role (e.g., Minister if applicable).',
-    '- Use 100% PURE Telugu script (Unicode U+0C00–U+0C7F) for all Telugu text fields. NEVER mix in Hindi/Devanagari, Tamil, Kannada, Malayalam, or any other Indian script characters. Digits (0-9), ₹, punctuation, and party abbreviation (TDP/YSRCP/BJP) are allowed.',
-    '- Keep content crisp, neat, and NON-REPETITIVE (headline_te must not repeat hook_te or copy summary_te).',
+    '3-Fact Accountability Formula (MANDATORY):',
+    '- 0-3s Hook: ALWAYS lead with the concrete taxpayer pay/entitlement/MPLADS number provided in hook_te — NEVER open with "most people don\'t know [Name] is the MLA/MP of [Place]".',
+    '- 3-20s Proof: Pack 2-3 DISTINCT concrete verified facts (1: official taxpayer salary/DA/pension/MPLADS from Verified Civic Entitlements below, 2: verified party/constituency/Minister role/education/terms from sources below, 3: ECI declared assets/liabilities labeled explicitly as "ప్రకటించిన" / declared ONLY if present in sources; distinguish pending cases from convictions).',
+    '- Closing CTA: Use the exact local accountability + DM-share CTA provided in cta_te.',
+    '- NEVER speak or write any source website URL or "ఆధారం:" / "మూలం:" inside summary_te or hook_te.',
+    '- NEVER invent numbers, assets, rankings, or subjective ratings. Strictly neutral, non-partisan.',
+    '- Use 100% PURE Telugu script (Unicode U+0C00–U+0C7F) for all Telugu text fields. Digits (0-9), ₹, punctuation, and party abbreviation (TDP/YSRCP/BJP/JSP) are allowed.',
     '- Return ONLY valid JSON with these exact keys:',
+    `  layout_variant (string, ALWAYS exactly "${layoutVariant}"),`,
     `  badge (string, ALWAYS exactly "${badge}"),`,
     `  date (string, ALWAYS exactly "${dateTe}"),`,
     `  hook_te (string, ALWAYS exactly "${hookTe}"),`,
     `  go_number (string, ALWAYS exactly "${goNumber}"),`,
-    `  department (string, "${entry.name_te}" plus "మంత్రి" if currently a verified Minister, and verified terms elected in parentheses ONLY if explicitly stated in the sources below),`,
-    '  order_type (string, ALWAYS exactly "అధికారిక ప్రొఫైల్ & వివరాలు"),',
-    '  amount_display (string, concise verified official metric in Telugu — e.g. verified MPLADS amount if present, "మంత్రి" if currently a verified Minister without spending figures, or constituency label like "నియోజకవర్గం 137" / "లోక్‌సభ AP-18"),',
-    '  sub_stat_te (string, optional verified portfolio or concise fact line in Telugu or ""),',
-    '  headline_te (string, crisp neutral 1-sentence Telugu summary without repeating hook_te),',
-    '  summary_te (string, 4-5 crisp, neat, non-repetitive Telugu sentences (~65-80 words for a natural ~30-second Reel) introducing who the leader is, which party they were elected from, their current Minister role & portfolio if verified, and key verified background/constituency facts from the sources above; DO NOT say expenditure/CDF details are unavailable and DO NOT invent facts),',
+    `  department (string, "${entry.name_te}" plus "మంత్రి" if currently a verified Minister),`,
+    '  order_type (string, ALWAYS exactly "ప్రజా పన్ను & ప్రతినిధి వివరాలు"),',
+    `  amount_display (string, "${isMp ? '₹2,86,000/నెల' : '₹1,25,000/నెల'}"),`,
+    `  sub_stat_te (string, "${isMp ? 'రోజువారీ DA ₹2,500 • MPLADS ₹5 కోట్లు/ఏడాది' : 'అదనపు HRA ₹50,000 • మాజీ ఎమ్మెల్యే పెన్షన్ ₹30,000'}"),`,
+    '  headline_te (string, crisp neutral Telugu headline containing concrete rupee/allowance numbers + leader name),',
+    '  summary_te (string, 3 crisp, conversational Telugu sentences (~55-75 words for a 28-38s Reel) strictly following the 3-Fact Accountability Formula above; NO source URLs or "ఆధారం:" inside summary_te),',
     `  disclaimer (string, ALWAYS exactly "${disclaimer}"),`,
     `  cta_te (string, ALWAYS exactly "${roleCtaTe}")`,
+    '',
+    '=== Verified Civic Entitlements (Official, Dec 2026) ===',
+    entitlementBlock,
     '',
     '=== Wikipedia Context ===',
     wikiBlock,

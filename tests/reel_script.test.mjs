@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import {
   ROTATING_ASKS,
   OPENINGS_BY_CATEGORY,
+  LAYOUT_VARIANTS,
   ON_SCREEN_FOLLOW_TE,
   VOTE_ASK_TE,
   VILLAGE_ASK_TE,
   pickAskTe,
   pickOpeningTe,
+  pickLayoutVariant,
   replaceUnresolvedPronouns,
   validateNoNewNumbers,
   splitSentencesSafe,
@@ -285,4 +287,28 @@ test('validateNoNewNumbers rejects rewritten facts that add numbers', () => {
 test('buildCreditLine formats compact source and photo credit', () => {
   const line = buildCreditLine({ source: 'Wikipedia', bg_credit: 'UserX / CC BY-SA 4.0', has_bg_photo: true });
   assert.equal(line, 'మూలం: Wikipedia • ఫోటో: UserX / CC BY-SA 4.0');
+});
+
+test('templates/go_reel.html has NO on-video source line and supports 4 layout variants', () => {
+  const html = fs.readFileSync('templates/go_reel.html', 'utf-8');
+  assert.equal(html.includes('id="source"'), false);
+  assert.equal(html.includes('ఆధారం:'), false);
+  for (const variant of LAYOUT_VARIANTS) {
+    if (variant !== 'taxpayer_receipt') {
+      assert.ok(html.includes(`layout-${variant}`), `Missing CSS for layout-${variant}`);
+    }
+  }
+  assert.deepEqual([0, 1, 2, 3].map((i) => pickLayoutVariant({}, i)), [...LAYOUT_VARIANTS]);
+});
+
+test('civic_entitlements.json and 20 accountability facts exist with verified Dec 2026 numbers', () => {
+  const ce = JSON.parse(fs.readFileSync('data/civic_entitlements.json', 'utf-8'));
+  assert.equal(ce.mp_india.total_fixed_monthly_inr, 286000);
+  assert.equal(ce.local_bodies_ap.sarpanch_monthly_inr, 3000);
+  assert.equal(ce.ap_budget_2026_27.public_debt_cr, 711094);
+  assert.equal(ce.citizen_rights_ap.rti_pio_penalty_max_inr, 25000);
+
+  const bank = JSON.parse(fs.readFileSync('data/fact_bank.json', 'utf-8'));
+  const accFacts = bank.facts.filter((f) => String(f.id || '').startsWith('acc_'));
+  assert.equal(accFacts.length, 20);
 });

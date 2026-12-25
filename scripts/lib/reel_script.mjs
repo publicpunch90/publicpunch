@@ -5,6 +5,28 @@
 
 export const ON_SCREEN_FOLLOW_TE = '@publicpunch90 ను ఫాలో అవ్వండి';
 
+export const LAYOUT_VARIANTS = Object.freeze([
+  'taxpayer_receipt',
+  'pay_contrast',
+  'budget_bars',
+  'citizen_action'
+]);
+
+export const ACCOUNTABILITY_CTA_TE =
+  'మీ నియోజకవర్గంలో దీర్ఘకాలిక సమస్యలు పరిష్కారమయ్యాయా? అవునైతే లైక్ చేయండి — ఇంకా మిగిలి ఉన్న సమస్యను కామెంట్ చేసి, మీ ఊరి ఫ్రెండ్‌కు షేర్ చేయండి';
+
+/** Rotate 4 visual layout variants deterministically for YouTube YPP visual variety. */
+export function pickLayoutVariant(data = {}, overrideIndex = null) {
+  if (data.layout_variant && LAYOUT_VARIANTS.includes(data.layout_variant)) {
+    return data.layout_variant;
+  }
+  const idx =
+    Number.isInteger(overrideIndex) && overrideIndex >= 0
+      ? overrideIndex % LAYOUT_VARIANTS.length
+      : stableHash(data.content_id || data.story_id || data.fact_id || data.headline_te || '') % LAYOUT_VARIANTS.length;
+  return LAYOUT_VARIANTS[idx];
+}
+
 export const NON_TELUGU_INDIC_RE = /[\u0900-\u0BFF\u0C80-\u0DFF\uAC00-\uD7AF]/u;
 
 export const VOTE_ASK_TE = 'A, B, C లో మీది ఏది? కామెంట్ చేయండి.';
@@ -156,7 +178,7 @@ export function pickAskTe(data = {}, overrideIndex = null) {
     return data.village_selected ? VILLAGE_NEXT_WEEK_ASK_TE : VILLAGE_ASK_TE;
   }
   if (category === 'meet_mp' || category === 'meet_mla' || category === 'mla_queue') {
-    return 'మీ ప్రాంతంలో ముందుగా ఏ పని కావాలి? కామెంట్ చేయండి.';
+    return ACCOUNTABILITY_CTA_TE;
   }
   if (category === 'town_receipt') {
     return 'ఈ పని మీ ప్రాంతంలో ఏ దశలో ఉంది? కామెంట్ చేయండి.';
@@ -214,9 +236,9 @@ export function stripLabelsAndSources(text = '') {
     .replace(/==\s*[^=]+\s*==\s*/g, ' ')
     // Remove labels
     .replace(/(?:^|\s)(?:ప్రశ్న|సమాధానం|అదనపు\s+వాస్తవం|మూలం|ఆధారం|సోర్స్|ఫోటో\s*క్రెడిట్)\s*:\s*/giu, ' ')
-    // Remove trailing/inline source mentions (Wikipedia, Wikidata, URLs, etc.)
-    .replace(/\s*(?:మూలం|ఆధారం|Source)\s*[:：-]?\s*[^.?!]*(?:wikipedia|wikidata|goir|esakshi|https?:\/\/\S+)[^.?!]*[.?!]?/giu, ' ')
-    .replace(/\b(?:Wikipedia|Wikidata|goir\.ap\.gov\.in|eSAKSHI)\b/gi, '')
+    // Remove trailing/inline source mentions (Wikipedia, Wikidata, official portals, URLs, etc.)
+    .replace(/\s*(?:మూలం|ఆధారం|Source)\s*[:：-]?\s*[^.?!]*(?:wikipedia|wikidata|goir|esakshi|mplads|egramswaraj|meekosam|rtionline|rera|https?:\/\/\S+)[^.?!]*[.?!]?/giu, ' ')
+    .replace(/\b(?:Wikipedia|Wikidata|goir\.ap\.gov\.in|eSAKSHI|mplads\.gov\.in|egramswaraj\.gov\.in|meekosam\.ap\.gov\.in|rtionline\.ap\.gov\.in|rera\.ap\.gov\.in)\b/gi, '')
     .replace(/https?:\/\/\S+/gi, '')
     // Remove filler explanations (including full boilerplate "X జిల్లా గురించిన ఈ విషయం నిజమే.")
     .replace(/\s*[^.?!]*ఈ\s+విషయం\s+నిజమే\.?/gu, ' ')
@@ -484,6 +506,7 @@ export function buildReelScriptParts(data = {}) {
 
     return {
       category,
+      layoutVariant: pickLayoutVariant(data),
       isTrueFalse: true,
       part1,
       part2,
@@ -515,10 +538,11 @@ export function buildReelScriptParts(data = {}) {
     replaceUnresolvedPronouns(stripLabelsAndSources(data.summary_te || ''), placeName)
   );
 
-  // For meet_mp & meet_mla: keep it crisp without extra attached facts
+  // For meet_mp & meet_mla: keep all 3 sentences for the 3-Fact Accountability Formula (28-38s)
   const bodySegments = [];
   if (category === 'meet_mp' || category === 'meet_mla') {
-    bodySegments.push(firstSentence(rawSummary || rawHeadline));
+    const parts = splitSentencesSafe(rawSummary || rawHeadline);
+    bodySegments.push(parts.slice(0, 3).join(' ').trim());
   } else if (category === 'village_next') {
     bodySegments.push(capToTwoSentences(rawSummary || rawHeadline));
   } else if (rawSummary) {
@@ -534,6 +558,7 @@ export function buildReelScriptParts(data = {}) {
 
   return {
     category,
+    layoutVariant: pickLayoutVariant(data),
     isTrueFalse: false,
     part1,
     part2: '',

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
+import { pickLayoutVariant } from './lib/reel_script.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -69,6 +70,8 @@ await page.evaluate(
       }
     };
 
+    const layoutVariant = data.layout_variant || 'taxpayer_receipt';
+    document.body.classList.add(`layout-${layoutVariant}`);
     setText('hook_te', data.hook_te || 'మీకు తెలుసా?');
     setText('badge', data.badge_te || data.badge);
     setText('date', data.date_te || data.date);
@@ -79,7 +82,6 @@ await page.evaluate(
     setText('sub_stat_te', data.sub_stat_te, true);
     setText('headline_te', data.headline_te || data.headline_en, true);
     setText('summary_te', data.summary_te || data.summary_en, true);
-    setText('source', data.source);
     setText('disclaimer', data.disclaimer_te || data.disclaimer, true);
     setText('bg_credit', bgUri ? credit : '', true);
 
@@ -125,14 +127,14 @@ await page.evaluate(
     }
     return document.fonts.ready;
   },
-  { data: cardData, bgUri: bgDataUri, credit: bgCredit }
+  { data: { ...cardData, layout_variant: cardData.layout_variant || pickLayoutVariant(cardData) }, bgUri: bgDataUri, credit: bgCredit }
 );
 
 // Auto-fit: if long Telugu copy pushes footer past 1350px, step down to compact / ultra-compact layout
 const measureIssues = () =>
   page.evaluate(() => {
     const issues = [];
-    const checkIds = ['badge', 'date', 'hook_te', 'headline_te', 'summary_te', 'amount_display', 'source'];
+    const checkIds = ['badge', 'date', 'hook_te', 'headline_te', 'summary_te', 'amount_display'];
     for (const id of checkIds) {
       const el = document.getElementById(id);
       if (!el || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;

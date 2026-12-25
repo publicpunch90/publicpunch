@@ -248,12 +248,61 @@ export function validateTeluguMajority(text = '', fieldName = 'text') {
   return { ok: true };
 }
 
+/** Reject scripts whose hook/headline introduces a leader's name/title without a concrete figure, allowance, %, count, or civic right. */
+export function validateNoNameOnlyHook(payload = {}) {
+  const hook = String(payload.hook_te || '');
+  const headline = String(payload.headline_te || '');
+  const combined = `${hook} ${headline}`;
+  const isLeaderIntro = /(?:ఎంపీ|ఎమ్మెల్యే)\s+(?:ఎవరు|గురించి|తెలుసుకుందాం|వివరాలు)/u.test(combined);
+  const hasConcreteMetric = /(?:\d|₹|%|RTI|హక్కు|గ్రామ\s*సభ|సమాచార\s*హక్కు|పెన్షన్|జీత|అలవెన్స్)/iu.test(combined);
+  if (isLeaderIntro && !hasConcreteMetric) {
+    return {
+      ok: false,
+      reason: 'Hook/headline introduces a representative without a concrete rupee figure, allowance, percentage, count, or civic right.'
+    };
+  }
+  return { ok: true };
+}
+
+/** Require at least minCount distinct concrete numbers in an accountability payload (when enforceAccountability is true). */
+export function validateMinConcreteFacts(payload = {}, minCount = 2) {
+  const text = [payload.hook_te, payload.amount_display, payload.sub_stat_te, payload.headline_te, payload.summary_te]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/@publicpunch90/gi, '');
+  const nums = new Set(extractNumbers(text));
+  if (nums.size < minCount) {
+    return {
+      ok: false,
+      reason: `Payload has only ${nums.size} distinct concrete number(s); requires at least ${minCount}.`
+    };
+  }
+  return { ok: true };
+}
+
+/** Reject any source URL or "ఆధారం:" / "మూలం:" leaking into spoken Reel narration. */
+export function validateNoSpokenSource(narrationText = '') {
+  const s = String(narrationText || '');
+  if (/https?:\/\/|ఆధారం\s*:|మూలం\s*:|\b(?:wikipedia|wikidata|mplads\.gov\.in|rtionline\.ap\.gov\.in|goir\.ap\.gov\.in|egramswaraj\.gov\.in|meekosam\.ap\.gov\.in|rera\.ap\.gov\.in)\b/iu.test(s)) {
+    return { ok: false, reason: 'Reel narration contains a source name, label, or URL.' };
+  }
+  return { ok: true };
+}
+
 /** Fail-closed payload validator combining all rules. */
 export function validatePayload(payload = {}, options = {}) {
   const errors = [];
 
   const sampleCheck = validateNotSampleData(payload, options.sampleData);
   if (!sampleCheck.ok) errors.push(sampleCheck.reason);
+
+  const hookCheck = validateNoNameOnlyHook(payload);
+  if (!hookCheck.ok) errors.push(hookCheck.reason);
+
+  if (options.requireTwoFacts) {
+    const factsCheck = validateMinConcreteFacts(payload, 2);
+    if (!factsCheck.ok) errors.push(factsCheck.reason);
+  }
 
   for (const field of ['hook_te', 'headline_te', 'summary_te', 'cta_te', 'sub_stat_te']) {
     if (payload[field]) {

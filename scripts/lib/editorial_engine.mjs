@@ -6,6 +6,7 @@ import {
   fetchCityBackground,
   fetchRelevantBackground
 } from '../fetch_city_bg.mjs';
+import { pickLayoutVariant } from './reel_script.mjs';
 
 export const WORKFLOW_CONFIG_PATH = path.resolve('config/workflows.json');
 export const STORY_QUEUE_PATH = path.resolve('data/story_queue.json');
@@ -415,14 +416,12 @@ export function storyToCardPayload(story = {}) {
     sourceHost = 'public records';
   }
 
-  const baseDisclaimer = `ఆధారం: ${sourceHost}`;
-  const disclaimer = primaryMedia?.attribution
-    ? `${baseDisclaimer} | ${primaryMedia.attribution}`
-    : baseDisclaimer;
+  const disclaimer = primaryMedia?.attribution ? primaryMedia.attribution : '';
 
   return {
     story_id: story.story_id || '',
     workflow_type: story.workflow_type || '',
+    layout_variant: story.layout_variant || pickLayoutVariant(story),
     badge,
     date: formatDateTelugu(story.source_dates?.[0] || story.created_at),
     hook_te: story.hook_variants?.[0] || 'ఇది మీకు తెలుసా?',

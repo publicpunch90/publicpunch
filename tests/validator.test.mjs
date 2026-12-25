@@ -8,7 +8,10 @@ import {
   validateSourceRecord,
   validateNotSampleData,
   matchVillageComments,
-  validatePayload
+  validatePayload,
+  validateNoNameOnlyHook,
+  validateMinConcreteFacts,
+  validateNoSpokenSource
 } from '../scripts/lib/validator.mjs';
 
 test('parseEnglishAmountWords parses lakhs and crores accurately', () => {
@@ -96,4 +99,21 @@ test('validatePayload passes clean MLA A/B/C vote and fails on unverified work',
     works: [{ title: 'Road', verified: false, source_url: 'https://example.com', source_date: '2026-12-24' }]
   };
   assert.equal(validatePayload(badWork).ok, false);
+});
+
+test('validateNoNameOnlyHook blocks name-only leader hooks and allows metric-led hooks', () => {
+  assert.equal(validateNoNameOnlyHook({ hook_te: 'మీ కర్నూలు ఎమ్మెల్యే ఎవరు?' }).ok, false);
+  assert.equal(validateNoNameOnlyHook({ hook_te: 'నెలకు ₹1,25,000 జీతభత్యాలు — మీ కర్నూలు ఎమ్మెల్యే!' }).ok, true);
+  assert.equal(validateNoNameOnlyHook({ hook_te: 'సమాచార హక్కు చట్టంతో మీ గ్రామ నిధులు అడగండి!' }).ok, true);
+});
+
+test('validateMinConcreteFacts requires at least 2 distinct concrete numbers', () => {
+  assert.equal(validateMinConcreteFacts({ hook_te: 'ఒక్కటే నంబర్ 10.' }, 2).ok, false);
+  assert.equal(validateMinConcreteFacts({ hook_te: 'నెలకు ₹2,86,000 + ₹5 కోట్ల MPLADS' }, 2).ok, true);
+});
+
+test('validateNoSpokenSource blocks source labels and portal URLs in narration', () => {
+  assert.equal(validateNoSpokenSource('ఆధారం: Wikipedia').ok, false);
+  assert.equal(validateNoSpokenSource('వెబ్‌సైట్ rtionline.ap.gov.in లో చూడండి').ok, false);
+  assert.equal(validateNoSpokenSource('ఎంపీకి నెలకు ₹2,86,000 జీతభత్యాలు అందుతాయి.').ok, true);
 });

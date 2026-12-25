@@ -5,7 +5,7 @@ import { fetchStrictBackgroundImage } from './lib/image_pipeline.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { validateSourceRecord } from './lib/validator.mjs';
 import { DISTRICT_TE, hasTwoIndependentSources } from './collect_facts.mjs';
-import { pickAskTe, VOTE_ASK_TE, VILLAGE_ASK_TE, VILLAGE_NEXT_WEEK_ASK_TE, shortenFactToWordLimit } from './lib/reel_script.mjs';
+import { pickAskTe, pickLayoutVariant, VOTE_ASK_TE, VILLAGE_ASK_TE, VILLAGE_NEXT_WEEK_ASK_TE, ACCOUNTABILITY_CTA_TE, shortenFactToWordLimit } from './lib/reel_script.mjs';
 
 const SERIES_PATH = path.resolve('data/district_series.json');
 const CURSOR_PATH = path.resolve('data/district_cursor.json');
@@ -206,21 +206,22 @@ export function buildMeetMpPayload(district, _fact, dateTe, contentId) {
   return {
     content_id: contentId,
     slot: 'meet_mp',
+    layout_variant: pickLayoutVariant({ content_id: contentId }),
     district_te: distName,
     city: mp.city || district.name_en,
     bg_queries: [mp.city || district.name_en, `${district.name_en}, Andhra Pradesh`],
     badge: `${distName} • మీ ఎంపీ`,
     date: dateTe,
-    hook_te: `మీ ${distName} ఎంపీ ఎవరు?`,
+    hook_te: `నెలకు ₹2,86,000 జీతభత్యాలు + ₹5 కోట్ల MPLADS — ${distName} ఎంపీ!`,
     go_number: `${mp.constituency_en} (${mp.constituency_no}) • ${mp.party}`,
     department: mpName,
-    order_type: 'లోక్‌సభ ప్రతినిధి',
-    amount_display: mp.constituency_no,
-    sub_stat_te: '',
-    headline_te: `${mp.constituency_en} ఎంపీ ${mpName} (${mp.party})`,
-    summary_te: `${distName} లోక్‌సభ నియోజకవర్గ ఎంపీ ${mpName} (${mp.party}).`,
-    cta_te: 'మీ ప్రాంతంలో ముందుగా ఏ పని కావాలి? కామెంట్ చేయండి.',
-    disclaimer: `మూలం: Wikipedia (${mp.fetched_at})`,
+    order_type: 'ప్రజా పన్ను & లోక్‌సభ ప్రతినిధి',
+    amount_display: '₹2,86,000/నెల',
+    sub_stat_te: 'రోజువారీ DA ₹2,500 • MPLADS ₹5 కోట్లు/ఏడాది',
+    headline_te: `${mp.constituency_en} ఎంపీ ${mpName} (${mp.party}) — నెలకు ₹2,86,000`,
+    summary_te: `భారతదేశ ఎంపీలకు మార్చి 2025 సవరణ ప్రకారం నెలకు ₹2,86,000 స్థిర జీతభత్యాలు, హాజరు సంతకానికి రోజుకు ₹2,500 అలవెన్స్ అందుతుంది. ${distName} లోక్‌సభ ఎంపీగా ${mpName} (${mp.party}) ప్రాతినిధ్యం వహిస్తున్నారు. ఏడాదికి ₹5 కోట్ల MPLADS నిధుల్లో 15% SC, 7.5% ST కోటా తప్పనిసరి.`,
+    cta_te: `${ACCOUNTABILITY_CTA_TE} 👇`,
+    disclaimer: '',
     source: 'Wikipedia',
     source_url: mp.source_url,
     allowed_record: { mp: mp.name_en, constituency_no: mp.constituency_no, party: mp.party }
@@ -239,21 +240,22 @@ export function buildMeetMlaPayload(district, cursor, _fact, dateTe, contentId) 
   return {
     content_id: contentId,
     slot: 'meet_mla',
+    layout_variant: pickLayoutVariant({ content_id: contentId }),
     district_te: distName,
     city: c.city || c.name_en,
     bg_queries: [c.city || c.name_en, `${c.name_en}, Andhra Pradesh`],
     badge: `${distName} • మీ ఎమ్మెల్యే`,
     date: dateTe,
-    hook_te: `మీ ${cName} ఎమ్మెల్యే ఎవరు?`,
+    hook_te: `నెలకు ₹1,25,000 జీతభత్యాలు + ₹50,000 HRA — ${cName} ఎమ్మెల్యే!`,
     go_number: `${cName} (${c.constituency_no}) • ${c.party}`,
     department: mlaName,
-    order_type: 'అసెంబ్లీ ప్రతినిధి',
-    amount_display: c.constituency_no,
-    sub_stat_te: '',
-    headline_te: `${cName} ఎమ్మెల్యే ${mlaName} (${c.party})`,
-    summary_te: `${cName} నియోజకవర్గ ఎమ్మెల్యే ${mlaName} (${c.party}).`,
-    cta_te: 'మీ ప్రాంతంలో ముందుగా ఏ పని కావాలి? కామెంట్ చేయండి.',
-    disclaimer: `మూలం: Wikipedia (${c.fetched_at})`,
+    order_type: 'ప్రజా పన్ను & అసెంబ్లీ ప్రతినిధి',
+    amount_display: '₹1,25,000/నెల',
+    sub_stat_te: 'అదనపు HRA ₹50,000 • మాజీ ఎమ్మెల్యే పెన్షన్ ₹30,000',
+    headline_te: `${cName} ఎమ్మెల్యే ${mlaName} (${c.party}) — నెలకు ₹1,25,000`,
+    summary_te: `ఆంధ్రప్రదేశ్ ఎమ్మెల్యేలకు నెలకు సుమారు ₹1,25,000 జీతభత్యాలు, ప్రభుత్వ క్వార్టర్స్ లేకపోతే అదనంగా ₹50,000 HRA అందుతుంది. ${cName} నియోజకవర్గానికి ${mlaName} (${c.party}) ఎమ్మెల్యేగా ప్రాతినిధ్యం వహిస్తున్నారు. మాజీ ఎమ్మెల్యేలకు నెలకు ₹30,000 పెన్షన్, ఉచిత వైద్యం మరియు RTC ప్రయాణ సౌకర్యం ఉంటాయి.`,
+    cta_te: `${ACCOUNTABILITY_CTA_TE} 👇`,
+    disclaimer: '',
     source: 'Wikipedia',
     source_url: c.source_url,
     allowed_record: { mla: c.mla_en, constituency_no: c.constituency_no, party: c.party }

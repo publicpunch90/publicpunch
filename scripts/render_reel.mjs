@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { fetchRelevantBackground } from './fetch_city_bg.mjs';
-import { buildReelScriptParts, buildCreditLine } from './lib/reel_script.mjs';
+import { buildReelScriptParts, pickLayoutVariant } from './lib/reel_script.mjs';
 
 const useSample = process.argv.includes('--sample');
 const latestPath = path.resolve('data/latest_go.json');
@@ -423,7 +423,7 @@ try {
   await page.setContent(htmlContent, { waitUntil: 'networkidle' });
 
   await page.evaluate(
-    ({ data, bgUri, creditLine, parts }) => {
+    ({ data, bgUri, photoCreditOnly, parts }) => {
       const setText = (id, value, hideIfEmpty = false) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -436,6 +436,8 @@ try {
       };
 
       const sd = parts.slideData;
+      const layoutVariant = parts.layoutVariant || 'taxpayer_receipt';
+      document.body.classList.add(`layout-${layoutVariant}`);
       setText('badge', sd.slide1Badge || data.badge_te || data.badge);
       setText('date', data.date_te || data.date);
       setText('hook_te', sd.slide1Hook || data.hook_te || 'ఇది మీకు తెలుసా?');
@@ -454,7 +456,7 @@ try {
       setText('summary_te', sd.slide3Body, true);
       setText('cta_te', sd.slide4Ask, false);
       setText('follow_on_screen', parts.onScreenFollowTe, false);
-      setText('credit_small', creditLine, true);
+      setText('photo_credit_only', photoCreditOnly, true);
 
       const chartBlock = document.getElementById('chart-block');
       const bars = Array.isArray(data.chart_bars)
@@ -499,7 +501,7 @@ try {
       }
       return document.fonts.ready;
     },
-    { data: cardData, bgUri: bgDataUri, creditLine: buildCreditLine(cardData, bgCredit), parts: scriptParts }
+    { data: cardData, bgUri: bgDataUri, photoCreditOnly: bgDataUri && bgCredit ? `ఫోటో: ${bgCredit}` : '', parts: scriptParts }
   );
 
   for (let i = 1; i <= 4; i++) {
