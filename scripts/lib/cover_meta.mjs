@@ -132,15 +132,38 @@ export function buildCoverDataFromPayload(data = {}) {
 
   const rawNum = String(data.amount_display || '').trim();
   const hasDigit = /\d/.test(rawNum);
+  const textForNums = `${data.headline_te || ''} ${data.summary_te || ''}`;
+  const foundNums = [...new Set((textForNums.match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2))];
+
+  if (foundNums.length >= 2) {
+    return {
+      mode: 'number_contrast',
+      town,
+      headline: capWords(data.cover_headline_te || `${town} అరుదైన వాస్తవం`, 5),
+      big_num: foundNums[0],
+      contrast_num: foundNums[1],
+      left_tag: 'సంఖ్య 1',
+      right_tag: 'సంఖ్య 2',
+      impact_text: 'అసలు నిజం!',
+      boxes: [],
+      accent: '#FFE500',
+      accent2: '#E50914',
+      has_bg_photo: Boolean(data.has_bg_photo),
+      title_te: titleTe
+    };
+  }
+
   return {
-    mode: hasDigit ? 'number_contrast' : 'landmark_photo',
+    mode: hasDigit || foundNums.length === 1 ? 'number_contrast' : 'landmark_photo',
     town,
     headline: capWords(data.cover_headline_te || (hasDigit ? 'మీ పన్ను లెక్క ఇదే' : 'ఇది మీకు తెలుసా?'), 5),
-    big_num: hasDigit ? rawNum.slice(0, 14) : town,
+    big_num: hasDigit ? rawNum.slice(0, 14) : foundNums[0] || town,
     contrast_num: '',
+    left_tag: town,
+    impact_text: 'అసలు నిజం!',
     boxes: [],
-    accent: '#FFD166',
-    accent2: '#2ECC71',
+    accent: '#FFE500',
+    accent2: '#E50914',
     has_bg_photo: Boolean(data.has_bg_photo),
     title_te: titleTe
   };
