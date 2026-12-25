@@ -1,10 +1,10 @@
 {
-  "content_id": "mla_queue:6:dr-p-v-parthasarathi",
+  "content_id": "mla_queue:7:busine-virupakshi",
   "platforms": {
     "telegram_card": false,
     "instagram_card": false,
     "telegram_reel": true,
-    "instagram_reel": false,
+    "instagram_reel": true,
     "youtube_short": true
   }
 }
