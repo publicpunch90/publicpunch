@@ -18,14 +18,9 @@
   },
   "assumptions": [
     {
-      "key": "acres",
-      "value": 2.471,
-      "label": "ఒక హెక్టారులో ఎకరాలు"
-    },
-    {
       "key": "quintals",
       "value": 24,
-      "label": "ఉదాహరణ: ఎకరానికి దిగుబడి, 2023-24 రాష్ట్ర సగటు నుంచి"
+      "label": "ఉదాహరణ: ఎకరానికి 24 క్వింటాళ్ల దిగుబడి అనుకుంటే"
     },
     {
       "key": "cost",
@@ -153,17 +148,17 @@
       }
     },
     {
-      "title": "పేదవాడి మిరియం",
-      "on_screen_text": "1493: స్పెయిన్ కొలువులో",
-      "visual": "1493: స్పెయిన్ కొలువులో",
+      "title": "కొలువు వద్దన్న కాయ",
+      "on_screen_text": "స్పెయిన్ కొలువులో మిరపకాయ",
+      "visual": "స్పెయిన్ కొలువులో మిరపకాయ",
       "scene": "quote_card",
       "character": "officer",
-      "narration": "ఆయన 1493లో దాన్ని స్పెయిన్ రాజు కొలువుకి తీసుకెళ్లాడు. అక్కడ పెద్దగా ఎవరికీ నచ్చలేదు. పేదవాడి మిరియం అని పేరు పెట్టి పెద్దవాళ్లు పక్కన పెట్టేశారు. కొలువు వద్దన్న కాయ, తర్వాత ప్రపంచం వంటిళ్లన్నీ తిరిగింది.",
+      "narration": "ఆయన దాన్ని స్పెయిన్‌కి తీసుకెళ్లాడు. అక్కడి రాజు, రాణికి అది పెద్దగా నచ్చలేదు. కొలువు వద్దన్న కాయ, తర్వాత ప్రపంచం వంటిళ్లన్నీ తిరిగింది.",
       "scene_data": {
-        "title": "1493: స్పెయిన్ కొలువులో",
+        "title": "స్పెయిన్ కొలువులో మిరపకాయ",
         "character": "officer",
-        "quote": "పేదవాడి మిరియం",
-        "speaker": "కొలువు వద్దన్న కాయ",
+        "quote": "కొలువు వద్దన్న కాయ",
+        "speaker": "స్పెయిన్ రాజు, రాణికి నచ్చలేదు",
         "role_label": "తర్వాత ప్రపంచం వంటిళ్లన్నీ తిరిగింది"
       }
     },
@@ -254,42 +249,18 @@
       }
     },
     {
-      "title": "దేశంలో మన వాటా",
-      "on_screen_text": "ఇండియా మిర్చిలో మన వాటా",
-      "visual": "ఇండియా మిర్చిలో మన వాటా",
-      "scene": "bar_race",
-      "character": "farmer",
-      "narration": "దేశం మొత్తం మిర్చిలో దాదాపు సగం ఆంధ్రప్రదేశ్‌దే. 2023-24 లెక్క ఇది. తెలంగాణ ఇంకో పావు వంతు. అంటే ఇండియాలో పండే మిర్చిలో నాలుగింట మూడు వంతులు మన రెండు రాష్ట్రాల నుంచే.",
-      "scene_data": {
-        "title": "ఇండియా మిర్చిలో మన వాటా",
-        "character": "farmer",
-        "bars": [
-          {
-            "label": "ఆంధ్రప్రదేశ్",
-            "value": 14.44,
-            "display": "14.44 లక్షల టన్నులు"
-          },
-          {
-            "label": "తెలంగాణ",
-            "value": 7.15,
-            "display": "7.15 లక్షల టన్నులు"
-          }
-        ]
-      }
-    },
-    {
       "title": "సన్నం అనే తెలుగు మాట",
       "on_screen_text": "ప్రపంచం పలికే తెలుగు మాట",
       "visual": "ప్రపంచం పలికే తెలుగు మాట",
       "scene": "quote_card",
       "character": "farmer",
-      "narration": "ఇందులో గుంటూరు సన్నం అనే రకానికి 2009లో జీఐ గుర్తింపు వచ్చింది. సన్నం అంటే మన తెలుగు మాటే. సన్నగా, పొడుగ్గా ఉంటుంది కాబట్టి ఆ పేరు. ప్రపంచ మార్కెట్లో ఇంగ్లీష్ బిల్లు మీద కూడా ఆ తెలుగు మాట అలాగే ఉంటుంది. సన్నం.",
+      "narration": "ఇందులో గుంటూరు సన్నం అనే రకానికి జీఐ గుర్తింపు వచ్చింది. సన్నం అంటే మన తెలుగు మాటే. సన్నగా, పొడుగ్గా ఉంటుంది కాబట్టి ఆ పేరు. ప్రపంచ మార్కెట్లో ఇంగ్లీష్ బిల్లు మీద కూడా ఆ తెలుగు మాట అలాగే ఉంటుంది. సన్నం.",
       "scene_data": {
         "title": "ప్రపంచం పలికే తెలుగు మాట",
         "character": "farmer",
         "quote": "సన్నం",
         "speaker": "గుంటూరు సన్నం మిర్చి",
-        "role_label": "జీఐ గుర్తింపు: 2009"
+        "role_label": "జీఐ గుర్తింపు ఉన్న రకం"
       }
     },
     {
@@ -625,15 +596,15 @@
       ]
     },
     {
-      "text": "కొలంబస్ 1493లో మిరపను స్పెయిన్ కొలువుకి తెచ్చాడు. తర్వాత దానికి పేదవాడి మిరియం అని పేరు వచ్చింది.",
-      "value": "1493",
-      "source_url": "https://www.alimentarium.org/en/magazine/history/globetrotting-chilli-peppers",
-      "source_quote": "relegated to the rank of 'poor man's pepper'",
+      "text": "కొలంబస్ మిరపను స్పెయిన్‌కి తెచ్చాడు. స్పెయిన్ రాజు ఫెర్డినాండ్, రాణి ఇసబెల్లాకి అది పెద్దగా నచ్చలేదు.",
+      "source_url": "https://archive.aramcoworld.com/issue/201402/chiles.global.warming.htm",
+      "source_quote": "Though Ferdinand and Isabella seem to have been unimpressed",
       "context_keywords": [
-        "spanish",
-        "court",
-        "chilli"
-      ]
+        "ferdinand",
+        "isabella"
+      ],
+      "backup_source_url": "https://medium.com/humanosity/the-story-of-chilli-is-one-of-politics-geography-and-culture-c8808f702435",
+      "backup_source_quote": "The Spanish however, did not take to the new spice"
     },
     {
       "text": "కొలంబస్ మనుషులు ఘాటు చూసి మిరపకి పెప్పర్ అని పేరు పెట్టారు.",
@@ -692,9 +663,10 @@
       ]
     },
     {
-      "text": "గుంటూరు మార్కెట్ యార్డ్ 49.73 ఎకరాలు (సుమారు 50 ఎకరాలు), ఆసియాలో అతిపెద్ద మిర్చి మార్కెట్ అంటారు.",
-      "value": "49.73",
-      "source_url": "https://guntur.ap.gov.in/?p=34303",
+      "text": "గుంటూరు మార్కెట్ యార్డ్ సుమారు 50 ఎకరాలు, ఆసియాలో అతిపెద్ద మిర్చి మార్కెట్ అంటారు.",
+      "value": "50",
+      "source_url": "https://www.business-standard.com/article/markets/fresh-crop-seen-boosting-guntur-chilli-mandi-volumes-105092201013_1.html",
+      "source_quote": "Spread over a huge area of 50 acres",
       "context_keywords": [
         "acres",
         "market",
@@ -702,14 +674,15 @@
       ]
     },
     {
-      "text": "గుంటూరు సన్నం మిర్చికి 2009లో జీఐ గుర్తింపు వచ్చింది. సన్నం అంటే తెలుగులో సన్నగా, పొడుగ్గా.",
-      "value": "2009",
-      "source_url": "https://guntur.ap.gov.in/?p=34303",
+      "text": "గుంటూరు సన్నం మిర్చికి జీఐ గుర్తింపు ఉంది. సన్నం అంటే తెలుగులో సన్నగా, పొడుగ్గా.",
+      "source_url": "https://origin-gi.com/wp-content/uploads/2017/01/105-guntur-sannam-chilli.pdf",
+      "source_quote": "The word Sannam in Telugu means thin or long",
       "context_keywords": [
         "sannam",
-        "geographical",
-        "registered"
-      ]
+        "telugu"
+      ],
+      "backup_source_url": "https://en.wikipedia.org/wiki/Guntur_Sannam",
+      "backup_source_quote": "registered as one of the geographical indications of Andhra Pradesh"
     },
     {
       "text": "2023 జనవరిలో ఒక్క రోజులో 1 లక్షా 1,786 బస్తాలు వచ్చాయి.",
@@ -742,79 +715,15 @@
       ]
     },
     {
-      "text": "2023-24లో ఆంధ్రప్రదేశ్ మిర్చి ఉత్పత్తి 14.44 లక్షల టన్నులు, దేశంలో 49.57 శాతం.",
-      "value": "49.57",
-      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
+      "text": "తేజ రకానికి చైనాలో గిరాకీ ఎక్కువ.",
+      "source_url": "https://www.inkl.com/news/huge-demand-pushes-up-price-of-teja-variety-red-chilli",
+      "source_quote": "export demand for the Teja variety of red chilli from various south Asian countries including China",
       "context_keywords": [
-        "andhra",
-        "pradesh",
-        "production"
-      ]
-    },
-    {
-      "text": "2023-24లో తెలంగాణ మిర్చి ఉత్పత్తి 7.15 లక్షల టన్నులు.",
-      "value": "7.15",
-      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
-      "context_keywords": [
-        "telangana",
-        "production",
-        "area"
-      ]
-    },
-    {
-      "type": "derived",
-      "text": "దేశం మిర్చిలో ఏపీ, తెలంగాణ కలిపి సుమారు 74 శాతం, అంటే దాదాపు నాలుగింట మూడు వంతులు.",
-      "formula": "(ap+tg)/ap*share",
-      "inputs": {
-        "ap": 14.44,
-        "tg": 7.15,
-        "share": 49.57
-      },
-      "rounding": "round",
-      "value": 74
-    },
-    {
-      "type": "derived",
-      "text": "తెలంగాణ వాటా దాదాపు పావు వంతు (సుమారు 25 శాతం).",
-      "formula": "tg/ap*share",
-      "inputs": {
-        "ap": 14.44,
-        "tg": 7.15,
-        "share": 49.57
-      },
-      "rounding": "round",
-      "value": 25
-    },
-    {
-      "text": "2023-24లో ఏపీ సగటు దిగుబడి హెక్టారుకి 5,846 కేజీలు.",
-      "value": "5846",
-      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
-      "context_keywords": [
-        "andhra",
-        "productivity",
-        "yield",
-        "production"
-      ]
-    },
-    {
-      "type": "derived",
-      "text": "అంటే ఎకరానికి సుమారు 24 క్వింటాళ్లు.",
-      "formula": "yield_ha/acres/100",
-      "inputs": {
-        "yield_ha": 5846,
-        "acres": 2.471
-      },
-      "rounding": "round",
-      "value": 24
-    },
-    {
-      "text": "తేజ రకానికి చైనా మార్కెట్లో గిరాకీ ఎక్కువ.",
-      "source_url": "https://theprint.in/opinion/china-loves-guntur-chilis-andhra-district-spicy-global-product/834285",
-      "source_quote": "in Chinese markets, the spicy Teja variety",
-      "context_keywords": [
-        "chinese",
-        "teja"
-      ]
+        "teja",
+        "china"
+      ],
+      "backup_source_url": "https://www.civilsdaily.com/news/telanganas-teja-chilli-in-many-nations/",
+      "backup_source_quote": "Teja variety of red chilli is being exported to China"
     },
     {
       "text": "బ్యాడిగి మిరప నూనెను నెయిల్ పాలిష్, లిప్‌స్టిక్‌లో వాడతారు.",
