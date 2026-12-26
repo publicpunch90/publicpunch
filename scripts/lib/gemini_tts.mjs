@@ -3,6 +3,34 @@
 export const GEMINI_TTS_PRIMARY = 'gemini-3.8-flash-tts';
 export const GEMINI_TTS_BACKUP = 'gemini-3.8-flash-lite-tts';
 
+/**
+ * Free-tier quota is counted per model (3 a minute, 10 a day), so each speaker gets their own model
+ * and borrows the other one only as a backup.
+ */
+export function ttsModelsForSpeaker(speaker = 'narrator') {
+  return speaker === 'avva'
+    ? { primary: GEMINI_TTS_PRIMARY, backup: GEMINI_TTS_BACKUP }
+    : { primary: GEMINI_TTS_BACKUP, backup: GEMINI_TTS_PRIMARY };
+}
+
+/** Wait before a request that would break the per-minute limit; rejected requests may also use up quota. */
+export function createRateLimiter({
+  perMinute = Number(process.env.GEMINI_TTS_RPM) || 3,
+  now = Date.now,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+} = {}) {
+  const sent = new Map();
+  return async (model) => {
+    const times = sent.get(model) || [];
+    if (times.length >= perMinute) {
+      const waitMs = times[times.length - perMinute] + 61000 - now();
+      if (waitMs > 0) await sleep(waitMs);
+    }
+    times.push(now());
+    sent.set(model, times.slice(-perMinute));
+  };
+}
+
 const EXPRESSION_STYLES = {
   doubtful: 'puzzled, conversational',
   laughing: 'amused, laughing',
@@ -73,6 +101,7 @@ export async function synthesizeGeminiLine(
     voiceName,
     style = '',
     maxAttempts = 5,
+    beforeRequest = async () => {},
     fetchFn = globalThis.fetch,
     sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     log = console.log
@@ -84,6 +113,7 @@ export async function synthesizeGeminiLine(
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const last = attempt === maxAttempts;
     try {
+      await beforeRequest(model);
       const part = useStyle ? { text, speech_metadata: { style } } : { text };
       const res = await fetchFn(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',

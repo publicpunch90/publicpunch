@@ -37,6 +37,33 @@ export function splitTeluguSentences(text = '') {
   return sentences.filter(Boolean);
 }
 
+/**
+ * Join a turn's sentences into as few voice requests as possible (the free Gemini quota is 10 a day per model).
+ * Very long turns are split at sentence ends so the voice does not drift.
+ */
+export function groupSentencesForSpeech(sentences = [], maxChars = 350) {
+  const units = [];
+  for (const s of sentences) {
+    const last = units.length - 1;
+    if (last >= 0 && units[last].length + 1 + s.length <= maxChars) units[last] += ` ${s}`;
+    else units.push(s);
+  }
+  return units;
+}
+
+/** Turn measured per-request timings back into per-sentence timings for the scene animations. */
+export function expandUnitTimings(unitTimings = []) {
+  return unitTimings
+    .flatMap((u) =>
+      estimateSentenceTimings(u.text, u.durationSec).map((t) => ({
+        ...t,
+        startSec: Number((u.startSec + t.startSec).toFixed(3)),
+        endSec: Number(Math.min(u.endSec, u.startSec + t.endSec).toFixed(3))
+      }))
+    )
+    .map((t, index) => ({ ...t, index }));
+}
+
 /** Probe media duration in seconds using ffprobe. */
 export function probeDurationWithFfprobe(mediaPath, ffprobeBin = 'ffprobe') {
   if (!mediaPath || !fs.existsSync(mediaPath)) return 0;

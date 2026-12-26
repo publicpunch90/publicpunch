@@ -10,6 +10,8 @@ import { assignScenesForEpisode } from './lib/scene_selector.mjs';
 import {
   DEFAULT_SENTENCE_PAUSE_SEC,
   estimateSentenceTimings,
+  expandUnitTimings,
+  groupSentencesForSpeech,
   joinMeasuredClips,
   probeDurationWithFfprobe,
   splitTeluguSentences
@@ -20,10 +22,10 @@ import {
 } from './lib/animated_renderer.mjs';
 import { resolveSpeakerVoice } from './lib/avva_lekka.mjs';
 import {
-  GEMINI_TTS_BACKUP,
-  GEMINI_TTS_PRIMARY,
+  createRateLimiter,
   styleForExpression,
-  synthesizeGeminiLine
+  synthesizeGeminiLine,
+  ttsModelsForSpeaker
 } from './lib/gemini_tts.mjs';
 import {
   DEFAULT_VOICE_CACHE_DIR,
@@ -43,6 +45,8 @@ function getFlag(name, fallback = '') {
 function hasFlag(name) {
   return process.argv.slice(2).includes(`--${name}`);
 }
+
+const ttsRateLimiter = createRateLimiter();
 
 const EPISODE_PATH = path.resolve(getFlag('episode', process.env.LONG_EPISODE_PATH || 'data/long_episode.json'));
 const OUTPUT_DIR = path.resolve(getFlag('out-dir', process.env.LONG_OUT_DIR || 'output/long'));
@@ -106,7 +110,7 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
   const isAvvaVoice = speaker === 'avva' && !cfg.speechBubbleFallback;
 
   const geminiEngine = (model) => async (text, rawOut, item = {}) => {
-    const wav = await synthesizeGeminiLine(text, { apiKey, model, voiceName: cfg.geminiVoice, style: item.style });
+    const wav = await synthesizeGeminiLine(text, { apiKey, model, voiceName: cfg.geminiVoice, style: item.style, beforeRequest: ttsRateLimiter });
     if (!wav) return null;
     fs.writeFileSync(rawOut, wav);
     return rawOut;
@@ -135,12 +139,13 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
   };
 
   if (apiKey) {
+    const models = ttsModelsForSpeaker(speaker);
     const natural = await synthesizeSpeakerConsistent({
       ...shared,
-      primaryName: GEMINI_TTS_PRIMARY,
-      primaryEngine: geminiEngine(GEMINI_TTS_PRIMARY),
-      backupName: GEMINI_TTS_BACKUP,
-      backupEngine: geminiEngine(GEMINI_TTS_BACKUP)
+      primaryName: models.primary,
+      primaryEngine: geminiEngine(models.primary),
+      backupName: models.backup,
+      backupEngine: geminiEngine(models.backup)
     });
     if (natural.ok) return natural;
   } else {
@@ -374,9 +379,9 @@ if (creatorVoicePath) {
   }
   episode.voice_source = 'creator_recording';
 } else {
-  // Collect all sentences grouped by speaker so EACH speaker uses ONE engine for the entire video
+  // Collect all turns grouped by speaker so EACH speaker uses ONE engine for the entire video
   const ttsOutDir = path.join(OUTPUT_DIR, 'tts');
-  const chapterSentences = chapters.map((ch) => splitTeluguSentences(ch.narration || ''));
+  const chapterUnits = chapters.map((ch) => groupSentencesForSpeech(splitTeluguSentences(ch.narration || '')));
   const clipByKey = new Map();
   let voiceMeta = [];
 
@@ -384,7 +389,7 @@ if (creatorVoicePath) {
     const bySpeaker = { narrator: [], avva: [] };
     for (let i = 0; i < chapters.length; i++) {
       const spk = String(chapters[i].speaker || 'narrator').toLowerCase() === 'avva' ? 'avva' : 'narrator';
-      chapterSentences[i].forEach((text, sIdx) => {
+      chapterUnits[i].forEach((text, sIdx) => {
         bySpeaker[spk].push({
           key: `ch_${i}_s_${sIdx}`,
           text,
@@ -422,13 +427,13 @@ if (creatorVoicePath) {
     let sentenceTimings = [];
     let segSec = 0;
 
-    if (!SILENT_MODE && chapterSentences[i].length > 0) {
-      const chClips = chapterSentences[i].map((text, sIdx) => {
+    if (!SILENT_MODE && chapterUnits[i].length > 0) {
+      const chClips = chapterUnits[i].map((text, sIdx) => {
         const hit = clipByKey.get(`ch_${i}_s_${sIdx}`);
         return hit ? { text, audioPath: hit.audioPath } : null;
       }).filter(Boolean);
 
-      if (chClips.length === chapterSentences[i].length) {
+      if (chClips.length === chapterUnits[i].length) {
         const joined = joinMeasuredClips(chClips, {
           outPath: path.join(ttsOutDir, `ch_${i + 1}_joined.wav`),
           pauseSec: DEFAULT_SENTENCE_PAUSE_SEC,
@@ -437,7 +442,7 @@ if (creatorVoicePath) {
         });
         if (joined.audioPath && joined.totalDurationSec > 0) {
           audioFile = joined.audioPath;
-          sentenceTimings = joined.sentenceTimings;
+          sentenceTimings = expandUnitTimings(joined.sentenceTimings);
           segSec = Math.max(3.0, joined.totalDurationSec + 0.45);
         }
       }
