@@ -1,0 +1,19 @@
+{
+  "checked_on": "2026-12-27",
+  "note": "Dates that change what Telugu viewers care about. confirmed=false means check the official notice before using it.",
+  "events": [
+    { "name": "Census: answer online yourself", "from": "2027-01-10", "to": "2027-01-24", "confirmed": false, "why": "Every home is asked. Confirm the dates for each state.", "source": "https://telanganatoday.com/centre-notifies-census-2027-schedule-enumeration-from-jan-25-to-feb-28" },
+    { "name": "Sankranti", "from": "2027-01-14", "to": "2027-01-16", "confirmed": true, "why": "Families watch together. Village and food stories fit.", "source": "https://beincareer.com/ap-government-holidays-2027/" },
+    { "name": "Census: house to house", "from": "2027-01-25", "to": "2027-02-28", "confirmed": false, "why": "What will they ask, and must you answer?", "source": "https://telanganatoday.com/centre-notifies-census-2027-schedule-enumeration-from-jan-25-to-feb-28" },
+    { "name": "Republic Day", "from": "2027-01-26", "confirmed": true, "why": "Rights and how the states were formed.", "source": "" },
+    { "name": "Union Budget", "from": "2027-02-01", "confirmed": false, "why": "What changes for a Telugu family?", "source": "" },
+    { "name": "State budgets", "from": "2027-02-10", "to": "2027-03-20", "confirmed": false, "why": "Where does each 100 rupees go? Dates are a guess from past years.", "source": "" },
+    { "name": "AP Inter exams", "from": "2027-02-24", "to": "2027-03-16", "confirmed": false, "why": "Students and parents are busy. Avoid tests of new formats.", "source": "https://news.careers360.com/ap-inter-time-table-2027-out-bieap-gov-in-1st-2nd-year-intermediate-ipe-public-exams-date-sheet" },
+    { "name": "Class 10 exams, both states", "from": "2027-03-15", "to": "2027-04-10", "confirmed": false, "why": "Evening viewing may shift.", "source": "https://www.deccanchronicle.com/amp/southern-states/telangana/telangana-ssc-public-exams-2027-to-begin-on-march-18-conclude-on-april-10-full-timetable-released-2009556" },
+    { "name": "IPL", "from": "2027-03-27", "to": "2027-05-30", "confirmed": false, "why": "Evenings compete with cricket.", "source": "https://khelnow.com/cricket/ipl-2027-start-final-dates-revealed-202612" },
+    { "name": "Ugadi", "from": "2027-04-07", "confirmed": true, "why": "New year. Look back at the year's public promises.", "source": "https://telanganatoday.com/here-is-the-government-holiday-list-for-2027" },
+    { "name": "Telangana Formation Day", "from": "2027-06-02", "confirmed": true, "why": "How the state was formed, from documents.", "source": "" },
+    { "name": "Godavari Pushkaralu", "from": "2027-06-26", "to": "2027-07-07", "confirmed": true, "why": "What was the money spent on?", "source": "https://theprint.in/india/godavari-pushkarams-to-commence-from-june-26-2027/2804981" },
+    { "name": "Andhra Pradesh Formation Day", "from": "2027-11-01", "confirmed": true, "why": "How the state was formed, from documents.", "source": "" }
+  ]
+}

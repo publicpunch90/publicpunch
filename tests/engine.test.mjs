@@ -33,7 +33,10 @@ test('every check has an evidence entry, and every entry names a known tier', ()
   const beats = Array.from({ length: 60 }, () => ({ scene: 'a', line: 'word '.repeat(20) }));
   const ids = ['short', 'long'].flatMap((type) => checkScript({ id: 'x', type, title: 't', dialogue: beats }, profile).items.map((i) => i.id));
   for (const id of ids) assert.ok(evidence[id], `${id} has no evidence entry`);
-  assert.deepEqual(Object.keys(evidence).filter((id) => !ids.includes(id)), []);
+  const code = fs.readdirSync('engine/lib').map((f) => fs.readFileSync(`engine/lib/${f}`, 'utf-8')).join('\n');
+  const added = [...code.matchAll(/\badd\('(\w+)'/g)].map((m) => m[1]);
+  for (const id of added) assert.ok(evidence[id], `${id} has no evidence entry`);
+  assert.deepEqual(Object.keys(evidence).filter((id) => !added.includes(id) && !code.includes(`'${id}'`)), []);
   assert.ok(Object.values(evidence).every((r) => tiers[r.tier]));
 });
 

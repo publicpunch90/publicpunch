@@ -3,12 +3,15 @@ import path from 'node:path';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
+import { uploadCaptions } from '../engine/lib/captions.mjs';
+import { withChapters } from '../engine/lib/post_text.mjs';
 import { recordScriptHistory, getEpisodeFullScript } from './lib/creator_authenticity.mjs';
 
 const EPISODE_PATH = path.resolve('data/long_episode.json');
 const CHAPTERS_PATH = path.resolve('data/long_chapters.json');
 const CURSOR_PATH = path.resolve('data/long_video_cursor.json');
 const VIDEO_PATH = path.resolve('output/long_video.mp4');
+const CAPTIONS_PATH = path.resolve('output/captions.srt');
 const THUMB_PATH = path.resolve('output/thumbnail.png');
 
 function readJson(p, fallback) {
@@ -69,7 +72,8 @@ async function main() {
   const sourceLines = includeSources
     ? (episode.sources || []).map((s) => `• ${typeof s === 'string' ? s : `${s.label} — ${s.url}`}`).join('\n')
     : '';
-  const description = [
+  const post = episode.post_text?.youtube;
+  const description = post ? withChapters(post.description, chapters) : [
     episode.title_te,
     '',
     '📌 చాప్టర్లు:',
@@ -89,10 +93,10 @@ async function main() {
 
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
   const videoBuffer = fs.readFileSync(VIDEO_PATH);
-  const title = String(episode.title_te || 'Public Punch Report').slice(0, 100);
+  const title = String(post?.title || episode.title_te || 'Public Punch Report').slice(0, 100);
 
   const initRes = await fetch(
-    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    `https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status${post?.localizations ? ',localizations' : ''}`,
     {
       method: 'POST',
       headers: {
@@ -105,11 +109,13 @@ async function main() {
         snippet: {
           title,
           description,
+          tags: post?.tags || [],
           categoryId: '25',
           defaultLanguage: 'te',
           defaultAudioLanguage: 'te'
         },
-        status: { privacyStatus, selfDeclaredMadeForKids: false }
+        status: { privacyStatus, selfDeclaredMadeForKids: false },
+        ...(post?.localizations ? { localizations: post.localizations } : {})
       })
     }
   );
@@ -131,7 +137,7 @@ async function main() {
   const videoId = videoJson.id;
   console.log(`Published long YouTube video: https://youtube.com/watch?v=${videoId} (${privacyStatus})`);
 
-  // Upload custom 1280x720 thumbnail
+  // Upload the custom thumbnail
   if (fs.existsSync(THUMB_PATH)) {
     const thumbBuf = fs.readFileSync(THUMB_PATH);
     const thRes = await fetch(
@@ -151,6 +157,11 @@ async function main() {
     } else {
       console.log(`Thumbnail upload warning (HTTP ${thRes.status}): ${await thRes.text()}`);
     }
+  }
+
+  if (post && fs.existsSync(CAPTIONS_PATH)) {
+    const res = await uploadCaptions({ token: accessToken, videoId, srt: fs.readFileSync(CAPTIONS_PATH, 'utf-8'), language: 'te' });
+    console.log(`Subtitles: ${res.ok ? 'added' : res.reason}`);
   }
 
   // Record internal audit entry + advance cursor ONLY after successful upload

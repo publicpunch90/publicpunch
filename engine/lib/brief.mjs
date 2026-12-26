@@ -8,9 +8,24 @@ export function writerBrief(profile, { radar = [], series = [] } = {}) {
 **Promise to the viewer:** ${profile.promise}
 
 ## Before writing
-1. Pick a personal stake first (a loan, water, a job, a school, a tax), then the policy behind it.
-2. Write 10 titles and one thumbnail idea. If none is strong, change the topic, not the wording.
-3. A good title names the subject and keeps one thing back. "How X did a surprising thing" is stronger than a question. Use a number only when the number is the shock. Mix ${profile.language === 'en' ? 'in words your viewers search' : `${profile.language} and English the way viewers search`}.
+1. Pick a personal stake first (a loan, water, a job, a school, a tax), then the policy behind it. Open the official document before anything else.
+2. **Thumbnail first.** Write 10 titles and 3 thumbnail ideas before the script. If none is strong, change the topic, not the wording.
+3. One idea needs a Short. Three linked ideas, or a story that misleads when cut short, needs a long video.
+4. A good title names the subject and keeps one thing back. "How X did a surprising thing" is stronger than a question. Use a number only when the number is the shock. Mix ${profile.language === 'en' ? 'in words your viewers search' : `${profile.language} and English the way viewers search`}.
+
+## Thumbnail: the most important picture in the video
+- One object or one number, large enough to understand in a second at phone size. Leave the rest empty.
+- 2 to 5 words that add something the title does not say. Never repeat the title.
+- Give 3 ideas that differ in what they show, not in colour. Put them in \`cover_options\` with a concept: number, pair, slice, missing, document or object.
+- Show only what the video proves. No arrows, shocked faces, party logos or real people.
+- Check them small: \`npm run engine -- thumbs <script id>\`.
+
+## Title, description and tags
+- Put the subject in the first 40 letters. At most 100 letters, no capitals for shouting, no hashtags.
+- \`search_terms\`: 1 to 3 phrases people type, for example "Gold Loan Telugu". The first one opens the description.
+- \`summary\`: two plain sentences saying what the viewer will know. \`title_en\` and \`summary_en\`: the same in English.
+- Two or three hashtags about the subject. Never #viral or #trending.
+- See the finished text with \`npm run engine -- post <script id>\`.
 
 ## Shorts: ${Math.round(min * perWord)} to ${Math.round(max * perWord)} spoken words (${min} to ${max} seconds)
 1. **0 to 4 seconds:** the surprise, understood even with the sound off. 3 to 7 words on screen, about the same thing as the voice.
@@ -41,6 +56,7 @@ export function writerBrief(profile, { radar = [], series = [] } = {}) {
 - Use fear or anger as decoration. Use a negative word only when the facts support it.
 
 ## After posting
+- If a fact is wrong, run \`npm run engine -- correct\` the same day. Do not edit it quietly.
 - Long videos: test up to 3 clearly different titles or thumbnails in YouTube Studio. YouTube picks by watch time. Shorts cannot be tested.
 - Judge a video after a week or more, and only against your own videos of similar length.
 - Remake the winner with a new topic. Try something new in 1 of every 5 uploads.

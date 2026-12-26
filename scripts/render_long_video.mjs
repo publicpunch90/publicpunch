@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { renderCoverPngs } from './lib/cover_render.mjs';
+import { buildSrt } from '../engine/lib/captions.mjs';
 import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authenticity.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
@@ -612,7 +613,7 @@ if (hasVoiceAudio) {
         '-filter_complex',
         `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}[vo];` +
         `[2:a]volume=${bgmVol},atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
-        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.84:level=false[aout]`,
         '-map', '0:v', '-map', '[aout]',
         '-c:v', 'copy',
         '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
@@ -649,3 +650,4 @@ console.log(
   `Generated animated video: ${OUT_VIDEO} (${width}x${height}, ${finalDur.toFixed(1)}s, ${chapters.length} scenes, voice_source=${episode.voice_source}, fallbacks=${renderResults.filter((r) => r.usedFallback).length})`
 );
 fs.writeFileSync(CHAPTERS_OUT_PATH, `${JSON.stringify(chapterTimestamps, null, 2)}\n`);
+fs.writeFileSync(path.join(OUTPUT_DIR, 'captions.srt'), buildSrt(sceneSpecs.map((s) => ({ durationSec: s.durationSec, sentences: s.cues.sentences }))));

@@ -8,6 +8,8 @@ export const COVER_PROPS = Object.freeze(['phone', 'coins', 'document', 'shield'
 /** Cover data for a queued script: Shorts and long videos share one design. */
 export function buildCoverFromScript(script = {}, { badge = '' } = {}) {
   const c = script.cover && typeof script.cover === 'object' ? script.cover : {};
+  // A picked thumbnail idea (npm run engine -- thumbs <id>) carries its own layout.
+  if (c.concept) return { ...c, big: String(c.big || script.thumbnail_text || '').trim(), badge };
   return {
     top: String(c.top || '').trim(),
     big: String(script.thumbnail_text || '').trim(),
@@ -40,7 +42,7 @@ export async function renderCoverPngs(cover, targets, { page = null } = {}) {
           window.draw(0.3);
           return { b64: document.getElementById('c').toDataURL('image/png').split(',')[1], overflows: window.getOverflowReport() };
         },
-        { scene: 'channel_cover', width, height, duration: 1, data: cover, showProgress: false }
+        { scene: cover.concept ? 'thumb_concept' : 'channel_cover', width, height, duration: 1, data: cover, showProgress: false }
       );
       const bad = overflows.filter((o) => String(o.kind).startsWith('cover_'));
       if (bad.length) throw new Error(`Cover text does not fit: "${bad[0].text}"`);

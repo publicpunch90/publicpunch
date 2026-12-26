@@ -27,6 +27,7 @@ const redirectUri = 'http://localhost:3456/callback';
 const scope = [
   'https://www.googleapis.com/auth/youtube.upload',
   'https://www.googleapis.com/auth/youtube.readonly',
+  'https://www.googleapis.com/auth/youtube.force-ssl', // needed to add subtitles
   'https://www.googleapis.com/auth/yt-analytics.readonly'
 ].join(' ');
 

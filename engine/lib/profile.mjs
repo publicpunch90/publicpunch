@@ -16,6 +16,15 @@ export function profileErrors(profile) {
   if (!(Number(s.min) > 0 && Number(s.max) > Number(s.min))) errors.push('"short_seconds" needs min and max, with max above min.');
   if (!(Number(profile.long_minutes_min) > 0)) errors.push('"long_minutes_min" must be a positive number.');
   if (!Array.isArray(profile.radar?.queries) || profile.radar.queries.length === 0) errors.push('"radar.queries" needs at least one search.');
+  const t = profile.schedule || {};
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  if (!Array.isArray(t.short_times) || !t.short_times.length || !t.short_times.every((x) => time.test(x))) errors.push('"schedule.short_times" needs times such as "20:00".');
+  if (!Array.isArray(t.long_slots) || !t.long_slots.every((x) => /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)$/.test(x.day) && time.test(x.time))) errors.push('"schedule.long_slots" needs entries such as { "day": "Sat", "time": "19:00" }.');
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: String(t.time_zone || '-') });
+  } catch {
+    errors.push('"schedule.time_zone" must be a name such as "Asia/Kolkata".');
+  }
   if (profile.script_regex) {
     try {
       new RegExp(profile.script_regex, 'u');

@@ -116,6 +116,15 @@ export function scorePredictions(predictions, videos, videoIdOf, { now = new Dat
   return { results, right, total: results.length, enough: results.length >= minResults };
 }
 
+/** Videos that held people well but reached few. The cheapest win: a new thumbnail and title, not a new video. */
+export function worthRepackaging(videos, { now = new Date() } = {}) {
+  const old = videos.filter((v) => v.publishedAt && now - new Date(v.publishedAt) >= 28 * 86400000);
+  return old.filter((v) => {
+    const peers = old.filter((o) => o !== v && lengthBand(o.seconds) === lengthBand(v.seconds)).map((o) => Number(o.engagedViews || 0));
+    return v.rank !== null && v.rank >= 60 && peers.length >= 5 && Number(v.engagedViews || 0) < median(peers);
+  }).sort((a, b) => b.rank - a.rank);
+}
+
 /** Compare series by median. Groups with fewer than 5 videos are reported as too small to judge. */
 export function compareSeries(videos, seriesOf, { minVideos = 5 } = {}) {
   const groups = new Map();
