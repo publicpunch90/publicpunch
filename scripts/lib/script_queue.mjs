@@ -484,6 +484,40 @@ async function fetchWithRetry(url, { fetchFn = globalThis.fetch, retries = 2, ti
 }
 
 /**
+ * Excerpt handed to the AI fact check: page opening + the passage that supports the claim.
+ * (Slicing only the page start hid figures printed near the end of an article.)
+ */
+export function buildClaimExcerpt(pageText = '', claim = {}, { headChars = 900, radius = 700 } = {}) {
+  const text = String(pageText || '');
+  if (text.length <= headChars + radius * 2) return text;
+
+  let pos = -1;
+  const quote = String(claim.source_quote || '').trim().toLowerCase();
+  if (quote) pos = text.toLowerCase().indexOf(quote);
+
+  if (pos < 0) {
+    // Same number + context rule as sourceSupportsClaim, so the AI sees the passage that passed it.
+    const digits = String(claim.value ?? '').replace(/[,₹\s]/g, '');
+    if (/^\d+(?:\.\d+)?$/.test(digits)) {
+      const pattern = [...digits].map((c) => (c === '.' ? '\\.' : c)).join(',?');
+      for (const m of text.matchAll(new RegExp(`(?<!\\d)${pattern}(?!\\d)`, 'g'))) {
+        const near = text.slice(Math.max(0, m.index - 220), m.index + m[0].length + 220);
+        if (sourceSupportsClaim(near, claim)) {
+          pos = m.index;
+          break;
+        }
+      }
+    }
+  }
+
+  if (pos < 0) return text.slice(0, headChars + radius * 2);
+  const start = Math.max(0, pos - radius);
+  const end = Math.min(text.length, pos + radius);
+  if (start <= headChars) return text.slice(0, end);
+  return `${text.slice(0, headChars)}\n[...]\n${text.slice(start, end)}`;
+}
+
+/**
  * Fetch every non-derived claim's source_url and verify number + context appear close together.
  * Derived claims are validated deterministically in code via validateDerivedClaim.
  * Distinguishes retryable network errors from permanent content mismatches.
@@ -522,7 +556,7 @@ export async function verifyClaimSources(claims = [], options = {}) {
     }
 
     if (primary.ok && sourceSupportsClaim(primary.text, claim)) {
-      workingUrls.push({ url: primaryUrl, text: primary.text, claimText: claim.text });
+      workingUrls.push({ url: primaryUrl, text: primary.text, claimText: claim.text, claim });
       results.push({ claimIndex: i, ok: true, usedUrl: primaryUrl, fallbackUsed: false, isPdf: Boolean(primary.isPdf) });
       continue;
     }
@@ -538,7 +572,7 @@ export async function verifyClaimSources(claims = [], options = {}) {
         source_quote: claim.backup_source_quote || claim.source_quote
       };
       if (backup.ok && sourceSupportsClaim(backup.text, backupClaim)) {
-        workingUrls.push({ url: backupUrl, text: backup.text, claimText: claim.text });
+        workingUrls.push({ url: backupUrl, text: backup.text, claimText: claim.text, claim: backupClaim });
         results.push({
           claimIndex: i,
           ok: true,
@@ -553,6 +587,7 @@ export async function verifyClaimSources(claims = [], options = {}) {
     if (!primary.ok) {
       const alt = workingUrls.find((w) => w.url !== primaryUrl && sourceSupportsClaim(w.text, claim));
       if (alt) {
+        workingUrls.push({ url: alt.url, text: alt.text, claimText: claim.text, claim });
         results.push({
           claimIndex: i,
           ok: true,
@@ -580,7 +615,7 @@ export async function verifyClaimSources(claims = [], options = {}) {
     ok: failed.length === 0,
     retryable: allRetryable,
     results,
-    fetchedSources: workingUrls.map((w) => ({ url: w.url, excerpt: w.text.slice(0, 4000) })),
+    fetchedSources: workingUrls.map((w) => ({ url: w.url, excerpt: buildClaimExcerpt(w.text, w.claim) })),
     reason:
       failed.length === 0
         ? ''

@@ -138,6 +138,36 @@ test('separate AI fact check compares script strictly against sources and return
   assert.equal(fail.verdict, 'FAIL');
 });
 
+test('AI fact check receives the passage behind every claim, even near the end of a long article', async () => {
+  const page = `<p>Fraudsters swindle ₹815 crore. ${'Unrelated story text. '.repeat(220)}</p>
+    <p>Total Amount Lost ₹815 crore Amount Recovered ₹3 crore Amount Frozen in Fraud Accounts ₹98 crore</p>
+    <p>${'Footer text. '.repeat(100)} Helpline number for cyber fraud is 1,930.</p>`;
+  const url = 'https://news.example/a';
+  const claims = [
+    { text: 'recovered', value: '3', source_url: url, source_quote: 'Amount Recovered ₹3 crore' },
+    { text: 'frozen', value: '98', source_url: url, source_quote: 'Amount Frozen in Fraud Accounts ₹98 crore' },
+    { text: 'helpline', value: '1930', source_url: url, source_quote: '', context_keywords: ['helpline', 'cyber'] }
+  ];
+  const src = await verifyClaimSources(claims, {
+    fetchFn: async () => ({ ok: true, status: 200, headers: { get: () => 'text/html' }, text: async () => page })
+  });
+  assert.equal(src.ok, true);
+
+  let prompt = '';
+  await runAiFactCheck({ title: 't', scenes: [] }, src.fetchedSources, {
+    apiKey: 'fake-key',
+    fetchFn: async (_url, opts) => {
+      prompt = JSON.parse(opts.body).contents[0].parts[0].text;
+      return { ok: false };
+    }
+  });
+  const sources = prompt.split('SOURCE ').slice(1);
+  assert.equal(sources.length, 3);
+  assert.match(sources[0], /Amount Recovered ₹3 crore/);
+  assert.match(sources[1], /Amount Frozen in Fraud Accounts ₹98 crore/);
+  assert.match(sources[2], /Helpline number for cyber fraud is 1,930/);
+});
+
 test('policy blocks expired scripts, party opinions, accusations, and >30% similarity to last 20', () => {
   const now = new Date('2026-12-25T10:00:00Z');
   const expired = {
