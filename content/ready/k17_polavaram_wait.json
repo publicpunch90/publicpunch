@@ -1,0 +1,194 @@
+{
+  "id": "avva_k17_polavaram_wait",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "normal",
+  "evergreen": false,
+  "series": "avva_adigindi",
+  "setting": "farm",
+  "topic": "polavaram",
+  "expires_on": "2027-03-31",
+  "recheck_before_posting": true,
+  "title": "తాత విన్నాడు, తండ్రి విన్నాడు.. మీరూ వింటున్నారు!",
+  "thumbnail_text": "86 ఏళ్ళ\nఎదురుచూపు!",
+  "cover": {
+    "top": "పోలవరం..",
+    "prop": "question",
+    "expression": "doubtful"
+  },
+  "claims": [
+    {
+      "text": "1941లో బ్రిటిష్ కాలంలో రామపాద సాగర్‌గా ఆలోచన.",
+      "value": 1941,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "First conceived in 1941 during British rule as the Ramapada Sagar Project"
+    },
+    {
+      "text": "1980లో అంజయ్య శంకుస్థాపన; ఆ తర్వాత ఆగింది.",
+      "value": 1980,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "laid in 1980 by then undivided Andhra Pradesh Chief Minister T Anjaiah"
+    },
+    {
+      "text": "2005లో వైఎస్ పనులు ప్రారంభించారు.",
+      "value": 2005,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "It was only in 2005 that it received a fresh lease of life"
+    },
+    {
+      "text": "2014లో జాతీయ ప్రాజెక్ట్.",
+      "value": 2014,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "Polavaram was accorded national project status"
+    },
+    {
+      "text": "2019 వరదల్లో డయాఫ్రమ్ వాల్ దెబ్బతింది.",
+      "value": 2019,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "diaphragm wall in 2019"
+    },
+    {
+      "text": "2005-06లో 10,151 కోట్లు (సుమారు 10 వేల కోట్లు).",
+      "value": 10151,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "from around ₹10,151 crore in 2005-06"
+    },
+    {
+      "text": "ఇప్పుడు 62,436 కోట్లు (62 వేల కోట్లు).",
+      "value": 62436,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "cost has increased to ₹62,436 crore"
+    },
+    {
+      "text": "పునరావాసం 93.1 (93) శాతం అని ప్రభుత్వం.",
+      "value": 93.1,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "93.1 per cent in rehabilitation and resettlement works"
+    },
+    {
+      "text": "గడువు 2027 ఏప్రిల్.",
+      "value": 2027,
+      "source_url": "https://www.business-standard.com/amp/politics/polavaram-project-an-85-year-old-dream-flows-towards-its-defining-moment-126122000806_1.html",
+      "source_quote": "complete the project by April 2027"
+    },
+    {
+      "type": "derived",
+      "text": "1941 నుంచి 2027కి 86 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 2027,
+        "before": 1941
+      },
+      "rounding": "exact",
+      "value": 86
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "నా చిన్నప్పుడు మా నాన్న చెప్పాడు, డ్యామ్ వస్తుందని! నా జుట్టు తెల్లబడింది. డ్యామ్ వచ్చిందా?",
+      "on_screen_text": "నా జుట్టు తెల్లబడింది. డ్యామ్ వచ్చిందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "పోలవరం గురించేనా అవ్వా? ఆ ఆలోచన పుట్టింది 1941లో, బ్రిటిష్ కాలంలో! అప్పటి పేరు, రామపాద సాగర్!",
+      "on_screen_text": "అప్పటి పేరు రామపాద సాగర్",
+      "scene_data": {
+        "title": "పోలవరం పుట్టిన ఏడాది",
+        "display": "1941"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "స్వాతంత్ర్యం కంటే ముందు ప్లానా? మనకి స్వాతంత్ర్యమే ముందు వచ్చేసింది!",
+      "on_screen_text": "స్వాతంత్ర్యమే ముందు వచ్చేసింది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "1980లో శంకుస్థాపన, ఆగింది. 2005లో పనులు మొదలు. 2014లో జాతీయ ప్రాజెక్ట్. 2019 వరదల్లో గోడ దెబ్బతింది!",
+      "on_screen_text": "1980, 2005, 2014, 2019",
+      "scene_data": {
+        "title": "ఆగుతూ.. సాగుతూ..",
+        "events": [
+          {
+            "label": "1980",
+            "title": "శంకుస్థాపన"
+          },
+          {
+            "label": "2005",
+            "title": "పనులు మొదలు"
+          },
+          {
+            "label": "2014",
+            "title": "జాతీయ ప్రాజెక్ట్"
+          },
+          {
+            "label": "2019",
+            "title": "వరదల్లో గోడకి దెబ్బ"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "మా ఇంటి గోడ కట్టడానికే, మేస్త్రీ మూడేళ్ళు తిప్పాడు! మరి ఖర్చు?",
+      "on_screen_text": "మరి ఖర్చు ఎంతైంది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "అక్కడే షాక్! అప్పట్లో సుమారు 10 వేల కోట్లు. ఇప్పుడు 62 వేల కోట్లు! ఆలస్యం ఖరీదు అది!",
+      "on_screen_text": "10 వేల కోట్ల నుంచి 62 వేల కోట్లు",
+      "scene_data": {
+        "title": "పోలవరం ఖర్చు",
+        "bars": [
+          {
+            "label": "2005-06లో",
+            "value": 10151,
+            "display": "₹10,151 కోట్లు"
+          },
+          {
+            "label": "ఇప్పుడు",
+            "value": 62436,
+            "display": "₹62,436 కోట్లు"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఆలస్యానికి ఆరింతలా? ఆ నీళ్ళు వచ్చేదాకా, మా పొలం ఆగుతుందా?",
+      "on_screen_text": "ఆలస్యానికి ఆరింతలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "కొత్త గడువు, 2027 ఏప్రిల్! అంటే 86 ఏళ్ళు! పునరావాసం 93 శాతం అయ్యిందని ప్రభుత్వం చెప్తోంది!",
+      "on_screen_text": "కొత్త గడువు: 2027",
+      "scene_data": {
+        "title": "ఎన్నేళ్ళు పట్టింది?",
+        "formula": "2027 − 1941",
+        "value": 86,
+        "result_display": "86 ఏళ్ళు",
+        "result_label": "ఆలోచన నుంచి గడువు దాకా"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "ఊరు వదిలినవాళ్ళకి న్యాయం, రైతుకి నీళ్ళు! రెండూ చూసే పోతా! 2027లో పూర్తవుతుందా? మీరేమంటారు?",
+      "on_screen_text": "2027లో పూర్తవుతుందా?"
+    }
+  ]
+}

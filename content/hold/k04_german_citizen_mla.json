@@ -1,0 +1,166 @@
+{
+  "id": "avva_k04_german_citizen_mla",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": false,
+  "series": "avva_katha",
+  "setting": "office_queue",
+  "topic": "vemulawada_citizenship",
+  "hold_reason": "README rule: no court cases about any MP/MLA. Needs the owner to decide.",
+  "title": "ఎమ్మెల్యే మనవాడే.. పాస్‌పోర్ట్ జర్మనీది!",
+  "thumbnail_text": "పాస్‌పోర్ట్\nజర్మనీది!",
+  "cover": {
+    "top": "ఎమ్మెల్యే మనవాడే..",
+    "prop": "document",
+    "prop_label": "పాస్‌పోర్ట్",
+    "prop_sub": "జర్మనీ",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "2024 డిసెంబర్‌లో తెలంగాణ హైకోర్టు మాజీ ఎమ్మెల్యే చెన్నమనేని రమేష్ జర్మనీ పౌరుడని తేల్చింది; 30 లక్షల జరిమానా.",
+      "value": 30,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "ruled that he is a German citizen and imposed a fine of Rs 30 lakh"
+    },
+    {
+      "text": "25 లక్షలు ఆది శ్రీనివాస్‌కి.",
+      "value": 25,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "pay a fine of Rs 25 lakh to the present MLA from Vemulawada"
+    },
+    {
+      "text": "1993లో జర్మనీ పౌరసత్వం.",
+      "value": 1993,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "obtained German citizenship in 1993"
+    },
+    {
+      "text": "2008లో ఇండియా పౌరసత్వానికి దరఖాస్తు.",
+      "value": 2008,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "In 2008, he returned to India and applied for Indian citizenship"
+    },
+    {
+      "text": "2009లో వేములవాడ ఎమ్మెల్యేగా గెలుపు.",
+      "value": 2009,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "Vemulawada assembly constituency in the 2009 elections"
+    },
+    {
+      "text": "దరఖాస్తుకి ముందు 12 నెలలు ఇండియాలో ఉండాలి.",
+      "value": 12,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "present in India at least for 12 months before the date of application"
+    },
+    {
+      "text": "2019 నవంబర్‌లో కేంద్రం పౌరసత్వం రద్దు.",
+      "value": 2019,
+      "source_url": "https://www.thenewsminute.com/telangana/hc-imposes-rs-30-lakh-penalty-on-telangana-ex-mla-for-concealing-german-citizenship",
+      "source_quote": "In November 2019, the Ministry of Home Affairs cancelled the Indian citizenship"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "నా రేషన్ కార్డులో ఒక అక్షరం తప్పుంటే, ఆఫీసు చుట్టూ తిప్పారు. ఎమ్మెల్యేలకి కూడా ఇంతేనా?",
+      "on_screen_text": "ఎమ్మెల్యేలకి కూడా ఇంతేనా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "ఒక కథ విను అవ్వా! తెలంగాణలో ఒక మాజీ ఎమ్మెల్యే జర్మనీ పౌరుడని, 2024లో హైకోర్టు తేల్చింది!",
+      "on_screen_text": "2024: హైకోర్టు తీర్పు",
+      "scene_data": {
+        "title": "హైకోర్టు ఏం చెప్పింది?",
+        "doc_header": "పౌరసత్వం",
+        "lines": [
+          "వేములవాడ మాజీ ఎమ్మెల్యే",
+          "జర్మనీ పౌరుడు",
+          "తీర్పు: 2024"
+        ],
+        "stamp_text": "జర్మనీ"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "జర్మనీనా? మా ఊరి సర్పంచ్‌కి పక్క ఊళ్ళో ఇల్లుంటేనే గొడవ చేస్తారు!",
+      "on_screen_text": "పక్క ఊళ్ళో ఇల్లుంటేనే గొడవ!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "చెన్నమనేని రమేష్, వేములవాడ. 1993లో జర్మనీ పౌరసత్వం. 2008లో ఇండియా పౌరసత్వానికి దరఖాస్తు. 2009లో ఎమ్మెల్యే!",
+      "on_screen_text": "1993, 2008, 2009",
+      "scene_data": {
+        "title": "చెన్నమనేని రమేష్",
+        "events": [
+          {
+            "label": "1993",
+            "title": "జర్మనీ పౌరసత్వం"
+          },
+          {
+            "label": "2008",
+            "title": "ఇండియా పౌరసత్వానికి దరఖాస్తు"
+          },
+          {
+            "label": "2009",
+            "title": "ఎమ్మెల్యేగా గెలుపు"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "పౌరసత్వం ఇచ్చాక, మళ్ళీ గొడవ ఎందుకు?",
+      "on_screen_text": "మళ్ళీ గొడవ ఎందుకు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "దరఖాస్తుకి ముందు 12 నెలలు ఇక్కడే ఉండాలి. ఆ నిబంధన పాటించలేదని, 2019లో కేంద్రం పౌరసత్వం రద్దు చేసింది!",
+      "on_screen_text": "12 నెలలు ఇక్కడే ఉండాలి",
+      "scene_data": {
+        "title": "అసలు నిబంధన",
+        "lines": [
+          "దరఖాస్తుకి ముందు 12 నెలలు ఇండియాలో ఉండాలి"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "నా పెన్షన్‌కి ఏడాదికోసారి బతికున్నట్టు చూపిస్తా. నిబంధన అంటే అందరికీ నిబంధనే!",
+      "on_screen_text": "నిబంధన అంటే అందరికీ నిబంధనే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఆయన వేసిన పిటిషన్‌ని కోర్టు కొట్టేసింది. 30 లక్షలు కట్టమంది. అందులో 25 లక్షలు, కేసు వేసిన ప్రత్యర్థికి!",
+      "on_screen_text": "30 లక్షలు కట్టమన్న కోర్టు",
+      "scene_data": {
+        "title": "హైకోర్టు జరిమానా",
+        "prefix": "₹",
+        "value": 30,
+        "display": "₹30",
+        "unit": "లక్షలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "2009లో మొదలైన గొడవ, 2024లో తేలింది. ఇలాంటివి ఎంత త్వరగా తేలాలి? మీరే చెప్పండి!",
+      "on_screen_text": "ఇలాంటివి ఎంత త్వరగా తేలాలి?"
+    }
+  ]
+}

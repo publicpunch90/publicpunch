@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
@@ -360,10 +361,11 @@ export function extractTextFromPdfBuffer(pdfBuffer) {
   const hasPdftotext = spawnSync('pdftotext', ['-v'], { stdio: 'ignore' }).status === 0 ||
     spawnSync('pdftotext', ['-v'], { stdio: 'ignore' }).status === 99;
   if (hasPdftotext) {
-    const tmpPdf = path.join('/tmp', `pp_src_${Date.now()}_${Math.random().toString(36).slice(2)}.pdf`);
+    const tmpPdf = path.join(os.tmpdir(), `pp_src_${Date.now()}_${Math.random().toString(36).slice(2)}.pdf`);
     try {
       fs.writeFileSync(tmpPdf, pdfBuffer);
-      const res = spawnSync('pdftotext', ['-layout', tmpPdf, '-'], { encoding: 'utf-8', maxBuffer: 20 * 1024 * 1024 });
+      // -raw keeps each table label next to its own numbers; -layout shifts them in budget PDFs.
+      const res = spawnSync('pdftotext', ['-raw', tmpPdf, '-'], { encoding: 'utf-8', maxBuffer: 20 * 1024 * 1024 });
       if (res.status === 0 && (res.stdout || '').trim().length > 10) {
         return res.stdout.replace(/\s+/g, ' ').trim();
       }

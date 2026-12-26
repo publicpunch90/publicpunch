@@ -1,0 +1,146 @@
+{
+  "id": "avva_k11_komaram_bheem",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "serious",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "komaram_bheem",
+  "title": "ముందు తుపాకీ.. తర్వాత ప్రొఫెసర్!",
+  "thumbnail_text": "చంపాక..\nకారణం అడిగారు!",
+  "cover": {
+    "top": "కొమురం భీమ్‌ని..",
+    "prop": "none",
+    "expression": "sad"
+  },
+  "caption_extra": [
+    "భీమ్ మరణించిన తేదీపై ఏకాభిప్రాయం లేదు."
+  ],
+  "claims": [
+    {
+      "text": "1940లో జోడేఘాట్‌లో కొమురం భీమ్, ఆయన అనుచరులు 14 మందిని నిజాం పోలీసులు చంపారు.",
+      "value": 14,
+      "source_url": "https://telanganatoday.com/rewind-tribals-fight-to-hold-ground",
+      "source_quote": "14 of his band of rebels were killed by"
+    },
+    {
+      "text": "1940లో జరిగింది.",
+      "value": 1940,
+      "source_url": "https://en.wikipedia.org/wiki/Komaram_Bheem",
+      "source_quote": "He was killed by armed policemen in 1940"
+    },
+    {
+      "text": "హైమెండార్ఫ్‌ని కారణాలు అధ్యయనం చేయడానికి నియమించారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Komaram_Bheem",
+      "source_quote": "to study the causes of the rebellion"
+    },
+    {
+      "text": "ఆదివాసీల భూములు చేజారుతున్నాయని నివేదిక.",
+      "source_url": "https://telanganatoday.com/rewind-tribals-fight-to-hold-ground",
+      "source_quote": "were being dispossessed of their lands"
+    },
+    {
+      "text": "30 వేల (30,000) ఆదివాసీ కుటుంబాలకి పట్టాలు.",
+      "value": 30000,
+      "source_url": "https://telanganatoday.com/rewind-tribals-fight-to-hold-ground",
+      "source_quote": "30,000 aboriginal families in the area"
+    },
+    {
+      "text": "1.6 లక్షల ఎకరాలు (లక్షా 60 వేల, 1,60,000).",
+      "value": 1.6,
+      "source_url": "https://telanganatoday.com/rewind-tribals-fight-to-hold-ground",
+      "source_quote": "distribute pattas on 1.6 lakh acres of land"
+    },
+    {
+      "text": "జల్, జంగల్, జమీన్ నినాదం.",
+      "source_url": "https://en.wikipedia.org/wiki/Komaram_Bheem",
+      "source_quote": "The slogan of Jal, Jangal, Zameen"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "మనిషిని చంపేసి, తర్వాత కారణం అడుగుతారా? అలా ఎక్కడైనా జరిగిందా నాయనా?",
+      "on_screen_text": "చంపాక కారణం అడుగుతారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "జరిగింది అవ్వా. 1940, జోడేఘాట్. అడవి మీద హక్కు కోసం పోరాడిన కొమురం భీమ్‌ని, నిజాం పోలీసులు కాల్చి చంపారు.",
+      "on_screen_text": "1940, జోడేఘాట్",
+      "scene_data": {
+        "title": "కొమురం భీమ్",
+        "lines": [
+          "అడవి మీద హక్కు కోసం పోరాటం"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "sad",
+      "line": "ఆయన ఒక్కడేనా? ఆయన వెంట ఉన్నవాళ్ళు ఏమయ్యారు?",
+      "on_screen_text": "వెంట ఉన్నవాళ్ళు ఏమయ్యారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఆయనతో పాటు 14 మంది ప్రాణాలు కోల్పోయారని ఒక కథనం. ఆ తర్వాతే, ప్రభుత్వానికి ఒక ప్రశ్న వచ్చింది. వీళ్ళు ఎందుకు తిరగబడ్డారు?",
+      "on_screen_text": "భీమ్‌తో పాటు 14 మంది",
+      "scene_data": {
+        "title": "జోడేఘాట్ కాల్పులు",
+        "value": 14,
+        "display": "14",
+        "unit": "మంది అనుచరులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "ఆ ప్రశ్న తుపాకీ ఎత్తకముందు అడిగి ఉంటే, వాళ్ళు బతికేవాళ్ళు కదా!",
+      "on_screen_text": "ముందే అడిగి ఉంటే బతికేవాళ్ళు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "సమాధానం వెతకడానికి ఆస్ట్రియా ప్రొఫెసర్ హైమెండార్ఫ్‌ని పంపారు. ఆదివాసీల భూములు చేజారిపోతున్నాయని ఆయన రాశారు.",
+      "on_screen_text": "ఆదివాసీల భూములు చేజారుతున్నాయి",
+      "scene_data": {
+        "quote": "ఆదివాసీల భూములు చేజారిపోతున్నాయి",
+        "speaker": "హైమెండార్ఫ్ నివేదిక సారాంశం",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "ఆ మాట అడవిలో ప్రతి అవ్వకీ తెలుసు. ప్రొఫెసర్ చెప్తేనే వింటారా?",
+      "on_screen_text": "ప్రొఫెసర్ చెప్తేనే వింటారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఆయన చెప్పాక విన్నారు. 30 వేల ఆదివాసీ కుటుంబాలకి, లక్షా 60 వేల ఎకరాల పట్టాలు ఇచ్చారు!",
+      "on_screen_text": "30 వేల కుటుంబాలకి పట్టాలు",
+      "scene_data": {
+        "title": "పంచిన భూమి",
+        "value": 160000,
+        "display": "1,60,000",
+        "unit": "ఎకరాలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "sad",
+      "line": "జల్, జంగల్, జమీన్! ఈ మూడు మాటలు ఇంకా ఎందుకు వినిపిస్తున్నాయి? మీరేమంటారు?",
+      "on_screen_text": "జల్, జంగల్, జమీన్.. ఇంకా ఎందుకు?"
+    }
+  ]
+}

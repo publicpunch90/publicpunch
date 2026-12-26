@@ -1,0 +1,162 @@
+{
+  "id": "avva_k06_third_child",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "normal",
+  "evergreen": false,
+  "series": "avva_adigindi",
+  "setting": "home",
+  "topic": "third_child_policy",
+  "expires_on": "2027-03-31",
+  "recheck_before_posting": true,
+  "title": "మూడో బిడ్డ: అప్పుడు వద్దు.. ఇప్పుడు 30 వేలు!",
+  "thumbnail_text": "మూడో బిడ్డకి\n₹30,000!",
+  "cover": {
+    "top": "అప్పుడు వద్దన్నారు..",
+    "prop": "coins",
+    "expression": "shocked"
+  },
+  "caption_extra": [
+    "ఇది ప్రకటన; ఆదేశాలు, చెల్లింపులు మారవచ్చు."
+  ],
+  "claims": [
+    {
+      "text": "మూడో బిడ్డకి 30 వేలు (30,000), నాలుగో బిడ్డకి 40 వేలు (40,000) అని 2026లో ఏపీ ముఖ్యమంత్రి ప్రకటన.",
+      "value": 30000,
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "Rs 30,000 for the third child"
+    },
+    {
+      "text": "నాలుగో బిడ్డకి 40 వేలు (40,000).",
+      "value": 40000,
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "40,000 for the fourth child"
+    },
+    {
+      "text": "ఇద్దరి కంటే ఎక్కువ పిల్లలుంటే స్థానిక ఎన్నికల పోటీకి అనర్హత అనే రూల్ రద్దు.",
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "scrapped the two-child norm, which barred those with more than two children from contesting local body elections"
+    },
+    {
+      "text": "సగటు 1993లో 3.0 (3, ముగ్గురు) నుంచి 1.5కి తగ్గింది.",
+      "value": 1.5,
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "TFR has declined to 1.5 from 3.0 in 1993"
+    },
+    {
+      "text": "జనాభా నిలబడటానికి 2.1 కావాలి.",
+      "value": 2.1,
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "replacement level of 2.1"
+    },
+    {
+      "text": "పెద్దవాళ్ళ నిష్పత్తి పెరుగుతుందని ఆందోళన.",
+      "source_url": "https://bilkulonline.com/2026/05/18/why-chandrababu-naidu-announced-incentives-for-third-and-fourth-child-in-andhra/",
+      "source_quote": "dependency ratio skews heavily towards the elderly population"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ముగ్గురు పిల్లలుంటే ఎన్నికల్లో నిలబడొద్దన్నారు. ఇప్పుడేమో, మూడో బిడ్డకి డబ్బులిస్తారంట! నిజమేనా?",
+      "on_screen_text": "మూడో బిడ్డకి డబ్బులా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "నిజమే అవ్వా! ఏపీ ప్రకటన ప్రకారం, మూడో బిడ్డకి 30 వేలు. నాలుగో బిడ్డకి 40 వేలు!",
+      "on_screen_text": "30 వేలు, 40 వేలు!",
+      "scene_data": {
+        "title": "ఏపీ ప్రకటన, 2026",
+        "before_label": "మూడో బిడ్డకి",
+        "before_value": "₹30,000",
+        "after_label": "నాలుగో బిడ్డకి",
+        "after_value": "₹40,000"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "అయ్యో! నేను ఐదుగురిని కన్నప్పుడు, బారసాలకి కొబ్బరికాయ కూడా ఇవ్వలేదు!",
+      "on_screen_text": "నాకు కొబ్బరికాయ కూడా ఇవ్వలేదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "పాత రూల్ గుర్తుందా? ఇద్దరి కంటే ఎక్కువ పిల్లలుంటే, పంచాయతీ ఎన్నికల్లో పోటీకి అనర్హులు! ఆ రూల్‌ని తీసేశారు!",
+      "on_screen_text": "పాత రూల్ రద్దు!",
+      "scene_data": {
+        "title": "ఇద్దరు పిల్లల రూల్",
+        "doc_header": "స్థానిక ఎన్నికలు",
+        "lines": [
+          "ఇద్దరి కంటే ఎక్కువ పిల్లలుంటే",
+          "పోటీకి అనర్హులు"
+        ],
+        "stamp_text": "రద్దు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఒకప్పుడు ఇద్దరు చాలు అన్నారు. ఇప్పుడు ఇంకొకరు కావాలా? ఎందుకంత తొందర?",
+      "on_screen_text": "ఇప్పుడు ఇంకొకరు కావాలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "1993లో ఒక మహిళకి సగటున ముగ్గురు పిల్లలు. ఇప్పుడు 1.5 మాత్రమే! జనాభా నిలబడాలంటే 2.1 కావాలి!",
+      "on_screen_text": "ఇప్పుడు 1.5, కావాల్సింది 2.1",
+      "scene_data": {
+        "title": "ఒక మహిళకి సగటు పిల్లలు",
+        "bars": [
+          {
+            "label": "1993లో",
+            "value": 3,
+            "display": "3.0"
+          },
+          {
+            "label": "ఇప్పుడు",
+            "value": 1.5,
+            "display": "1.5"
+          },
+          {
+            "label": "కావాల్సింది",
+            "value": 2.1,
+            "display": "2.1"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అంటే కొన్నాళ్ళకి, ఊరినిండా నాలాంటి అవ్వలే ఉంటారన్నమాట! మమ్మల్ని చూసుకునేది ఎవరు?",
+      "on_screen_text": "ఊరినిండా అవ్వలే ఉంటారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అదే ప్రభుత్వం భయం అవ్వా! పెద్దవాళ్ళు పెరిగి, పనిచేసే వయసు వాళ్ళు తగ్గిపోతారని!",
+      "on_screen_text": "పెద్దవాళ్ళు ఎక్కువ, పనిచేసేవాళ్ళు తక్కువ",
+      "scene_data": {
+        "title": "అసలు భయం ఇదే!",
+        "lines": [
+          "పనిచేసే వయసు వాళ్ళు తగ్గిపోతారు!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "30 వేలు స్కూల్ ఫీజుకే చాలవు! ఆ డబ్బు కోసం, మీరు మూడో బిడ్డని కంటారా? కామెంట్‌లో చెప్పండి!",
+      "on_screen_text": "30 వేల కోసం మూడో బిడ్డా?"
+    }
+  ]
+}

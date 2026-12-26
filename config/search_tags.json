@@ -1,0 +1,966 @@
+{
+  "_readme": "Search words for each video, by script id. Run \"npm run tags:check\" after adding a script. Rules: README, \"Search tags\".",
+  "brand_hashtag": "PublicPunch",
+  "brand_tags": [
+    "Public Punch"
+  ],
+  "language_tags": [
+    "Telugu"
+  ],
+  "regions": {
+    "ap": {
+      "hashtag": "AndhraPradesh",
+      "tag": "Andhra Pradesh"
+    },
+    "ts": {
+      "hashtag": "Telangana",
+      "tag": "Telangana"
+    }
+  },
+  "scripts": {
+    "avva_01_highway": {
+      "regions": [
+        "ap",
+        "ts"
+      ],
+      "hashtags": [
+        "HyderabadVijayawadaHighway",
+        "RoadWidening",
+        "Highway"
+      ],
+      "about_en": "What the Hyderabad to Vijayawada highway widening costs for every metre, compared with an old-age pension.",
+      "tags": [
+        "Hyderabad Vijayawada highway",
+        "Hyderabad Vijayawada highway expansion",
+        "Hyderabad Vijayawada road widening",
+        "highway cost per km",
+        "Hyderabad to Vijayawada road",
+        "Vijayawada highway news",
+        "హైదరాబాద్ విజయవాడ హైవే",
+        "హైవే విస్తరణ",
+        "రోడ్డు ఖర్చు",
+        "road cost in Telugu"
+      ]
+    },
+    "avva_02_cyber": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "CyberFraud",
+        "CyberCrime",
+        "1930Helpline"
+      ],
+      "about_en": "How cyber fraud works in Andhra Pradesh: fake power-cut calls, AI voice cloning scams, and when to call the 1930 helpline.",
+      "tags": [
+        "cyber fraud Telugu",
+        "cyber crime helpline 1930",
+        "1930 helpline",
+        "electricity bill scam",
+        "power cut scam call",
+        "AI voice cloning scam",
+        "cyber mosam",
+        "online fraud Andhra Pradesh",
+        "సైబర్ మోసం",
+        "సైబర్ క్రైమ్",
+        "కరెంట్ బిల్లు మోసం",
+        "ఏఐ గొంతు మోసం",
+        "cyber safety tips Telugu"
+      ]
+    },
+    "avva_03_mla_assets": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "MLAAssets",
+        "APAssembly",
+        "ElectionAffidavit"
+      ],
+      "about_en": "Average declared assets of Andhra Pradesh MLAs, compared with the national average and an old-age pension.",
+      "tags": [
+        "AP MLA assets",
+        "MLA assets",
+        "richest MLAs in India",
+        "MLA average assets",
+        "election affidavit",
+        "Andhra Pradesh MLAs",
+        "ఎమ్మెల్యేల ఆస్తులు",
+        "ఎమ్మెల్యే ఆస్తి",
+        "ఎన్నికల అఫిడవిట్",
+        "mla asthulu"
+      ]
+    },
+    "avva_04_liquor": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "LiquorRevenue",
+        "APExcise",
+        "PublicMoney"
+      ],
+      "about_en": "How much excise revenue Andhra Pradesh earns from liquor every day and every minute.",
+      "tags": [
+        "AP liquor revenue",
+        "Andhra Pradesh excise revenue",
+        "liquor income AP government",
+        "excise revenue 2025-26",
+        "AP liquor prices",
+        "మద్యం ఆదాయం",
+        "ఎక్సైజ్ ఆదాయం",
+        "ఏపీ మద్యం",
+        "madyam adayam"
+      ]
+    },
+    "avva_05_unclaimed": {
+      "regions": [
+        "ap",
+        "ts"
+      ],
+      "hashtags": [
+        "UnclaimedDeposits",
+        "UDGAM",
+        "BankAccount"
+      ],
+      "about_en": "How to search for unclaimed bank deposits of a family member on the UDGAM portal.",
+      "tags": [
+        "unclaimed deposits",
+        "UDGAM portal",
+        "UDGAM portal Telugu",
+        "how to find unclaimed bank deposits",
+        "old bank account money",
+        "RBI unclaimed deposits",
+        "unclaimed money India",
+        "ఉద్గమ్ పోర్టల్",
+        "బ్యాంకు డిపాజిట్లు",
+        "పాత బ్యాంకు ఖాతా",
+        "bank deposit Telugu"
+      ]
+    },
+    "avva_06_helmet": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "RoadSafety",
+        "WearHelmet",
+        "BikeSafety"
+      ],
+      "about_en": "Why a helmet matters: road accident deaths in Andhra Pradesh, and why two-wheeler riders are most at risk.",
+      "tags": [
+        "road safety Telugu",
+        "wear helmet",
+        "helmet awareness Telugu",
+        "bike accident safety",
+        "road accidents Andhra Pradesh",
+        "two wheeler safety",
+        "రోడ్డు ప్రమాదాలు",
+        "హెల్మెట్",
+        "రోడ్డు భద్రత",
+        "బైక్ ప్రమాదాలు",
+        "helmet importance"
+      ]
+    },
+    "avva_07_cashless": {
+      "regions": [
+        "ap",
+        "ts"
+      ],
+      "hashtags": [
+        "CashlessTreatment",
+        "RoadAccident",
+        "GoldenHour"
+      ],
+      "about_en": "Cashless treatment for road accident victims, and why you should call 112 in the golden hour.",
+      "tags": [
+        "cashless treatment road accident",
+        "cashless treatment scheme",
+        "accident victims free treatment",
+        "call 112",
+        "golden hour",
+        "112 emergency number",
+        "నగదు లేని వైద్యం",
+        "రోడ్డు ప్రమాదం",
+        "అంబులెన్స్",
+        "accident help Telugu"
+      ]
+    },
+    "avva_08_one_teacher": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "GovernmentSchools",
+        "SingleTeacherSchools",
+        "Education"
+      ],
+      "about_en": "Single-teacher government schools in Andhra Pradesh, where one teacher handles every class.",
+      "tags": [
+        "single teacher schools",
+        "single teacher schools Andhra Pradesh",
+        "AP government schools",
+        "teacher shortage",
+        "government school teachers",
+        "AP education",
+        "ప్రభుత్వ బడులు",
+        "ఏకోపాధ్యాయ పాఠశాలలు",
+        "టీచర్ల కొరత",
+        "ప్రభుత్వ పాఠశాల"
+      ]
+    },
+    "avva_09_dog_bite": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "DogBite",
+        "RabiesVaccine",
+        "Rabies"
+      ],
+      "about_en": "Dog bite first aid in Telugu: wash the wound with soap and water, and complete every vaccine dose.",
+      "tags": [
+        "dog bite first aid",
+        "dog bite treatment Telugu",
+        "dog bite vaccine",
+        "rabies vaccine",
+        "rabies symptoms and prevention",
+        "stray dogs Andhra Pradesh",
+        "కుక్క కాటు",
+        "కుక్క కరిస్తే ఏం చేయాలి",
+        "రేబిస్ టీకా",
+        "రేబిస్",
+        "kukka katu"
+      ]
+    },
+    "avva_10_one_day_law": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "APAssembly",
+        "Assembly",
+        "Bills"
+      ],
+      "about_en": "How quickly bills were passed in the Andhra Pradesh Assembly in 2025.",
+      "tags": [
+        "AP Assembly",
+        "Andhra Pradesh Assembly bills",
+        "how a bill becomes law",
+        "bills passed in one day",
+        "assembly 2025",
+        "ఏపీ అసెంబ్లీ",
+        "అసెంబ్లీ బిల్లులు",
+        "చట్టం ఎలా చేస్తారు",
+        "assembly Telugu"
+      ]
+    },
+    "avva_k01_ballot_book": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "Nalgonda",
+        "FluorideWater",
+        "ElectionHistory"
+      ],
+      "about_en": "Nalgonda 1996: 480 candidates contested one Lok Sabha seat to draw attention to fluoride in drinking water.",
+      "tags": [
+        "Nalgonda 1996 election",
+        "Nalgonda fluoride",
+        "fluorosis Nalgonda",
+        "480 candidates",
+        "ballot paper book",
+        "Lok Sabha election history",
+        "most candidates in one seat",
+        "నల్లగొండ ఫ్లోరైడ్",
+        "నల్లగొండ ఎన్నిక",
+        "ఫ్లోరోసిస్"
+      ]
+    },
+    "avva_k02_farmers_178": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "Nizamabad",
+        "TurmericFarmers",
+        "ElectionHistory"
+      ],
+      "about_en": "Nizamabad 2019: why 178 farmers contested one Lok Sabha seat, and the 12 ballot units needed for one vote.",
+      "tags": [
+        "Nizamabad farmers election",
+        "Nizamabad 2019",
+        "178 farmers",
+        "turmeric farmers",
+        "turmeric board Nizamabad",
+        "EVM ballot units",
+        "Lok Sabha 2019",
+        "నిజామాబాద్ రైతులు",
+        "పసుపు బోర్డు",
+        "పసుపు రైతులు"
+      ]
+    },
+    "avva_k03_more_than_nehru": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "RaviNarayanaReddy",
+        "Nalgonda",
+        "ElectionHistory"
+      ],
+      "about_en": "Ravi Narayana Reddy of Nalgonda won more votes than Jawaharlal Nehru in India's first general election.",
+      "tags": [
+        "Ravi Narayana Reddy",
+        "Nalgonda first MP",
+        "first general election India",
+        "first Lok Sabha election",
+        "more votes than Nehru",
+        "Jawaharlal Nehru votes",
+        "రావి నారాయణ రెడ్డి",
+        "నల్లగొండ చరిత్ర",
+        "మొదటి ఎన్నికలు"
+      ]
+    },
+    "avva_k04_german_citizen_mla": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "Vemulawada",
+        "IndianCitizenship",
+        "TelanganaHighCourt"
+      ],
+      "about_en": "The Telangana High Court ruling on the citizenship of former Vemulawada MLA Chennamaneni Ramesh.",
+      "tags": [
+        "Chennamaneni Ramesh",
+        "Vemulawada MLA",
+        "Chennamaneni Ramesh citizenship",
+        "Telangana High Court",
+        "German citizenship",
+        "Indian citizenship rules",
+        "చెన్నమనేని రమేష్",
+        "వేములవాడ",
+        "పౌరసత్వం"
+      ]
+    },
+    "avva_k05_vanished_party": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "TelanganaPrajaSamithi",
+        "TelanganaHistory",
+        "TelanganaMovement"
+      ],
+      "about_en": "Telangana Praja Samithi won 10 seats in 1971 and then dissolved. The story after the 1969 movement.",
+      "tags": [
+        "Telangana Praja Samithi",
+        "1969 Telangana movement",
+        "1971 election Telangana",
+        "Telangana history",
+        "separate Telangana movement",
+        "తెలంగాణ ప్రజా సమితి",
+        "తెలంగాణ ఉద్యమం",
+        "1969 ఉద్యమం",
+        "తెలంగాణ చరిత్ర"
+      ]
+    },
+    "avva_k06_third_child": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "ThirdChild",
+        "PopulationPolicy",
+        "FertilityRate"
+      ],
+      "about_en": "Andhra Pradesh and the third child: from the two-child rule for local elections to a 2026 incentive announcement.",
+      "tags": [
+        "third child incentive AP",
+        "third child scheme Andhra Pradesh",
+        "two child rule",
+        "AP population policy",
+        "fertility rate Andhra Pradesh",
+        "local body elections two child norm",
+        "మూడో బిడ్డ",
+        "జనాభా విధానం",
+        "ఇద్దరు పిల్లల రూల్"
+      ]
+    },
+    "avva_k07_town_walked_out": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "ChiralaPerala",
+        "FreedomMovement",
+        "AndhraHistory"
+      ],
+      "about_en": "The Chirala-Perala movement of 1921, when almost a whole town moved out over a municipal tax.",
+      "tags": [
+        "Chirala Perala movement",
+        "Chirala history",
+        "Chirala Perala 1921",
+        "Ramnagar Chirala",
+        "Gandhi Chirala",
+        "Andhra freedom movement",
+        "చీరాల పేరాల ఉద్యమం",
+        "చీరాల చరిత్ర",
+        "స్వాతంత్ర్య పోరాటం"
+      ]
+    },
+    "avva_k08_paritala_republic": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Paritala",
+        "AndhraHistory",
+        "HyderabadState"
+      ],
+      "about_en": "Paritala, the village near Vijayawada that declared itself a free republic on 15 November 1947.",
+      "tags": [
+        "Paritala republic",
+        "Paritala history",
+        "Paritala village",
+        "Nizam rule in Andhra",
+        "1947 independence",
+        "villages under Nizam",
+        "Paritala Hanuman statue",
+        "పరిటాల",
+        "పరిటాల చరిత్ర",
+        "నిజాం పాలన"
+      ]
+    },
+    "avva_k09_arrack_lesson": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "AntiArrackMovement",
+        "Dubagunta",
+        "WomenPower"
+      ],
+      "about_en": "The Dubagunta women of Nellore, whose night-school lesson led to the anti-arrack movement.",
+      "tags": [
+        "anti arrack movement",
+        "Dubagunta",
+        "Dubagunta women",
+        "Nellore anti arrack movement",
+        "liquor ban Andhra Pradesh",
+        "women movements India",
+        "దూబగుంట",
+        "సారా వ్యతిరేక ఉద్యమం",
+        "మద్య నిషేధం",
+        "sara udyamam"
+      ]
+    },
+    "avva_k10_crop_holiday": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "CropHoliday",
+        "Konaseema",
+        "Farmers"
+      ],
+      "about_en": "Why Konaseema farmers declared a crop holiday in 2011 and left their paddy fields empty.",
+      "tags": [
+        "Konaseema crop holiday",
+        "crop holiday 2011",
+        "paddy MSP",
+        "Konaseema farmers",
+        "Godavari delta farmers",
+        "paddy cultivation cost",
+        "కోనసీమ రైతులు",
+        "పంట సెలవు",
+        "పంట విరామం",
+        "వరి మద్దతు ధర"
+      ]
+    },
+    "avva_k11_komaram_bheem": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "KomaramBheem",
+        "JalJangalZameen",
+        "Adivasi"
+      ],
+      "about_en": "Komaram Bheem, Jodeghat 1940, and the study of Adivasi land rights that followed.",
+      "tags": [
+        "Komaram Bheem",
+        "Kumram Bheem",
+        "Komaram Bheem history",
+        "Jodeghat",
+        "Jal Jangal Zameen",
+        "Haimendorf",
+        "Gond tribe Telangana",
+        "Adivasi land rights",
+        "కొమురం భీమ్",
+        "జోడేఘాట్",
+        "జల్ జంగల్ జమీన్"
+      ]
+    },
+    "avva_k12_mla_camps": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "NTR",
+        "PoliticalHistory",
+        "ViceroyHotel"
+      ],
+      "about_en": "How MLA hotel camps began: the 1984 and 1995 political crises in Andhra Pradesh.",
+      "tags": [
+        "MLA camp politics",
+        "resort politics India",
+        "NTR 1984",
+        "Nadendla Bhaskara Rao",
+        "Viceroy hotel 1995",
+        "Ramakrishna Studio",
+        "August 1984 crisis",
+        "Andhra political history",
+        "ఎన్టీఆర్ 1984",
+        "వైస్రాయ్ హోటల్",
+        "నాదెండ్ల భాస్కరరావు"
+      ]
+    },
+    "avva_k13_pv_land": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "PVNarasimhaRao",
+        "LandReforms",
+        "TelanganaHistory"
+      ],
+      "about_en": "P.V. Narasimha Rao gave up family land during the land reforms, resigned in 1973, and became Prime Minister in 1991.",
+      "tags": [
+        "PV Narasimha Rao",
+        "PV Narasimha Rao land reforms",
+        "land ceiling act",
+        "Jai Andhra movement",
+        "PV Narasimha Rao chief minister",
+        "former Prime Minister",
+        "పీవీ నరసింహారావు",
+        "భూసంస్కరణలు",
+        "జై ఆంధ్ర ఉద్యమం"
+      ]
+    },
+    "avva_k14_tent_capital": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "APCapital",
+        "Kurnool",
+        "Amaravati"
+      ],
+      "about_en": "Andhra's capitals from the Kurnool tents of 1953 to Amaravati.",
+      "tags": [
+        "Kurnool capital",
+        "Andhra state 1953",
+        "Kurnool tents secretariat",
+        "Amaravati capital",
+        "AP capital history",
+        "three capitals",
+        "Kurnool history",
+        "కర్నూలు రాజధాని",
+        "అమరావతి రాజధాని",
+        "ఆంధ్ర రాష్ట్రం 1953"
+      ]
+    },
+    "avva_k15_tv_blackout": {
+      "regions": [
+        "ts",
+        "ap"
+      ],
+      "hashtags": [
+        "TelanganaBill",
+        "LokSabha",
+        "TelanganaHistory"
+      ],
+      "about_en": "What happened on 18 February 2014, when the Telangana Bill passed in the Lok Sabha during a live TV blackout.",
+      "tags": [
+        "Telangana bill 2014",
+        "Telangana bill Lok Sabha",
+        "Lok Sabha TV blackout",
+        "AP bifurcation",
+        "18 February 2014",
+        "Telangana formation",
+        "pepper spray Lok Sabha",
+        "తెలంగాణ బిల్లు",
+        "రాష్ట్ర విభజన",
+        "లోక్‌సభ"
+      ]
+    },
+    "avva_k16_sriramulu_first_fast": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "PottiSriramulu",
+        "AndhraHistory",
+        "Nellore"
+      ],
+      "about_en": "Potti Sriramulu and the forgotten Nellore temple-entry fast that came before his 1952 fast for Andhra state.",
+      "tags": [
+        "Potti Sriramulu",
+        "Potti Sriramulu fast",
+        "Potti Sriramulu Nellore",
+        "Andhra state formation",
+        "1952 Andhra movement",
+        "Nellore Moolapet temple",
+        "పొట్టి శ్రీరాములు",
+        "ఆంధ్ర రాష్ట్రం",
+        "పొట్టి శ్రీరాములు దీక్ష"
+      ]
+    },
+    "avva_k17_polavaram_wait": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Polavaram",
+        "PolavaramProject",
+        "Godavari"
+      ],
+      "about_en": "The Polavaram project timeline, from the 1941 Ramapada Sagar idea to the 2027 deadline.",
+      "tags": [
+        "Polavaram project",
+        "Polavaram project history",
+        "Polavaram latest",
+        "Ramapada Sagar",
+        "Polavaram diaphragm wall",
+        "Polavaram cost",
+        "Godavari river project",
+        "పోలవరం",
+        "పోలవరం ప్రాజెక్ట్",
+        "రామపాద సాగర్"
+      ]
+    },
+    "avva_k18_night_flights": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "SidneyCotton",
+        "HyderabadHistory",
+        "OperationPolo"
+      ],
+      "about_en": "Sidney Cotton's secret night flights that carried weapons from Karachi to the Nizam's Hyderabad in 1948.",
+      "tags": [
+        "Sidney Cotton",
+        "Sidney Cotton Hyderabad",
+        "Operation Polo",
+        "Nizam Hyderabad 1948",
+        "Hyderabad police action",
+        "Bidar airfield",
+        "Warangal airport history",
+        "ఆపరేషన్ పోలో",
+        "నిజాం చరిత్ర",
+        "హైదరాబాద్ చరిత్ర"
+      ]
+    },
+    "avva_k19_million_pound_transfer": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "HyderabadFunds",
+        "Nizam",
+        "HyderabadHistory"
+      ],
+      "about_en": "The Hyderabad Funds case: a 1948 transfer of the Nizam's money that was settled in a London court in 2019.",
+      "tags": [
+        "Hyderabad Funds case",
+        "Nizam money London bank",
+        "Nizam fund case",
+        "Nizam of Hyderabad",
+        "India Pakistan Nizam case",
+        "London court 2019",
+        "నిజాం డబ్బు",
+        "నిజాం నిధుల కేసు",
+        "హైదరాబాద్ చరిత్ర"
+      ]
+    },
+    "avva_k20_nizam_gold": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "Nizam",
+        "FactCheck",
+        "HyderabadHistory"
+      ],
+      "about_en": "Fact check: did the Nizam donate 5,000 kg of gold? What the National Defence Gold Scheme record says.",
+      "tags": [
+        "Nizam gold donation",
+        "Nizam 5000 kg gold",
+        "Nizam gold fact check",
+        "National Defence Gold Scheme",
+        "Nizam of Hyderabad",
+        "Mir Osman Ali Khan",
+        "నిజాం బంగారం",
+        "నిజాం చరిత్ర",
+        "ఫ్యాక్ట్ చెక్"
+      ]
+    },
+    "avva_k21_un_hyderabad_file": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "HyderabadHistory",
+        "UnitedNations",
+        "OperationPolo"
+      ],
+      "about_en": "How the Hyderabad question reached the UN Security Council in September 1948.",
+      "tags": [
+        "Hyderabad question UN",
+        "Hyderabad UN Security Council",
+        "Operation Polo",
+        "Hyderabad 1948",
+        "Nizam ceasefire",
+        "Hyderabad police action",
+        "September 17",
+        "ఐక్యరాజ్యసమితి",
+        "ఆపరేషన్ పోలో",
+        "హైదరాబాద్ చరిత్ర"
+      ]
+    },
+    "avva_k22_tree_saved_150": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "MusiFlood",
+        "HyderabadHistory",
+        "OsmaniaHospital"
+      ],
+      "about_en": "The Musi flood of 28 September 1908 and the tamarind tree at Osmania hospital that saved more than 150 people.",
+      "tags": [
+        "Musi flood 1908",
+        "Musi river floods",
+        "Hyderabad floods 1908",
+        "tamarind tree Osmania hospital",
+        "Hyderabad history",
+        "Visvesvaraya Hyderabad",
+        "మూసీ వరద",
+        "మూసీ నది",
+        "చింత చెట్టు",
+        "ఉస్మానియా ఆస్పత్రి"
+      ]
+    },
+    "avva_k23_kohinoor_mine": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Kohinoor",
+        "KollurMine",
+        "AndhraHistory"
+      ],
+      "about_en": "The Kollur mine in Andhra, believed to be the birthplace of the Koh-i-Noor diamond, now under water for most of the year.",
+      "tags": [
+        "Kohinoor diamond",
+        "Koh i Noor history",
+        "Kollur mine",
+        "Kohinoor birthplace",
+        "Hope Diamond",
+        "Pulichintala project",
+        "Golconda diamonds",
+        "కోహినూర్ వజ్రం",
+        "కొల్లూరు గని",
+        "పులిచింతల"
+      ]
+    },
+    "avva_k24_amaravati_london": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Amaravati",
+        "BritishMuseum",
+        "AndhraHistory"
+      ],
+      "about_en": "Why more than 120 Amaravati sculptures are in the British Museum in London.",
+      "tags": [
+        "Amaravati sculptures",
+        "Amaravati stupa",
+        "Amaravati marbles",
+        "British Museum Amaravati",
+        "Amaravati history",
+        "Buddhist stupa Andhra",
+        "Amaravati museum",
+        "అమరావతి శిల్పాలు",
+        "అమరావతి స్తూపం",
+        "బ్రిటిష్ మ్యూజియం"
+      ]
+    },
+    "avva_k25_vizag_bombs": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Vizag",
+        "WorldWarII",
+        "VizagHistory"
+      ],
+      "about_en": "The Japanese air raid on Vizag on 6 April 1942 and the port workers who died.",
+      "tags": [
+        "Vizag bombing 1942",
+        "Vizag World War II",
+        "Japanese air raid Vizag",
+        "Visakhapatnam history",
+        "Vizag port history",
+        "Visakha Museum",
+        "వైజాగ్ చరిత్ర",
+        "జపాన్ బాంబులు",
+        "రెండో ప్రపంచ యుద్ధం"
+      ]
+    },
+    "avva_k26_yanam_france": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Yanam",
+        "FrenchIndia",
+        "Kakinada"
+      ],
+      "about_en": "Yanam near Kakinada, which was under French rule until 13 June 1954.",
+      "tags": [
+        "Yanam history",
+        "Yanam",
+        "French Yanam",
+        "Yanam liberation",
+        "Yanam 1954",
+        "French rule in India",
+        "Puducherry Yanam",
+        "Kakinada near places",
+        "యానాం",
+        "యానాం చరిత్ర",
+        "ఫ్రెంచ్ పాలన"
+      ]
+    },
+    "avva_k27_rupabai_doctor": {
+      "regions": [
+        "ts"
+      ],
+      "hashtags": [
+        "RupaBaiFurdoonji",
+        "WomenInMedicine",
+        "HyderabadHistory"
+      ],
+      "about_en": "Rupa Bai Furdoonji of Hyderabad, known as the world's first woman anaesthetist.",
+      "tags": [
+        "Rupa Bai Furdoonji",
+        "first woman anaesthetist",
+        "Hyderabad Chloroform Commission",
+        "women doctors history",
+        "Hyderabad medical history",
+        "first female anesthesiologist",
+        "రూపాబాయి ఫర్దూన్జీ",
+        "మొదటి మహిళా డాక్టర్",
+        "హైదరాబాద్ చరిత్ర"
+      ]
+    },
+    "avva_k28_rayalaseema_name": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Rayalaseema",
+        "Nandyal",
+        "AndhraHistory"
+      ],
+      "about_en": "How Rayalaseema got its name at the Nandyal meeting of 1928, replacing the old name Ceded Districts.",
+      "tags": [
+        "Rayalaseema",
+        "Rayalaseema name history",
+        "Ceded Districts",
+        "Nandyal 1928",
+        "Chilukuri Narayana Rao",
+        "Rayalaseema history",
+        "రాయలసీమ",
+        "రాయలసీమ చరిత్ర",
+        "రాయలసీమ పేరు"
+      ]
+    },
+    "avva_k29_uddanam_kidney": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "Uddanam",
+        "KidneyDisease",
+        "Srikakulam"
+      ],
+      "about_en": "Uddanam kidney disease in Srikakulam district: what is known and why the cause is still unclear.",
+      "tags": [
+        "Uddanam kidney disease",
+        "Uddanam",
+        "Uddanam Srikakulam",
+        "chronic kidney disease",
+        "CKD unknown cause",
+        "kidney disease Telugu",
+        "ఉద్దానం కిడ్నీ",
+        "కిడ్నీ జబ్బు",
+        "శ్రీకాకుళం",
+        "ఉద్దానం"
+      ]
+    },
+    "avva_k30_steel_without_mine": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "VizagSteelPlant",
+        "VisakhaUkku",
+        "Vizag"
+      ],
+      "about_en": "The Vizag Steel Plant story: the 1966 movement, the villages that gave land, and why it has no iron ore mine of its own.",
+      "tags": [
+        "Vizag Steel Plant",
+        "Visakha Ukku",
+        "Vizag steel plant history",
+        "RINL",
+        "Visakha Ukku Andhrula Hakku",
+        "Vizag steel package",
+        "captive iron ore mine",
+        "విశాఖ ఉక్కు",
+        "వైజాగ్ స్టీల్ ప్లాంట్",
+        "విశాఖ ఉక్కు ఆంధ్రుల హక్కు"
+      ]
+    },
+    "long_mp_mla_sarpanch_pay_v2": {
+      "regions": [
+        "ap"
+      ],
+      "hashtags": [
+        "MPSalary",
+        "MLASalary",
+        "Sarpanch"
+      ],
+      "about_en": "How much MPs, MLAs and sarpanches in Andhra Pradesh are paid each month, with salary, allowances and pension explained.",
+      "tags": [
+        "MP salary",
+        "MLA salary in Andhra Pradesh",
+        "sarpanch salary",
+        "sarpanch honorarium AP",
+        "MP salary and allowances",
+        "MP pension",
+        "MLA pension",
+        "MP vs MLA salary",
+        "ఎంపీ జీతం",
+        "ఎమ్మెల్యే జీతం",
+        "సర్పంచ్ జీతం",
+        "ఎమ్మెల్యే పెన్షన్"
+      ]
+    }
+  }
+}

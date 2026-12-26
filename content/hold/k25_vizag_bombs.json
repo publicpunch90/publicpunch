@@ -1,0 +1,133 @@
+{
+  "id": "avva_k25_vizag_bombs",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "serious",
+  "evergreen": false,
+  "series": "avva_katha",
+  "setting": "roadside",
+  "topic": "vizag_1942",
+  "hold_reason": "One source only. Film or check the plaque at Visakha Museum first.",
+  "title": "వైజాగ్ మీద జపాన్ బాంబులు!",
+  "thumbnail_text": "వైజాగ్ మీద\nబాంబులు!",
+  "cover": {
+    "top": "1942 ఏప్రిల్ 6",
+    "prop": "none",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "1942 ఏప్రిల్ 6న వైజాగ్ మీద జపాన్ వైమానిక దాడి.",
+      "value": 1942,
+      "source_url": "https://yovizag.com/when-a-japanese-air-raid-put-vizag-on-national-headlines-in-1942",
+      "source_quote": "Those unwelcome visitors on 6 April 1942 put Vizag in the headlines"
+    },
+    {
+      "text": "ఏప్రిల్ 6న మొదటి గస్తీ.",
+      "value": 6,
+      "source_url": "https://yovizag.com/when-a-japanese-air-raid-put-vizag-on-national-headlines-in-1942",
+      "source_quote": "On 6th April, after struggling with all these initial difficulties, he went out on his first patrol"
+    },
+    {
+      "text": "జపాన్ నౌకల బొమ్మలు గీశాడు; కలకత్తా, సిలోన్‌కి ఫోన్.",
+      "source_url": "https://yovizag.com/when-a-japanese-air-raid-put-vizag-on-national-headlines-in-1942",
+      "source_quote": "He stayed long enough to sketch the different types of Jap vessels engaged"
+    },
+    {
+      "text": "8 మంది పోర్టు ఉద్యోగులు పైపు దగ్గర మరణించారు; మ్యూజియంలో ఫలకం.",
+      "source_url": "https://yovizag.com/when-a-japanese-air-raid-put-vizag-on-national-headlines-in-1942",
+      "source_quote": "eight Vizag Port employees lost their lives when a bomb exploded near a pipe in which they were sheltering"
+    },
+    {
+      "text": "విశాఖ మ్యూజియంలో పేర్లతో ఫలకం.",
+      "source_url": "https://yovizag.com/when-a-japanese-air-raid-put-vizag-on-national-headlines-in-1942",
+      "source_quote": "A memorial plaque with their names is displayed at the Visakha Museum"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "మన వైజాగ్ మీద బాంబులు పడ్డాయంట! నిజమేనా? ఎవరు వేశారు నాయనా?",
+      "on_screen_text": "వైజాగ్ మీద బాంబులా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "జపాన్ అవ్వా! 1942 ఏప్రిల్ 6. రెండో ప్రపంచ యుద్ధం, మన వైజాగ్ తీరానికి వచ్చిన రోజు!",
+      "on_screen_text": "1942 ఏప్రిల్ 6",
+      "scene_data": {
+        "title": "వైజాగ్, రెండో ప్రపంచ యుద్ధం",
+        "display": "1942 ఏప్రిల్ 6"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అంత దూరం నుంచి వైజాగ్ దాకానా? ముందుగా ఎవరూ చూడలేదా?",
+      "on_screen_text": "ముందుగా ఎవరూ చూడలేదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఒక పాత విమానం చూసింది! మొదటి గస్తీలోనే, తీరానికి దగ్గర్లో జపాన్ యుద్ధనౌకలు! లోపలున్న అధికారి, పైనుంచే వాటి బొమ్మ గీశాడు!",
+      "on_screen_text": "పైనుంచే బొమ్మ గీశాడు!",
+      "scene_data": {
+        "title": "మొదటి గస్తీలోనే..",
+        "lines": [
+          "తీరం దగ్గర జపాన్ యుద్ధనౌకలు!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "బాంబుల నౌక పైన ఎగురుతూ బొమ్మ గీశాడా? అంత గుండె ధైర్యమా!",
+      "on_screen_text": "అంత గుండె ధైర్యమా!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "కిందకి దిగి, నౌకాదళ కార్యాలయానికి పరిగెత్తాడు. కలకత్తాకి, సిలోన్‌కి ఫోన్ వెళ్ళింది. కానీ అదే రోజు, వైజాగ్ మీద దాడి జరిగింది!",
+      "on_screen_text": "అదే రోజు దాడి!",
+      "scene_data": {
+        "title": "ఆ రోజు ఏం జరిగింది?",
+        "steps": [
+          "గస్తీలో నౌకలు కనిపించాయి",
+          "కలకత్తా, సిలోన్‌కి ఫోన్",
+          "అదే రోజు వైజాగ్ మీద దాడి"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "sad",
+      "line": "పోర్టులో పనికెళ్ళినవాళ్ళు ఉంటారు కదా! వాళ్ళు ఏమయ్యారు?",
+      "on_screen_text": "పోర్టులో వాళ్ళు ఏమయ్యారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఒక పైపు దగ్గర తలదాచుకున్నారు. బాంబు అక్కడే పేలింది. 8 మంది పోర్టు ఉద్యోగులు ప్రాణాలు కోల్పోయారు.",
+      "on_screen_text": "8 మంది పోర్టు ఉద్యోగులు",
+      "scene_data": {
+        "title": "ఆ రోజు కోల్పోయింది",
+        "value": 8,
+        "display": "8",
+        "unit": "మంది ఉద్యోగులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "sad",
+      "line": "వాళ్ళ పేర్లతో విశాఖ మ్యూజియంలో ఒక ఫలకం ఉంది. బీచ్‌కి వెళ్ళినప్పుడు, ఒక్కసారి ఆగి చదువుతారా?",
+      "on_screen_text": "ఒక్కసారి ఆగి చదువుతారా?"
+    }
+  ]
+}

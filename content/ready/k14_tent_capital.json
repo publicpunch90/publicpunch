@@ -1,0 +1,174 @@
+{
+  "id": "avva_k14_tent_capital",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": false,
+  "series": "avva_katha",
+  "setting": "secretariat",
+  "topic": "ap_capital",
+  "expires_on": "2027-03-31",
+  "recheck_before_posting": true,
+  "title": "ఆంధ్ర మొదటి సచివాలయం.. ఒక టెంట్!",
+  "thumbnail_text": "సచివాలయం\nటెంట్లో!",
+  "cover": {
+    "top": "మన మొదటి రాజధాని..",
+    "prop": "question",
+    "expression": "laughing"
+  },
+  "claims": [
+    {
+      "text": "1953లో కర్నూలు రాజధానిగా ఆంధ్ర రాష్ట్రం.",
+      "value": 1953,
+      "source_url": "https://thesouthfirst.com/andhrapradesh/from-kurnool-to-amaravati-andhra-pradeshs-long-struggle-to-find-a-suitable-capital",
+      "source_quote": "Andhra State formed on 1 October, 1953"
+    },
+    {
+      "text": "సచివాలయం మిలిటరీ నుంచి తెచ్చిన టెంట్లలో; ఏ, బీ, సీ క్యాంప్ పేర్లు ఇప్పటికీ.",
+      "source_url": "https://www.thehansindia.com/posts/index/News-Analysis/2016-11-01/When-Rayalaseema-wasrobbed-of-state-capital/261891",
+      "source_quote": "the locality is still known as A, B and C Camps"
+    },
+    {
+      "text": "1956లో హైదరాబాద్ రాజధాని.",
+      "value": 1956,
+      "source_url": "https://en.wikipedia.org/wiki/Potti_Sreeramulu",
+      "source_quote": "Hyderabad became the capital city which was formed on 1 November 1956"
+    },
+    {
+      "text": "2014లో తెలంగాణ వేరు; అమరావతి ప్రకటన.",
+      "value": 2014,
+      "source_url": "https://thesouthfirst.com/andhrapradesh/from-kurnool-to-amaravati-andhra-pradeshs-long-struggle-to-find-a-suitable-capital",
+      "source_quote": "The Chandrababu Naidu government in 2014 declared Amaravati as the new capital"
+    },
+    {
+      "text": "2019లో మూడు రాజధానుల ప్రతిపాదన.",
+      "source_url": "https://thesouthfirst.com/andhrapradesh/from-kurnool-to-amaravati-andhra-pradeshs-long-struggle-to-find-a-suitable-capital",
+      "source_quote": "came to power in 2019, he threw another twist into the plot: a three-capital proposal"
+    },
+    {
+      "text": "2026 ఏప్రిల్ 6న పార్లమెంట్ సవరణ చట్టం: కొత్త రాజధాని అమరావతి.",
+      "value": 2026,
+      "source_url": "https://www.scconline.com/blog/post/2026/04/07/amaravati-as-capital-andhra-pradesh-reorganisation-amendment-act-2026-explained/",
+      "source_quote": "On 6 April 2026, Parliament passed the Andhra Pradesh Reorganisation (Amendment) Act, 2026"
+    },
+    {
+      "type": "derived",
+      "text": "1953 నుంచి 2026కి 73 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 2026,
+        "before": 1953
+      },
+      "rounding": "exact",
+      "value": 73
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "పెళ్ళికి టెంట్ వేస్తారు, సర్కస్‌కి టెంట్ వేస్తారు. ప్రభుత్వానికి టెంట్ వేస్తారా?",
+      "on_screen_text": "ప్రభుత్వానికి టెంట్ వేస్తారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "వేశారు అవ్వా! 1953, కర్నూలు. కొత్త ఆంధ్ర రాష్ట్రం. సచివాలయం నడిచింది, మిలిటరీ దగ్గర తెచ్చిన టెంట్లలో!",
+      "on_screen_text": "1953: మిలిటరీ టెంట్లలో!",
+      "scene_data": {
+        "title": "కర్నూలు రాజధాని",
+        "lines": [
+          "మిలిటరీ టెంట్లలో సచివాలయం!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "గాలొస్తే ఫైళ్ళన్నీ ఎగిరిపోవా? అందుకేనేమో, నా అర్జీ ఇంకా దొరకలేదు!",
+      "on_screen_text": "నా అర్జీ అప్పుడే ఎగిరిపోయిందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "ఆ టెంట్లు పోయాయి, పేర్లు పోలేదు! కర్నూలులో ఆ ప్రాంతాల్ని ఇప్పటికీ, ఏ క్యాంప్, బీ క్యాంప్, సీ క్యాంప్ అంటారు!",
+      "on_screen_text": "ఏ, బీ, సీ క్యాంప్!",
+      "scene_data": {
+        "title": "ఇప్పటికీ అవే పేర్లు",
+        "items": [
+          "ఏ క్యాంప్",
+          "బీ క్యాంప్",
+          "సీ క్యాంప్"
+        ],
+        "character": "shopkeeper"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "అబ్బో! రాజధాని పోయినా, అడ్రస్ మిగిలింది! తర్వాత ఎక్కడికెళ్ళారు?",
+      "on_screen_text": "రాజధాని పోయినా అడ్రస్ మిగిలింది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "1956లో హైదరాబాద్. 2014లో అది తెలంగాణకి. తర్వాత అమరావతి అన్నారు. 2019లో మూడు రాజధానులన్నారు!",
+      "on_screen_text": "1953 నుంచి ఇదే కథ!",
+      "scene_data": {
+        "title": "మారిన రాజధానులు",
+        "events": [
+          {
+            "label": "1953",
+            "title": "కర్నూలు"
+          },
+          {
+            "label": "1956",
+            "title": "హైదరాబాద్"
+          },
+          {
+            "label": "2014",
+            "title": "అమరావతి ప్రకటన"
+          },
+          {
+            "label": "2019",
+            "title": "మూడు రాజధానుల ప్రతిపాదన"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "నేను ఇన్నిసార్లు అద్దె ఇల్లు కూడా మారలేదు నాయనా! చివరికి ఏది ఖాయం?",
+      "on_screen_text": "నేను ఇన్ని ఇళ్ళు మారలేదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "2026 ఏప్రిల్‌లో పార్లమెంట్ చట్టమే చేసింది! కొత్త రాజధాని అమరావతి అని, చట్టంలోనే రాసేశారు!",
+      "on_screen_text": "2026: చట్టంలో అమరావతి",
+      "scene_data": {
+        "title": "పార్లమెంట్ చట్టం, 2026",
+        "doc_header": "ఏపీ రాజధాని",
+        "lines": [
+          "కొత్త రాజధాని",
+          "అమరావతి"
+        ],
+        "stamp_text": "ఆమోదం",
+        "stamp_ok": true
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "టెంట్ నుంచి చట్టం దాకా, 73 ఏళ్ళు! ఇకనైనా ఒకే అడ్రస్ ఉంటుందా? మీరేమంటారు?",
+      "on_screen_text": "ఇకనైనా ఒకే అడ్రస్ ఉంటుందా?"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "avva_k08_paritala_republic",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "roadside",
+  "topic": "paritala",
+  "title": "ఆగస్టు 15న స్వాతంత్ర్యం రాని ఆంధ్ర ఊరు!",
+  "thumbnail_text": "స్వాతంత్ర్యం\nరాని ఊరు!",
+  "cover": {
+    "top": "విజయవాడ పక్కనే..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "caption_extra": [
+    "రిపబ్లిక్ కథ ప్రధానంగా స్థానికుల కథనం."
+  ],
+  "claims": [
+    {
+      "text": "1947 నవంబర్ 15న పరిటాల స్వతంత్ర రిపబ్లిక్‌గా ప్రకటించుకుని జెండా ఎగరేసింది; ఆగస్టు 15న కాదు.",
+      "value": 1947,
+      "source_url": "https://www.deccanchronicle.com/nation/in-other-news/160922/paritala-the-first-republic-in-nizams-hyderabad-state-celebrates-fr.html",
+      "source_quote": "Paritala proclaimed itself as an independent republic and hoisted the national flag"
+    },
+    {
+      "text": "నవంబర్ 12న పోలీస్ స్టేషన్ మీద దాడి.",
+      "value": 12,
+      "source_url": "https://www.deccanchronicle.com/nation/in-other-news/160922/paritala-the-first-republic-in-nizams-hyderabad-state-celebrates-fr.html",
+      "source_quote": "attacked a police station on November 12, 1947"
+    },
+    {
+      "text": "పరిటాల తాలూకాలో 7 ఊళ్ళు.",
+      "source_url": "https://www.deccanchronicle.com/nation/in-other-news/160922/paritala-the-first-republic-in-nizams-hyderabad-state-celebrates-fr.html",
+      "source_quote": "seven villages in Paritala Taluk when it was ruled by Nizams"
+    },
+    {
+      "text": "1948 దాకా నిజాం పాలన.",
+      "value": 1948,
+      "source_url": "https://en.wikipedia.org/wiki/Paritala",
+      "source_quote": "Nizams retained internal power over Paritala village until 1948"
+    },
+    {
+      "text": "135 అడుగుల హనుమంతుడి విగ్రహం.",
+      "value": 135,
+      "source_url": "https://en.wikipedia.org/wiki/Paritala",
+      "source_quote": "stands 135 feet"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "1947 ఆగస్టు 15! ఊరూరా జెండాలు, మిఠాయిలు! దేశం మొత్తం పండగ చేసుకుంది!",
+      "on_screen_text": "ఊరూరా జెండాలు, మిఠాయిలు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "మొత్తం కాదు అవ్వా! విజయవాడ దగ్గర పరిటాలకి ఆ రోజు స్వాతంత్ర్యం రాలేదు! ఎందుకంటే, అది నిజాం పాలనలో ఉంది!",
+      "on_screen_text": "పరిటాలకి రాలేదు!",
+      "scene_data": {
+        "title": "ఒక్క ఊరికి మాత్రం..",
+        "lines": [
+          "పరిటాల ఇంకా నిజాం పాలనలోనే!"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "కృష్ణా జిల్లాలో నిజాం ఊరా? పక్కింట్లో పండగ, మనింట్లో కరెంట్ లేనట్టు!",
+      "on_screen_text": "పక్కింట్లో పండగ, మనింట్లో చీకటి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "స్థానికుల కథనం ప్రకారం, నవంబర్ 12న జనం పోలీస్ స్టేషన్ మీద దాడి చేసి తుపాకులు తీసుకున్నారు. 15న జాతీయ జెండా ఎగరేశారు!",
+      "on_screen_text": "నవంబర్ 12, నవంబర్ 15",
+      "scene_data": {
+        "title": "పరిటాల, 1947",
+        "events": [
+          {
+            "label": "నవంబర్ 12",
+            "title": "పోలీస్ స్టేషన్ మీద దాడి"
+          },
+          {
+            "label": "నవంబర్ 15",
+            "title": "జాతీయ జెండా ఎగిరింది"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "జెండా ఎగరేస్తే సరిపోతుందా? పాలించేది ఎవరు?",
+      "on_screen_text": "మరి పాలించేది ఎవరు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "వాళ్ళే! మాదిరాజు దేవరాజు నాయకత్వంలో, మేమే స్వతంత్ర రిపబ్లిక్ అని ప్రకటించుకున్నారు! ఆ తాలూకాలో ఉన్నది 7 ఊళ్ళు!",
+      "on_screen_text": "7 ఊళ్ళ రిపబ్లిక్!",
+      "scene_data": {
+        "title": "పరిటాల రిపబ్లిక్",
+        "value": 7,
+        "display": "7",
+        "unit": "ఊళ్ళు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "7 ఊళ్ళకి ఒక దేశమా? మా వీధి సంఘానికే అధ్యక్షుడు తేలట్లేదు!",
+      "on_screen_text": "7 ఊళ్ళకి ఒక దేశమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "హైదరాబాద్‌తో పాటు 1948లో దేశంలో కలిసింది. అక్కడే ఇప్పుడు హైవే పక్కన, 135 అడుగుల హనుమంతుడి విగ్రహం!",
+      "on_screen_text": "135 అడుగుల హనుమంతుడు",
+      "scene_data": {
+        "title": "ఇప్పటి గుర్తు",
+        "value": 135,
+        "display": "135",
+        "unit": "అడుగుల విగ్రహం"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "ఆ విగ్రహం దగ్గర ఆగి ఫోటో తీసుకుంటారు కదా! ఈసారి ఈ కథ కూడా చెప్పండి. మీ ఊరికి ఇలాంటి కథ ఉందా?",
+      "on_screen_text": "మీ ఊరికి ఇలాంటి కథ ఉందా?"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "avva_k03_more_than_nehru",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "school",
+  "topic": "ravi_narayana_reddy",
+  "title": "నెహ్రూ కంటే ఎక్కువ ఓట్లు.. మన తెలుగాయనకి!",
+  "thumbnail_text": "నెహ్రూ కంటే\nఎక్కువ ఓట్లు!",
+  "cover": {
+    "top": "మన నల్లగొండ నుంచి..",
+    "prop": "question",
+    "expression": "proud"
+  },
+  "caption_extra": [
+    "నల్లగొండ అప్పుడు ఇద్దరు సభ్యుల నియోజకవర్గం; ఒక్కో ఓటరుకి రెండు ఓట్లు."
+  ],
+  "claims": [
+    {
+      "text": "రావి నారాయణ రెడ్డికి 3,09,162 ఓట్లు (3 లక్షల 9 వేలు).",
+      "value": 309162,
+      "source_url": "https://en.wikipedia.org/wiki/Nalgonda_Lok_Sabha_constituency",
+      "source_quote": "PDF Ravi Narayan Reddy 309,162"
+    },
+    {
+      "text": "సుంకం అచ్చాలుకి 2,82,117 ఓట్లు (2 లక్షల 82 వేలు), నల్లగొండ రెండో సభ్యుడు.",
+      "value": 282117,
+      "source_url": "https://en.wikipedia.org/wiki/Nalgonda_Lok_Sabha_constituency",
+      "source_quote": "PDF Sukam Atchalu 2,82,117"
+    },
+    {
+      "text": "జవహర్‌లాల్ నెహ్రూకి 2,33,571 ఓట్లు (2 లక్షల 33 వేలు).",
+      "value": 233571,
+      "source_url": "https://en.wikipedia.org/wiki/Phulpur_Lok_Sabha_constituency",
+      "source_quote": "INC Jawaharlal Nehru (Elected) 2,33,571"
+    },
+    {
+      "text": "నిషేధంలో ఉన్న కమ్యూనిస్టు పార్టీ బదులు పీపుల్స్ డెమోక్రటిక్ ఫ్రంట్ పేరుతో పోటీ; నెహ్రూ కంటే ఎక్కువ ఓట్లు.",
+      "source_url": "https://en.wikipedia.org/wiki/Ravi_Narayana_Reddy",
+      "source_quote": "a pseudonym for the banned Communist Party of India"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "దేశంలో మొదటి ఎన్నికలు. నెహ్రూ కంటే ఎక్కువ ఓట్లు ఎవరికైనా వస్తాయా? ఉత్త మాటలు చెప్పకు!",
+      "on_screen_text": "నెహ్రూ కంటే ఎక్కువ ఓట్లా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "వచ్చాయి అవ్వా! నెహ్రూకి 2 లక్షల 33 వేలు. నల్లగొండ రావి నారాయణ రెడ్డికి, 3 లక్షల 9 వేలు!",
+      "on_screen_text": "మన తెలుగాయనకే ఎక్కువ!",
+      "scene_data": {
+        "title": "మొదటి లోక్‌సభ ఎన్నికలు",
+        "bars": [
+          {
+            "label": "రావి నారాయణ రెడ్డి",
+            "value": 309162,
+            "display": "3,09,162"
+          },
+          {
+            "label": "జవహర్‌లాల్ నెహ్రూ",
+            "value": 233571,
+            "display": "2,33,571"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అబ్బో, మన తెలుగాయనే! అయితే ఆయనది పెద్ద పార్టీ అయి ఉంటుంది!",
+      "on_screen_text": "అబ్బో, మన తెలుగాయనే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అక్కడే ట్విస్ట్! ఆయన కమ్యూనిస్టు పార్టీ మీద అప్పుడు నిషేధం. అందుకే వేరే పేరుతో పోటీ చేశారు!",
+      "on_screen_text": "పార్టీ మీద నిషేధం!",
+      "scene_data": {
+        "title": "అసలు ట్విస్ట్!",
+        "lines": [
+          "ఆయన పార్టీ మీద నిషేధం ఉంది!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "సినిమాలో హీరో మారువేషం వేసినట్టు, పార్టీయే మారువేషం వేసిందా?",
+      "on_screen_text": "పార్టీయే మారువేషం వేసిందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "సరిగ్గా అంతే! కొత్త పేరు, పీపుల్స్ డెమోక్రటిక్ ఫ్రంట్. పేరు మారినా, జనం మనిషిని గుర్తుపట్టారు!",
+      "on_screen_text": "పీపుల్స్ డెమోక్రటిక్ ఫ్రంట్",
+      "scene_data": {
+        "title": "కొత్త పేరు, అదే మనిషి",
+        "doc_header": "అభ్యర్థి",
+        "lines": [
+          "రావి నారాయణ రెడ్డి",
+          "పీపుల్స్ డెమోక్రటిక్ ఫ్రంట్",
+          "నల్లగొండ"
+        ],
+        "stamp_text": "గెలుపు",
+        "stamp_ok": true
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "గుర్తు మార్చొచ్చు, జెండా మార్చొచ్చు. జనం మనసులో పేరు మార్చలేరు!",
+      "on_screen_text": "జనం మనసులో పేరు మార్చలేరు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అదే నల్లగొండ నుంచి ఇంకో సభ్యుడు కూడా గెలిచారు. ఆయనకీ నెహ్రూ కంటే ఎక్కువే, 2 లక్షల 82 వేలు!",
+      "on_screen_text": "రెండో ఆయనకీ ఎక్కువే!",
+      "scene_data": {
+        "title": "సుంకం అచ్చాలు, నల్లగొండ",
+        "value": 282117,
+        "display": "2,82,117",
+        "unit": "ఓట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "నెహ్రూ పేరు అందరికీ తెలుసు. మరి ఈ ఇద్దరి పేర్లు, మీ స్కూల్ పుస్తకంలో ఉన్నాయా?",
+      "on_screen_text": "ఈ పేర్లు మీ స్కూల్ పుస్తకంలో ఉన్నాయా?"
+    }
+  ]
+}

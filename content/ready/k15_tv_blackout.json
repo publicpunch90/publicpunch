@@ -1,0 +1,149 @@
+{
+  "id": "avva_k15_tv_blackout",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "home",
+  "topic": "telangana_bill_2014",
+  "title": "రాష్ట్రం పుట్టింది.. టీవీ ఆగింది!",
+  "thumbnail_text": "రాష్ట్రం పుట్టింది\nటీవీ ఆగింది!",
+  "cover": {
+    "top": "2014 ఫిబ్రవరి 18",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "2014 ఫిబ్రవరి 18న లోక్‌సభలో మూజువాణి ఓటుతో బిల్లు పాస్.",
+      "value": 18,
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "Lok Sabha clears the Bill by voice vote"
+    },
+    {
+      "text": "టీవీ స్క్రీన్ మీద సభ వాయిదా అని చూపించారు; 2014.",
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "claiming “House adjourned” on its screen"
+    },
+    {
+      "text": "90 నిమిషాల ప్రక్రియ.",
+      "value": 90,
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "through the 90-minute process"
+    },
+    {
+      "text": "అధికారిక కారణం సాంకేతిక సమస్య.",
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "the blackout happened due to “technical problems”"
+    },
+    {
+      "text": "సుష్మా స్వరాజ్: టాక్టికల్ గ్లిచ్.",
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "It was a tactical glitch"
+    },
+    {
+      "text": "ఫిబ్రవరి 13న పెప్పర్ స్ప్రే తర్వాత ముగ్గురు ఎంపీలు ఆస్పత్రికి.",
+      "source_url": "https://www.business-standard.com/article/pti-stories/4-mps-in-hospital-after-lok-sabha-fracas-114021301213_1.html",
+      "source_quote": "Three MPs were today rushed to a hospital here as they complained of choking and burning eyes after a pepper spray attack"
+    },
+    {
+      "text": "ఫిబ్రవరి 13న బిల్లు ప్రవేశం.",
+      "value": 13,
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "The Bill is introduced in the Lok Sabha"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "సీరియల్‌లో పెళ్ళి ముహూర్తానికే కరెంట్ పోతుంది! ఎప్పుడూ అసలు సమయానికే!",
+      "on_screen_text": "అసలు సమయానికే కరెంట్ పోతుంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "దేశంలోనే అలా జరిగింది అవ్వా! 2014 ఫిబ్రవరి 18. తెలంగాణ బిల్లు పాస్ అవుతుంటే, లోక్‌సభ టీవీ ఆగిపోయింది!",
+      "on_screen_text": "లోక్‌సభ టీవీ ఆగింది!",
+      "scene_data": {
+        "title": "తెలంగాణ బిల్లు, 2014",
+        "value": 18,
+        "display": "18",
+        "unit": "ఫిబ్రవరి 2014"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఒక రాష్ట్రం పుడుతుంటే చూపించలేదా? మరి టీవీలో ఏం వచ్చింది?",
+      "on_screen_text": "టీవీలో ఏం వచ్చింది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "స్క్రీన్ మీద ఒకటే మాట. సభ వాయిదా పడింది! కానీ లోపల మాత్రం, సభ నడుస్తూనే ఉంది!",
+      "on_screen_text": "స్క్రీన్ మీద: సభ వాయిదా!",
+      "scene_data": {
+        "quote": "సభ వాయిదా పడింది",
+        "speaker": "లోక్‌సభ టీవీ స్క్రీన్",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఇంట్లో ఉండి, లేనని చెప్పించినట్టు! అప్పులోళ్ళు వస్తే మా ఆయన ఇలాగే చేసేవాడు!",
+      "on_screen_text": "ఇంట్లో ఉండి లేనన్నట్టు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "అంతకు ముందు, ఫిబ్రవరి 13న సభలో పెప్పర్ స్ప్రే! ముగ్గురు ఎంపీలు ఆస్పత్రికి! తర్వాత 18న, 90 నిమిషాల్లో బిల్లు పాస్!",
+      "on_screen_text": "90 నిమిషాల్లో బిల్లు పాస్!",
+      "scene_data": {
+        "title": "ఐదు రోజుల డ్రామా",
+        "events": [
+          {
+            "label": "ఫిబ్రవరి 13",
+            "title": "సభలో పెప్పర్ స్ప్రే"
+          },
+          {
+            "label": "ఫిబ్రవరి 18",
+            "title": "90 నిమిషాల్లో బిల్లు పాస్"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "పెప్పర్ స్ప్రేనా? నా వంటింట్లో కూడా అంత కారం ఎగరదు! మరి టీవీ ఎందుకు ఆగిందంట?",
+      "on_screen_text": "వంటింట్లో కూడా అంత కారం ఎగరదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "అధికారులు సాంకేతిక సమస్య అన్నారు. సుష్మా స్వరాజ్ మాత్రం, అది టెక్నికల్ కాదు, టాక్టికల్ అన్నారు!",
+      "on_screen_text": "టెక్నికల్? టాక్టికల్?",
+      "scene_data": {
+        "title": "కారణం ఏంటి? రెండు మాటలు",
+        "steps": [
+          "అధికారులు: సాంకేతిక సమస్య",
+          "సుష్మా స్వరాజ్: టాక్టికల్"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "కొందరికి పండగ, కొందరికి బాధ. కానీ చరిత్రని చూసే హక్కు అందరిదీ! ఆ రోజు మీరెక్కడున్నారు?",
+      "on_screen_text": "ఆ రోజు మీరెక్కడున్నారు?"
+    }
+  ]
+}

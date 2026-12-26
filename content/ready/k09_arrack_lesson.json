@@ -1,0 +1,180 @@
+{
+  "id": "avva_k09_arrack_lesson",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "serious",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "school",
+  "topic": "dubagunta",
+  "title": "ఒక పాఠం చదివారు.. సారా షాపు మూయించారు!",
+  "thumbnail_text": "ఒక్క పాఠం..\nషాపు మూత!",
+  "cover": {
+    "top": "దూబగుంట ఆడవాళ్ళు",
+    "prop": "document",
+    "prop_label": "సీత కథ",
+    "prop_sub": "మూత",
+    "expression": "angry"
+  },
+  "caption_extra": [
+    "నిషేధం ఎత్తివేతకి చెప్పిన మరో కారణం: అక్రమ మద్యం పెరగడం."
+  ],
+  "claims": [
+    {
+      "text": "1991-92లో సగటు కుటుంబం ఆదాయం 1,840 రూపాయలు, మద్యానికి 830.",
+      "value": 1840,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "the average family in Andhra Pradesh earned Rs 1,840 and spent Rs 830 of it on liquor"
+    },
+    {
+      "text": "మద్యానికి ఖర్చు 830.",
+      "value": 830,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "spent Rs 830 of it on liquor"
+    },
+    {
+      "text": "1991లో దూబగుంట మహిళలు చీపుర్లు, కర్రలు, కారప్పొడితో షాపు మూయించారు.",
+      "value": 1991,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "walked to the local arrack shop with broomsticks, sticks and chilli powder, and forced it to shut"
+    },
+    {
+      "text": "రాత్రి బడిలో సీత కథ పుస్తకం చదివారు.",
+      "source_url": "https://fiftytwo.in/story/smashed/",
+      "source_quote": "One of the booklets they read was “Seetha Katha.”"
+    },
+    {
+      "text": "1993లో సారా నిషేధం.",
+      "value": 1993,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "banned arrack from 1 October 1993"
+    },
+    {
+      "text": "1995లో మొత్తం మద్య నిషేధం.",
+      "value": 1995,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "imposed it on 16 January 1995"
+    },
+    {
+      "text": "1997లో నిషేధం ఎత్తివేత.",
+      "value": 1997,
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "On 1 April, 1997, about 28 months after prohibition began, the next chief minister lifted it"
+    },
+    {
+      "text": "ఆదాయం పడిపోవడం ఒక కారణం.",
+      "source_url": "https://fiftytwo.in/story/smashed/",
+      "source_quote": "The state was losing revenue, he said"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "sad",
+      "line": "సంపాదించిందంతా సారాకే పోతే, పొయ్యి మీద ఏం పెట్టాలి? ఆ బాధ ఇంటి ఆడదానికే తెలుసు!",
+      "on_screen_text": "పొయ్యి మీద ఏం పెట్టాలి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "1991లో అదే పరిస్థితి అవ్వా! సగటు కుటుంబం ఆదాయం 1,840 రూపాయలు. అందులో 830 మద్యానికే!",
+      "on_screen_text": "1,840లో 830 మద్యానికే!",
+      "scene_data": {
+        "title": "సగటు కుటుంబం ఆదాయం",
+        "bars": [
+          {
+            "label": "మొత్తం ఆదాయం",
+            "value": 1840,
+            "display": "₹1,840"
+          },
+          {
+            "label": "మద్యానికి ఖర్చు",
+            "value": 830,
+            "display": "₹830"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "దాదాపు సగం సీసాలోకే! మరి ఆపింది ఎవరు? పోలీసులా, నాయకులా?",
+      "on_screen_text": "దాదాపు సగం సీసాలోకే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "ఒక పాఠం! నెల్లూరు జిల్లా దూబగుంట రాత్రి బడిలో, సీత కథ చదివారు. తాగుబోతు భర్త వల్ల బతుకు కోల్పోయిన మహిళ కథ.",
+      "on_screen_text": "పాఠం పేరు: సీత కథ",
+      "scene_data": {
+        "title": "రాత్రి బడిలో ఒక పాఠం",
+        "doc_header": "సీత కథ",
+        "lines": [
+          "తాగుడు వల్ల",
+          "కూలిపోయిన ఒక ఇల్లు"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "sad",
+      "line": "అది పుస్తకంలో కథ కాదు నాయనా. అది వాళ్ళ ఇంటి కథే!",
+      "on_screen_text": "అది వాళ్ళ ఇంటి కథే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "అందుకే రోసమ్మతో కలిసి షాపు దగ్గరికి నడిచారు. చేతిలో చీపుర్లు, కర్రలు, కారప్పొడి! షాపు మూయించారు!",
+      "on_screen_text": "చీపుర్లు, కర్రలు, కారప్పొడి!",
+      "scene_data": {
+        "title": "వాళ్ళ ఆయుధాలు",
+        "items": [
+          "చీపుర్లు",
+          "కర్రలు",
+          "కారప్పొడి"
+        ],
+        "character": "homemaker"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "వంటింటి కారప్పొడికి ఇంత బలముందని, ఆ రోజే ఊరికి తెలిసింది!",
+      "on_screen_text": "వంటింటి కారప్పొడికి ఇంత బలం!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "1993లో సారా నిషేధం. 1995లో మొత్తం మద్య నిషేధం. కానీ 1997లో ఎత్తేశారు. ఒక కారణం, ప్రభుత్వ ఆదాయం పడిపోయింది!",
+      "on_screen_text": "1993, 1995, 1997",
+      "scene_data": {
+        "title": "నిషేధం వచ్చింది, పోయింది",
+        "events": [
+          {
+            "label": "1993",
+            "title": "సారా నిషేధం"
+          },
+          {
+            "label": "1995",
+            "title": "మొత్తం మద్య నిషేధం"
+          },
+          {
+            "label": "1997",
+            "title": "నిషేధం ఎత్తివేత"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ఇల్లు నిలబడటానికి ఆపారు. ఖజానా నిలబడటానికి మొదలెట్టారు. మీ ఊళ్ళో ఏది ముఖ్యం? చెప్పండి.",
+      "on_screen_text": "ఇల్లు ముఖ్యమా? ఖజానా ముఖ్యమా?"
+    }
+  ]
+}

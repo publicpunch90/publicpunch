@@ -1,0 +1,162 @@
+{
+  "id": "avva_k05_vanished_party",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "tea_stall",
+  "topic": "telangana_praja_samithi_1971",
+  "title": "10 సీట్లు గెలిచింది.. పార్టీయే మాయమైంది!",
+  "thumbnail_text": "గెలిచిన పార్టీ\nమాయం!",
+  "cover": {
+    "top": "10 సీట్లు గెలిచి..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "1971లో తెలంగాణ ప్రజా సమితి 14 సీట్లలో పోటీ చేసి 10 గెలిచింది.",
+      "value": 10,
+      "source_url": "https://en.wikipedia.org/wiki/1971_Indian_general_election_in_Andhra_Pradesh",
+      "source_quote": "won 10 out of the 14 seats it contested"
+    },
+    {
+      "text": "పోటీ చేసిన సీట్లు 14.",
+      "value": 14,
+      "source_url": "https://en.wikipedia.org/wiki/1971_Indian_general_election_in_Andhra_Pradesh",
+      "source_quote": "won 10 out of the 14 seats it contested"
+    },
+    {
+      "text": "1971 సెప్టెంబర్‌లో బ్రహ్మానంద రెడ్డి రాజీనామా తర్వాత కొద్ది రోజులకే పార్టీ రద్దు.",
+      "value": 1971,
+      "source_url": "https://en.wikipedia.org/wiki/Telangana_Praja_Samithi",
+      "source_quote": "dissolved the Telangana Praja Samiti a few days after the resignation of Kasu Brahmananda Reddy"
+    },
+    {
+      "text": "సభ్యులు కాంగ్రెస్‌లో విలీనం.",
+      "source_url": "https://en.wikipedia.org/wiki/Telangana_Praja_Samithi",
+      "source_quote": "Later the members merged into the Congress party"
+    },
+    {
+      "text": "1969 ప్రత్యేక తెలంగాణ ఉద్యమం.",
+      "source_url": "https://www.business-standard.com/article/politics/lok-sabha-okays-t-bill-amid-din-114021800736_1.html",
+      "source_quote": "movement, led by M Channa Reddy, is launched for a separate Telangana state"
+    },
+    {
+      "text": "2014లో తెలంగాణ వేరు రాష్ట్రం.",
+      "value": 2014,
+      "source_url": "https://thesouthfirst.com/andhrapradesh/from-kurnool-to-amaravati-andhra-pradeshs-long-struggle-to-find-a-suitable-capital",
+      "source_quote": "Fast forward to 2014. Telangana was demerged from Andhra Pradesh"
+    },
+    {
+      "type": "derived",
+      "text": "1971 నుంచి 2014కి 43 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 2014,
+        "before": 1971
+      },
+      "rounding": "exact",
+      "value": 43
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఓడిన పార్టీ మాయమవ్వడం చూశా. గెలిచిన పార్టీ మాయమవ్వడం, ఎక్కడైనా ఉందా?",
+      "on_screen_text": "గెలిచిన పార్టీ మాయమవుతుందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "మన దగ్గరే ఉంది అవ్వా! తెలంగాణ ప్రజా సమితి. 14 సీట్లలో పోటీ చేసి, 10 ఎంపీ సీట్లు గెలిచింది!",
+      "on_screen_text": "14లో 10 గెలుపు!",
+      "scene_data": {
+        "title": "తెలంగాణ ప్రజా సమితి, 1971",
+        "value": 10,
+        "display": "10",
+        "unit": "ఎంపీ సీట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "14కి 10 గెలిచిందా? మా మనవడికి పరీక్షలో కూడా అన్ని మార్కులు రావు! అంత బలం ఎలా?",
+      "on_screen_text": "14కి 10! అంత బలం ఎలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "1969లో ప్రత్యేక తెలంగాణ కోసం పెద్ద ఉద్యమం. ఆ వేడిలో పుట్టిన పార్టీకే, 1971లో జనం ఓటేశారు!",
+      "on_screen_text": "1969 ఉద్యమం వేడి!",
+      "scene_data": {
+        "title": "ఉద్యమంలో పుట్టిన పార్టీ",
+        "lines": [
+          "ప్రత్యేక తెలంగాణ కావాలి!"
+        ],
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "అయితే రాష్ట్రం వచ్చేసి ఉంటుంది! ఢిల్లీలో 10 మంది గట్టిగా అడిగితే ఇవ్వరా?",
+      "on_screen_text": "10 మంది అడిగితే ఇవ్వరా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "రాలేదు అవ్వా! అదే సెప్టెంబర్‌లో ముఖ్యమంత్రి బ్రహ్మానంద రెడ్డి రాజీనామా. కొద్ది రోజులకే పార్టీని రద్దు చేశారు!",
+      "on_screen_text": "కొద్ది రోజులకే పార్టీ రద్దు!",
+      "scene_data": {
+        "title": "1971లో ఏం జరిగింది?",
+        "events": [
+          {
+            "label": "ఎన్నికలు",
+            "title": "10 సీట్ల గెలుపు"
+          },
+          {
+            "label": "సెప్టెంబర్",
+            "title": "ముఖ్యమంత్రి రాజీనామా"
+          },
+          {
+            "label": "కొద్ది రోజులకే",
+            "title": "పార్టీ రద్దు, కాంగ్రెస్‌లో విలీనం"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అంటే, బస్సు ఎక్కించి టికెట్ కొట్టాక, బస్సే మాయమైందా? మరి రాష్ట్రం?",
+      "on_screen_text": "టికెట్ కొట్టాక, బస్సే మాయమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "రాష్ట్రం వచ్చింది 2014లో. అంటే ఆ గెలుపు తర్వాత, ఇంకో 43 ఏళ్ళు ఎదురుచూపులు!",
+      "on_screen_text": "43 ఏళ్ళ ఎదురుచూపు",
+      "scene_data": {
+        "title": "రాష్ట్రం ఎప్పుడొచ్చింది?",
+        "formula": "2014 − 1971",
+        "value": 43,
+        "result_display": "43 ఏళ్ళు",
+        "result_label": "ఎదురుచూపు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీరు ఓటేసిన పార్టీ వేరే పార్టీలో కలిసిపోతే, మీ ఓటు ఎవరిది? మీరే చెప్పండి!",
+      "on_screen_text": "పార్టీ కలిసిపోతే మీ ఓటు ఎవరిది?"
+    }
+  ]
+}

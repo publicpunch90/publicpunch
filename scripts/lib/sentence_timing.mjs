@@ -64,6 +64,45 @@ export function expandUnitTimings(unitTimings = []) {
     .map((t, index) => ({ ...t, index }));
 }
 
+/**
+ * Group scene indexes that share one voice request: a scene with `join_previous` continues the
+ * previous scene's audio when the speaker is the same, so visuals can change without extra TTS quota.
+ */
+export function groupScenesForSpeech(chapters = []) {
+  const groups = [];
+  chapters.forEach((ch, i) => {
+    const sameSpeaker = i > 0 && (ch.speaker || 'narrator') === (chapters[i - 1].speaker || 'narrator');
+    if (ch.join_previous && sameSpeaker) groups[groups.length - 1].push(i);
+    else groups.push([i]);
+  });
+  return groups;
+}
+
+/**
+ * Cut one shared audio track into per-scene spans at sentence starts.
+ * Spans always add up to totalSec, so picture and voice stay the same length.
+ */
+export function splitTimingsByScene(sentenceCounts = [], timings = [], totalSec = 0) {
+  const total = sentenceCounts.reduce((a, b) => a + b, 0);
+  if (total !== timings.length || sentenceCounts.some((n) => n < 1)) {
+    throw new Error(`Cannot split voice by scene: ${timings.length} timed sentences for ${total} script sentences.`);
+  }
+  let first = 0;
+  return sentenceCounts.map((count, i) => {
+    const startSec = i === 0 ? 0 : timings[first].startSec;
+    const next = first + count;
+    const endSec = i === sentenceCounts.length - 1 ? totalSec : timings[next].startSec;
+    const sentences = timings.slice(first, next).map((t, index) => ({
+      ...t,
+      index,
+      startSec: Number((t.startSec - startSec).toFixed(3)),
+      endSec: Number((t.endSec - startSec).toFixed(3))
+    }));
+    first = next;
+    return { durationSec: endSec - startSec, sentences };
+  });
+}
+
 /** Probe media duration in seconds using ffprobe. */
 export function probeDurationWithFfprobe(mediaPath, ffprobeBin = 'ffprobe') {
   if (!mediaPath || !fs.existsSync(mediaPath)) return 0;

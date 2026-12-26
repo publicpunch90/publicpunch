@@ -1,0 +1,169 @@
+{
+  "id": "avva_k10_crop_holiday",
+  "type": "short",
+  "format": "avva_lekka",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_lekka",
+  "setting": "farm",
+  "topic": "konaseema_crop_holiday",
+  "title": "పంటకే సెలవు! పండించకపోతేనే లాభం?",
+  "thumbnail_text": "పంటకి\nసెలవు!",
+  "cover": {
+    "top": "కోనసీమ రైతులు..",
+    "prop": "document",
+    "prop_label": "సెలవు",
+    "prop_sub": "పొలానికి",
+    "expression": "shocked"
+  },
+  "avva_conversion": {
+    "value": 473,
+    "formatted": "₹473",
+    "formula": "1,583 − 1,110",
+    "label_te": "క్వింటాకి నష్టం"
+  },
+  "claims": [
+    {
+      "text": "కోనసీమలో 40 వేల (40,000) మంది రైతులు సాగు చేయలేదు.",
+      "value": 40000,
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "40,000 farmers in thirteen out of the sixteen mandals"
+    },
+    {
+      "text": "85,050 ఎకరాలు (85 వేల) ఖాళీ.",
+      "value": 85050,
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "85,050 acres of paddy"
+    },
+    {
+      "text": "క్వింటా వడ్ల ఖర్చు 1,583.",
+      "value": 1583,
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "the cost of production of a quintal of paddy in Konaseema works out to Rs 1,583"
+    },
+    {
+      "text": "2011-12 మద్దతు ధర 1,110.",
+      "value": 1110,
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "for 2011-12 was Rs 1,110"
+    },
+    {
+      "text": "ఎకరానికి దాదాపు 10 వేల (10,000) నష్టం.",
+      "value": 10000,
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "nearly Rs 10,000 per acre"
+    },
+    {
+      "type": "derived",
+      "text": "క్వింటాకి నష్టం 473.",
+      "formula": "cost-msp",
+      "inputs": {
+        "cost": 1583,
+        "msp": 1110
+      },
+      "rounding": "exact",
+      "value": 473
+    },
+    {
+      "text": "2011లో పంట సెలవు, కమిటీ.",
+      "value": 2011,
+      "source_url": "https://www.downtoearth.org.in/news/agriculture/crop-holiday-what-made-these-andhra-paddy-farmers-consider-it-83357",
+      "source_quote": "Farmers in Konaseema had declared a crop holiday way back in 2011 too"
+    },
+    {
+      "text": "2022లో గోదావరి డెల్టాలో మళ్ళీ పంట సెలవు ఆలోచన.",
+      "source_url": "https://www.downtoearth.org.in/news/agriculture/crop-holiday-what-made-these-andhra-paddy-farmers-consider-it-83357",
+      "source_quote": "contemplating a ‘crop holiday’"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "బడికి సెలవు విన్నా, ఆఫీసుకి సెలవు విన్నా. పొలానికి సెలవేంటి నాయనా?",
+      "on_screen_text": "పొలానికి సెలవేంటి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "2011లో కోనసీమ రైతులు ఇచ్చారు అవ్వా! 40 వేల మంది, 85 వేల ఎకరాలు ఖాళీగా వదిలేశారు!",
+      "on_screen_text": "85 వేల ఎకరాలు ఖాళీ!",
+      "scene_data": {
+        "title": "కోనసీమ, 2011",
+        "value": 85050,
+        "display": "85,050",
+        "unit": "ఎకరాలు ఖాళీ"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "కోనసీమలోనా? అక్కడ కర్ర పాతినా చిగురిస్తుంది! నీళ్ళు లేవా?",
+      "on_screen_text": "అక్కడ కర్ర పాతినా చిగురిస్తుంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "నీళ్ళున్నాయి, లాభమే లేదు! క్వింటా వడ్లకి ఖర్చు 1,583. ప్రభుత్వ మద్దతు ధర 1,110. నష్టం 473!",
+      "on_screen_text": "క్వింటాకి 473 నష్టం!",
+      "scene_data": {
+        "title": "క్వింటా వడ్ల లెక్క"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "నా పలక మీద కూడా ఇది నష్టమే! ఎకరానికి ఎంత పోతుంది?",
+      "on_screen_text": "నా పలక మీద కూడా నష్టమే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "myth_vs_fact",
+      "line": "దాదాపు పది వేలు! పండిస్తే అప్పు. పండించకపోతే సున్నా. అంటే, సున్నాయే లాభం!",
+      "on_screen_text": "సున్నాయే లాభం!",
+      "scene_data": {
+        "title": "రైతు ముందు రెండు దారులు",
+        "myth_label": "పండిస్తే",
+        "fact_label": "పండించకపోతే",
+        "myth": "ఎకరానికి దాదాపు 10 వేల నష్టం",
+        "fact": "సున్నా! అదే లాభం"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అందరి కడుపు నింపేవాడికి, సున్నాయే లాభమంటే, లెక్క ఎక్కడో తప్పింది!",
+      "on_screen_text": "లెక్క ఎక్కడో తప్పింది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "ప్రభుత్వం కమిటీ వేసింది. సిఫార్సులు వచ్చాయి. కానీ 2022లో, గోదావరి డెల్టాలో మళ్ళీ అదే మాట, పంటకి సెలవు!",
+      "on_screen_text": "2022లో మళ్ళీ అదే మాట!",
+      "scene_data": {
+        "title": "పదకొండేళ్ళ తర్వాత కూడా",
+        "events": [
+          {
+            "label": "2011",
+            "title": "పంటకి సెలవు, కమిటీ"
+          },
+          {
+            "label": "2022",
+            "title": "మళ్ళీ పంట సెలవు ఆలోచన"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "రైతన్నలూ! ఈ ఏడాది మీకు క్వింటాకి ఖర్చెంత, వచ్చిందెంత? కామెంట్‌లో లెక్క రాయండి!",
+      "on_screen_text": "మీ క్వింటా లెక్క ఎంత?"
+    }
+  ]
+}

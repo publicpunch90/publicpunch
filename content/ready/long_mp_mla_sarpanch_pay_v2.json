@@ -1,0 +1,1146 @@
+{
+  "id": "long_mp_mla_sarpanch_pay_v2",
+  "type": "long",
+  "format": "comparison",
+  "mood": "normal",
+  "evergreen": true,
+  "expires_on": "2027-03-31",
+  "series": "avva_lekka",
+  "setting": "village_street",
+  "topic": "representative_pay",
+  "title": "ఎంపీ vs ఎమ్మెల్యే vs సర్పంచ్: 95 రెట్లు జీతాల తేడా, డబుల్ పెన్షన్ అసలు లెక్క!",
+  "thumbnail_text": "5 ఏళ్లు =\n19 రోజులు!",
+  "cover": {
+    "top": "సర్పంచ్ vs ఎంపీ ప్యాకేజీ",
+    "prop": "coins",
+    "prop_label": "",
+    "prop_sub": "",
+    "expression": "shocked"
+  },
+  "avva_conversion": {
+    "value": 95,
+    "formula": "2,86,000 ÷ 3,000",
+    "formatted": "95 రెట్లు",
+    "label_te": "ఒక ఎంపీ = 95 మంది సర్పంచ్‌లు"
+  },
+  "claims": [
+    {
+      "text": "ఏపీ సర్పంచ్ గౌరవ వేతనం నెలకు ₹3,000 (3 వేలు); 2015 అక్టోబర్ 1 నుంచి. ఆ ఉత్తర్వులో వార్డు మెంబర్ పేరు లేదు, పెన్షన్ ప్రస్తావన లేదు.",
+      "value": 3000,
+      "source_url": "https://netakaun.com/en/andhra-pradesh/ap-sarpanch-mptc-zptc-salary",
+      "source_quote": "In Andhra Pradesh a sarpanch gets an honorarium of Rs 3,000 a month",
+      "backup_source_url": "https://teachernews.in/ap-go-89-enhancement-of-honorarium-to/",
+      "backup_source_quote": "Sarpanch. (All Gram Panchayats) 1,000/- to. 3,000/"
+    },
+    {
+      "text": "2015కి ముందు సర్పంచ్ గౌరవ వేతనం నెలకు ₹1,000.",
+      "value": 1000,
+      "source_url": "https://netakaun.com/en/andhra-pradesh/ap-sarpanch-mptc-zptc-salary",
+      "source_quote": "Before it the sarpanch's honorarium was Rs 1,000 a month"
+    },
+    {
+      "text": "2015 తర్వాత రేటు పెంచిన ఉత్తర్వు 2026 నవంబర్ దాకా కనపడలేదు.",
+      "value": 2026,
+      "source_url": "https://netakaun.com/en/andhra-pradesh/ap-sarpanch-mptc-zptc-salary",
+      "source_quote": "we found no later order changing these rates as of 14 November 2026"
+    },
+    {
+      "text": "ఆ ఉత్తర్వు నెల గౌరవ వేతనం మాత్రమే నిర్ణయిస్తుంది; వేరే భత్యం లేదు, వార్డు మెంబర్‌కి గౌరవ వేతనం పేర్కొనలేదు.",
+      "value": "",
+      "source_url": "https://netakaun.com/en/andhra-pradesh/ap-sarpanch-mptc-zptc-salary",
+      "source_quote": "The order fixes a monthly honorarium and nothing else: no sitting fee, no other allowance",
+      "context_keywords": [
+        "ward member",
+        "honorarium"
+      ]
+    },
+    {
+      "text": "ఏపీ పంచాయతీ ఎన్నికల మూడో దశ పోలింగ్ డిసెంబర్ 2న జరిగింది.",
+      "value": 2,
+      "source_url": "https://netakaun.com/en/updates/ap-sarpanch-election-result-2026-phase-3",
+      "source_quote": "All three phases have been polled (26 November, 29 November and 2 December 2026)"
+    },
+    {
+      "text": "ఏపీ వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+      "value": 4000,
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+      "source_quote": "",
+      "context_keywords": [
+        "pension",
+        "month"
+      ],
+      "backup_source_url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf"
+    },
+    {
+      "text": "ఏపీ గ్రామీణ ఉపాధి కూలీ రోజుకు ₹312 (2026).",
+      "value": 312,
+      "source_url": "https://www.deccanchronicle.com/southern-states/telangana/ap-telangana-get-312-and-308-daily-wages-under-new-rural-employment-scheme-1967536",
+      "source_quote": "Andhra Pradesh and Telangana at ₹312 and ₹308 respectively"
+    },
+    {
+      "text": "ఎంపీ నెల జీతం, భత్యాలు కలిపి ₹2,86,000 (2 లక్షల 86 వేలు).",
+      "value": 286000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "an MP's monthly salary and allowances come to Rs 2,86,000"
+    },
+    {
+      "text": "ఎంపీ జీతం నెలకు ₹1,24,000 (లక్షా 24 వేలు).",
+      "value": 124000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "currently receives a monthly salary of Rs 1,24,000"
+    },
+    {
+      "text": "ఎంపీ నియోజకవర్గ భత్యం నెలకు ₹87,000 (87 వేలు).",
+      "value": 87000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "Constituency allowance: Rs 87,000"
+    },
+    {
+      "text": "ఎంపీ ఆఫీసు ఖర్చు భత్యం నెలకు ₹75,000 (75 వేలు).",
+      "value": 75000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "Office expense allowance: Rs 75,000"
+    },
+    {
+      "text": "అందులో సహాయకులకు ₹50,000 (50 వేలు).",
+      "value": 50000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "Rs 50,000 for secretarial assistance"
+    },
+    {
+      "text": "స్టేషనరీ, పోస్టేజీకి ₹25,000 (25 వేలు). ఈ భత్యాలు వ్యక్తిగత జీతం కాదు.",
+      "value": 25000,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "Rs 25,000 for stationery, postage and related expenses"
+    },
+    {
+      "text": "2018 చట్ట మార్పు: ఎంపీ జీతం ధరల సూచీ ఆధారంగా ఐదేళ్లకోసారి సవరణ.",
+      "value": 2018,
+      "source_url": "https://thebetterindia.com/governance/mp-salary-parliament-monthly-pay-delimitation-bill-india-12856221",
+      "source_quote": "An important change came in 2018, when the Finance Act amended the 1954 legislation"
+    },
+    {
+      "text": "ఎంపీలకు ఏడాదికి 34 విమాన టికెట్లు.",
+      "value": 34,
+      "source_url": "https://www.angelone.in/news/market-updates/central-government-issues-notification-on-24-percent-hike-in-mps-pay-and-perks",
+      "source_quote": "MPs will receive 34 domestic air tickets per year"
+    },
+    {
+      "text": "ఎంపీలకు 50,000 (50 వేల) యూనిట్ల కరెంట్; ఢిల్లీలో ఇల్లు లేదా ఇంటి భత్యం.",
+      "value": 50000,
+      "source_url": "https://www.angelone.in/news/market-updates/central-government-issues-notification-on-24-percent-hike-in-mps-pay-and-perks",
+      "source_quote": "They are also allotted 50,000 electricity units"
+    },
+    {
+      "text": "ఏపీ ఎమ్మెల్యే జీతం నెలకు ₹12,000 (12 వేలు).",
+      "value": 12000,
+      "source_url": "https://indiankanoon.org/doc/3699254/",
+      "source_quote": "a salary of Rs12,000/- (Rupees Twelve Thousand only) per mensum"
+    },
+    {
+      "text": "ఏపీ ఎమ్మెల్యే నియోజకవర్గ భత్యం నెలకు ₹1,13,000 (లక్షా 13 వేలు).",
+      "value": 113000,
+      "source_url": "https://indiankanoon.org/doc/3699254/",
+      "source_quote": "shall be entitled to receive a constituency allowance of [Rs.1,13,000/-"
+    },
+    {
+      "text": "శాసనసభ్యుల నియోజకవర్గ భత్యానికి కొత్త ఆదాయపు పన్ను చట్టం (2025) షెడ్యూల్ 3 ప్రకారం మినహాయింపు.",
+      "value": "",
+      "source_url": "https://eztax.in/income-tax-act-2025/schedule-iii",
+      "source_quote": "Any constituency allowance received. Any person by reason of his membership of any State Legislature",
+      "context_keywords": [
+        "constituency allowance",
+        "state legislature"
+      ]
+    },
+    {
+      "text": "మాజీ ఎంపీ పెన్షన్ నెలకు ₹31,000 (31 వేలు).",
+      "value": 31000,
+      "source_url": "https://www.angelone.in/news/market-updates/central-government-issues-notification-on-24-percent-hike-in-mps-pay-and-perks",
+      "source_quote": "the monthly pension has increased from ₹25,000 to ₹31,000"
+    },
+    {
+      "text": "ఎంపీగా ఎంత కాలం పనిచేసినా పెన్షన్; చట్టంలో కనీస కాలం లేదు, కాబట్టి ఒక్క రోజైనా చాలు.",
+      "value": "",
+      "source_url": "https://www.advocatekhoj.com/library/bareacts/salaryallowancespensionofmp/8a.php",
+      "source_quote": "to every person who has served for any period as a Member of the Provisional Parliament or either House of Parliament",
+      "context_keywords": [
+        "any period",
+        "pension"
+      ]
+    },
+    {
+      "text": "ఎంపీ పెన్షన్ వేరే పెన్షన్‌తో పాటు అదనంగా తీసుకోవచ్చు; మళ్లీ పదవిలో ఉన్న కాలానికి పరిమితులున్నాయి.",
+      "value": "",
+      "source_url": "https://www.advocatekhoj.com/library/bareacts/salaryallowancespensionofmp/8a.php",
+      "source_quote": "is also entitled to any other pension, such person shall be entitled to receive the pension under sub-section (1) in addition to such other pension",
+      "context_keywords": [
+        "other pension",
+        "in addition"
+      ]
+    },
+    {
+      "text": "ఏపీ మాజీ ఎమ్మెల్యే పెన్షన్: మొదటి టర్మ్ లేదా అందులో కొంత భాగానికి నెలకు ₹30,000 (30 వేలు); గరిష్ఠం ₹50,000. కేంద్ర పెన్షన్ దీనికి అడ్డు కాదు.",
+      "value": "",
+      "source_url": "https://indiankanoon.org/doc/3699254/",
+      "source_quote": "A pension of rupees thirty thousand per mensum for the first term or a part of it",
+      "context_keywords": [
+        "pension",
+        "rupees thirty thousand",
+        "fifty thousand"
+      ]
+    },
+    {
+      "text": "ఏపీలో ఆర్టీఐ ఫీజు: గ్రామ స్థాయిలో లేదు (₹0, సున్నా).",
+      "value": "",
+      "source_url": "https://filemyrti.com/rti-guide/andhra-pradesh",
+      "source_quote": "no fee at village level, ₹5 at mandal level"
+    },
+    {
+      "text": "ఆర్టీఐ దరఖాస్తుకి 30 రోజుల్లో సమాధానం.",
+      "value": 30,
+      "source_url": "https://filemyrti.com/rti-guide/andhra-pradesh",
+      "source_quote": "Response Time 30 days"
+    },
+    {
+      "text": "ఏపీ ఎమ్మెల్యే ప్రభుత్వ వసతి వాడకపోతే నెలకు ₹50,000 (50 వేలు) వసతి భత్యం.",
+      "value": "",
+      "source_url": "https://indiankanoon.org/doc/3699254/",
+      "source_quote": "accommodation allowance of rupees fifty thousand per mensum",
+      "context_keywords": [
+        "accommodation allowance"
+      ]
+    },
+    {
+      "text": "2016 మార్చిలో ఎమ్మెల్యేల జీతభత్యాల పెంపు బిల్లు ఏపీ అసెంబ్లీలో పాస్ అయింది; 175 మంది సభలో ఒక్క ఎమ్మెల్యే మాత్రమే వ్యతిరేకించారు.",
+      "value": 175,
+      "source_url": "https://www.deccanchronicle.com/nation/current-affairs/300316/andhra-pradesh-passes-bill-hike-salaries-of-legislators-to-rs-1-25-lakh.html",
+      "source_quote": "only one MLA (of the opposition YSRC) in the 175-member opposed the salary hike"
+    },
+    {
+      "text": "2025 మార్చిలో ప్రకటించిన ఎంపీ జీతం పెంపు 2023 ఏప్రిల్ 1 నుంచే అమలు.",
+      "value": 2023,
+      "source_url": "https://www.livemint.com/news/salary-allowance-and-pensions-of-mps-and-ex-mps-to-increase-from-april-1-check-new-pay-here-11742814342710.html",
+      "source_quote": "hike in the salaries of members of Parliament with effect from April 1, 2023"
+    },
+    {
+      "text": "పెంపుకు ముందు ఎంపీ జీతం నెలకు ₹1,00,000.",
+      "value": 100000,
+      "source_url": "https://www.angelone.in/news/market-updates/central-government-issues-notification-on-24-percent-hike-in-mps-pay-and-perks",
+      "source_quote": "monthly salary has increased from ₹1,00,000 to ₹1,24,000"
+    },
+    {
+      "text": "కారణం లేకుండా సభకు రాని సభ్యులపై చర్యకు ప్రస్తుతం స్పష్టమైన నిబంధనలు లేవని ఏపీ అసెంబ్లీ స్పీకర్ 2026 జనవరిలో చెప్పారు.",
+      "value": "",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-speaker-flags-mlas-skipping-assembly-sessions-calls-for-no-work-no-pay-1931759",
+      "source_quote": "there currently are no clear-cut rules to penalise legislators who remain absent without justification",
+      "context_keywords": [
+        "absent",
+        "rules"
+      ]
+    },
+    {
+      "text": "ప్రైవేట్ ఉద్యోగికి ఈపీఎస్ నెలవారీ పెన్షన్ కావాలంటే కనీసం 10 ఏళ్ల సర్వీసు.",
+      "value": 10,
+      "source_url": "https://www.angelone.in/news/personal-finance/eps-pension-2026-how-much-monthly-pension-can-you-get-after-10-years-of-service",
+      "source_quote": "Complete at least 10 years of pensionable service"
+    },
+    {
+      "text": "ఈపీఎస్ కనీస పెన్షన్ నెలకు ₹1,000.",
+      "value": 1000,
+      "source_url": "https://www.angelone.in/news/personal-finance/eps-pension-2026-how-much-monthly-pension-can-you-get-after-10-years-of-service",
+      "source_quote": "The minimum pension under the scheme continues to be ₹1,000 per month"
+    },
+    {
+      "text": "ఏపీ బడ్జెట్ 2026-27: ఎమ్మెల్యేలు, ఎమ్మెల్సీల (Members) జీతభత్యాలు, ప్రయాణాలకు ₹67,68.37 లక్షలు, అంటే ₹67 కోట్లకు పైగా.",
+      "value": "6768.37",
+      "source_url": "https://apfinance.gov.in/...Bud@et26-27/documents/Volume-III-1.pdf",
+      "source_quote": "Members 46,16.72 70,86.64 63,16.19 67,68.37",
+      "backup_source_url": "https://web.archive.org/web/20260308214813id_/https://apfinance.gov.in/...Bud@et26-27/documents/Volume-III-1.pdf"
+    },
+    {
+      "text": "ఏపీ బడ్జెట్ 2026-27: మాజీ శాసనసభ్యుల పెన్షన్, వైద్యానికి ₹38,55.60 లక్షలు, అంటే ₹38 కోట్లకు పైగా.",
+      "value": "3855.60",
+      "source_url": "https://apfinance.gov.in/...Bud@et26-27/documents/Volume-III-1.pdf",
+      "source_quote": "Pension to Legislators 29,68.82 37,28.60 35,06.60 38,55.60",
+      "backup_source_url": "https://web.archive.org/web/20260308214813id_/https://apfinance.gov.in/...Bud@et26-27/documents/Volume-III-1.pdf"
+    },
+    {
+      "text": "ఏపీలో 13,043 గ్రామ పంచాయతీలు.",
+      "value": 13043,
+      "source_url": "https://netakaun.com/en/updates/ap-sarpanch-election-result-2026-phase-3",
+      "source_quote": "13,043",
+      "context_keywords": [
+        "gram panchayats",
+        "sarpanch"
+      ]
+    },
+    {
+      "text": "2022లో 15వ ఆర్థిక సంఘం (కేంద్ర) నిధులు పంచాయతీలకు బదిలీ కాలేదని, కరెంటు బకాయిలకు సర్దుబాటు చేశారని స్థానిక సంస్థలు చెప్పినట్టు రాష్ట్ర ఐదో ఆర్థిక సంఘం నివేదిక.",
+      "value": 2022,
+      "source_url": "https://apfinance.gov.in/images/V_SFC_report_2025_2030.pdf",
+      "source_quote": "they were informed that these grants were adjusted towards pending electricity charges",
+      "backup_source_url": "https://web.archive.org/web/20260618143558id_/https://apfinance.gov.in/images/V_SFC_report_2025_2030.pdf"
+    },
+    {
+      "type": "derived",
+      "text": "24 నెలలు (2023 ఏప్రిల్ - 2025 మార్చి) × ₹24,000 (24 వేలు) పెంపు = ₹5,76,000 (5 లక్షల 76 వేలు).",
+      "formula": "(n-o)*24",
+      "inputs": {
+        "n": 124000,
+        "o": 100000
+      },
+      "rounding": "exact",
+      "value": 576000
+    },
+    {
+      "type": "derived",
+      "text": "₹5,76,000 = సర్పంచ్ 16 ఏళ్ల వేతనం.",
+      "formula": "(n-o)*24/s/12",
+      "inputs": {
+        "n": 124000,
+        "o": 100000,
+        "s": 3000
+      },
+      "rounding": "exact",
+      "value": 16
+    },
+    {
+      "type": "derived",
+      "text": "ఎంపీ జీతం పెంపు నెలకు ₹24,000 (24 వేలు).",
+      "formula": "n-o",
+      "inputs": {
+        "n": 124000,
+        "o": 100000
+      },
+      "rounding": "exact",
+      "value": 24000
+    },
+    {
+      "type": "derived",
+      "text": "బడ్జెట్‌లో సభ్యులకి ₹67 కోట్లు.",
+      "formula": "m/100",
+      "inputs": {
+        "m": 6768.37
+      },
+      "rounding": "floor",
+      "value": 67
+    },
+    {
+      "type": "derived",
+      "text": "బడ్జెట్‌లో మాజీల పెన్షన్‌కి ₹38 కోట్లు.",
+      "formula": "p/100",
+      "inputs": {
+        "p": 3855.6
+      },
+      "rounding": "floor",
+      "value": 38
+    },
+    {
+      "type": "derived",
+      "text": "13,043 మంది సర్పంచ్‌ల ఏడాది వేతనం దాదాపు ₹47 కోట్లు.",
+      "formula": "g*s*12/10000000",
+      "inputs": {
+        "g": 13043,
+        "s": 3000
+      },
+      "rounding": "round",
+      "value": 47
+    },
+    {
+      "type": "derived",
+      "text": "ఎంపీ ప్యాకేజీ సర్పంచ్ వేతనానికి 95 రెట్లు.",
+      "formula": "mp/s",
+      "inputs": {
+        "mp": 286000,
+        "s": 3000
+      },
+      "rounding": "floor",
+      "value": 95
+    },
+    {
+      "type": "derived",
+      "text": "సర్పంచ్ 5 ఏళ్లకి మొత్తం ₹1,80,000 (లక్షా 80 వేలు).",
+      "formula": "s*12*5",
+      "inputs": {
+        "s": 3000
+      },
+      "rounding": "exact",
+      "value": 180000
+    },
+    {
+      "type": "derived",
+      "text": "సర్పంచ్ 5 ఏళ్ల వేతనం = ఎంపీ 19 రోజుల ప్యాకేజీ (నెలకి 30 రోజులు).",
+      "formula": "s*12*5/mp*30",
+      "inputs": {
+        "s": 3000,
+        "mp": 286000
+      },
+      "rounding": "round",
+      "value": 19
+    },
+    {
+      "type": "derived",
+      "text": "సర్పంచ్‌కి రోజుకు ₹100.",
+      "formula": "s/30",
+      "inputs": {
+        "s": 3000
+      },
+      "rounding": "exact",
+      "value": 100
+    },
+    {
+      "type": "derived",
+      "text": "10 రోజుల కూలీ ₹3,120.",
+      "formula": "w*10",
+      "inputs": {
+        "w": 312
+      },
+      "rounding": "exact",
+      "value": 3120
+    },
+    {
+      "type": "derived",
+      "text": "ఎమ్మెల్యే నెల మొత్తం ₹1,25,000 (లక్షా 25 వేలు).",
+      "formula": "a+b",
+      "inputs": {
+        "a": 12000,
+        "b": 113000
+      },
+      "rounding": "exact",
+      "value": 125000
+    },
+    {
+      "type": "derived",
+      "text": "31,000 ÷ 4,000 = దాదాపు 8.",
+      "formula": "m/p",
+      "inputs": {
+        "m": 31000,
+        "p": 4000
+      },
+      "rounding": "round",
+      "value": 8
+    },
+    {
+      "type": "derived",
+      "text": "30,000 + 31,000 = ₹61,000 (61 వేలు).",
+      "formula": "30000+m",
+      "inputs": {
+        "m": 31000
+      },
+      "rounding": "exact",
+      "value": 61000
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఏంటీ? ఊరికి పెద్ద సర్పంచ్! నెలకి వచ్చేది మూడు వేలేనా? నా పెన్షనే నాలుగు వేలు!",
+      "on_screen_text": "సర్పంచ్‌కి మూడు వేలేనా?",
+      "chapter_title": "సర్పంచ్ కంటే అవ్వ రిచ్!",
+      "scene_data": {
+        "title": "అవ్వకి పెద్ద షాక్!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "before_after",
+      "expression": "shocked",
+      "line": "అంటే సర్పంచ్ కంటే నేనే రిచ్! రేపటి నుంచి ఊళ్లో పంచాయితీ నేనే చెప్తాను. టీ ఖర్చు మాత్రం సర్పంచ్‌దే!",
+      "on_screen_text": "సర్పంచ్ కంటే అవ్వే రిచ్!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "నెలకి ఎవరికి ఎంత?",
+        "before_label": "అవ్వ పెన్షన్",
+        "before_value": "₹4,000",
+        "after_label": "సర్పంచ్ గౌరవ వేతనం",
+        "after_value": "₹3,000"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "నవ్వకు అవ్వా, అసలు షాక్ ముందుంది! సర్పంచ్‌కి ఐదేళ్లకి వచ్చేది, మొత్తం లక్షా 80 వేలు. ఎంపీకి జీతం, భత్యాలు కలిపి, ఒక్క నెలకే 2 లక్షల 86 వేలు!",
+      "on_screen_text": "ఐదేళ్లు vs ఒక్క నెల",
+      "chapter_title": "సర్పంచ్ 5 ఏళ్లు = ఎంపీ 19 రోజులు",
+      "scene_data": {
+        "title": "ఐదేళ్లు vs ఒక్క నెల",
+        "bars": [
+          {
+            "label": "సర్పంచ్: ఐదేళ్లకి",
+            "value": 180000,
+            "display": "₹1,80,000"
+          },
+          {
+            "label": "ఎంపీ: ఒక్క నెలకి",
+            "value": 286000,
+            "display": "₹2,86,000"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అంటే సర్పంచ్ ఐదేళ్ల కష్టం, ఎంపీ ప్యాకేజీలో 19 రోజులు!",
+      "on_screen_text": "5 ఏళ్లు = 19 రోజులు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "సర్పంచ్ 5 ఏళ్లు = ఎంపీ..",
+        "value": 19,
+        "unit": "రోజులు!"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "ఇంకా మూడు చేదు నిజాలున్నాయి. ఎమ్మెల్యే జీతం 12 వేలేనా? ఒక్క రోజు ఎంపీకి పెన్షనా? బడ్జెట్ పుస్తకంలో దాగిన లెక్క ఏంటి? చివర్లో, మీ చేతికి ఒక ఫ్రీ ఆయుధం!",
+      "on_screen_text": "మూడు చేదు నిజాలు",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఈ వీడియోలో..",
+        "items": [
+          "ఎమ్మెల్యే జీతం ₹12,000 మాత్రమేనా?",
+          "ఒక్క రోజు ఎంపీకి పెన్షనా?",
+          "బడ్జెట్ పుస్తకంలో దాగిన లెక్క"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "ఆగు ఆగు! నా పలక తియ్యనీ. 2 లక్షల 86 వేలని, మూడు వేలతో భాగిస్తే ఎంత?",
+      "on_screen_text": "పలక తియ్యండి!",
+      "scene_data": {
+        "title": "అవ్వ లెక్క మొదలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_slate",
+      "expression": "shocked",
+      "line": "95 రెట్లు! ఒక్క ఎంపీ ప్యాకేజీతో, 95 మంది సర్పంచ్‌లకి నెల వేతనం ఇవ్వచ్చు! అంతమంది ఒకేసారి మా ఇంటికొస్తే, కుర్చీలు కాదు, చాపలు కూడా చాలవు!",
+      "on_screen_text": "95 రెట్లు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఎంపీ ÷ సర్పంచ్",
+        "formula": "2,86,000 ÷ 3,000",
+        "value": 95,
+        "result_display": "95 రెట్లు",
+        "result_label": "ఒక ఎంపీ = 95 మంది సర్పంచ్‌లు"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఇప్పుడు కింది మెట్టు నుంచి ఎక్కుదాం. మూడు దశల పంచాయతీ పోలింగ్, డిసెంబర్ 2న ముగిసింది. గెలిచిన కొత్త సర్పంచ్‌కి నెలకి మూడు వేలు!",
+      "on_screen_text": "కొత్త సర్పంచ్‌కి ₹3,000",
+      "chapter_title": "సర్పంచ్: రోజుకి ₹100",
+      "scene_data": {
+        "title": "మొదటి మెట్టు: సర్పంచ్",
+        "lines": [
+          "కొత్త సర్పంచ్‌కి నెలకి ₹3,000!"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "2015కి ముందు వెయ్యి. 2015 అక్టోబర్ నుంచి మూడు వేలు. ఆ తర్వాత పెంచిన ఉత్తర్వు, 2026 నవంబర్ దాకా కనపడలేదు!",
+      "on_screen_text": "2015 నుంచి అదే రేటు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "సర్పంచ్ గౌరవ వేతనం",
+        "events": [
+          {
+            "label": "2015కి ముందు",
+            "title": "నెలకి ₹1,000"
+          },
+          {
+            "label": "2015 అక్టోబర్",
+            "title": "నెలకి ₹3,000"
+          },
+          {
+            "label": "2026",
+            "title": "ఇంకా ₹3,000"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "రోజు లెక్కలో వంద రూపాయలు! గ్రామీణ ఉపాధి కూలీకి 312!",
+      "on_screen_text": "రోజుకి వంద!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఒక్క రోజుకి ఎంత?",
+        "bars": [
+          {
+            "label": "సర్పంచ్",
+            "value": 100,
+            "display": "₹100"
+          },
+          {
+            "label": "గ్రామీణ ఉపాధి కూలీ",
+            "value": 312,
+            "display": "₹312"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "మరి వార్డు మెంబర్? ఆ ఉత్తర్వులో పేరే లేదు!",
+      "on_screen_text": "వార్డు మెంబర్ పేరే లేదు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "వార్డు మెంబర్‌కి ఎంత?",
+        "doc_header": "2015 ఉత్తర్వు",
+        "lines": [
+          "సర్పంచ్: ₹3,000",
+          "వార్డు మెంబర్: పేరే లేదు"
+        ],
+        "stamp_text": "ఖాళీ",
+        "stamp_ok": false
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_slate",
+      "expression": "shocked",
+      "line": "చూశావా! పది రోజులు పలుగు పట్టుకుంటే 3,120. నెలంతా సర్పంచ్ కుర్చీలో కూర్చుంటే మూడు వేలు!",
+      "on_screen_text": "పది రోజుల కూలీనే ఎక్కువ!",
+      "scene_data": {
+        "title": "పది రోజుల కూలీ",
+        "formula": "312 × 10",
+        "value": 3120,
+        "result_display": "₹3,120",
+        "result_label": "సర్పంచ్ నెల వేతనం కంటే ఎక్కువ"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "పైగా రాత్రి పన్నెండింటికి నీళ్లు రాలేదని తలుపు కొట్టేదీ సర్పంచ్ ఇంటికే! కుర్చీ చిన్నది, తలనొప్పి మాత్రం పెద్దది!",
+      "on_screen_text": "కుర్చీ చిన్నది, తలనొప్పి పెద్దది!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "సర్పంచ్ కష్టాలు"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "question_answer",
+      "line": "రెండో మెట్టు, ఎమ్మెల్యే. మొదటి చేదు నిజం! ఏపీ చట్టంలో జీతం ఎంతో తెలుసా? నెలకి 12 వేలే!",
+      "on_screen_text": "చట్టంలో జీతం ₹12,000!",
+      "chapter_title": "ఎమ్మెల్యే జీతం ₹12,000 రహస్యం",
+      "scene_data": {
+        "title": "మొదటి చేదు నిజం",
+        "question": "ఎమ్మెల్యే జీతం ఎంత?",
+        "answer": "చట్టంలో: నెలకి ₹12,000"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bill_breakdown",
+      "line": "పక్కనే నియోజకవర్గ భత్యం, లక్షా 13 వేలు! కలిపితే లక్షా 25 వేలు. ఆ భత్యానికి ఆదాయపు పన్ను మినహాయింపు!",
+      "on_screen_text": "అసలు డబ్బు భత్యంలో!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఏపీ ఎమ్మెల్యే నెల ప్యాకేజీ",
+        "header": "ఎమ్మెల్యే",
+        "items": [
+          {
+            "label": "జీతం",
+            "value": 12000,
+            "display": "₹12,000"
+          },
+          {
+            "label": "భత్యం (పన్ను లేదు)",
+            "value": 113000,
+            "display": "₹1,13,000"
+          }
+        ],
+        "total_label": "మొత్తం",
+        "total_display": "₹1,25,000"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ప్రభుత్వ వసతి వాడకపోతే, ఇంకో 50 వేలు!",
+      "on_screen_text": "వసతి వాడకపోతే ₹50,000",
+      "join_previous": true,
+      "scene_data": {
+        "title": "వసతి భత్యం, నెలకి",
+        "value": 50000,
+        "prefix": "₹",
+        "unit": ""
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "ఈ పెంపు బిల్లు 2016లో, వాళ్ల సభలోనే పాస్ అయింది. 175 మంది సభలో, వ్యతిరేకించింది ఒక్కరే!",
+      "on_screen_text": "175లో ఒక్కరే వద్దన్నారు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "జీతం పెంచింది ఎవరు?",
+        "doc_header": "2016 పెంపు బిల్లు",
+        "lines": [
+          "సభలో సీట్లు: 175",
+          "వ్యతిరేకించింది: ఒక్కరు"
+        ],
+        "stamp_text": "పాస్",
+        "stamp_ok": true
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "ఓహో! జీతం చిన్న గిన్నెలో, భత్యం పెద్ద బిందెలో! వడ్డించేదీ వాళ్లే, తినేదీ వాళ్లే!",
+      "on_screen_text": "వడ్డించేదీ, తినేదీ వాళ్లే!",
+      "scene_data": {
+        "title": "వడ్డన చూడండి!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "character_talking",
+      "expression": "laughing",
+      "line": "మా మనవడు కూడా ఆఫీసులో లేచి, నా జీతం పెంచాలని నేనే ఓటేశాను సార్, పాస్ అయింది అన్నాడంట! మేనేజర్ చప్పట్లు కొట్టి, గేటు చూపించాడు!",
+      "on_screen_text": "మనవడికి ఈ ఆఫర్ లేదు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "మనవడి ఆఫీసులో..",
+        "lines": [
+          "నా జీతం పెంపుకి నేనే ఓటేశాను సార్!"
+        ],
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bill_breakdown",
+      "line": "మూడో మెట్టు, ఎంపీ. జీతం లక్షా 24 వేలు. నియోజకవర్గ భత్యం 87 వేలు. ఆఫీసు ఖర్చు 75 వేలు. పైగా ఏడాదికి 34 విమాన టికెట్లు, 50 వేల యూనిట్ల కరెంట్!",
+      "on_screen_text": "ఎంపీ: ₹2,86,000",
+      "chapter_title": "ఎంపీ: ₹2,86,000 ప్యాకేజీ",
+      "scene_data": {
+        "title": "ఎంపీ నెల ప్యాకేజీ",
+        "header": "ఎంపీ",
+        "items": [
+          {
+            "label": "జీతం",
+            "value": 124000,
+            "display": "₹1,24,000"
+          },
+          {
+            "label": "నియోజకవర్గ భత్యం",
+            "value": 87000,
+            "display": "₹87,000"
+          },
+          {
+            "label": "ఆఫీసు ఖర్చు",
+            "value": 75000,
+            "display": "₹75,000"
+          }
+        ],
+        "total_label": "మొత్తం",
+        "total_display": "₹2,86,000"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "ఇది చాలా మందికి తెలియదు! 2025 మార్చిలో జీతం 24 వేలు పెంచి, 2023 ఏప్రిల్ నుంచే అమలు చేశారు!",
+      "on_screen_text": "పెంపు 2025లో, అమలు 2023 నుంచి!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "వెనక్కి వెళ్లిన పెంపు",
+        "events": [
+          {
+            "label": "2023 ఏప్రిల్",
+            "title": "ఇక్కడి నుంచే అమలు"
+          },
+          {
+            "label": "2025 మార్చి",
+            "title": "పెంపు ప్రకటన: +₹24,000"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఆ 24 నెలల పెంపే, 5 లక్షల 76 వేలు! అంటే సర్పంచ్‌కి 16 ఏళ్ల వేతనం!",
+      "on_screen_text": "బకాయే = సర్పంచ్ 16 ఏళ్లు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "24 నెలల పెంపు = సర్పంచ్..",
+        "value": 16,
+        "unit": "ఏళ్లు!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "వెనక్కి వెళ్లి పెంచుకోవచ్చా! అయితే నా పెన్షన్ కూడా, నా పెళ్లి రోజు నుంచి పెంచండి!",
+      "on_screen_text": "నా పెళ్లి రోజు నుంచి పెంచండి!",
+      "scene_data": {
+        "title": "అవ్వ డిమాండ్!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "50 వేల యూనిట్ల కరెంటా! మా ఇంట్లో ఒక ఫ్యాను, ఒక బల్బు. అది అయిపోవాలంటే, నేను ఇంకో నాలుగు జన్మలెత్తాలి!",
+      "on_screen_text": "నాకు నాలుగు జన్మలు కావాలి!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "50 వేల యూనిట్లా!"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "split_card",
+      "line": "ఇప్పుడు రెండో వైపు వినాలి. ఆ డబ్బంతా జేబులోకి వెళ్లదు! ఎంపీ ఆఫీసు ఖర్చులో, 50 వేలు సహాయకుల కోసమే!",
+      "on_screen_text": "అంతా జేబులోకి కాదు!",
+      "chapter_title": "రెండో వైపు కూడా వినండి",
+      "scene_data": {
+        "title": "ఎంపీ ఆఫీసు ఖర్చు",
+        "total_value": 75000,
+        "total_display": "₹75,000",
+        "prefix": "₹",
+        "left_label": "సహాయకులు",
+        "left_value": 50000,
+        "right_label": "స్టేషనరీ, పోస్టేజీ",
+        "right_value": 25000
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "కానీ ధరలు పెరిగితే, ఎంపీ జీతం ఐదేళ్లకోసారి సవరిస్తారు. సర్పంచ్ ఉత్తర్వులో ఆ ఏర్పాటు లేదు!",
+      "on_screen_text": "ఒకరికి సవరణ, ఒకరికి లేదు",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ధరలు పెరిగితే ఏమవుతుంది?",
+        "before_label": "సర్పంచ్",
+        "before_value": "అలాగే ₹3,000",
+        "after_label": "ఎంపీ",
+        "after_value": "ఐదేళ్లకోసారి సవరణ"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఇంకో నిజం! కారణం లేకుండా సభకి రాని సభ్యుల మీద చర్యకి, స్పష్టమైన నిబంధనలు లేవని, ఏపీ అసెంబ్లీ స్పీకరే చెప్పారు!",
+      "on_screen_text": "సభకి రాకపోయినా..?",
+      "join_previous": true,
+      "scene_data": {
+        "title": "స్పీకర్ ఏం చెప్పారంటే..",
+        "lines": [
+          "గైర్హాజరుపై స్పష్టమైన నిబంధనలు లేవు"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "నేను ఒక్క రోజు కూలీకి వెళ్లకపోతే, ఆ 312 ఎవరైనా ఇంటికి తెచ్చి ఇస్తారా? పని లేకపోతే, పైసా లేదు!",
+      "on_screen_text": "పని లేకపోతే, పైసా లేదు!",
+      "scene_data": {
+        "title": "కూలీ నియమం"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "ధరలు పెరిగితే అక్కడ జీతం పెరుగుతుంది. ఇక్కడ సర్పంచ్‌కి బీపీ పెరుగుతుంది!",
+      "on_screen_text": "ఇక్కడ పెరిగేది బీపీనే!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ధరలు పెరిగితే.."
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఇప్పుడు రెండో చేదు నిజం. మాజీ ఎంపీకి పెన్షన్, నెలకి కనీసం 31 వేలు!",
+      "on_screen_text": "మాజీ ఎంపీ పెన్షన్ ₹31,000",
+      "chapter_title": "ఒక్క రోజు ఎంపీ, జీవితాంతం పెన్షన్",
+      "scene_data": {
+        "title": "మాజీ ఎంపీ నెల పెన్షన్",
+        "value": 31000,
+        "prefix": "₹",
+        "unit": ""
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "చట్టం ఏమంటుందంటే, ఎంత కాలం పనిచేసినా సరే! అంటే ఒక్క రోజు ఎంపీ అయినా చాలు!",
+      "on_screen_text": "ఒక్క రోజైనా చాలు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఎన్నేళ్లు పనిచేయాలి?",
+        "doc_header": "ఎంపీల పెన్షన్ చట్టం",
+        "lines": [
+          "ఎంత కాలం పనిచేసినా: పెన్షన్",
+          "కనీస కాలం: లేదు"
+        ],
+        "stamp_text": "అర్హత",
+        "stamp_ok": true
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "మరి ప్రైవేట్ ఉద్యోగికి? పీఎఫ్ నెల పెన్షన్ కావాలంటే, కనీసం 10 ఏళ్లు పనిచేయాలి. కనీస పెన్షన్, వెయ్యి రూపాయలే!",
+      "on_screen_text": "ఉద్యోగికి 10 ఏళ్లు, ₹1,000!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "పెన్షన్ రావాలంటే..",
+        "before_label": "ప్రైవేట్ ఉద్యోగి",
+        "before_value": "10 ఏళ్లు",
+        "after_label": "ఎంపీ",
+        "after_value": "ఒక్క రోజు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఒక్క రోజుకే పెన్షనా! నేను జీవితమంతా పొలంలో నడుం వంచితే, నాకొచ్చేది నాలుగు వేలు!",
+      "on_screen_text": "జీవితమంతా పనిచేస్తే ₹4,000!",
+      "scene_data": {
+        "title": "అవ్వ కష్టం చూడండి"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_slate",
+      "expression": "laughing",
+      "line": "పలక మీద చూడు! ఒక్క మాజీ ఎంపీ పెన్షన్‌తో, దాదాపు ఎనిమిది మంది అవ్వలకి పెన్షన్ ఇవ్వచ్చు! ఎనిమిది మంది అవ్వలం ఒక చోట చేరితే, ఊరే దద్దరిల్లుతుంది!",
+      "on_screen_text": "దాదాపు 8 మంది అవ్వలు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "మాజీ ఎంపీ ÷ అవ్వ",
+        "formula": "31,000 ÷ 4,000",
+        "value": 8,
+        "result_display": "దాదాపు 8",
+        "result_label": "అవ్వల నెల పెన్షన్లు"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "question_answer",
+      "line": "ఇంకో ట్విస్ట్! ఒకే మనిషి మాజీ ఎమ్మెల్యే, మాజీ ఎంపీ కూడా అయితే? రెండు పెన్షన్లూ తీసుకునే వీలు చట్టంలో ఉంది!",
+      "on_screen_text": "రెండు పెన్షన్లూ వస్తాయా?",
+      "chapter_title": "డబుల్ పెన్షన్ అసలు లెక్క",
+      "scene_data": {
+        "title": "డబుల్ పెన్షన్",
+        "question": "మాజీ ఎమ్మెల్యే + మాజీ ఎంపీ అయితే?",
+        "answer": "చట్ట ప్రకారం రెండూ తీసుకోవచ్చు!"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bill_breakdown",
+      "line": "ఏపీ మాజీ ఎమ్మెల్యేకి కనీసం 30 వేలు. ఎంపీ పెన్షన్ 31 వేలు. కలిపితే నెలకి 61 వేలు! మళ్లీ పదవిలో ఉంటే మాత్రం, పరిమితులున్నాయి.",
+      "on_screen_text": "కనీసం ₹61,000!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "రెండు పెన్షన్లు కలిపితే",
+        "header": "నెలకి",
+        "items": [
+          {
+            "label": "మాజీ ఎమ్మెల్యే (కనీసం)",
+            "value": 30000,
+            "display": "₹30,000"
+          },
+          {
+            "label": "మాజీ ఎంపీ (కనీసం)",
+            "value": 31000,
+            "display": "₹31,000"
+          }
+        ],
+        "total_label": "కనీసం",
+        "total_display": "₹61,000"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "మరి మాజీ సర్పంచ్‌కి? గౌరవ వేతనం ఉత్తర్వులో, పెన్షన్ మాటే లేదు!",
+      "on_screen_text": "మాజీ సర్పంచ్‌కి?",
+      "join_previous": true,
+      "scene_data": {
+        "title": "మాజీ సర్పంచ్ పెన్షన్?",
+        "doc_header": "2015 ఉత్తర్వు",
+        "lines": [
+          "నెల గౌరవ వేతనం: ఉంది",
+          "పెన్షన్: మాటే లేదు"
+        ],
+        "stamp_text": "లేదు",
+        "stamp_ok": false
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "మూడో చేదు నిజం, ఏపీ బడ్జెట్ పుస్తకంలోనే ఉంది! ఈ ఏడాది ఎమ్మెల్యేలు, ఎమ్మెల్సీలకి 67 కోట్లు. మాజీల పెన్షన్, వైద్యానికి 38 కోట్లు. మొత్తం 13,043 మంది సర్పంచ్‌లకి లెక్కేస్తే, దాదాపు 47 కోట్లే!",
+      "on_screen_text": "బడ్జెట్‌లో దాగిన లెక్క!",
+      "chapter_title": "బడ్జెట్ పుస్తకంలో దాగిన లెక్క",
+      "scene_data": {
+        "title": "ఏడాదికి ఎవరికి ఎంత?",
+        "bars": [
+          {
+            "label": "ఎమ్మెల్యేలు, ఎమ్మెల్సీలు",
+            "value": 67,
+            "display": "₹67 కోట్లు"
+          },
+          {
+            "label": "13,043 మంది సర్పంచ్‌లు",
+            "value": 47,
+            "display": "₹47 కోట్లు"
+          },
+          {
+            "label": "మాజీ సభ్యులు",
+            "value": 38,
+            "display": "₹38 కోట్లు"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "ఇంకా చేదు! 2022లో పంచాయతీలకి రావాల్సిన కేంద్ర నిధులు, కరెంటు బకాయిలకి సర్దేశారని, రాష్ట్ర ఆర్థిక సంఘం నివేదికలోనే ఉంది!",
+      "on_screen_text": "ఊరి నిధులు కరెంటు బిల్లుకి!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఊరి డబ్బు ఏమైంది?",
+        "doc_header": "రాష్ట్ర ఆర్థిక సంఘం నివేదిక",
+        "lines": [
+          "2022: కేంద్ర నిధులు",
+          "చేరింది: కరెంటు బకాయిలకి"
+        ],
+        "stamp_text": "సర్దుబాటు",
+        "stamp_ok": false
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "అంటే సర్పంచ్ చేతిలో ఖాళీ సంచి పెట్టి, సంతకి వెళ్లి అన్నీ కొనుక్కురా అన్నట్టుంది!",
+      "on_screen_text": "చేతిలో ఖాళీ సంచి!",
+      "chapter_title": "అవ్వ అసలు ప్రశ్న",
+      "scene_data": {
+        "title": "ఖాళీ సంచి సర్పంచ్"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "నేను ఎవరినీ తిట్టను బాబూ! పెద్ద పదవికి పెద్ద ఖర్చులుంటాయి. కానీ మా వీధి లైటు ఆరిపోతే, ఢిల్లీకి ఫోన్ చెయ్యను కదా! నా తలుపుకి దగ్గరున్న మనిషికే, అందరికంటే తక్కువెందుకు?",
+      "on_screen_text": "దగ్గరున్న మనిషికే తక్కువెందుకు?",
+      "join_previous": true,
+      "scene_data": {
+        "title": "అసలు ప్రశ్న ఇదే!"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఇప్పుడు మీ ఫ్రీ ఆయుధం! సమాచార హక్కు దరఖాస్తు. ఏపీలో గ్రామ స్థాయి ఆఫీసుకి ఫీజు, సున్నా!",
+      "on_screen_text": "మీ ఫ్రీ ఆయుధం: ఆర్టీఐ",
+      "chapter_title": "మీ ఊళ్లో వాడే ఫ్రీ ఆయుధం",
+      "scene_data": {
+        "title": "మీ ఫ్రీ ఆయుధం",
+        "lines": [
+          "సమాచార హక్కు దరఖాస్తు, ఫీజు ₹0!"
+        ],
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "తెల్ల కాగితం మీద రాయండి. మా పంచాయతీకి ఈ ఏడాది ఎంత డబ్బు వచ్చింది? దేనికి ఖర్చయింది? 30 రోజుల్లో సమాధానం ఇవ్వాలి!",
+      "on_screen_text": "30 రోజుల్లో సమాధానం!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "ఇలా అడగండి",
+        "steps": [
+          "మా పంచాయతీకి ఎంత డబ్బు వచ్చింది?",
+          "దేనికి ఖర్చయింది?",
+          "30 రోజుల్లో సమాధానం"
+        ]
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "గుర్తుంచుకోండి. సర్పంచ్ 3 వేలు. ఎమ్మెల్యే లక్షా 25 వేలు. ఎంపీ 2 లక్షల 86 వేలు! తేడా 95 రెట్లు!",
+      "on_screen_text": "మొత్తం తేడా 95 రెట్లు!",
+      "join_previous": true,
+      "scene_data": {
+        "title": "నెలకి ఎవరికి ఎంత?",
+        "bars": [
+          {
+            "label": "సర్పంచ్",
+            "value": 3000,
+            "display": "₹3,000"
+          },
+          {
+            "label": "ఏపీ ఎమ్మెల్యే",
+            "value": 125000,
+            "display": "₹1,25,000"
+          },
+          {
+            "label": "ఎంపీ",
+            "value": 286000,
+            "display": "₹2,86,000"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఫీజు సున్నానా! అయితే మొదటి అర్జీ నాదే! కొత్త సర్పంచ్ గారూ, భయపడకండి. టీ నేనే ఇస్తాను, లెక్క మీరు చెప్పండి!",
+      "on_screen_text": "టీ నాది, లెక్క మీది!",
+      "chapter_title": "మీ తీర్పు చెప్పండి",
+      "scene_data": {
+        "title": "మొదటి అర్జీ అవ్వదే!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "ఇప్పుడు మీ వంతు! సర్పంచ్ వేతనం పెంచాలా? ఎంపీ ప్యాకేజీ తగ్గించాలా? లేక రెండూ సరిగ్గానే ఉన్నాయా? మీ ఊరి పేరుతో సహా, కామెంట్‌లో తీర్పు చెప్పండి!",
+      "on_screen_text": "పెంచాలా? తగ్గించాలా? సరిపోయిందా?",
+      "join_previous": true,
+      "scene_data": {}
+    }
+  ]
+}

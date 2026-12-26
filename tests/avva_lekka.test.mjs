@@ -13,12 +13,12 @@ import {
 } from '../scripts/lib/avva_lekka.mjs';
 import { ALL_SCENES } from '../scripts/lib/scene_selector.mjs';
 
-test('config/avva_config.json defines ₹4,000 unit with official source, 3 series, 12 settings, 7 expressions, and moods', () => {
+test('config/avva_config.json defines ₹4,000 unit with official source, 4 series, 12 settings, 7 expressions, and moods', () => {
   const cfg = loadAvvaConfig();
   assert.equal(cfg.signature_series, 'avva_lekka');
   assert.equal(cfg.unit.amount_inr, 4000);
   assert.ok(/^https:\/\//.test(cfg.unit.source_url));
-  assert.deepEqual(Object.keys(cfg.series).sort(), ['avva_adigindi', 'avva_jagratta', 'avva_lekka']);
+  assert.deepEqual(Object.keys(cfg.series).sort(), ['avva_adigindi', 'avva_jagratta', 'avva_katha', 'avva_lekka']);
   assert.deepEqual(cfg.settings, [
     'tea_stall', 'bus_stop', 'bank', 'ration_shop', 'farm', 'secretariat',
     'home', 'doorstep', 'village_street', 'school', 'roadside', 'office_queue'

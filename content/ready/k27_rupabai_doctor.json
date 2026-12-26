@@ -1,0 +1,153 @@
+{
+  "id": "avva_k27_rupabai_doctor",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "office_queue",
+  "topic": "rupa_bai_furdoonji",
+  "title": "ప్రపంచంలో మొదటి మత్తు డాక్టరమ్మ.. హైదరాబాద్‌లో!",
+  "thumbnail_text": "మొదటి మహిళా\nమత్తు డాక్టర్!",
+  "cover": {
+    "top": "ప్రపంచంలోనే.. మన దగ్గర",
+    "prop": "shield",
+    "prop_label": "1889",
+    "expression": "proud"
+  },
+  "claims": [
+    {
+      "text": "రూపాబాయి ఫర్దూన్జీ ప్రపంచంలో మొదటి మహిళా అనస్థటిస్ట్.",
+      "source_url": "https://en.wikipedia.org/wiki/Rupa_Bai_Furdoonji",
+      "source_quote": "an Indian Parsi doctor who was the world's first female anesthetist"
+    },
+    {
+      "text": "1885లో చేరిన ఐదుగురు (5) మహిళల్లో ఒకరు.",
+      "value": 1885,
+      "source_url": "https://en.wikipedia.org/wiki/Rupa_Bai_Furdoonji",
+      "source_quote": "In 1885, Furdoonji began her studies and was one of five women"
+    },
+    {
+      "text": "1889లో పట్టా.",
+      "value": 1889,
+      "source_url": "https://en.wikipedia.org/wiki/Rupa_Bai_Furdoonji",
+      "source_quote": "In 1889, she obtained a degree of Hakeem"
+    },
+    {
+      "text": "1909లో ఎడిన్‌బర్గ్.",
+      "value": 1909,
+      "source_url": "https://en.wikipedia.org/wiki/Rupa_Bai_Furdoonji",
+      "source_quote": "In 1909, with the encouragement from Annie Besant"
+    },
+    {
+      "text": "1889 నుంచి 1917 దాకా హైదరాబాద్ ఆస్పత్రుల్లో సేవ.",
+      "value": 1917,
+      "source_url": "https://en.wikipedia.org/wiki/Rupa_Bai_Furdoonji",
+      "source_quote": "From 1889 to 1917, she had administered anaesthesia"
+    },
+    {
+      "text": "క్లోరోఫామ్ కమిషన్ రిపోర్ట్ లాన్సెట్‌లో.",
+      "source_url": "https://en.wikipedia.org/wiki/Hyderabad_Chloroform_Commission",
+      "source_quote": "The commission's findings were published in The Lancet in 1890"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "నా కాలంలో ఆడపిల్లని బడికి పంపడమే కష్టం! అంతకు ముందు, ఆడవాళ్ళు డాక్టర్ అయ్యారా?",
+      "on_screen_text": "ఆ రోజుల్లో డాక్టరమ్మా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అయ్యారు అవ్వా! 1889, హైదరాబాద్. రూపాబాయి ఫర్దూన్జీ! ప్రపంచంలోనే మొదటి మహిళా మత్తు డాక్టర్ అంటారు!",
+      "on_screen_text": "రూపాబాయి ఫర్దూన్జీ, 1889",
+      "scene_data": {
+        "title": "రూపాబాయి ఫర్దూన్జీ",
+        "display": "1889"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ప్రపంచంలోనే మొదటా? లండన్‌లో కాదు, అమెరికాలో కాదు, మన హైదరాబాద్‌లోనా!",
+      "on_screen_text": "లండన్ కాదు, మన హైదరాబాద్!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "people_grid",
+      "line": "అవును! 1885లో ఆ మెడికల్ కాలేజీలో చేరిన అమ్మాయిలు, మొత్తం ఐదుగురే! అందులో ఈమె ఒకరు!",
+      "on_screen_text": "ఐదుగురు అమ్మాయిల్లో ఒకరు!",
+      "scene_data": {
+        "title": "హైదరాబాద్ మెడికల్ కాలేజీ",
+        "unit": "అమ్మాయిలు, 1885",
+        "total_value": 5,
+        "total_icons": 5,
+        "legend": "అమ్మాయిలు, 1885"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "కత్తి పట్టే డాక్టర్ కూడా, ముందు ఈమె కోసం ఆగాల్సిందే! మత్తు లేకపోతే ఆపరేషనే లేదు!",
+      "on_screen_text": "మత్తు లేకపోతే ఆపరేషనే లేదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "క్లోరోఫామ్ సేఫా కాదా తేల్చడానికి, హైదరాబాద్‌లోనే కమిషన్ వేశారు! ఆ రిపోర్ట్, లాన్సెట్ పత్రికలో వచ్చింది!",
+      "on_screen_text": "హైదరాబాద్ రిపోర్ట్ లాన్సెట్‌లో!",
+      "scene_data": {
+        "title": "హైదరాబాద్ కమిషన్",
+        "doc_header": "లాన్సెట్ పత్రిక",
+        "lines": [
+          "క్లోరోఫామ్ సేఫా?",
+          "హైదరాబాద్ కమిషన్ రిపోర్ట్"
+        ],
+        "stamp_text": "ప్రచురణ",
+        "stamp_ok": true
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "ఆడపిల్లకి చదువెందుకు అన్నవాళ్ళకి, ఈమె ఇచ్చిన సూది మందు ఇదే!",
+      "on_screen_text": "అదీ అసలైన సూది మందు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "అక్కడితో ఆగలేదు! 1909లో ఎడిన్‌బర్గ్‌లో పై చదువు! 1917 దాకా, హైదరాబాద్ ఆస్పత్రుల్లో సేవ!",
+      "on_screen_text": "1889 నుంచి 1917 దాకా సేవ",
+      "scene_data": {
+        "title": "చదువు ఆపని డాక్టరమ్మ",
+        "events": [
+          {
+            "label": "1885",
+            "title": "మెడికల్ కాలేజీలో చేరిక"
+          },
+          {
+            "label": "1909",
+            "title": "ఎడిన్‌బర్గ్‌లో పై చదువు"
+          },
+          {
+            "label": "1917",
+            "title": "దాకా హైదరాబాద్‌లో సేవ"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "ఈ పేరు మీరు ముందెప్పుడైనా విన్నారా? మీ ఇంట్లో చదువుకునే ఆడపిల్లకి, ఈ కథ పంపండి!",
+      "on_screen_text": "ఈ పేరు ముందు విన్నారా?"
+    }
+  ]
+}

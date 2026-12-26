@@ -1,0 +1,127 @@
+{
+  "id": "avva_k16_sriramulu_first_fast",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "serious",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "potti_sriramulu",
+  "title": "పొట్టి శ్రీరాములు.. మనం మర్చిపోయిన దీక్ష!",
+  "thumbnail_text": "మర్చిపోయిన\nదీక్ష!",
+  "cover": {
+    "top": "పొట్టి శ్రీరాములు..",
+    "prop": "none",
+    "expression": "worried"
+  },
+  "claims": [
+    {
+      "text": "నెల్లూరు మూలపేట వేణుగోపాలస్వామి గుడిలో దళితుల ప్రవేశం కోసం దీక్ష; హక్కు దక్కింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Potti_Sreeramulu",
+      "source_quote": "He fasted in support of Dalit entry rights to the Venu Gopala Swamy Temple in Moolapeta, Nellore, rights which were eventually secured"
+    },
+    {
+      "text": "గాంధీ మాట: ఇంకో 11 మంది ఉంటే ఏడాదిలో స్వాతంత్ర్యం.",
+      "source_url": "https://en.wikipedia.org/wiki/Potti_Sreeramulu",
+      "source_quote": "If only I have eleven more followers like Sreeramulu I will win freedom from British rule in a year"
+    },
+    {
+      "text": "1952లో దాదాపు 58 రోజుల దీక్ష.",
+      "value": 58,
+      "source_url": "https://en.wikipedia.org/wiki/Potti_Sreeramulu",
+      "source_quote": "58-day hunger strike in 1952"
+    },
+    {
+      "text": "1952 డిసెంబర్ 19న నెహ్రూ ప్రకటన.",
+      "value": 19,
+      "source_url": "https://en.wikipedia.org/wiki/Potti_Sreeramulu",
+      "source_quote": "On 19 December 1952, Prime Minister Nehru announced that a separate Andhra state would be formed"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "పొట్టి శ్రీరాములు అంటే, ఆంధ్ర రాష్ట్రం కోసం దీక్ష. ఇది ప్రతి పిల్లాడికీ తెలుసు కదా!",
+      "on_screen_text": "ఇది అందరికీ తెలుసు కదా!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అంతకు ముందు చేసిన దీక్ష తెలుసా అవ్వా? నెల్లూరు మూలపేటలో, వేణుగోపాలస్వామి గుడి. దళితులకి లోపలికి ప్రవేశం లేదు!",
+      "on_screen_text": "దళితులకి ప్రవేశం లేదు!",
+      "scene_data": {
+        "title": "నెల్లూరు, మూలపేట గుడి",
+        "lines": [
+          "దళితులకి గుడిలోకి ప్రవేశం లేదు"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "దేవుడి ముందు కూడా తేడాలా? మరి ఆయన ఏం చేశారు?",
+      "on_screen_text": "దేవుడి ముందు కూడా తేడాలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "అన్నం మానేశారు! ఆ దీక్ష తర్వాత, దళితులకి గుడి ప్రవేశ హక్కు దక్కింది. తలుపులు తెరుచుకున్నాయి!",
+      "on_screen_text": "తలుపులు తెరుచుకున్నాయి!",
+      "scene_data": {
+        "title": "ఒక దీక్ష మార్చింది",
+        "before_label": "దీక్షకి ముందు",
+        "before_value": "ప్రవేశం లేదు",
+        "after_label": "దీక్ష తర్వాత",
+        "after_value": "ప్రవేశ హక్కు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "తన కోసం కాదు, పక్కవాడి కోసం ఆకలితో ఉన్నాడు. అదీ మనిషంటే!",
+      "on_screen_text": "పక్కవాడి కోసం ఆకలితో ఉన్నాడు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "గాంధీ కూడా అన్నారట. ఇలాంటి వాళ్ళు ఇంకో పదకొండు మంది ఉంటే, ఏడాదిలో స్వాతంత్ర్యం తెస్తానని!",
+      "on_screen_text": "ఇలాంటి వాళ్ళు ఇంకో 11 మంది ఉంటే..",
+      "scene_data": {
+        "quote": "ఇలాంటి వాళ్ళు ఇంకో 11 మంది ఉంటే, ఏడాదిలో స్వాతంత్ర్యం తెస్తాను",
+        "speaker": "గాంధీ అన్నట్టు చెబుతారు",
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "అంత గట్టి మనిషి! మరి చివరి దీక్ష ఎన్ని రోజులు చేశారు?",
+      "on_screen_text": "చివరి దీక్ష ఎన్ని రోజులు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "1952, మద్రాస్. దాదాపు 58 రోజులు! ప్రాణం పోయింది. కొద్ది రోజులకే, డిసెంబర్ 19న, నెహ్రూ ఆంధ్ర రాష్ట్రం ప్రకటించారు!",
+      "on_screen_text": "దాదాపు 58 రోజులు",
+      "scene_data": {
+        "title": "చివరి దీక్ష, 1952",
+        "value": 58,
+        "display": "58",
+        "unit": "రోజులు (దాదాపు)"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "sad",
+      "line": "రాష్ట్రం కోసం చేసిన దీక్షకి విగ్రహాలు కట్టాం. గుడి తలుపు కోసం చేసిన దీక్షని, ఎందుకు మర్చిపోయాం?",
+      "on_screen_text": "ఆ దీక్షని ఎందుకు మర్చిపోయాం?"
+    }
+  ]
+}

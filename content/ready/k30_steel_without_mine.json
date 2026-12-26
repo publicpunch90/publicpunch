@@ -1,0 +1,152 @@
+{
+  "id": "avva_k30_steel_without_mine",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "serious",
+  "evergreen": false,
+  "series": "avva_adigindi",
+  "setting": "roadside",
+  "topic": "vizag_steel",
+  "expires_on": "2027-03-31",
+  "recheck_before_posting": true,
+  "title": "ఇనుము గని లేని ఉక్కు ఫ్యాక్టరీ!",
+  "thumbnail_text": "గని లేని\nఉక్కు ఫ్యాక్టరీ!",
+  "cover": {
+    "top": "వైజాగ్ స్టీల్..",
+    "prop": "question",
+    "expression": "worried"
+  },
+  "claims": [
+    {
+      "text": "సొంత ఇనుప ఖనిజం గని లేదు.",
+      "source_url": "https://janataweekly.org/articles/vizag-steel-a-peoples-steel-plant-and-the-struggle-against-privatisation",
+      "source_quote": "lack of dedicated (captive) iron ore mines"
+    },
+    {
+      "text": "1966 ఉద్యమంలో 32 మంది అమరులు.",
+      "value": 1966,
+      "source_url": "https://thetricontinental.org/dossier-55-visakhapatnam-steel-plant/",
+      "source_quote": "thirty-two martyrs killed in 1966"
+    },
+    {
+      "text": "64 ఊళ్ళు ఖాళీ; 22 వేల (22,000) ఎకరాలు.",
+      "value": 64,
+      "source_url": "https://janataweekly.org/articles/vizag-steel-a-peoples-steel-plant-and-the-struggle-against-privatisation",
+      "source_quote": "About 64 villages were relocated"
+    },
+    {
+      "text": "22 వేల ఎకరాలు రైతులు ఇచ్చారు.",
+      "value": 22000,
+      "source_url": "https://janataweekly.org/articles/vizag-steel-a-peoples-steel-plant-and-the-struggle-against-privatisation",
+      "source_quote": "16,500 farmers sacrificed 22,000 acres for the plant"
+    },
+    {
+      "text": "1991లో దేశానికి అంకితం.",
+      "value": 1991,
+      "source_url": "https://janataweekly.org/articles/vizag-steel-a-peoples-steel-plant-and-the-struggle-against-privatisation",
+      "source_quote": "dedicated the plant to the nation"
+    },
+    {
+      "text": "11,440 కోట్ల ప్యాకేజీ.",
+      "value": 11440,
+      "source_url": "https://www.telugubulletin.com/vizag-steel-turns-profitable-again-chandrababus-push-pays-off-239186",
+      "source_quote": "massive financial package of ₹11,440 crore"
+    },
+    {
+      "text": "2026 నవంబర్‌లో 11 కోట్ల క్యాష్ లాభం అని మంత్రి ప్రకటన.",
+      "value": 11,
+      "source_url": "https://www.telugubulletin.com/vizag-steel-turns-profitable-again-chandrababus-push-pays-off-239186",
+      "source_quote": "cash profit of ₹11 crore"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "హోటల్ పెట్టి, ప్రతి గింజా పక్కింట్లో కొంటే? లాభం పక్కింటికే కదా!",
+      "on_screen_text": "ప్రతి గింజా పక్కింట్లో కొంటే?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "వైజాగ్ స్టీల్ కథ అదే అవ్వా! అంత పెద్ద ఉక్కు ఫ్యాక్టరీకి, సొంత ఇనుప ఖనిజం గని లేదు!",
+      "on_screen_text": "సొంత ఇనుప గని లేదు!",
+      "scene_data": {
+        "title": "వైజాగ్ స్టీల్",
+        "lines": [
+          "సొంత ఇనుప ఖనిజం గని లేదు!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "గని లేకుండా ఉక్కు ఎలా? ఫ్యాక్టరీ ఊరికే వచ్చిందా, పోరాడి తెచ్చుకున్నామా?",
+      "on_screen_text": "పోరాడి తెచ్చుకున్నామా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "పోరాడి! 1966లో, విశాఖ ఉక్కు ఆంధ్రుల హక్కు అని జనం రోడ్డెక్కారు. ఆ ఉద్యమంలో, 32 మంది ప్రాణాలు ఇచ్చారు!",
+      "on_screen_text": "32 మంది ప్రాణాలు",
+      "scene_data": {
+        "title": "విశాఖ ఉక్కు, 1966",
+        "value": 32,
+        "display": "32",
+        "unit": "మంది ప్రాణాలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "sad",
+      "line": "32 కుటుంబాలు దీపం ఆర్పుకుంటే, ఒక ఫ్యాక్టరీ వెలిగింది! మరి భూమి ఎవరిచ్చారు?",
+      "on_screen_text": "మరి భూమి ఎవరిచ్చారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "రైతులు! 64 ఊళ్ళు ఖాళీ అయ్యాయి. 22 వేల ఎకరాలు ఇచ్చారు. 1991లో, ఫ్యాక్టరీ దేశానికి అంకితమైంది!",
+      "on_screen_text": "64 ఊళ్ళు, 22 వేల ఎకరాలు",
+      "scene_data": {
+        "title": "ఫ్యాక్టరీ కోసం ఇచ్చింది",
+        "steps": [
+          "64 ఊళ్ళు ఖాళీ",
+          "22 వేల ఎకరాల భూమి",
+          "1991లో దేశానికి అంకితం"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "ప్రాణాలు ఇచ్చాం, పొలాలు ఇచ్చాం. మరి ఇప్పుడు పరిస్థితి ఎలా ఉంది?",
+      "on_screen_text": "ఇప్పుడు పరిస్థితి ఎలా ఉంది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "కేంద్రం 11,440 కోట్ల ప్యాకేజీ ఇచ్చింది. నవంబర్‌లో 11 కోట్ల క్యాష్ లాభమని మంత్రి చెప్పారు!",
+      "on_screen_text": "11,440 కోట్ల ప్యాకేజీ",
+      "scene_data": {
+        "title": "కేంద్రం ప్యాకేజీ",
+        "prefix": "₹",
+        "value": 11440,
+        "display": "₹11,440",
+        "unit": "కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ప్యాకేజీ వచ్చింది, మంచిదే. మరి సొంత గని? బియ్యం లేని హోటల్, ఎన్నాళ్ళు నడుస్తుంది? మీరేమంటారు?",
+      "on_screen_text": "ప్యాకేజీ సరే. మరి గని?"
+    }
+  ]
+}

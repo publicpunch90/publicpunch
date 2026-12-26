@@ -1,0 +1,147 @@
+{
+  "id": "avva_k22_tree_saved_150",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "serious",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "roadside",
+  "topic": "musi_flood_1908",
+  "title": "150 మందిని మోసిన చింత చెట్టు!",
+  "thumbnail_text": "ఒక్క చెట్టు\n150 ప్రాణాలు!",
+  "cover": {
+    "top": "హైదరాబాద్, 1908",
+    "prop": "none",
+    "expression": "worried"
+  },
+  "claims": [
+    {
+      "text": "1908 సెప్టెంబర్ 28 మూసీ వరద; చింత చెట్టు 150 మందికి పైగా ప్రాణాలు కాపాడింది; 1 చెట్టు.",
+      "value": 150,
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "tamarind tree inside Osmania Hospital saved over 150 people who climbed it"
+    },
+    {
+      "text": "36 గంటల్లో 17 అంగుళాల వర్షం.",
+      "value": 17,
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "In 36 hours, 17 inches of rainfall was recorded"
+    },
+    {
+      "text": "80 వేలకి (80,000) పైగా ఇళ్ళు కూలాయి.",
+      "value": 80000,
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "The flood razed over 80,000 houses"
+    },
+    {
+      "text": "దాదాపు 15 వేల (15,000) మంది మరణించారు.",
+      "value": 15000,
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "Around 15,000 people had died"
+    },
+    {
+      "text": "నిజాం ధోతీ కట్టుకుని మూసీకి పూజ.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "In response Nizam Mahbub Ali Khan wore a dhoti"
+    },
+    {
+      "text": "విశ్వేశ్వరయ్యని పిలిచారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Musi_Flood_of_1908",
+      "source_quote": "The Nizam invited M. Visvesvaraya to advise and assist"
+    },
+    {
+      "text": "చెట్టు ఉస్మానియా ఆస్పత్రి ఆవరణలో ఉంది (2026).",
+      "source_url": "https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/city-recalls-tamarind-tree-that-save-150-people-1991342",
+      "source_quote": "was held at the Tamarind Tree on the Osmania General Hospital premises"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "చుట్టూ నీళ్ళు! ఇల్లు మునిగింది, రోడ్డు మునిగింది. కనిపించేది ఒక్క చింత చెట్టే! ఏం చేస్తావు?",
+      "on_screen_text": "కనిపించేది ఒక్క చింత చెట్టే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఆ చెట్టే ఎక్కారు అవ్వా! 1908, హైదరాబాద్. ఆ ఒక్క చెట్టు, 150 మందికి పైగా ప్రాణాలు కాపాడింది!",
+      "on_screen_text": "150 మందికి పైగా!",
+      "scene_data": {
+        "title": "ఒక్క చింత చెట్టు, 1908",
+        "value": 150,
+        "display": "150+",
+        "unit": "మంది బతికారు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఒక చెట్టు మీద 150 మందా? అంత వాన ఎలా పడింది నాయనా?",
+      "on_screen_text": "అంత వాన ఎలా పడింది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "36 గంటల్లో 17 అంగుళాల వర్షం! మూసీ నది ఊళ్ళోకి వచ్చేసింది. 80 వేలకి పైగా ఇళ్ళు కూలిపోయాయి!",
+      "on_screen_text": "80 వేలకి పైగా ఇళ్ళు!",
+      "scene_data": {
+        "title": "మూసీ వరద, 1908",
+        "steps": [
+          "36 గంటల వాన",
+          "17 అంగుళాల వర్షం",
+          "80 వేలకి పైగా ఇళ్ళు కూలాయి"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "sad",
+      "line": "అయ్యో! ఇళ్ళు పోతే కట్టుకోవచ్చు. మరి మనుషులు?",
+      "on_screen_text": "మరి మనుషులు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "దాదాపు 15 వేల మంది ప్రాణాలు కోల్పోయారని అంచనా. అప్పటి నిజాం ధోతీ కట్టుకుని, మూసీకి పూజ చేశారు!",
+      "on_screen_text": "దాదాపు 15 వేల మంది",
+      "scene_data": {
+        "title": "ప్రాణనష్టం అంచనా",
+        "value": 15000,
+        "display": "15,000",
+        "unit": "మంది (అంచనా)"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "నదికి దణ్ణం పెట్టాడు, మంచిదే. మళ్ళీ రాకుండా ఏం చేశారు?",
+      "on_screen_text": "మళ్ళీ రాకుండా ఏం చేశారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "పెద్ద ఇంజనీరు విశ్వేశ్వరయ్యని పిలిచారు! వరదని ఆపే ప్లాన్ వేయించారు. ఆ చింత చెట్టు, ఉస్మానియా ఆస్పత్రిలో ఇప్పటికీ ఉంది!",
+      "on_screen_text": "ఆ చెట్టు ఇప్పటికీ ఉంది!",
+      "scene_data": {
+        "title": "విశ్వేశ్వరయ్య ప్లాన్",
+        "lines": [
+          "వరదని ఆపే ప్లాన్ వేయించారు"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "worried",
+      "line": "చెట్టు ఉంది, మూసీ ఉంది, ఒడ్డున ఇళ్ళూ ఉన్నాయి! మళ్ళీ అంత వాన పడితే, మనం ఎక్కడానికి ఏముంది?",
+      "on_screen_text": "మళ్ళీ అంత వాన పడితే?"
+    }
+  ]
+}

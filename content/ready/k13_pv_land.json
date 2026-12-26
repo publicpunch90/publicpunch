@@ -1,0 +1,164 @@
+{
+  "id": "avva_k13_pv_land",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "farm",
+  "topic": "pv_narasimha_rao",
+  "title": "సొంత భూమే వదిలేసిన ముఖ్యమంత్రి!",
+  "thumbnail_text": "500 ఎకరాలు\nవదిలేశారు!",
+  "cover": {
+    "top": "సొంత చట్టం కోసం..",
+    "prop": "document",
+    "prop_label": "పట్టా",
+    "prop_sub": "500 ఎకరాలు",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "కుటుంబం ఆధీనంలోని 500 ఎకరాలకి పైగా భూమి ప్రభుత్వానికి ఇచ్చారు.",
+      "value": 500,
+      "source_url": "https://www.theweek.in/news/india/2020/06/28/pv-narasimha-rao-a-rare-landlord-who-donated-more-than-500-acres.amp.html",
+      "source_quote": "given away more than 500 acres of the land under the family’s control to the government"
+    },
+    {
+      "text": "వందల ఎకరాలున్న భూస్వామి కుటుంబం.",
+      "source_url": "https://www.theweek.in/news/india/2020/06/28/pv-narasimha-rao-a-rare-landlord-who-donated-more-than-500-acres.amp.html",
+      "source_quote": "born in a family of landlords holding hundreds of acres"
+    },
+    {
+      "text": "1971లో ముఖ్యమంత్రిగా భూసంస్కరణలు.",
+      "value": 1971,
+      "source_url": "https://en.wikipedia.org/wiki/P._V._Narasimha_Rao",
+      "source_quote": "became the Chief minister of Andhra Pradesh in 1971 and implemented land reforms"
+    },
+    {
+      "text": "భూస్వాములు వ్యతిరేకించారు.",
+      "source_url": "https://www.theweek.in/news/india/2020/06/28/pv-narasimha-rao-a-rare-landlord-who-donated-more-than-500-acres.amp.html",
+      "source_quote": "it was the landed gentry of Andhra, Rayalaseema and Telangana regions who were respons"
+    },
+    {
+      "text": "జై ఆంధ్ర ఉద్యమం, మంత్రుల రాజీనామాలు; 1973 జనవరి 10న రాజీనామా.",
+      "value": 1973,
+      "source_url": "https://en.wikipedia.org/wiki/Jai_Andhra_movement",
+      "source_quote": "he had to resign as Chief minister of Andhra Pradesh on 10 January 1973"
+    },
+    {
+      "text": "1991లో ప్రధాని.",
+      "value": 1991,
+      "source_url": "https://www.theweek.in/news/india/2020/06/28/pv-narasimha-rao-a-rare-landlord-who-donated-more-than-500-acres.amp.html",
+      "source_quote": "took oath as the prime minister of India"
+    },
+    {
+      "type": "derived",
+      "text": "1973 నుంచి 1991కి 18 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 1991,
+        "before": 1973
+      },
+      "rounding": "exact",
+      "value": 18
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "నా పొలం గట్టు మీద జానెడు భూమికే, పక్కోడు కోర్టుకెళ్ళాడు! భూమి ఎవరైనా ఊరికే వదులుతారా?",
+      "on_screen_text": "భూమి ఎవరైనా ఊరికే వదులుతారా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఒక ముఖ్యమంత్రి వదిలారు అవ్వా! కుటుంబం చేతిలో ఉన్న భూమిలో, 500 ఎకరాలకి పైగా ప్రభుత్వానికి ఇచ్చేశారు!",
+      "on_screen_text": "500 ఎకరాలకి పైగా!",
+      "scene_data": {
+        "title": "ప్రభుత్వానికి ఇచ్చిన భూమి",
+        "value": 500,
+        "display": "500+",
+        "unit": "ఎకరాలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "500 ఎకరాలా? అంత భూమి చూడాలంటే నాకు రెండు రోజులు నడవాలి! ఎవరాయన?",
+      "on_screen_text": "500 ఎకరాలా? ఎవరాయన?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "పీవీ నరసింహారావు! 1971లో ముఖ్యమంత్రి. వందల ఎకరాల భూస్వామి కుటుంబం. తెచ్చింది మాత్రం, భూసంస్కరణలు!",
+      "on_screen_text": "పీవీ నరసింహారావు, 1971",
+      "scene_data": {
+        "title": "భూస్వామి ఇంటి నుంచి..",
+        "lines": [
+          "భూసంస్కరణలు తెచ్చిన సీఎం!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "నీతి చెప్పేవాడు, ముందు తన ఇంట్లోంచే మొదలెట్టాడన్నమాట! మరి మిగతా భూస్వాములు?",
+      "on_screen_text": "తన ఇంట్లోంచే మొదలెట్టారు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "వాళ్ళకి నచ్చలేదు! అదే సమయంలో జై ఆంధ్ర ఉద్యమం. మంత్రులు రాజీనామా చేశారు. 1973 జనవరిలో ఆయన కుర్చీ పోయింది!",
+      "on_screen_text": "1973: కుర్చీ పోయింది",
+      "scene_data": {
+        "title": "రెండేళ్ళలోపే..",
+        "events": [
+          {
+            "label": "1971",
+            "title": "ముఖ్యమంత్రి"
+          },
+          {
+            "label": "జై ఆంధ్ర",
+            "title": "మంత్రుల రాజీనామా"
+          },
+          {
+            "label": "1973",
+            "title": "పదవి పోయింది"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "అయ్యో! భూమీ పోయింది, కుర్చీ పోయింది! ఇంటికెళ్ళిపోయారా?",
+      "on_screen_text": "భూమీ పోయింది, కుర్చీ పోయింది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "అక్కడే ట్విస్ట్! 18 ఏళ్ళ తర్వాత, 1991లో అదే మనిషి దేశానికే ప్రధాని అయ్యారు!",
+      "on_screen_text": "18 ఏళ్ళ తర్వాత ప్రధాని!",
+      "scene_data": {
+        "title": "మళ్ళీ ఎప్పుడొచ్చారు?",
+        "formula": "1991 − 1973",
+        "value": 18,
+        "result_display": "18 ఏళ్ళు",
+        "result_label": "తర్వాత దేశ ప్రధాని"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "రాష్ట్రం కుర్చీ పోతే, దేశం కుర్చీ వచ్చింది! మీ నాయకుడు తన భూమి వదులుతాడా? నిజం చెప్పండి!",
+      "on_screen_text": "మీ నాయకుడు తన భూమి వదులుతాడా?"
+    }
+  ]
+}

@@ -177,6 +177,17 @@ See [`content/queue/example_rti_rights.json`](content/queue/example_rti_rights.j
 5. **Post-Render QA:** Checks that audio is complete, text fits inside bounds (`fit_report.json`), visuals aren't blank, and video length matches audio length.
 6. **Automatic Evergreen Fallback:** If any check fails, that video is skipped, logged in `data/queue_state.json`, Telegram is alerted, and the next valid evergreen script is published instead.
 
+### Search tags (`config/search_tags.json`)
+Every script needs an entry under its `id`. YouTube says title, thumbnail and description matter more than tags, so each entry also has one searchable sentence.
+- `about_en`: one or two natural sentences (40–200 characters) on what the video covers. It opens the YouTube description and sits above the Instagram hashtags.
+- `tags`: at least 8 real search phrases: English, Telugu script, and Telugu typed in English letters (`kukka katu`). Together at most 500 characters on YouTube.
+- `hashtags`: exactly 3 on the topic, most important first. The state, `#Telugu`, `#PublicPunch` and `#Shorts` are added automatically. Instagram gets 5 in total.
+- `regions`: `ap`, `ts` or both, whichever the video is about.
+- **Only words the video is really about.** No "viral"/"trending" words and no current party names. Any number must be in the script or its claims.
+
+Check all waiting scripts: `npm run tags:check`. To also print one video's tags for pasting into YouTube Studio: `npm run tags:check -- avva_02_cyber`.
+When posting, a bad or missing entry never blocks the video: unusable tags are left out. Captions over a platform's limit (Instagram 2,200, YouTube 5,000 characters) lose their last source lines first.
+
 ### Optional MY VIEW (Never Blocks)
 1. Uses `assets/voice/<id>.mp3` if present (syncing slides proportionally).
 2. Otherwise uses a matching line from `data/my_views.json` **word for word**.

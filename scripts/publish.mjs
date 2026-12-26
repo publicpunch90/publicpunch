@@ -7,6 +7,7 @@ import { checkInstagramTokenExpiry, sendOpsAlert } from './lib/ops_alert.mjs';
 import { buildCleanTitleTe } from './lib/cover_meta.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
+import { buildInstagramCaption, buildSearchMeta, buildYouTubeDescription } from './lib/search_tags.mjs';
 
 const DEFAULT_PATHS = {
   coverPath: path.resolve('output/cover.png'),
@@ -123,7 +124,8 @@ function commitPendingState(pendingStatePath = DEFAULT_PATHS.pendingStatePath) {
 const SERIES_LABELS_TE = {
   avva_lekka: 'అవ్వ లెక్క',
   avva_jagratta: 'అవ్వ జాగ్రత్త',
-  avva_adigindi: 'అవ్వ అడిగింది'
+  avva_adigindi: 'అవ్వ అడిగింది',
+  avva_katha: 'అవ్వ కథ'
 };
 
 /**
@@ -421,7 +423,9 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
 
   const baseTitle = buildCleanTitleTe(data.title_te || data.headline_te || data.hook_te || 'Public Punch', 60);
   const shortTitle = `${baseTitle} #Shorts`;
-  const description = `${caption}\n\n#Shorts #PublicPunch #AndhraPradesh`;
+  const search = buildSearchMeta(data.content_id);
+  const description = buildYouTubeDescription(caption, search);
+  console.log(`YouTube search tags: ${search.youtubeTags.length}${search.listed ? '' : ' (no entry in config/search_tags.json, channel tags only)'}.`);
   const privacyStatus = env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
 
   const videoBuffer = fs.readFileSync(reelPath);
@@ -439,6 +443,7 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
         snippet: {
           title: shortTitle,
           description,
+          tags: search.youtubeTags,
           categoryId: '25',
           defaultLanguage: 'te',
           defaultAudioLanguage: 'te'
@@ -572,7 +577,7 @@ export async function runPublish({
     let lastErr = null;
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        const res = await publishReelToInstagram(caption, {
+        const res = await publishReelToInstagram(buildInstagramCaption(caption, buildSearchMeta(data.content_id)), {
           reelPath: paths.reelPath,
           coverPath: paths.coverPath,
           env,

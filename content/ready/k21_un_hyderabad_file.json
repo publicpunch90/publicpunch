@@ -1,0 +1,161 @@
+{
+  "id": "avva_k21_un_hyderabad_file",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "office_queue",
+  "topic": "hyderabad_un",
+  "title": "ఐక్యరాజ్యసమితిలో హైదరాబాద్ ఫైల్!",
+  "thumbnail_text": "హైదరాబాద్ ఫైల్\nమూయలేదు!",
+  "cover": {
+    "top": "68 ఏళ్ళ తర్వాత కూడా..",
+    "prop": "document",
+    "prop_label": "హైదరాబాద్",
+    "prop_sub": "పెండింగ్",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "హైదరాబాద్ అంశం 1948 సెప్టెంబర్ 16న మండలి ముందుకు; 1949 మే 24 తర్వాత చర్చ లేదు.",
+      "value": 1949,
+      "source_url": "https://business-standard.com/amp/article/pti-stories/pakistan-calls-on-un-to-retain-non-existent-issues-on-agenda-116011600892_1.html",
+      "source_quote": "the Hyderabad question (September 16, 1948; May 24, 1949)"
+    },
+    {
+      "text": "2016 జనవరిలో పాకిస్తాన్ లేఖ: జాబితాలో ఉంచాలి.",
+      "value": 2016,
+      "source_url": "https://business-standard.com/amp/article/pti-stories/pakistan-calls-on-un-to-retain-non-existent-issues-on-agenda-116011600892_1.html",
+      "source_quote": "Jan 16 2016"
+    },
+    {
+      "text": "పాకిస్తాన్ ఆ అంశాల్ని ఉంచమని కోరింది.",
+      "source_url": "https://business-standard.com/amp/article/pti-stories/pakistan-calls-on-un-to-retain-non-existent-issues-on-agenda-116011600892_1.html",
+      "source_quote": "Pakistan has called on the UN Security Council to retain on its agenda"
+    },
+    {
+      "text": "సెప్టెంబర్ 13న సైనిక చర్య.",
+      "value": 13,
+      "source_url": "https://openthemagazine.com/features/india/the-fall-of-hyderabad",
+      "source_quote": "In the early hours of 13 September 1948"
+    },
+    {
+      "text": "సెప్టెంబర్ 16న అజెండాలోకి.",
+      "value": 16,
+      "source_url": "https://en.wikipedia.org/wiki/Annexation_of_Hyderabad",
+      "source_quote": "held at Paris on 16 September 1948"
+    },
+    {
+      "text": "సెప్టెంబర్ 17 సాయంత్రం నిజాం కాల్పుల విరమణ.",
+      "value": 17,
+      "source_url": "https://en.wikipedia.org/wiki/Annexation_of_Hyderabad",
+      "source_quote": "At 5 pm on 17 September, the Nizam announced a ceasefire"
+    },
+    {
+      "type": "derived",
+      "text": "1948 నుంచి 2016కి 68 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 2016,
+        "before": 1948
+      },
+      "rounding": "exact",
+      "value": 68
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "నా పెన్షన్ ఫైల్ ఆరు నెలలుగా టేబుల్ మీదే ఉంది! ఇంతకంటే పాత ఫైల్ ఉంటుందా నాయనా?",
+      "on_screen_text": "ఇంతకంటే పాత ఫైల్ ఉంటుందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "document_check",
+      "line": "ఉంది అవ్వా! ఐక్యరాజ్యసమితిలో, హైదరాబాద్ పేరుతో ఒక ఫైల్! తెరిచింది 1948లో. 2016 నాటికీ జాబితాలోనే ఉంది!",
+      "on_screen_text": "1948 ఫైల్, 2016లోనూ ఉంది!",
+      "scene_data": {
+        "title": "ఐక్యరాజ్యసమితి ఫైల్",
+        "doc_header": "హైదరాబాద్ ప్రశ్న",
+        "lines": [
+          "తెరిచింది: 1948",
+          "2016 నాటికీ జాబితాలో"
+        ],
+        "stamp_text": "పెండింగ్"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "మన హైదరాబాదా? బిర్యానీ హైదరాబాదా? అక్కడ మనకేం పని?",
+      "on_screen_text": "బిర్యానీ హైదరాబాదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "1948 సెప్టెంబర్ 13. భారత సైన్యం కదిలింది. ఆపమని, నిజాం ప్రతినిధులు భద్రతా మండలికి వెళ్ళారు!",
+      "on_screen_text": "సైన్యాన్ని ఆపమని ఫిర్యాదు!",
+      "scene_data": {
+        "title": "1948 సెప్టెంబర్",
+        "lines": [
+          "నిజాం ప్రతినిధులు భద్రతా మండలికి!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "మరి మండలి ఆపిందా? పెద్దమనుషుల పంచాయతీ తేలేసరికి, పెళ్ళే అయిపోతుంది!",
+      "on_screen_text": "పంచాయతీ తేలిందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "అదే జరిగింది! 16న మండలి ఆ అంశం తీసుకుంది. 17న, నిజాం కాల్పుల విరమణ ప్రకటించేశాడు! ఒక్క రోజే తేడా!",
+      "on_screen_text": "ఒక్క రోజే తేడా!",
+      "scene_data": {
+        "title": "ఒక్క రోజు తేడా!",
+        "events": [
+          {
+            "label": "సెప్టెంబర్ 16",
+            "title": "మండలి అజెండాలోకి"
+          },
+          {
+            "label": "సెప్టెంబర్ 17",
+            "title": "నిజాం కాల్పుల విరమణ"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "అంబులెన్స్ వచ్చేసరికి, పేషెంట్ ఇంటికెళ్ళిపోయాడు! మరి ఫైల్ మూసెయ్యొచ్చు కదా?",
+      "on_screen_text": "మరి ఫైల్ మూసెయ్యొచ్చు కదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "1949 మే తర్వాత, దాని మీద చర్చే లేదు! అయినా 2016లో పాకిస్తాన్ లేఖ రాసింది, ఆ ఫైల్ తీసెయ్యొద్దని!",
+      "on_screen_text": "1949 తర్వాత చర్చే లేదు!",
+      "scene_data": {
+        "title": "చివరి చర్చ",
+        "display": "1949 మే"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "దీనికంటే నా పెన్షన్ ఫైలే నయం! మీ ఫైల్ ఎన్నాళ్ళుగా ఆగింది? కామెంట్‌లో చెప్పండి!",
+      "on_screen_text": "మీ ఫైల్ ఎన్నాళ్ళుగా ఆగింది?"
+    }
+  ]
+}

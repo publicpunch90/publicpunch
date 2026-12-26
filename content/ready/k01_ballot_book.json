@@ -1,0 +1,164 @@
+{
+  "id": "avva_k01_ballot_book",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "nalgonda_1996",
+  "title": "బ్యాలెట్ పేపర్ కాదు.. 50 పేజీల పుస్తకం!",
+  "thumbnail_text": "50 పేజీల\nబ్యాలెట్!",
+  "cover": {
+    "top": "ఓటు వెయ్యడానికి..",
+    "prop": "document",
+    "prop_label": "బ్యాలెట్",
+    "prop_sub": "480",
+    "expression": "shocked"
+  },
+  "caption_extra": [
+    "25 వేలు జనరల్ అభ్యర్థులకి; ఎస్సీ, ఎస్టీ అభ్యర్థులకి తక్కువ."
+  ],
+  "claims": [
+    {
+      "text": "1996లో నల్లగొండలో 480 మంది అభ్యర్థులు; బ్యాలెట్ సుమారు 50 పేజీల పుస్తకం.",
+      "value": 480,
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "480 candidates contested from Nalgonda Lok Sabha constituency"
+    },
+    {
+      "text": "బ్యాలెట్ సుమారు 50 పేజీల బుక్‌లెట్.",
+      "value": 50,
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "booklet of about 50 pages inside the polling booth"
+    },
+    {
+      "text": "నీటిలో అధిక ఫ్లోరైడ్ సమస్యపై దృష్టి కోసం పోటీ.",
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "acute drinking water problem (excessive fluoride in drinking water)"
+    },
+    {
+      "text": "480 మందిలో 477 మందికి డిపాజిట్ పోయింది.",
+      "value": 477,
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "1996 477"
+    },
+    {
+      "text": "జనరల్ అభ్యర్థుల లోక్‌సభ డిపాజిట్ 500 నుంచి 25 వేలకి (25000, 25,000) పెరిగింది.",
+      "value": 25000,
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "Lok Sabha 500 250 25000 12500"
+    },
+    {
+      "text": "గుర్తుల సమస్యతో ఎన్నిక ఒక నెల వాయిదా.",
+      "source_url": "https://thehansindia.com/telangana/how-1996-nalgonda-ls-polls-created-ripples-in-the-country-513271",
+      "source_quote": "forced to put off the election for Nalgonda MP seat by one month"
+    },
+    {
+      "text": "పెద్ద బ్యాలెట్ కోసం ప్రత్యేక బాక్సులు.",
+      "source_url": "https://thehansindia.com/telangana/how-1996-nalgonda-ls-polls-created-ripples-in-the-country-513271",
+      "source_quote": "Special boxes were designed by the Election Commission to drop the big ballot"
+    },
+    {
+      "text": "గెలిచిన అభ్యర్థి 313వ నంబర్.",
+      "value": 313,
+      "source_url": "https://thehansindia.com/telangana/how-1996-nalgonda-ls-polls-created-ripples-in-the-country-513271",
+      "source_quote": "who was at 313 number in the biggest ballot paper"
+    },
+    {
+      "text": "2025 జనవరిలో నల్లగొండలో ఫ్లోరోసిస్ కేసులు మళ్ళీ గుర్తించారు.",
+      "source_url": "https://telanganatoday.com/nalgonda-stares-at-public-health-crisis-as-skeletal-fluorosis-re-emerges",
+      "source_quote": "A few skeletal fluorosis cases were identified during an intensive survey"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఓటు వేద్దామని వెళ్తే పుస్తకం ఇచ్చారేంటి? 50 పేజీలు! ఇది బ్యాలెట్టా, మనవడి పాఠమా?",
+      "on_screen_text": "ఇది బ్యాలెట్టా, పాఠ్య పుస్తకమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "బ్యాలెట్టే అవ్వా! 1996, నల్లగొండ. ఒక్క ఎంపీ సీటుకి 480 మంది అభ్యర్థులు!",
+      "on_screen_text": "ఒక్క సీటుకి 480 మంది",
+      "scene_data": {
+        "title": "నల్లగొండ, 1996",
+        "value": 480,
+        "display": "480",
+        "unit": "మంది"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "480 మందా? మా ఊళ్ళో పెళ్ళికి కూడా అంతమంది రారు! అందరికీ గెలవాలనే?",
+      "on_screen_text": "పెళ్ళికి కూడా అంతమంది రారు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "గెలవడానికి కాదు. తాగే నీళ్ళలో ఫ్లోరైడ్ ఉందని దేశం మొత్తానికి వినిపించడానికి!",
+      "on_screen_text": "తాగే నీళ్ళలో ఫ్లోరైడ్!",
+      "scene_data": {
+        "title": "గెలవడానికి కాదు!",
+        "lines": [
+          "తాగే నీళ్ళలో ఫ్లోరైడ్ ఉందని చెప్పడానికి!"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "అర్జీ పెడితే పక్కన పెడతారు. బ్యాలెట్ నింపేస్తే, పక్కన పెట్టలేరు!",
+      "on_screen_text": "బ్యాలెట్ నింపేస్తే పక్కన పెట్టలేరు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "గుర్తులు దొరక్క ఎన్నిక నెల వాయిదా! బ్యాలెట్ పట్టడానికి స్పెషల్ బాక్సులు! గెలిచినాయన పేరు 313వ నంబర్ దగ్గర!",
+      "on_screen_text": "గెలిచినాయన నంబర్ 313",
+      "scene_data": {
+        "title": "అప్పుడు ఏం జరిగింది?",
+        "items": [
+          "ఎన్నిక నెల వాయిదా",
+          "బ్యాలెట్‌కి స్పెషల్ బాక్సులు",
+          "గెలిచినాయన నంబర్ 313"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "313 దాకా వెతికేసరికి, నా కళ్ళజోడే అరిగిపోతుంది! ఓడినవాళ్ళ సంగతి?",
+      "on_screen_text": "నా కళ్ళజోడే అరిగిపోతుంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "477 మందికి డిపాజిట్ పోయింది. తర్వాత ఎంపీ డిపాజిట్‌ని 500 నుంచి 25 వేలకి పెంచేశారు!",
+      "on_screen_text": "డిపాజిట్: 500 నుంచి 25 వేలు",
+      "scene_data": {
+        "title": "ఎంపీ పోటీ డిపాజిట్",
+        "before_label": "అప్పుడు",
+        "before_value": "₹500",
+        "after_label": "తర్వాత",
+        "after_value": "₹25,000"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "నిలబడే రేటు పెరిగింది. మరి నీళ్ళు? 2025లో కూడా అక్కడ ఫ్లోరోసిస్ కేసులు! మీ ఊరి నీళ్ళు ఎలా ఉన్నాయి?",
+      "on_screen_text": "మీ ఊరి నీళ్ళు ఎలా ఉన్నాయి?"
+    }
+  ]
+}

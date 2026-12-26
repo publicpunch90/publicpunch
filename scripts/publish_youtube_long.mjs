@@ -3,6 +3,7 @@ import path from 'node:path';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
+import { buildSearchMeta, buildYouTubeDescription } from './lib/search_tags.mjs';
 import { recordScriptHistory, getEpisodeFullScript } from './lib/creator_authenticity.mjs';
 
 const EPISODE_PATH = path.resolve('data/long_episode.json');
@@ -64,12 +65,15 @@ async function main() {
   }
 
   const chapters = readJson(CHAPTERS_PATH, []);
-  const chapterLines = chapters.map((c) => `${c.timestamp} ${c.title}`).join('\n');
+  // Scenes that name a chapter become the YouTube chapters; otherwise every scene is listed as before.
+  const named = chapters.filter((c) => c.yt_chapter);
+  const chapterLines = (named.length >= 3 ? named : chapters).map((c) => `${c.timestamp} ${c.title}`).join('\n');
   const includeSources = process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false';
   const sourceLines = includeSources
     ? (episode.sources || []).map((s) => `• ${typeof s === 'string' ? s : `${s.label} — ${s.url}`}`).join('\n')
     : '';
-  const description = [
+  const search = buildSearchMeta(episode.episode_id, { isShort: false });
+  const body = [
     episode.title_te,
     '',
     '📌 చాప్టర్లు:',
@@ -80,12 +84,12 @@ async function main() {
     '',
     episode.bg_credit ? `ఫోటో క్రెడిట్: ${episode.bg_credit}` : '',
     selectBgmTrack(episode).credit,
-    '',
-    '#PublicPunch #AndhraPradesh #Telugu #CivicTransparency @publicpunch90'
+    '@publicpunch90'
   ]
     .filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''))
     .join('\n')
     .trim();
+  const description = buildYouTubeDescription(body, search);
 
   const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
   const videoBuffer = fs.readFileSync(VIDEO_PATH);
@@ -105,6 +109,7 @@ async function main() {
         snippet: {
           title,
           description,
+          tags: search.youtubeTags,
           categoryId: '25',
           defaultLanguage: 'te',
           defaultAudioLanguage: 'te'

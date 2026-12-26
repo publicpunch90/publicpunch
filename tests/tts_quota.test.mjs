@@ -2,17 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRateLimiter, synthesizeGeminiLine, ttsModelsForSpeaker } from '../scripts/lib/gemini_tts.mjs';
-import { expandUnitTimings, groupSentencesForSpeech, splitTeluguSentences } from '../scripts/lib/sentence_timing.mjs';
+import { expandUnitTimings, groupScenesForSpeech, groupSentencesForSpeech, splitTeluguSentences } from '../scripts/lib/sentence_timing.mjs';
 
-test('every Short fits the free quota of 10 voice requests a day per model', () => {
+test('every queued script fits the free quota of 10 voice requests a day per model', () => {
   for (const d of ['queue', 'ready']) {
     for (const f of fs.readdirSync(`content/${d}`).filter((x) => x.endsWith('.json'))) {
       const perModel = {};
-      for (const t of JSON.parse(fs.readFileSync(`content/${d}/${f}`, 'utf-8')).dialogue) {
-        const m = ttsModelsForSpeaker(t.speaker).primary;
-        perModel[m] = (perModel[m] || 0) + groupSentencesForSpeech(splitTeluguSentences(t.line)).length;
+      const { type, dialogue } = JSON.parse(fs.readFileSync(`content/${d}/${f}`, 'utf-8'));
+      for (const group of groupScenesForSpeech(dialogue)) {
+        const m = ttsModelsForSpeaker(dialogue[group[0]].speaker).primary;
+        const sentences = group.flatMap((i) => splitTeluguSentences(dialogue[i].line));
+        perModel[m] = (perModel[m] || 0) + groupSentencesForSpeech(sentences).length;
       }
-      for (const [m, n] of Object.entries(perModel)) assert.ok(n <= 7, `${f}: ${n} requests to ${m}`);
+      const limit = type === 'long' ? 9 : 7;
+      for (const [m, n] of Object.entries(perModel)) assert.ok(n <= limit, `${f}: ${n} requests to ${m}`);
     }
   }
 });

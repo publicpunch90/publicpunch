@@ -1,0 +1,155 @@
+{
+  "id": "avva_k23_kohinoor_mine",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "kollur_mine",
+  "title": "కోహినూర్ పుట్టిన చోటు.. నీళ్ళ కింద!",
+  "thumbnail_text": "కోహినూర్ గని\nనీళ్ళ కింద!",
+  "cover": {
+    "top": "అది మన ఊరే!",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "కోహినూర్ కొల్లూరులో దొరికిందని నమ్మకం.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "Other diamonds thought to have originated at Kollur include the Koh-i-Noor"
+    },
+    {
+      "text": "గని ప్రాంతం ఏడాదిలో ఎక్కువ కాలం 50 అడుగుల నీళ్ళ కింద.",
+      "value": 50,
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "the area is submerged by 50 feet"
+    },
+    {
+      "text": "60 వేల (60,000) మంది కార్మికులు.",
+      "value": 60000,
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "up to 60,000 men, women, and children performed various jobs"
+    },
+    {
+      "text": "కొల్లూరు జనాభా సుమారు లక్ష (1,00,000).",
+      "value": 100000,
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "Kollur had a population of around 100,000"
+    },
+    {
+      "text": "జీతం బదులు తిండి; గడ్డి గుడిసెలు.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "slept in huts covered with straw, and were often given food in lieu of money for wages"
+    },
+    {
+      "text": "హోప్ డైమండ్ అసలు రాయి కొల్లూరు గని నుంచి.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "re-cut as the Hope Diamond"
+    },
+    {
+      "text": "పులిచింతల కోసం ఖాళీ చేయించారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "Evacuated in the 2000s to make way for the Pulichinthala irrigation project"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "కోహినూర్ లండన్‌లో ఉంది, మనది మనకిమ్మని అందరూ అడుగుతారు! మరి అది పుట్టిన ఊరు ఎక్కడ?",
+      "on_screen_text": "కోహినూర్ పుట్టిన ఊరు ఎక్కడ?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "మన కృష్ణా నది ఒడ్డున, కొల్లూరు అని చాలామంది నమ్మకం అవ్వా! ఇప్పుడు ఆ గని, 50 అడుగుల నీళ్ళ కింద ఉంది!",
+      "on_screen_text": "50 అడుగుల నీళ్ళ కింద!",
+      "scene_data": {
+        "title": "కొల్లూరు వజ్రాల గని",
+        "value": 50,
+        "display": "50",
+        "unit": "అడుగుల నీళ్ళ కింద"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "వజ్రాల గని నీళ్ళ కిందా? మా బావిలో చెంబు పడితేనే నిద్ర పట్టదు నాకు!",
+      "on_screen_text": "చెంబు పడితేనే నిద్ర పట్టదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "ఒకప్పుడు ఆ పట్నం జనాభా లక్ష! గనిలో 60 వేల మంది పని చేసేవాళ్ళు. ఆడవాళ్ళు, పిల్లలు కూడా!",
+      "on_screen_text": "గనిలో 60 వేల మంది!",
+      "scene_data": {
+        "title": "ఒకప్పటి కొల్లూరు",
+        "bars": [
+          {
+            "label": "పట్నం జనాభా",
+            "value": 100000,
+            "display": "1,00,000"
+          },
+          {
+            "label": "గని కార్మికులు",
+            "value": 60000,
+            "display": "60,000"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "వజ్రాలు తవ్వినవాళ్ళు కోటీశ్వరులు అయిపోయి ఉంటారు కదా?",
+      "on_screen_text": "తవ్వినవాళ్ళు కోటీశ్వరులా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "లేదు అవ్వా! చాలాసార్లు జీతం బదులు, తిండి మాత్రమే పెట్టేవాళ్ళు! గడ్డి కప్పిన గుడిసెల్లో పడుకునేవాళ్ళు!",
+      "on_screen_text": "జీతం బదులు తిండి!",
+      "scene_data": {
+        "title": "వజ్రాలు తవ్విన చేతులకి..",
+        "lines": [
+          "జీతం బదులు తిండి మాత్రమే!"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "రాజు కిరీటంలో వజ్రం. తవ్వినవాడి కంచంలో గంజి! ఎప్పుడూ ఇదే కథ!",
+      "on_screen_text": "కిరీటంలో వజ్రం, కంచంలో గంజి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "హోప్ డైమండ్ రాయి కూడా ఇక్కడిదే! తర్వాత పులిచింతల ప్రాజెక్ట్ కోసం, ఆ ప్రాంతం ఖాళీ చేయించారు. ఏడాదిలో ఎక్కువ రోజులు నీళ్ళే!",
+      "on_screen_text": "హోప్ డైమండ్ కూడా ఇక్కడిదే!",
+      "scene_data": {
+        "title": "కొల్లూరు కథ",
+        "items": [
+          "హోప్ డైమండ్ ఇక్కడిదే",
+          "పులిచింతల కోసం ఖాళీ",
+          "ఎక్కువ రోజులు నీళ్ళలోనే"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "వజ్రం లండన్‌లో, గని నీళ్ళలో! మన దగ్గర మిగిలింది కథే! కోహినూర్ తిరిగి రావాలా? మీరేమంటారు?",
+      "on_screen_text": "కోహినూర్ తిరిగి రావాలా?"
+    }
+  ]
+}

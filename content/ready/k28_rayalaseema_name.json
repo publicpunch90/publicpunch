@@ -1,0 +1,146 @@
+{
+  "id": "avva_k28_rayalaseema_name",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "tea_stall",
+  "topic": "rayalaseema_1928",
+  "title": "రాయలసీమ పేరు వెనక.. ఒక అవమానం!",
+  "thumbnail_text": "రాయలసీమ\nఅసలు పేరు?",
+  "cover": {
+    "top": "1928కి ముందు..",
+    "prop": "document",
+    "prop_label": "పాత పేరు",
+    "prop_sub": "రద్దు",
+    "expression": "angry"
+  },
+  "caption_extra": [
+    "సభలో అన్న మాటలు సారాంశం మాత్రమే, యథాతథం కాదు."
+  ],
+  "claims": [
+    {
+      "text": "1928 నవంబర్ నంద్యాల సభలో రాయలసీమ పేరు తీర్మానం.",
+      "value": 1928,
+      "source_url": "https://en.wikipedia.org/wiki/Rayalaseema",
+      "source_quote": "held at Nandyala in November 1928, he moved a resolution"
+    },
+    {
+      "text": "చిలుకూరి నారాయణరావు ఆ పేరు అవమానకరం అన్నారు; తెలుగు లెక్చరర్.",
+      "source_url": "https://en.wikipedia.org/wiki/Rayalaseema",
+      "source_quote": "deemed the term \"ceded\" as derogatory and coined the term Rayalaseema"
+    },
+    {
+      "text": "రాయలసీమ పేరు విజయనగర కాలాన్ని గుర్తు చేస్తుంది.",
+      "source_url": "https://en.wikipedia.org/wiki/Rayalaseema",
+      "source_quote": "The name Rayalaseema hearkened back to the Vijayanagara times"
+    },
+    {
+      "text": "1800లో నిజాం బ్రిటిష్ వాళ్ళకి ఇచ్చిన ప్రాంతం.",
+      "value": 1800,
+      "source_url": "https://en.wikipedia.org/wiki/Ceded_Districts",
+      "source_quote": "ceded to the British East India Company by the Nizam Ali Khan, Asaf Jah II of Hyderabad State in 1800"
+    },
+    {
+      "text": "బ్రిటిష్ సైనిక రక్షణ కోసం ఇచ్చాడు.",
+      "source_url": "https://en.wikipedia.org/wiki/Ceded_Districts",
+      "source_quote": "opted to get British military protection"
+    },
+    {
+      "type": "derived",
+      "text": "1800 నుంచి 1928కి 128 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 1928,
+        "before": 1800
+      },
+      "rounding": "exact",
+      "value": 128
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "రాయలసీమ! పేరు వింటేనే మీసం తిరుగుతుంది! రాయలవారే పెట్టుంటారు కదా?",
+      "on_screen_text": "పేరు వింటేనే మీసం తిరుగుతుంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "కాదు అవ్వా! ఆ పేరు పెట్టింది 1928లో! అంతకు ముందు పేరు వింటే, నీకు కోపం వస్తుంది!",
+      "on_screen_text": "పేరు పెట్టింది 1928లో!",
+      "scene_data": {
+        "title": "రాయలసీమ పేరు",
+        "display": "1928"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "అంత చెడ్డ పేరా? ఏంటో చెప్పు, నేనూ వింటాను!",
+      "on_screen_text": "అంత చెడ్డ పేరా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "సీడెడ్ డిస్ట్రిక్ట్స్! అంటే, ఇచ్చేసిన జిల్లాలు! 1800లో నిజాం, బ్రిటిష్ సైన్యం రక్షణ కోసం, ఈ ప్రాంతాన్ని వాళ్ళకి ఇచ్చేశాడు!",
+      "on_screen_text": "ఇచ్చేసిన జిల్లాలు!",
+      "scene_data": {
+        "quote": "సీడెడ్ డిస్ట్రిక్ట్స్.. అంటే ఇచ్చేసిన జిల్లాలు",
+        "speaker": "పాత పేరు, 1800 నుంచి",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "ఇచ్చేయడానికి మేమేమన్నా పాత బట్టలమా? జనాన్ని అడిగారా?",
+      "on_screen_text": "మేమేమన్నా పాత బట్టలమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "చిలుకూరి నారాయణరావుకీ అదే కోపం! ఆయన తెలుగు లెక్చరర్. నంద్యాల సభలో లేచి, ఈ పేరు మాకొద్దని తీర్మానం పెట్టారు!",
+      "on_screen_text": "ఈ పేరు మాకొద్దు!",
+      "scene_data": {
+        "title": "ఒక లెక్చరర్ కోపం",
+        "lines": [
+          "ఆ పేరు అవమానం, మార్చాలి!"
+        ],
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "కత్తి పట్టలేదు, సుమో ఎక్కలేదు! ఒక మాస్టారు, మాటతోనే గెలిచారు!",
+      "on_screen_text": "మాస్టారు మాటతోనే గెలిచారు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "సభ ఒప్పుకుంది! విజయనగర రాయల కాలాన్ని గుర్తు చేసేలా, కొత్త పేరు రాయలసీమ! 128 ఏళ్ళ పాత పేరు పోయింది!",
+      "on_screen_text": "కొత్త పేరు: రాయలసీమ!",
+      "scene_data": {
+        "title": "పేరు మారిన రోజు",
+        "before_label": "పాత పేరు",
+        "before_value": "ఇచ్చేసిన జిల్లాలు",
+        "after_label": "కొత్త పేరు",
+        "after_value": "రాయలసీమ"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "laughing",
+      "line": "సినిమాల్లో సీమ అంటే బాంబులే చూపిస్తారు! ఈ మాస్టారు కథ చూపించరే? సీమ వాళ్ళూ, మీ ఊరి పేరు వెనక కథేంటి?",
+      "on_screen_text": "మీ ఊరి పేరు వెనక కథేంటి?"
+    }
+  ]
+}

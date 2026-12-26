@@ -1,0 +1,159 @@
+{
+  "id": "avva_k12_mla_camps",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "secretariat",
+  "topic": "ntr_1984_1995",
+  "title": "ఎమ్మెల్యేల హోటల్ రాజకీయం.. మొదలైంది మన దగ్గరే!",
+  "thumbnail_text": "ఎమ్మెల్యేలు\nహోటల్లో!",
+  "cover": {
+    "top": "1984లో మొదలైంది..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "1984లో ఎన్టీఆర్ అమెరికాలో గుండె ఆపరేషన్ చేయించుకున్నారు.",
+      "source_url": "https://en.wikipedia.org/wiki/N._T._Rama_Rao",
+      "source_quote": "He underwent open heart surgery during his second visit"
+    },
+    {
+      "text": "1984 ఆగస్టులో నాదెండ్ల భాస్కరరావు ముఖ్యమంత్రి.",
+      "value": 1984,
+      "source_url": "https://en.wikipedia.org/wiki/Telugu_Desam_Party",
+      "source_quote": "interrupted in August 1984 when he went to the United States for medical treatment"
+    },
+    {
+      "text": "ఎమ్మెల్యేల్ని రామకృష్ణా స్టూడియోలో ఉంచారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Telugu_Desam_Party",
+      "source_quote": "He gathered them at Ramakrishna Cine Studios"
+    },
+    {
+      "text": "తర్వాత మైసూరు హోటల్‌కి తరలించారు; దేశ రాజకీయాల్లో మొదటిసారి.",
+      "source_url": "https://en.wikipedia.org/wiki/N._T._Rama_Rao",
+      "source_quote": "This was the first time in Indian politics that MLAs were secured at a safe place"
+    },
+    {
+      "text": "ఎన్టీఆర్ పదవీకాలం ఆగస్టు 16, 1984న ముగిసింది.",
+      "value": 16,
+      "source_url": "https://en.wikipedia.org/wiki/N._T._Rama_Rao",
+      "source_quote": "9 January 1983 – 16 August 1984"
+    },
+    {
+      "text": "సెప్టెంబర్ 16, 1984న తిరిగి ముఖ్యమంత్రి.",
+      "value": 16,
+      "source_url": "https://en.wikipedia.org/wiki/N._T._Rama_Rao",
+      "source_quote": "16 September 1984 – 2 December 1989"
+    },
+    {
+      "text": "1995లో ఎమ్మెల్యేలు వైస్రాయ్ హోటల్లో చేరారు.",
+      "source_url": "https://en.wikipedia.org/wiki/N._T._Rama_Rao",
+      "source_quote": "Unhappy TDP MLAs congregated in hotel Viceroy"
+    },
+    {
+      "text": "1995 సెప్టెంబర్ 1న చంద్రబాబు నాయుడు ముఖ్యమంత్రి.",
+      "value": 1995,
+      "source_url": "https://en.wikipedia.org/wiki/N._Chandrababu_Naidu",
+      "source_quote": "On 1 September 1995, Naidu, at the age of 45, was sworn in as the Chief Minister"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఎమ్మెల్యేలని బస్సెక్కించి హోటల్లో పెడతారంట! ఈ ఐడియా ముందు ఎవరికి వచ్చింది?",
+      "on_screen_text": "ఈ ఐడియా ఎవరిది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "మన రాష్ట్రంలోనే అవ్వా! 1984. ఎన్టీఆర్ అమెరికాలో గుండె ఆపరేషన్ చేయించుకున్నారు. తిరిగొచ్చాక, కుర్చీ పోయింది!",
+      "on_screen_text": "తిరిగొచ్చాక కుర్చీ పోయింది!",
+      "scene_data": {
+        "title": "1984 ఆగస్టు",
+        "lines": [
+          "ఆపరేషన్ అయ్యింది, కుర్చీ పోయింది!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "నేను ఊరెళ్ళొస్తే నా కుర్చీలో పిల్లి కూర్చుంటుంది! మరి ఆయన కుర్చీలో?",
+      "on_screen_text": "మరి ఆయన కుర్చీలో ఎవరు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "నాదెండ్ల భాస్కరరావు సీఎం! ఎన్టీఆర్ ఎమ్మెల్యేల్ని ముందు రామకృష్ణా స్టూడియోలో, తర్వాత మైసూరు హోటల్లో ఉంచారు!",
+      "on_screen_text": "స్టూడియో నుంచి మైసూరు హోటల్‌కి",
+      "scene_data": {
+        "title": "ఎమ్మెల్యేల ప్రయాణం",
+        "events": [
+          {
+            "label": "మొదట",
+            "title": "రామకృష్ణా స్టూడియో"
+          },
+          {
+            "label": "తర్వాత",
+            "title": "మైసూరులో హోటల్"
+          },
+          {
+            "label": "చివరికి",
+            "title": "అసెంబ్లీ"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఎమ్మెల్యేలకి ఫ్రీగా మైసూరు యాత్రా? మా తీర్థయాత్రకి బస్సే దొరకదు!",
+      "on_screen_text": "ఫ్రీగా మైసూరు యాత్రా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "దేశంలో ఎమ్మెల్యేల్ని ఇలా దాచడం అదే మొదటిసారి! ఆగస్టు 16న పోయిన కుర్చీ, సెప్టెంబర్ 16న తిరిగొచ్చింది!",
+      "on_screen_text": "నెల రోజుల్లో కుర్చీ వాపస్!",
+      "scene_data": {
+        "title": "ఎన్టీఆర్ కుర్చీ, 1984",
+        "before_label": "పోయింది",
+        "before_value": "ఆగస్టు 16",
+        "after_label": "తిరిగొచ్చింది",
+        "after_value": "సెప్టెంబర్ 16"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "నెల రోజుల్లో కుర్చీ వాపస్! ఇది సినిమాలో పెడితే, ఎవరూ నమ్మరు!",
+      "on_screen_text": "సినిమాలో పెడితే నమ్మరు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "క్లైమాక్స్ ఇంకా ఉంది! 1995. ఈసారి వైస్రాయ్ హోటల్! సెప్టెంబర్ 1న, కొత్త సీఎం చంద్రబాబు నాయుడు!",
+      "on_screen_text": "మళ్ళీ హోటల్, కొత్త సీఎం",
+      "scene_data": {
+        "title": "ఈసారి వైస్రాయ్ హోటల్!",
+        "display": "1995"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ఓటు వేసేది మనం. దాచేది వాళ్ళు! ఇది కరెక్టేనా? మీరే చెప్పండి!",
+      "on_screen_text": "ఎమ్మెల్యేల్ని దాచడం కరెక్టేనా?"
+    }
+  ]
+}

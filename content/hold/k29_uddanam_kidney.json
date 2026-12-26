@@ -1,0 +1,144 @@
+{
+  "id": "avva_k29_uddanam_kidney",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "serious",
+  "evergreen": false,
+  "series": "avva_adigindi",
+  "setting": "village_street",
+  "topic": "uddanam",
+  "hold_reason": "Health topic: the handover file asks for a real human voice (assets/voice/<id>.mp3) before posting.",
+  "title": "ఉద్దానం: కారణం తెలియని కిడ్నీ జబ్బు!",
+  "thumbnail_text": "కారణం\nతెలియని జబ్బు!",
+  "cover": {
+    "top": "ఉద్దానం, శ్రీకాకుళం",
+    "prop": "question",
+    "expression": "worried"
+  },
+  "claims": [
+    {
+      "text": "ముప్పై ఏళ్ళకి పైగా ఉద్దానం, శ్రీకాకుళం జిల్లాలో సమస్య.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "For more than three decades, farming communities in the Uddanam coastal belt"
+    },
+    {
+      "text": "కొన్ని ఊళ్ళలో 40 నుంచి 60 శాతం మందికి.",
+      "value": 60,
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "between 40 and 60 percent of residents are affected"
+    },
+    {
+      "text": "1990ల నుంచి వేల మంది మరణం; కారణం తెలియదు.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "Since the 1990s, thousands have succumbed to the disease, yet the cause of the disease is still unknown"
+    },
+    {
+      "text": "ప్రపంచ ఆరోగ్య సంస్థ: తక్కువ అర్థమైన జబ్బుల్లో ఒకటి.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "listed it among the least understood kidney conditions in the world"
+    },
+    {
+      "text": "చాలామందిలో బీపీ లేదు.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "Hypertension is absent in most cases"
+    },
+    {
+      "text": "మొదటి లక్షణాలు.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "fatigue, reduced urine output and nocturia"
+    },
+    {
+      "text": "ఆలస్యంగా డాక్టర్ దగ్గరికి.",
+      "source_url": "https://thesouthfirst.com/health/andhras-kidney-disease-hotspot-becomes-the-birthplace-of-an-ai-model-that-spots-the-disease-early/",
+      "source_quote": "Most patients reach doctors only after symptoms emerge"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "కొబ్బరి తోటలు, సముద్రం గాలి! ఇంత అందమైన ఊళ్ళో, ఇంటింటికీ కిడ్నీ జబ్బు ఎందుకు నాయనా?",
+      "on_screen_text": "ఇంటింటికీ కిడ్నీ జబ్బు ఎందుకు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అది శ్రీకాకుళం జిల్లా ఉద్దానం అవ్వా. ఎందుకో ఎవరికీ తెలియదు. ముప్పై ఏళ్ళకి పైగా, అదే ప్రశ్న!",
+      "on_screen_text": "ఎందుకో ఎవరికీ తెలియదు!",
+      "scene_data": {
+        "title": "ఉద్దానం, శ్రీకాకుళం",
+        "lines": [
+          "ముప్పై ఏళ్ళకి పైగా అదే ప్రశ్న"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "sad",
+      "line": "ముప్పై ఏళ్ళా? ఒక తరం మొత్తం డాక్టర్ల చుట్టూ తిరిగింది! ఎంతమందికి ఉంది?",
+      "on_screen_text": "ఎంతమందికి ఉంది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "కొన్ని ఊళ్ళలో, వందలో 40 నుంచి 60 మందికి! 1990ల నుంచి, వేల మంది ప్రాణాలు కోల్పోయారు!",
+      "on_screen_text": "వందలో 40 నుంచి 60 మందికి",
+      "scene_data": {
+        "title": "కొన్ని ఊళ్ళలో పరిస్థితి",
+        "display": "40-60 శాతం"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "బీపీ వల్లనో, షుగర్ వల్లనో అయి ఉంటుంది! మా ఊళ్ళో అందరికీ అవేగా!",
+      "on_screen_text": "బీపీ, షుగర్ వల్లనా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "myth_vs_fact",
+      "line": "అదే వింత! చాలామందికి బీపీ లేదు! ప్రపంచ ఆరోగ్య సంస్థకి కూడా, ఇది సరిగ్గా అర్థం కాని జబ్బే!",
+      "on_screen_text": "చాలామందికి బీపీ లేదు!",
+      "scene_data": {
+        "title": "అసలు వింత",
+        "myth_label": "అనుకునేది",
+        "fact_label": "కనిపించింది",
+        "myth": "బీపీ వల్లే కిడ్నీ జబ్బు",
+        "fact": "చాలామందికి బీపీ లేదు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "మరి మా ఊళ్ళో అయితే ఎలా కనిపెట్టాలి? ముందుగా ఏమైనా తెలుస్తుందా?",
+      "on_screen_text": "ముందుగా ఎలా తెలుస్తుంది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "నీరసం, మూత్రం తగ్గడం, రాత్రి చాలాసార్లు లేవడం, మొదటి లక్షణాలు కావచ్చు. ఆలస్యం చేయకుండా డాక్టర్‌ని కలవాలి!",
+      "on_screen_text": "ఈ లక్షణాలుంటే డాక్టర్‌ని కలవండి",
+      "scene_data": {
+        "title": "మొదటి లక్షణాలు కావచ్చు",
+        "items": [
+          "నీరసం",
+          "మూత్రం తగ్గడం",
+          "రాత్రి చాలాసార్లు లేవడం"
+        ],
+        "character": "homemaker"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "sad",
+      "line": "చంద్రుడి దాకా వెళ్ళాం. ఉద్దానం జవాబు దాకా వెళ్ళలేమా? మీ వాళ్ళు అక్కడ ఉంటే, ఈ వీడియో పంపండి.",
+      "on_screen_text": "మీ వాళ్ళకి ఈ వీడియో పంపండి"
+    }
+  ]
+}

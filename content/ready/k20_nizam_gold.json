@@ -1,0 +1,147 @@
+{
+  "id": "avva_k20_nizam_gold",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "home",
+  "topic": "nizam_gold_myth",
+  "title": "నిజాం 5,000 కిలోల బంగారం దానం.. నిజమేనా?",
+  "thumbnail_text": "5,000 కిలోల\nబంగారం?",
+  "cover": {
+    "top": "నిజాం దానం చేశాడా?",
+    "prop": "phone",
+    "prop_label": "5,000 కిలోలు",
+    "prop_sub": "ఫార్వర్డ్",
+    "expression": "doubtful"
+  },
+  "claims": [
+    {
+      "text": "5,000 కిలోల దానం అనేది ప్రచారం.",
+      "value": 5000,
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "donate 5,000 kgs of gold"
+    },
+    {
+      "text": "ప్రధాని కార్యాలయంలో అలాంటి దానం రికార్డు లేదు (ఆర్టీఐ).",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "the office replied that they had no record of such donation being made"
+    },
+    {
+      "text": "425 కిలోల బంగారం నేషనల్ డిఫెన్స్ గోల్డ్ స్కీమ్‌లో పెట్టుబడి.",
+      "value": 425,
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "(425 kg) of gold in the National Defence Gold Scheme"
+    },
+    {
+      "text": "1965 అక్టోబర్‌లో స్కీమ్.",
+      "value": 1965,
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "floated in October 1965"
+    },
+    {
+      "text": "వడ్డీ 6.5 శాతం.",
+      "value": 6.5,
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "6.5% interest rate"
+    },
+    {
+      "type": "derived",
+      "text": "ప్రచారానికి, రికార్డుకి తేడా 4,575 కిలోలు.",
+      "formula": "claimed-actual",
+      "inputs": {
+        "claimed": 5000,
+        "actual": 425
+      },
+      "rounding": "exact",
+      "value": 4575
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "వాట్సాప్‌లో వచ్చింది! నిజాం దేశానికి, 5,000 కిలోల బంగారం దానం చేశాడంట! అందరికీ పంపేయనా?",
+      "on_screen_text": "5,000 కిలోల బంగారం దానమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "myth_vs_fact",
+      "line": "ఆగు అవ్వా, పంపకు! సమాచార హక్కు కింద అడిగితే, ప్రధాని కార్యాలయం చెప్పింది. అలాంటి దానం రికార్డు లేదని!",
+      "on_screen_text": "దానం రికార్డు లేదు!",
+      "scene_data": {
+        "title": "ఫార్వర్డ్ vs రికార్డు",
+        "myth": "5,000 కిలోల బంగారం దానం",
+        "fact": "ప్రధాని కార్యాలయంలో అలాంటి రికార్డు లేదు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "మరి నిప్పు లేనిదే పొగ రాదంటారు! అసలు ఏమీ ఇవ్వలేదా?",
+      "on_screen_text": "నిప్పు లేనిదే పొగ రాదు కదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఇచ్చాడు! కానీ 5,000 కాదు, 425 కిలోలు! 1965లో ప్రభుత్వం పెట్టిన, గోల్డ్ స్కీమ్‌లో పెట్టాడు!",
+      "on_screen_text": "అసలు లెక్క: 425 కిలోలు",
+      "scene_data": {
+        "title": "గోల్డ్ స్కీమ్, 1965",
+        "value": 425,
+        "display": "425",
+        "unit": "కిలోల బంగారం"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "425 కిలోలా! నా ముక్కుపుడక అర గ్రాము! అదైనా పెద్ద దానమే కదా?",
+      "on_screen_text": "425 కిలోలు! నా ముక్కుపుడకో?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ట్విస్ట్ అదే అవ్వా! అది దానం కాదు, పెట్టుబడి! ఆ స్కీమ్‌కి వడ్డీ, ఆరున్నర శాతం!",
+      "on_screen_text": "దానం కాదు, పెట్టుబడి!",
+      "scene_data": {
+        "title": "అసలు ట్విస్ట్!",
+        "lines": [
+          "వడ్డీ 6.5 శాతం!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అంటే హుండీలో వెయ్యలేదు, బ్యాంకులో వేశాడు! అయినా కష్టకాలంలో పనికొచ్చింది!",
+      "on_screen_text": "హుండీలో కాదు, బ్యాంకులో!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "అవును! కానీ 425ని వాట్సాప్ 5,000 చేసింది. మిగతా 4,575 కిలోలు ఎక్కడివి? ఫార్వర్డ్ కొట్టి, మనమే కలిపాం!",
+      "on_screen_text": "4,575 కిలోలు ఎవరు కలిపారు?",
+      "scene_data": {
+        "title": "వాట్సాప్ కలిపిన బంగారం",
+        "formula": "5,000 − 425",
+        "value": 4575,
+        "result_display": "4,575 కిలోలు",
+        "result_label": "ఫార్వర్డ్‌లో పెరిగింది"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "laughing",
+      "line": "వాట్సాప్‌లో బంగారం కూడా పిల్లల్ని పెడుతుంది! మీకు వచ్చిన పెద్ద అబద్ధపు ఫార్వర్డ్ ఏంటి? చెప్పండి!",
+      "on_screen_text": "మీకు వచ్చిన పెద్ద అబద్ధం ఏంటి?"
+    }
+  ]
+}

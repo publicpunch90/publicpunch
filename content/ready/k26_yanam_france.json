@@ -1,0 +1,133 @@
+{
+  "id": "avva_k26_yanam_france",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "doorstep",
+  "topic": "yanam_1954",
+  "title": "కాకినాడ పక్కనే.. ఒకప్పుడు ఫ్రాన్స్!",
+  "thumbnail_text": "కాకినాడ పక్కన\nఫ్రాన్స్!",
+  "cover": {
+    "top": "1954 దాకా..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "యానాం 1954 జూన్ 13 దాకా ఫ్రెంచ్ పాలనలో.",
+      "value": 1954,
+      "source_url": "https://en.wikipedia.org/wiki/Yanam",
+      "source_quote": "Yanam remained under French control till 13 June 1954"
+    },
+    {
+      "text": "మంగళవారం సంతలో ఫారిన్, స్మగ్లింగ్ సరుకు.",
+      "source_url": "https://en.wikipedia.org/wiki/Yanam",
+      "source_quote": "visited Yanam to buy foreign and smuggled goods"
+    },
+    {
+      "text": "1954 జూన్ 13 ఆదివారం దడాల కాకినాడ నుంచి కొన్ని వేల మందితో.",
+      "value": 13,
+      "source_url": "https://en.wikipedia.org/wiki/Coup_d%27%C3%A9tat_of_Yanaon",
+      "source_quote": "In the early morning of Sunday, 13 June 1954, Dadala marched at the head of a few thousand"
+    },
+    {
+      "text": "ఫ్రెంచ్ పోలీసులు గ్రెనేడ్లు విసిరారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Coup_d%27%C3%A9tat_of_Yanaon",
+      "source_quote": "The French police retaliated and threw grenades"
+    },
+    {
+      "text": "ఇప్పుడు పుదుచ్చేరిలో; చుట్టూ ఆంధ్ర.",
+      "source_url": "https://en.wikipedia.org/wiki/Yanam",
+      "source_quote": "is entirely surrounded by Andhra Pradesh"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఫ్రాన్స్ వెళ్ళాలంటే విమానం ఎక్కాలి! కాకినాడ నుంచి నడిచి వెళ్ళొచ్చంటే, నమ్ముతారా?",
+      "on_screen_text": "కాకినాడ నుంచి ఫ్రాన్స్‌కి నడకా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఒకప్పుడు నిజమే అవ్వా! కాకినాడ పక్కన యానాం. 1954 దాకా అక్కడ నడిచింది ఫ్రెంచ్ పాలన!",
+      "on_screen_text": "1954 దాకా ఫ్రెంచ్ పాలన!",
+      "scene_data": {
+        "title": "యానాంలో ఫ్రెంచ్ పాలన",
+        "display": "1954 దాకా"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "పెసరట్టు తినేవాళ్ళ మధ్యలో ఫ్రెంచ్ వాళ్ళా? అక్కడ ఏం దొరికేది?",
+      "on_screen_text": "పెసరట్టు మధ్యలో ఫ్రెంచ్ వాళ్ళా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "మంగళవారం సంత! ఫారిన్ సరుకు, స్మగ్లింగ్ సరుకు! చుట్టుపక్కల తెలుగు వాళ్ళందరూ అక్కడికే క్యూ!",
+      "on_screen_text": "మంగళవారం సంత!",
+      "scene_data": {
+        "title": "యానాం మంగళవారం సంత",
+        "lines": [
+          "ఫారిన్ సరుకు ఇక్కడే!"
+        ],
+        "character": "shopkeeper"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "అయితే మా అమ్మమ్మ సెంటు సీసా, అక్కడిదే అయి ఉంటుంది! మరి ఇండియాలో ఎలా కలిసింది?",
+      "on_screen_text": "మరి ఇండియాలో ఎలా కలిసింది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "1954 జూన్ 13. దడాల రఫేల్ రమణయ్య, కాకినాడ నుంచి కొన్ని వేల మందితో బయల్దేరారు. ఫ్రెంచ్ పోలీసులు గ్రెనేడ్లు విసిరారు!",
+      "on_screen_text": "1954 జూన్ 13",
+      "scene_data": {
+        "title": "1954 జూన్ 13",
+        "steps": [
+          "కాకినాడ నుంచి వేల మంది",
+          "ఫ్రెంచ్ పోలీసుల గ్రెనేడ్లు",
+          "బంగ్లా మీద భారత జెండా"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "గ్రెనేడ్లా? చేతిలో జెండాలు తప్ప ఏమీ లేనివాళ్ళ మీదా? తర్వాత?",
+      "on_screen_text": "జెండాలు పట్టుకున్నవాళ్ళ మీదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "అయినా ఆగలేదు! బంగ్లా మీద భారత జెండా ఎగిరింది! కానీ యానాం, ఇప్పటికీ పుదుచ్చేరిలోనే ఉంది!",
+      "on_screen_text": "ఇప్పటికీ పుదుచ్చేరిలోనే!",
+      "scene_data": {
+        "title": "యానాం ఎవరిది?",
+        "before_label": "అప్పుడు",
+        "before_value": "ఫ్రాన్స్",
+        "after_label": "ఇప్పుడు",
+        "after_value": "పుదుచ్చేరి"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "చుట్టూ ఆంధ్ర, మధ్యలో పుదుచ్చేరి! యానాం వాళ్ళూ, మీరు ఎక్కడివాళ్ళమని చెప్తారు?",
+      "on_screen_text": "యానాం వాళ్ళూ, మీరు ఎక్కడివాళ్ళు?"
+    }
+  ]
+}

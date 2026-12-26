@@ -1,0 +1,149 @@
+{
+  "id": "avva_k18_night_flights",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "farm",
+  "topic": "sidney_cotton",
+  "title": "అర్ధరాత్రి విమానాలు.. నిజాం కోసం తుపాకులు!",
+  "thumbnail_text": "అర్ధరాత్రి\nవిమానాలు!",
+  "cover": {
+    "top": "వరంగల్ రన్‌వే మీద..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "1948 జూన్ 4 నుంచి కరాచీ నుంచి ఆయుధాల విమానాలు.",
+      "value": 1948,
+      "source_url": "https://newsmeter.in/top-stories/from-gun-running-to-civil-aviation-nizam-era-airstrips-in-telangana-set-for-revival-753157",
+      "source_quote": "The flights carrying arms and ammunition from Karachi started on June 4, 1948"
+    },
+    {
+      "text": "బీదర్, వరంగల్, ఆదిలాబాద్‌లో దిగేవి.",
+      "source_url": "https://newsmeter.in/top-stories/from-gun-running-to-civil-aviation-nizam-era-airstrips-in-telangana-set-for-revival-753157",
+      "source_quote": "landed at Bidar, Warangal and Adilabad after taking off from Karachi"
+    },
+    {
+      "text": "గోవా మీదుగా రాత్రి ప్రయాణం.",
+      "source_url": "https://newsmeter.in/top-stories/from-gun-running-to-civil-aviation-nizam-era-airstrips-in-telangana-set-for-revival-753157",
+      "source_quote": "first entered Goan airspace before crossing into Indian airspace"
+    },
+    {
+      "text": "కిరసనాయిల్ దీపాలతో రన్‌వే వెలిగించేవారు.",
+      "source_url": "https://newsmeter.in/top-stories/from-gun-running-to-civil-aviation-nizam-era-airstrips-in-telangana-set-for-revival-753157",
+      "source_quote": "illuminate the runway with kerosene flares"
+    },
+    {
+      "text": "విమానంలో దాచిన కెమెరాలు; జర్మనీ ఫోటోలు.",
+      "source_url": "https://en.wikipedia.org/wiki/Sidney_Cotton",
+      "source_quote": "cameras concealed behind panels"
+    },
+    {
+      "text": "బ్రిటన్‌లో 200 పౌండ్ల జరిమానా.",
+      "value": 200,
+      "source_url": "https://en.wikipedia.org/wiki/Sidney_Cotton",
+      "source_quote": "was convicted and fined £200"
+    },
+    {
+      "text": "సెప్టెంబర్ 13 నుంచి 17 దాకా ఐదు రోజుల చర్య.",
+      "source_url": "https://en.wikipedia.org/wiki/Annexation_of_Hyderabad",
+      "source_quote": "At 5 pm on 17 September, the Nizam announced a ceasefire"
+    },
+    {
+      "text": "పాత రన్‌వేల పునరుద్ధరణ ప్రణాళిక.",
+      "source_url": "https://newsmeter.in/top-stories/from-gun-running-to-civil-aviation-nizam-era-airstrips-in-telangana-set-for-revival-753157",
+      "source_quote": "airstrips in Telangana set for revival"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "అర్ధరాత్రి! లైట్లు లేవు. కిరసనాయిల్ దీపాలు పట్టుకుని, ఆకాశం వైపు చూస్తున్నారు. దేని కోసం?",
+      "on_screen_text": "అర్ధరాత్రి దేని కోసం చూస్తున్నారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "విమానం కోసం అవ్వా! 1948, వరంగల్ రన్‌వే. పాకిస్తాన్ కరాచీ నుంచి, నిజాం కోసం తుపాకులు వస్తున్నాయి!",
+      "on_screen_text": "1948: కరాచీ నుంచి తుపాకులు!",
+      "scene_data": {
+        "title": "1948, వరంగల్ రన్‌వే",
+        "lines": [
+          "కరాచీ నుంచి తుపాకులు వస్తున్నాయి!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అమ్మో! అంత ధైర్యం ఎవరికుంది? ఆ విమానాలు నడిపించింది ఎవరు?",
+      "on_screen_text": "అంత ధైర్యం ఎవరికుంది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "సిడ్నీ కాటన్! ఆస్ట్రేలియా పైలట్. విమానంలో రహస్య కెమెరాలు దాచి, జర్మనీని ఫోటోలు తీసిన మనిషి!",
+      "on_screen_text": "రహస్య కెమెరాల పైలట్!",
+      "scene_data": {
+        "quote": "విమానంలో రహస్య కెమెరాలు! జర్మనీనే ఫోటోలు తీశాడు!",
+        "speaker": "సిడ్నీ కాటన్ గురించి",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "ఇది జేమ్స్ బాండ్ సినిమానా, మన తెలంగాణ కథా? పట్టుబడలేదా?",
+      "on_screen_text": "జేమ్స్ బాండ్ సినిమానా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "తెలివైన రూటు! రాత్రిపూటే ప్రయాణం. గోవా మీదుగా వచ్చి, బీదర్, వరంగల్, ఆదిలాబాద్‌లో దిగేవాళ్ళు!",
+      "on_screen_text": "రాత్రి రూటు ఇదే!",
+      "scene_data": {
+        "title": "రాత్రి రూటు",
+        "steps": [
+          "కరాచీలో బయల్దేరడం",
+          "గోవా మీదుగా ప్రయాణం",
+          "బీదర్, వరంగల్, ఆదిలాబాద్‌లో దిగడం"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "ఇన్ని తుపాకులు తెచ్చారు కదా! మరి నిజాం గెలిచాడా?",
+      "on_screen_text": "మరి నిజాం గెలిచాడా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "లేదు! భారత సైన్యం వచ్చాక, ఐదు రోజుల్లో అంతా ముగిసింది! కాటన్‌కి బ్రిటన్‌లో వేసిన జరిమానా, 200 పౌండ్లే!",
+      "on_screen_text": "జరిమానా 200 పౌండ్లే!",
+      "scene_data": {
+        "title": "సిడ్నీ కాటన్‌కి జరిమానా",
+        "prefix": "£",
+        "value": 200,
+        "display": "£200",
+        "unit": "మాత్రమే"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "ఆ పాత రన్‌వేల్లో, మళ్ళీ విమానాలు దించుతారంట! మీ ఊరి దగ్గర ఇలాంటి రహస్యం ఏముంది?",
+      "on_screen_text": "మీ ఊరి రహస్యం ఏంటి?"
+    }
+  ]
+}

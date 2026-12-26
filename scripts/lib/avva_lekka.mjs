@@ -280,6 +280,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         speaker,
         mood,
         expression: expr || '',
+        join_previous: Boolean(turn.join_previous),
+        yt_chapter: Boolean(turn.chapter_title),
         narration: String(turn.line).trim(),
         duration_sec: Number(turn.duration_sec) > 0 ? Number(turn.duration_sec) : undefined,
         scene_data: baseData

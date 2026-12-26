@@ -12,6 +12,10 @@
     "avva_adigindi": {
       "label_te": "అవ్వ అడిగింది",
       "description": "Respectful, non-partisan civic questions that apply equally to every party."
+    },
+    "avva_katha": {
+      "label_te": "అవ్వ కథ",
+      "description": "True, sourced stories from Andhra Pradesh and Telangana history, told as a conversation with Avva."
     }
   },
   "unit": {

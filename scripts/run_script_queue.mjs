@@ -259,7 +259,8 @@ async function main() {
       const SERIES_LABELS = {
         avva_lekka: 'అవ్వ లెక్క',
         avva_jagratta: 'అవ్వ జాగ్రత్త',
-        avva_adigindi: 'అవ్వ అడిగింది'
+        avva_adigindi: 'అవ్వ అడిగింది',
+        avva_katha: 'అవ్వ కథ'
       };
       const seriesKey = String(script.series || script.format || '').trim();
       const latestOut = path.resolve('data/latest_go.json');

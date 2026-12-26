@@ -1,0 +1,153 @@
+{
+  "id": "avva_k07_town_walked_out",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "chirala_perala",
+  "title": "పన్ను పెంచితే.. ఊరే ఖాళీ చేశారు!",
+  "thumbnail_text": "ఊరే\nఖాళీ!",
+  "cover": {
+    "top": "పన్ను పెంచారని..",
+    "prop": "document",
+    "prop_label": "పన్ను",
+    "prop_sub": "10 రెట్లు",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "రెండు ఊళ్ళ మొత్తం పన్ను ఆదాయం 4 వేలు (4,000) నుంచి 40 వేలకి (40,000), 10 రెట్లు.",
+      "value": 4000,
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "annual tax of revenue of ₹ 4000 per annum"
+    },
+    {
+      "text": "మున్సిపాలిటీ అయితే 40 వేలు (40,000).",
+      "value": 40000,
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "yield the government a revenue of ₹ 40,000 per annum"
+    },
+    {
+      "text": "గాంధీ సలహా: ఊరి బయటికి వెళ్తే మున్సిపాలిటీకి అర్థం ఉండదు.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "render a depopulated municipality meaningless"
+    },
+    {
+      "text": "1921 ఏప్రిల్‌లో 15 వేల (15,000) జనాభాలో దాదాపు 13 వేల (13,000) మంది బయటికి.",
+      "value": 13000,
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "Nearly 13,000 out of the town's total population of 15,000"
+    },
+    {
+      "text": "1921 ఏప్రిల్‌లో తరలింపు.",
+      "value": 1921,
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "in April 1921, led the residents of Chirala town to move out"
+    },
+    {
+      "text": "రామనగర్‌లో అన్ని కులాల సభ, కోర్టు.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "assembly comprising members from all castes and a court of arbitration"
+    },
+    {
+      "text": "11 నెలలు కొనసాగింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "continued for a period of eleven months"
+    },
+    {
+      "text": "నాయకుడి అరెస్టు, డబ్బు కొరతతో ముగిసింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "dwindling finances, the arrest and imprisonment of Gopalakrishnayya"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "మా ఇంటి పన్ను మళ్ళీ పెంచారు! ఈసారి ధర్నా కాదు, ఊరే వదిలి వెళ్ళిపోతా!",
+      "on_screen_text": "ఊరే వదిలి వెళ్ళిపోతా!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "నిజంగానే అలా చేసిన ఊరుంది అవ్వా! చీరాల! ఊరి మీద పన్ను, 4 వేల నుంచి 40 వేలకి పెరిగేది!",
+      "on_screen_text": "పన్ను: 4 వేల నుంచి 40 వేలు",
+      "scene_data": {
+        "title": "చీరాల-పేరాల మొత్తం పన్ను",
+        "before_label": "పంచాయతీగా",
+        "before_value": "₹4,000",
+        "after_label": "మున్సిపాలిటీగా",
+        "after_value": "₹40,000"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఒక్కసారే పదింతలా? మరి బ్రిటిష్ వాళ్ళని ఎదిరించింది ఎవరు?",
+      "on_screen_text": "ఒక్కసారే పదింతలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "quote_card",
+      "line": "దుగ్గిరాల గోపాలకృష్ణయ్య! ఆయన, గాంధీ కలిసి వేసిన ప్లాన్ సింపుల్. ఊళ్ళో జనమే లేకపోతే, మున్సిపాలిటీ ఎవరికి?",
+      "on_screen_text": "జనమే లేకపోతే మున్సిపాలిటీ ఎవరికి?",
+      "scene_data": {
+        "quote": "ఊళ్ళో జనమే లేకపోతే మున్సిపాలిటీ ఎవరికి?",
+        "speaker": "ప్లాన్ సారాంశం",
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "laughing",
+      "line": "భలే ప్లాన్! పన్ను వసూలుకి వచ్చినోడికి, కుక్కలు తప్ప ఎవరూ కనిపించరు!",
+      "on_screen_text": "కుక్కలు తప్ప ఎవరూ కనిపించరు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "1921 ఏప్రిల్. 15 వేల మందిలో దాదాపు 13 వేల మంది ఊరు వదిలేశారు! బయట కొత్త ఊరు కట్టారు, రామనగర్!",
+      "on_screen_text": "13 వేల మంది బయటికి!",
+      "scene_data": {
+        "title": "చీరాల, 1921",
+        "value": 13000,
+        "display": "13,000",
+        "unit": "మంది ఖాళీ!"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "ఇల్లు వదిలి గుడిసెలోనా? పంతం అంటే అదీ! ఎన్నాళ్ళు ఉన్నారు?",
+      "on_screen_text": "పంతం అంటే అదీ!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "పదకొండు నెలలు! అన్ని కులాల వాళ్ళతో సొంత సభ, సొంత కోర్టు! చివరికి నాయకుడు జైలుకి, డబ్బులు అయిపోయి జనం వెనక్కి.",
+      "on_screen_text": "11 నెలల సొంత ఊరు!",
+      "scene_data": {
+        "title": "రామనగర్‌లో 11 నెలలు",
+        "items": [
+          "అన్ని కులాలతో సొంత సభ",
+          "సొంత కోర్టు",
+          "చివరికి డబ్బులు అయిపోయాయి"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ఓడిపోయినా, వందేళ్ళ తర్వాత కూడా వాళ్ళ కథే చెప్పుకుంటున్నాం! మీ ఊరు ఇలా ఒక్కటవుతుందా?",
+      "on_screen_text": "మీ ఊరు ఇలా ఒక్కటవుతుందా?"
+    }
+  ]
+}

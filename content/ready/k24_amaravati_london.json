@@ -1,0 +1,143 @@
+{
+  "id": "avva_k24_amaravati_london",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "village_street",
+  "topic": "amaravati_sculptures",
+  "title": "అమరావతి చూడాలంటే.. లండన్ వెళ్ళాలి!",
+  "thumbnail_text": "అమరావతి\nలండన్‌లో!",
+  "cover": {
+    "top": "రూమ్ నంబర్ 33a",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "బ్రిటిష్ మ్యూజియంలో 120కి పైగా అమరావతి శిల్పాలు.",
+      "value": 120,
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Marbles",
+      "source_quote": "consists of over 120 different pieces"
+    },
+    {
+      "text": "రూమ్ 33a (33) లో ప్రదర్శన.",
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Marbles",
+      "source_quote": "(Room 33a), the Amaravati collection is displayed"
+    },
+    {
+      "text": "1816 నాటికే స్థానిక జమీందారు తవ్వకాలతో నాశనం; రాళ్ళతో ఇళ్ళు కట్టారు.",
+      "value": 1816,
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Stupa",
+      "source_quote": "By the time he returned in 1816, indiscriminate excavations led by the powerful local zamindar"
+    },
+    {
+      "text": "రాళ్ళు ఇళ్ళకి వాడారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Stupa",
+      "source_quote": "many of the stones and bricks had been reused to build local houses"
+    },
+    {
+      "text": "1845లో తవ్వి మద్రాసుకి తరలింపు.",
+      "value": 1845,
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Marbles",
+      "source_quote": "in 1845 and transported the excavated pieces to Madras"
+    },
+    {
+      "text": "ఎక్కువ భాగం చెన్నైలో; కొన్ని అమరావతి మ్యూజియంలో.",
+      "source_url": "https://en.wikipedia.org/wiki/Amaravati_Marbles",
+      "source_quote": "Most of it is now in Chennai (Madras), supplemented by later finds"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "అమరావతి చూడటానికి లండన్ వెళ్ళాలా? గుంటూరు బస్సెక్కితే చాలదా?",
+      "on_screen_text": "అమరావతికి లండన్ వెళ్ళాలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "బ్రిటిష్ మ్యూజియం, రూమ్ నంబర్ 33a! అక్కడ అమరావతి స్తూపం శిల్పాలు, 120కి పైగా ఉన్నాయి అవ్వా!",
+      "on_screen_text": "120కి పైగా శిల్పాలు!",
+      "scene_data": {
+        "title": "బ్రిటిష్ మ్యూజియం, రూమ్ 33a",
+        "value": 120,
+        "display": "120+",
+        "unit": "అమరావతి శిల్పాలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "దొంగిలించుకుపోయారా? మన ఇంటి సామాను వాళ్ళ షోకేసులోనా?",
+      "on_screen_text": "మన సామాను వాళ్ళ షోకేసులోనా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఆగు! ట్విస్ట్ ఉంది. బ్రిటిష్ వాళ్ళు తవ్వేలోపే, స్తూపాన్ని పగలగొట్టింది మనవాళ్ళే! ఒక స్థానిక జమీందారు తవ్వించాడు!",
+      "on_screen_text": "ముందు పగలగొట్టింది మనవాళ్ళే!",
+      "scene_data": {
+        "title": "అసలు ట్విస్ట్!",
+        "lines": [
+          "ముందు పగలగొట్టింది మనవాళ్ళే!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "గొప్ప శిల్పాల్ని ఎవరైనా పగలగొడతారా? ఆ రాళ్ళు ఏం చేశారు?",
+      "on_screen_text": "ఆ రాళ్ళు ఏం చేశారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "ఊళ్ళో ఇళ్ళు కట్టుకున్నారు! 1816 నాటికే స్తూపం నాశనం. 1845లో, మిగిలిన శిల్పాల్ని తవ్వి, మద్రాసుకి తరలించారు!",
+      "on_screen_text": "శిల్పాలతో ఇళ్ళు కట్టారు!",
+      "scene_data": {
+        "title": "శిల్పాల ప్రయాణం",
+        "steps": [
+          "స్తూపం రాళ్ళతో ఊళ్ళో ఇళ్ళు",
+          "1845: మద్రాసుకి తరలింపు",
+          "కొన్ని లండన్ మ్యూజియంకి"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "అంటే, ఎవరింటి గోడలోనో బుద్ధుడి కథ ఉండి ఉంటుంది! వాళ్ళకీ తెలియదు!",
+      "on_screen_text": "ఎవరింటి గోడలో బుద్ధుడి కథ?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "ఉండొచ్చు! ఎక్కువ శిల్పాలు చెన్నై మ్యూజియంలో, కొన్ని లండన్‌లో, కొన్ని అమరావతిలోనే ఉన్నాయి!",
+      "on_screen_text": "చెన్నై, లండన్, అమరావతి",
+      "scene_data": {
+        "title": "ఇప్పుడు ఎక్కడున్నాయి?",
+        "items": [
+          "ఎక్కువ: చెన్నై మ్యూజియం",
+          "కొన్ని: లండన్",
+          "కొన్ని: అమరావతి మ్యూజియం"
+        ],
+        "character": "student"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "తీసుకెళ్ళినవాడి మీద కోపం సరే. కాపాడుకోని మన సంగతి? మీ ఊళ్ళో పాత గుడి ఎలా ఉంది?",
+      "on_screen_text": "మీ ఊళ్ళో పాత గుడి ఎలా ఉంది?"
+    }
+  ]
+}

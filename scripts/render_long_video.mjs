@@ -11,10 +11,12 @@ import {
   DEFAULT_SENTENCE_PAUSE_SEC,
   estimateSentenceTimings,
   expandUnitTimings,
+  groupScenesForSpeech,
   groupSentencesForSpeech,
   joinMeasuredClips,
   probeDurationWithFfprobe,
-  splitTeluguSentences
+  splitTeluguSentences,
+  splitTimingsByScene
 } from './lib/sentence_timing.mjs';
 import {
   concatSceneClips,
@@ -381,17 +383,20 @@ if (creatorVoicePath) {
 } else {
   // Collect all turns grouped by speaker so EACH speaker uses ONE engine for the entire video
   const ttsOutDir = path.join(OUTPUT_DIR, 'tts');
-  const chapterUnits = chapters.map((ch) => groupSentencesForSpeech(splitTeluguSentences(ch.narration || '')));
+  const sceneGroups = groupScenesForSpeech(chapters);
+  const sceneSentences = chapters.map((ch) => splitTeluguSentences(ch.narration || ''));
+  const groupUnits = sceneGroups.map((g) => groupSentencesForSpeech(g.flatMap((i) => sceneSentences[i])));
   const clipByKey = new Map();
   let voiceMeta = [];
 
   if (!SILENT_MODE) {
     const bySpeaker = { narrator: [], avva: [] };
-    for (let i = 0; i < chapters.length; i++) {
+    for (let g = 0; g < sceneGroups.length; g++) {
+      const i = sceneGroups[g][0];
       const spk = String(chapters[i].speaker || 'narrator').toLowerCase() === 'avva' ? 'avva' : 'narrator';
-      chapterUnits[i].forEach((text, sIdx) => {
+      groupUnits[g].forEach((text, sIdx) => {
         bySpeaker[spk].push({
-          key: `ch_${i}_s_${sIdx}`,
+          key: `ch_${g}_s_${sIdx}`,
           text,
           style: spk === 'avva' ? styleForExpression(chapters[i].expression) : ''
         });
@@ -421,52 +426,68 @@ if (creatorVoicePath) {
     console.log(`Voices used: ${voiceMeta.join(', ') || 'none'}`);
   }
 
-  for (let i = 0; i < chapters.length; i++) {
-    const ch = chapters[i];
+  for (let g = 0; g < sceneGroups.length; g++) {
+    const group = sceneGroups[g];
+    const units = groupUnits[g];
     let audioFile = null;
-    let sentenceTimings = [];
-    let segSec = 0;
+    let spans = null;
 
-    if (!SILENT_MODE && chapterUnits[i].length > 0) {
-      const chClips = chapterUnits[i].map((text, sIdx) => {
-        const hit = clipByKey.get(`ch_${i}_s_${sIdx}`);
+    if (!SILENT_MODE && units.length > 0) {
+      const chClips = units.map((text, sIdx) => {
+        const hit = clipByKey.get(`ch_${g}_s_${sIdx}`);
         return hit ? { text, audioPath: hit.audioPath } : null;
       }).filter(Boolean);
 
-      if (chClips.length === chapterUnits[i].length) {
+      if (chClips.length === units.length) {
         const joined = joinMeasuredClips(chClips, {
-          outPath: path.join(ttsOutDir, `ch_${i + 1}_joined.wav`),
+          outPath: path.join(ttsOutDir, `ch_${g + 1}_joined.wav`),
           pauseSec: DEFAULT_SENTENCE_PAUSE_SEC,
           ffmpegBin,
           ffprobeBin
         });
         if (joined.audioPath && joined.totalDurationSec > 0) {
           audioFile = joined.audioPath;
-          sentenceTimings = expandUnitTimings(joined.sentenceTimings);
-          segSec = Math.max(3.0, joined.totalDurationSec + 0.45);
+          const totalSec = Math.max(3.0, joined.totalDurationSec + 0.45);
+          const timings = expandUnitTimings(joined.sentenceTimings);
+          spans = group.length === 1
+            ? [{ durationSec: totalSec, sentences: timings }]
+            : splitTimingsByScene(group.map((i) => sceneSentences[i].length), timings, totalSec);
         }
       }
     }
 
     if (!audioFile) {
-      segSec = Number(ch.duration_sec) > 0
-        ? Number(ch.duration_sec)
-        : Math.max(4.5, Math.min(10, (String(ch.narration || '').length || 60) / 22));
-      sentenceTimings = estimateSentenceTimings(ch.narration || '', segSec, DEFAULT_SENTENCE_PAUSE_SEC);
+      spans = group.map((i) => {
+        const ch = chapters[i];
+        const durationSec = Number(ch.duration_sec) > 0
+          ? Number(ch.duration_sec)
+          : Math.max(4.5, Math.min(10, (String(ch.narration || '').length || 60) / 22));
+        return { durationSec, sentences: estimateSentenceTimings(ch.narration || '', durationSec, DEFAULT_SENTENCE_PAUSE_SEC) };
+      });
     }
 
-    chapterAudioFiles.push({ path: audioFile, durationSec: segSec });
-    chapterTimestamps.push({ timestamp: formatTimestamp(cursorSec), title: ch.chapter_title, scene: assignments[i].scene });
-    cursorSec += segSec;
-    sceneSpecs.push({
-      index: i,
-      chapter: ch,
-      scene: assignments[i].scene,
-      data: assignments[i].data,
-      transition: assignments[i].transition,
-      durationSec: segSec,
-      cues: { sentences: sentenceTimings },
-      forceFail: Boolean(ch.force_animation_fail)
+    // One audio entry per voice group; its scenes share that track.
+    chapterAudioFiles.push({ path: audioFile, durationSec: spans.reduce((sum, s) => sum + s.durationSec, 0) });
+    group.forEach((i, k) => {
+      const ch = chapters[i];
+      const { durationSec, sentences } = spans[k];
+      chapterTimestamps.push({
+        timestamp: formatTimestamp(cursorSec),
+        title: ch.chapter_title,
+        scene: assignments[i].scene,
+        ...(ch.yt_chapter ? { yt_chapter: true } : {})
+      });
+      cursorSec += durationSec;
+      sceneSpecs.push({
+        index: i,
+        chapter: ch,
+        scene: assignments[i].scene,
+        data: assignments[i].data,
+        transition: assignments[i].transition,
+        durationSec,
+        cues: { sentences },
+        forceFail: Boolean(ch.force_animation_fail)
+      });
     });
   }
   episode.voice_source = SILENT_MODE ? 'silent' : (chapterAudioFiles.some((a) => a.path) ? `tts_consistent(${voiceMeta.join(',')})` : 'silent');

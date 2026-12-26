@@ -1,0 +1,150 @@
+{
+  "id": "avva_k02_farmers_178",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "farm",
+  "topic": "nizamabad_2019",
+  "title": "ఒక ఓటుకి 12 మెషిన్లు! ఎందుకు?",
+  "thumbnail_text": "1 ఓటుకి\n12 మెషిన్లు!",
+  "cover": {
+    "top": "నిజామాబాద్‌లో..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "ప్రతి పోలింగ్ బూత్‌లో ఒక కంట్రోల్ యూనిట్‌కి 12 బ్యాలెట్ యూనిట్లు; 1 ఓటు; ఇదే మొదటిసారి.",
+      "value": 12,
+      "source_url": "https://www.business-standard.com/article/news-ians/with-185-in-fray-telangana-s-nizamabad-makes-history-119041101484_1.html",
+      "source_quote": "first constituency where 12 ballot units were connected to a single control unit"
+    },
+    {
+      "text": "2019 నిజామాబాద్‌లో 185 మంది అభ్యర్థులు.",
+      "value": 185,
+      "source_url": "https://www.business-standard.com/article/news-ians/with-185-in-fray-telangana-s-nizamabad-makes-history-119041101484_1.html",
+      "source_quote": "With 185 candidates, the Election Commission"
+    },
+    {
+      "text": "అభ్యర్థుల్లో 178 మంది రైతులు; పసుపు, ఎర్రజొన్నకి మద్దతు ధర కోసం.",
+      "value": 178,
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/178-turmeric-farmers-contesting-ls-polls-nizamabad-hold-joint-rally-99764",
+      "source_quote": "185 candidates including 178 farmers are in fray"
+    },
+    {
+      "text": "25 వేల (25000) బ్యాలెట్ యూనిట్లు వాడారు.",
+      "value": 25000,
+      "source_url": "https://www.business-standard.com/article/news-ians/with-185-in-fray-telangana-s-nizamabad-makes-history-119041101484_1.html",
+      "source_quote": "We had to deploy 25,000 ballot units"
+    },
+    {
+      "text": "700 మందికి పైగా ఇంజనీర్లు పనిచేశారు.",
+      "value": 700,
+      "source_url": "https://www.business-standard.com/article/news-ians/with-185-in-fray-telangana-s-nizamabad-makes-history-119041101484_1.html",
+      "source_quote": "over 700 engineers pressed in service"
+    },
+    {
+      "text": "2025 జూన్‌లో పసుపు బోర్డు ప్రధాన కార్యాలయం నిజామాబాద్‌లో ప్రారంభం; అది ఎన్నికల అంశం.",
+      "source_url": "https://www.deccanherald.com/india/telangana/amit-shah-inaugurates-turmeric-board-headquarters-in-nizamabad-3607525",
+      "source_quote": "inaugurated the National Headquarters of the Turmeric Board in Nizamabad"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఒక్క ఓటు వెయ్యడానికి 12 మెషిన్లా? నేను ఓటు వెయ్యాలా, రైలు నడపాలా?",
+      "on_screen_text": "ఓటు వెయ్యాలా, రైలు నడపాలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "2019, నిజామాబాద్ అవ్వా! ఒక్క ఎంపీ సీటుకి 185 మంది. అందులో 178 మంది రైతులే!",
+      "on_screen_text": "185 మందిలో 178 రైతులు",
+      "scene_data": {
+        "title": "నిజామాబాద్, 2019",
+        "value": 178,
+        "display": "178",
+        "unit": "మంది రైతులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "రైతులు పొలం వదిలి, పోలింగ్‌కి ఎందుకొచ్చారు? అందరికీ ఒకేసారి ఎంపీ అవ్వాలనిపించిందా?",
+      "on_screen_text": "పొలం వదిలి పోలింగ్‌కి ఎందుకు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "కాదు అవ్వా! పసుపుకి, ఎర్రజొన్నకి సరైన రేటు రావట్లేదు. ఆ బాధ దేశానికి చెప్పాలని నామినేషన్ వేశారు!",
+      "on_screen_text": "పసుపుకి సరైన రేటు కావాలి!",
+      "scene_data": {
+        "title": "నామినేషనే నిరసన!",
+        "lines": [
+          "పసుపుకి, ఎర్రజొన్నకి సరైన రేటు కావాలి!"
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "రోడ్డు మీద కూర్చుంటే లేపేస్తారు. బ్యాలెట్ మీద కూర్చుంటే, లేపలేరు!",
+      "on_screen_text": "బ్యాలెట్ మీద కూర్చుంటే లేపలేరు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "ఎన్నికల సంఘానికి చెమటలు! 25 వేల బ్యాలెట్ యూనిట్లు, 700 మందికి పైగా ఇంజనీర్లు! దేశంలో ఇదే మొదటిసారి!",
+      "on_screen_text": "25 వేల యూనిట్లు, 700+ ఇంజనీర్లు",
+      "scene_data": {
+        "title": "ఒక్క సీటు కోసం..",
+        "items": [
+          "25 వేల బ్యాలెట్ యూనిట్లు",
+          "700+ ఇంజనీర్లు",
+          "బూత్‌కి 12 యూనిట్లు"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "నా పొయ్యిలో చిటికెడు పసుపు! దాని వెనక ఇంత కథ ఉందా?",
+      "on_screen_text": "చిటికెడు పసుపు వెనక ఇంత కథా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "పసుపు బోర్డు పెద్ద ఎన్నికల అంశమైంది. చివరికి 2025లో, ఆ బోర్డు ఆఫీసు నిజామాబాద్‌లోనే తెరిచారు!",
+      "on_screen_text": "2025: పసుపు బోర్డు ఆఫీసు",
+      "scene_data": {
+        "title": "నామినేషన్ నుంచి బోర్డు దాకా",
+        "events": [
+          {
+            "label": "2019",
+            "title": "178 మంది రైతుల పోటీ"
+          },
+          {
+            "label": "2025",
+            "title": "నిజామాబాద్‌లో పసుపు బోర్డు ఆఫీసు"
+          }
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "బోర్డు వచ్చింది, సంతోషం. మరి రేటు వచ్చిందా? పసుపు రైతులూ, మీరే కామెంట్‌లో చెప్పండి!",
+      "on_screen_text": "బోర్డు వచ్చింది. మరి రేటు?"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "avva_k19_million_pound_transfer",
+  "type": "short",
+  "format": "avva_katha",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_katha",
+  "setting": "bank",
+  "topic": "nizam_fund_case",
+  "title": "ఒక ట్రాన్స్‌ఫర్.. 71 ఏళ్ళ గొడవ!",
+  "thumbnail_text": "ట్రాన్స్‌ఫర్\n71 ఏళ్ళ గొడవ!",
+  "cover": {
+    "top": "10 లక్షల పౌండ్ల..",
+    "prop": "phone",
+    "prop_label": "£10 లక్షలు",
+    "prop_sub": "ఎవరివి?",
+    "expression": "shocked"
+  },
+  "claims": [
+    {
+      "text": "1948లో 10,07,940 పౌండ్లు (1,007,940; సుమారు 10 లక్షల పౌండ్లు) ట్రాన్స్‌ఫర్.",
+      "value": 1007940,
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "transferred £1,007,940 and 9 shillings from the State of Hyderabad’s bank account"
+    },
+    {
+      "text": "1948లో మొదలైన కేసు.",
+      "value": 1948,
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "in a case dating back to 1948"
+    },
+    {
+      "text": "పాకిస్తాన్ హైకమిషనర్ అకౌంట్‌కి.",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "who was then Pakistan’s High Commissioner to the UK"
+    },
+    {
+      "text": "ఆర్థిక మంత్రికి అధికారం లేదు.",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "the minister did not have authority to withdraw or transfer the funds"
+    },
+    {
+      "text": "2019లో సుమారు 35 మిలియన్ పౌండ్లు (3.5 కోట్లు).",
+      "value": 35,
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "now amounts to an estimated value of at least £35 million"
+    },
+    {
+      "text": "తీర్పు ఇండియాకి, నిజాం వారసులకి అనుకూలం.",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "ruled in favour of India and the two descendants of the 7th Nizam of Hyderabad"
+    },
+    {
+      "type": "derived",
+      "text": "1948 నుంచి 2019కి 71 ఏళ్ళు.",
+      "formula": "after-before",
+      "inputs": {
+        "after": 2019,
+        "before": 1948
+      },
+      "rounding": "exact",
+      "value": 71
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "నా మనవడు తప్పు అకౌంట్‌కి ఐదొందలు పంపాడు! తిరిగి రాలేదు. ఇంతకంటే పెద్ద తప్పు ఎవరైనా చేశారా?",
+      "on_screen_text": "తప్పు అకౌంట్‌కి డబ్బు పంపాడు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "హైదరాబాద్ రాజ్యం అకౌంట్ నుంచే పోయింది అవ్వా! 1948లో, లండన్ బ్యాంకులో, 10 లక్షల పౌండ్లు!",
+      "on_screen_text": "10 లక్షల పౌండ్లు!",
+      "scene_data": {
+        "title": "లండన్ బ్యాంకు, 1948",
+        "prefix": "£",
+        "value": 1007940,
+        "display": "£10,07,940",
+        "unit": "ట్రాన్స్‌ఫర్"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "10 లక్షల పౌండ్లా? ఎవరి అకౌంట్‌లోకి వెళ్ళింది ఆ డబ్బు?",
+      "on_screen_text": "ఎవరి అకౌంట్‌లోకి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "పాకిస్తాన్ హైకమిషనర్ అకౌంట్‌లోకి! నిజాం ఆర్థిక మంత్రికి, ఆ డబ్బు కదిపే అధికారమే లేదు!",
+      "on_screen_text": "పాకిస్తాన్ హైకమిషనర్ అకౌంట్!",
+      "scene_data": {
+        "title": "డబ్బు ఎక్కడికి?",
+        "lines": [
+          "పాకిస్తాన్ హైకమిషనర్ అకౌంట్‌లోకి!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "మరి బ్యాంకుకెళ్ళి, నా డబ్బు నాకివ్వండి అని అడగొచ్చు కదా!",
+      "on_screen_text": "నా డబ్బు నాకివ్వండి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "అడిగారు! నాది అని నిజాం వైపు, మాది అని పాకిస్తాన్, మాది అని ఇండియా! డబ్బు మాత్రం బ్యాంకులోనే ఉండిపోయింది!",
+      "on_screen_text": "ముగ్గురూ మాదే అన్నారు!",
+      "scene_data": {
+        "title": "ఈ డబ్బు ఎవరిది?",
+        "steps": [
+          "నిజాం కుటుంబం: మాది!",
+          "పాకిస్తాన్: మాది!",
+          "ఇండియా: మాది!"
+        ]
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "అన్నదమ్ముల పొలం గొడవ లాగే ఉంది! పొలం అలాగే, వకీళ్ళు మారుతుంటారు!",
+      "on_screen_text": "అన్నదమ్ముల పొలం గొడవ లాగే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "71 ఏళ్ళ తర్వాత, 2019లో తీర్పు! పాకిస్తాన్‌కి హక్కు లేదు. నిజాం వారసులకి, ఇండియాకే! అప్పటికి అది, మూడున్నర కోట్ల పౌండ్లు!",
+      "on_screen_text": "2019: మూడున్నర కోట్ల పౌండ్లు!",
+      "scene_data": {
+        "title": "బ్యాంకులో పెరిగిన డబ్బు",
+        "before_label": "1948",
+        "before_value": "£10 లక్షలు",
+        "after_label": "2019",
+        "after_value": "£3.5 కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "రాజ్యం పోయింది, వడ్డీ మిగిలింది! మీరెప్పుడైనా తప్పు అకౌంట్‌కి డబ్బు పంపారా? తిరిగొచ్చిందా?",
+      "on_screen_text": "మీ డబ్బు తిరిగొచ్చిందా?"
+    }
+  ]
+}
