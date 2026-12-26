@@ -1,0 +1,954 @@
+{
+  "id": "long_mirchi_manadi_kadu",
+  "type": "long",
+  "format": "explainer",
+  "mood": "normal",
+  "evergreen": false,
+  "topic": "guntur_chilli",
+  "publish_date": "2026-12-26",
+  "expires_on": "2027-01-31",
+  "district_te": "గుంటూరు",
+  "series_badge": "మన ఊరి కథ",
+  "title": "మిరపకాయ మనది కాదు! గుంటూరు కారం అసలు కథ",
+  "thumbnail_text": "మనది కాదు!",
+  "cover": {
+    "top": "మిరపకాయ..",
+    "prop": "question",
+    "expression": "shocked"
+  },
+  "assumptions": [
+    {
+      "key": "acres",
+      "value": 2.471,
+      "label": "ఒక హెక్టారులో ఎకరాలు"
+    },
+    {
+      "key": "quintals",
+      "value": 24,
+      "label": "ఉదాహరణ: ఎకరానికి దిగుబడి, 2023-24 రాష్ట్ర సగటు నుంచి"
+    },
+    {
+      "key": "cost",
+      "value": 250000,
+      "label": "ఉదాహరణ: నివేదించిన గరిష్ఠ పెట్టుబడి, ఎకరానికి 2.5 లక్షలు"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "మిరపకాయ మనది కాదు",
+      "on_screen_text": "మిరపకాయ మన పంటేనా?",
+      "visual": "మిరపకాయ మన పంటేనా?",
+      "scene": "myth_vs_fact",
+      "character": "farmer",
+      "narration": "ఆవకాయ. పచ్చిమిర్చి బజ్జీ. గుంటూరు కారం. తెలుగోడి గుర్తింపు అంటే కారం. కానీ ఒక చేదు నిజం. మిరపకాయ మన తెలుగు పంట కాదు. ఇండియా పంటే కాదు. అసలు ఈ ఖండానిదే కాదు.",
+      "scene_data": {
+        "title": "మిరపకాయ మన పంటేనా?",
+        "character": "farmer",
+        "myth_label": "మన నమ్మకం",
+        "fact_label": "నిజం",
+        "myth": "కారం అంటే తెలుగోడి సొంతం",
+        "fact": "మిరపకాయ ఈ ఖండానిదే కాదు"
+      }
+    },
+    {
+      "title": "కాకతీయుల భోజనం",
+      "on_screen_text": "కాకతీయుల భోజనంలో ఏం లేదు?",
+      "visual": "కాకతీయుల భోజనంలో ఏం లేదు?",
+      "scene": "question_answer",
+      "character": "shopkeeper",
+      "narration": "కాకతీయ రాజులు తిన్న భోజనంలో ఒక్క మిరపకాయ కూడా లేదు. ఉండే అవకాశమే లేదు. మరి ఎక్కడో పుట్టిన ఒక కాయ మన ఇంటి పేరు ఎలా అయింది? ఈ రోజు గుంటూరులో ఉదయం పలికిన రేటు కోసం వేరే దేశాల వ్యాపారులు ఎందుకు చూస్తారు? అన్నిటికంటే ముఖ్యంగా, మనకి కారం అమ్మే రైతు కళ్లల్లో నీళ్లు ఎందుకు?",
+      "scene_data": {
+        "title": "కాకతీయుల భోజనంలో ఏం లేదు?",
+        "character": "shopkeeper",
+        "question": "కాకతీయ రాజుల భోజనంలో ఏం లేదు?",
+        "answer": "ఒక్క మిరపకాయ కూడా లేదు"
+      }
+    },
+    {
+      "title": "మొక్క వేసిన ప్లాన్",
+      "on_screen_text": "ఎలుక తింటే ఏమైంది?",
+      "visual": "ఎలుక తింటే ఏమైంది?",
+      "scene": "step_by_step",
+      "character": "student",
+      "narration": "ముందు ఒక చిన్న సైన్స్ కథ. మిరపకాయ కారంగా ఎందుకు ఉంటుంది? మన కోసం కాదు. మనల్ని ఆపడం కోసం. అమెరికాలో సైంటిస్టులు అడవి మిరప మొక్కల్ని ఎవరు తింటున్నారో గమనించారు. ఎలుకల లాంటి జంతువులు కారం కాయల జోలికి రాలేదు. కారం లేని రకం పెడితే తిన్నాయి. కానీ అవి తిన్న గింజలు మొలకెత్తలేదు. మొక్కకి నష్టం.",
+      "scene_data": {
+        "title": "ఎలుక తింటే ఏమైంది?",
+        "character": "student",
+        "steps": [
+          "ఎలుకలు కారం కాయల్ని వదిలేశాయి",
+          "కారం లేని రకం తిన్నాయి",
+          "ఆ గింజలు మొలకెత్తలేదు"
+        ]
+      }
+    },
+    {
+      "title": "పక్షులకి వెల్కమ్",
+      "on_screen_text": "మొక్క ప్లాన్ ఇదే",
+      "visual": "మొక్క ప్లాన్ ఇదే",
+      "scene": "before_after",
+      "character": "farmer",
+      "narration": "పక్షులు మాత్రం హాయిగా తిన్నాయి. వాటికి ఆ కారం పెద్దగా పనిచేయదు. అవి తిన్న గింజలు బాగానే మొలకెత్తాయి. అంటే మొక్క ప్లాన్ ఇది. పక్షులకి వెల్కమ్. జంతువులకి నో ఎంట్రీ. ఆ ప్లాన్‌ని ఒకే ఒక్క జంతువు పాడుచేసింది. వద్దు అని మొక్క చెబితే, ఇదే కావాలి అంది. ఆ జంతువు మనమే. కన్నీళ్లు పెట్టుకుంటూ ఇంకో ముద్ద కలుపుకునే జంతువు.",
+      "scene_data": {
+        "title": "మొక్క ప్లాన్ ఇదే",
+        "character": "farmer",
+        "before_label": "పక్షులు",
+        "before_value": "వెల్కమ్",
+        "before_sub": "గింజలు మొలకెత్తాయి",
+        "after_label": "జంతువులు",
+        "after_value": "నో ఎంట్రీ",
+        "after_sub": "గింజలు మొలకెత్తలేదు"
+      }
+    },
+    {
+      "title": "మన పాత కారం",
+      "on_screen_text": "మిరప రాకముందు మన ఘాటు",
+      "visual": "మిరప రాకముందు మన ఘాటు",
+      "scene": "checklist",
+      "character": "homemaker",
+      "narration": "మిరపకాయ పుట్టిల్లు మెక్సికో వైపు. ఆరున్నర వేల ఏళ్ల క్రితమే అక్కడ పండించారు. మనకి అప్పుడు దాని పేరే తెలియదు. మరి మన వంటల్లో ఘాటు ఎక్కడిది? మిరియాలు. పిప్పళ్లు. ఇప్పటికీ జలుబు చేస్తే అమ్మ మిరియాల చారే పెడుతుంది. మన పాత కారం అదే.",
+      "scene_data": {
+        "title": "మిరప రాకముందు మన ఘాటు",
+        "character": "homemaker",
+        "items": [
+          {
+            "text": "మిరియాలు"
+          },
+          {
+            "text": "పిప్పళ్లు"
+          },
+          {
+            "text": "అమ్మ పెట్టే మిరియాల చారు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "కొలంబస్ పొరపాటు",
+      "on_screen_text": "మిరియాల కోసం వెళితే",
+      "visual": "మిరియాల కోసం వెళితే",
+      "scene": "timeline",
+      "character": "student",
+      "narration": "ఆ మిరియాల కోసమే యూరప్ పిచ్చెక్కిపోయింది. 1492లో కొలంబస్ మిరియాల దేశం వెతుక్కుంటూ బయలుదేరాడు. చేరింది మాత్రం అమెరికా వైపు. అక్కడ ఘాటుగా ఉన్న ఎర్రటి కాయ చూసి దానికీ పెప్పర్ అని పేరు పెట్టేశాడు. అందుకే ఇంగ్లీష్‌లో ఇప్పటికీ రెండూ పెప్పరే.",
+      "scene_data": {
+        "title": "మిరియాల కోసం వెళితే",
+        "character": "student",
+        "events": [
+          {
+            "label": "1492",
+            "title": "కొలంబస్ ప్రయాణం"
+          },
+          {
+            "label": "వెతికింది",
+            "title": "మిరియాల దేశం"
+          },
+          {
+            "label": "చేరింది",
+            "title": "అమెరికా వైపు"
+          },
+          {
+            "label": "పెట్టిన పేరు",
+            "title": "పెప్పర్"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పేదవాడి మిరియం",
+      "on_screen_text": "1493: స్పెయిన్ కొలువులో",
+      "visual": "1493: స్పెయిన్ కొలువులో",
+      "scene": "quote_card",
+      "character": "officer",
+      "narration": "ఆయన 1493లో దాన్ని స్పెయిన్ రాజు కొలువుకి తీసుకెళ్లాడు. అక్కడ పెద్దగా ఎవరికీ నచ్చలేదు. పేదవాడి మిరియం అని పేరు పెట్టి పెద్దవాళ్లు పక్కన పెట్టేశారు. కొలువు వద్దన్న కాయ, తర్వాత ప్రపంచం వంటిళ్లన్నీ తిరిగింది.",
+      "scene_data": {
+        "title": "1493: స్పెయిన్ కొలువులో",
+        "character": "officer",
+        "quote": "పేదవాడి మిరియం",
+        "speaker": "కొలువు వద్దన్న కాయ",
+        "role_label": "తర్వాత ప్రపంచం వంటిళ్లన్నీ తిరిగింది"
+      }
+    },
+    {
+      "title": "గోవాకి వచ్చిన ఓడ",
+      "on_screen_text": "మిరప మన తీరానికి ఇలా వచ్చింది",
+      "visual": "మిరప మన తీరానికి ఇలా వచ్చింది",
+      "scene": "step_by_step",
+      "character": "shopkeeper",
+      "narration": "తర్వాత పోర్చుగీసు వాళ్లు మిరపని ఓడల్లో మన పడమటి తీరానికి తెచ్చారు. గోవా నుంచి మెల్లగా లోపలికి పాకింది. మిరియాల కోసం వచ్చిన వాళ్లు మిరియాలకే పోటీ తెచ్చిపెట్టారు.",
+      "scene_data": {
+        "title": "మిరప మన తీరానికి ఇలా వచ్చింది",
+        "character": "shopkeeper",
+        "steps": [
+          "పోర్చుగీసు ఓడలు",
+          "గోవా తీరం",
+          "అక్కడి నుంచి లోపలికి"
+        ]
+      }
+    },
+    {
+      "title": "అక్బర్ వంటగది లిస్ట్",
+      "on_screen_text": "అక్బర్ వంటగదిలో మిరప లేదు",
+      "visual": "అక్బర్ వంటగదిలో మిరప లేదు",
+      "scene": "document_check",
+      "character": "officer",
+      "narration": "ఎంత మెల్లగా అంటే, 1590 ప్రాంతంలో రాసిన అయినీ అక్బరీలో అక్బర్ వంటగది లిస్ట్ ఉంది. యాభై వంటలు. ఒక్కదాంట్లో కూడా మిరపకాయ లేదని చరిత్ర రాసినవాళ్లు చెబుతారు. దేశానికి వచ్చి దశాబ్దాలైనా బాదుషా ప్లేట్‌కి చేరలేదు.",
+      "scene_data": {
+        "title": "అక్బర్ వంటగదిలో మిరప లేదు",
+        "character": "officer",
+        "doc_header": "అయినీ అక్బరీ, 1590 ప్రాంతం",
+        "subtitle": "చరిత్ర రాసినవాళ్లు చెప్పేది",
+        "lines": [
+          "వంటలు: 50",
+          "మిరియాలు: ఉన్నాయి",
+          "మిరపకాయ: లేదు"
+        ],
+        "stamp_text": "మిరప లేదు",
+        "stamp_ok": false
+      }
+    },
+    {
+      "title": "పురందరదాసు రివ్యూ",
+      "on_screen_text": "ఇంతకంటే మంచి రివ్యూ లేదు",
+      "visual": "ఇంతకంటే మంచి రివ్యూ లేదు",
+      "scene": "quote_card",
+      "character": "granny",
+      "narration": "అప్పటికే కర్ణాటకలో పురందరదాసు మాత్రం దాని మీద పాట కట్టారు అంటారు. చూడ్డానికి అందం, రుచికి అందం, ఎక్కువైతే మాత్రం మంట. ఇప్పటికీ ఇంతకంటే మంచి రివ్యూ ఎవరూ రాయలేదు.",
+      "scene_data": {
+        "title": "ఇంతకంటే మంచి రివ్యూ లేదు",
+        "character": "granny",
+        "quote": "చూడ్డానికి అందం, రుచికి అందం, ఎక్కువైతే మంట",
+        "speaker": "పురందరదాసు పాట అంటారు",
+        "role_label": "భావం మాత్రమే"
+      }
+    },
+    {
+      "title": "మిరప ఎందుకు గెలిచింది",
+      "on_screen_text": "మిరప ఎందుకు గెలిచింది?",
+      "visual": "మిరప ఎందుకు గెలిచింది?",
+      "scene": "before_after",
+      "character": "farmer",
+      "narration": "మరి ఎందుకు గెలిచింది? సింపుల్. మిరియాలు కొన్ని చోట్లే పండుతాయి. ఖరీదు ఎక్కువ. మిరప ఎక్కడైనా పండుతుంది. పెరట్లో కూడా. పేదవాడి అన్నానికి రుచి ఇచ్చింది. రాజులు ఇవ్వలేదు దానికి ఆ స్థానం. వంటింటి ఆడవాళ్లు, రైతులు ఇచ్చారు.",
+      "scene_data": {
+        "title": "మిరప ఎందుకు గెలిచింది?",
+        "character": "farmer",
+        "before_label": "మిరియాలు",
+        "before_value": "ఖరీదు ఎక్కువ",
+        "before_sub": "కొన్ని చోట్లే పండుతాయి",
+        "after_label": "మిరప",
+        "after_value": "పేదవాడి రుచి",
+        "after_sub": "పెరట్లో కూడా పండుతుంది"
+      }
+    },
+    {
+      "title": "గుంటూరు యార్డ్‌లో ఒక ఉదయం",
+      "on_screen_text": "ఒక్క రోజులో వచ్చిన బస్తాలు",
+      "visual": "ఒక్క రోజులో వచ్చిన బస్తాలు",
+      "scene": "big_number",
+      "character": "shopkeeper",
+      "narration": "ఇప్పుడు గుంటూరు. సుమారు 50 ఎకరాల మార్కెట్ యార్డ్. ఆసియాలోనే అతిపెద్ద మిర్చి మార్కెట్ అంటారు. లోపలికి అడుగుపెడితే ముందు కళ్లు కాదు, ముక్కు పలకరిస్తుంది. తర్వాత దగ్గు. 2023 జనవరిలో ఒక్క రోజులో వచ్చిన బస్తాలు 1 లక్షా 1,786. ఒక్క రోజు. గుంటూరు చుట్టూ 86 కోల్డ్ స్టోరేజీలు. మనం ఐస్‌క్రీమ్ దాచుకునేట్టు గుంటూరు కారాన్ని చల్లగా దాచుకుంటుంది.",
+      "scene_data": {
+        "title": "ఒక్క రోజులో వచ్చిన బస్తాలు",
+        "character": "shopkeeper",
+        "value": 101786,
+        "unit": " బస్తాలు",
+        "subtitle": "గుంటూరు యార్డ్, 2023 జనవరి"
+      }
+    },
+    {
+      "title": "దేశంలో మన వాటా",
+      "on_screen_text": "ఇండియా మిర్చిలో మన వాటా",
+      "visual": "ఇండియా మిర్చిలో మన వాటా",
+      "scene": "bar_race",
+      "character": "farmer",
+      "narration": "దేశం మొత్తం మిర్చిలో దాదాపు సగం ఆంధ్రప్రదేశ్‌దే. 2023-24 లెక్క ఇది. తెలంగాణ ఇంకో పావు వంతు. అంటే ఇండియాలో పండే మిర్చిలో నాలుగింట మూడు వంతులు మన రెండు రాష్ట్రాల నుంచే.",
+      "scene_data": {
+        "title": "ఇండియా మిర్చిలో మన వాటా",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "ఆంధ్రప్రదేశ్",
+            "value": 14.44,
+            "display": "14.44 లక్షల టన్నులు"
+          },
+          {
+            "label": "తెలంగాణ",
+            "value": 7.15,
+            "display": "7.15 లక్షల టన్నులు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "సన్నం అనే తెలుగు మాట",
+      "on_screen_text": "ప్రపంచం పలికే తెలుగు మాట",
+      "visual": "ప్రపంచం పలికే తెలుగు మాట",
+      "scene": "quote_card",
+      "character": "farmer",
+      "narration": "ఇందులో గుంటూరు సన్నం అనే రకానికి 2009లో జీఐ గుర్తింపు వచ్చింది. సన్నం అంటే మన తెలుగు మాటే. సన్నగా, పొడుగ్గా ఉంటుంది కాబట్టి ఆ పేరు. ప్రపంచ మార్కెట్లో ఇంగ్లీష్ బిల్లు మీద కూడా ఆ తెలుగు మాట అలాగే ఉంటుంది. సన్నం.",
+      "scene_data": {
+        "title": "ప్రపంచం పలికే తెలుగు మాట",
+        "character": "farmer",
+        "quote": "సన్నం",
+        "speaker": "గుంటూరు సన్నం మిర్చి",
+        "role_label": "జీఐ గుర్తింపు: 2009"
+      }
+    },
+    {
+      "title": "యార్డ్ మూతపడిన నెల",
+      "on_screen_text": "ఒక నెల మూతపడితే",
+      "visual": "ఒక నెల మూతపడితే",
+      "scene": "before_after",
+      "character": "shopkeeper",
+      "narration": "2020 లాక్‌డౌన్‌లో ఈ యార్డ్ నెల రోజులు మూతపడింది. అంతకుముందు ఏడాది అదే నెలలో సుమారు 600 కోట్ల వ్యాపారం జరిగింది. ఆ ఏడాది సున్నా. బస్తాలు మోసే కూలీ ఇంట్లో పొయ్యి కూడా దీని మీదే ఆధారపడుతుంది. కారం అంటే రుచి మాత్రమే కాదు. ఒక ఊరి జీతం.",
+      "scene_data": {
+        "title": "ఒక నెల మూతపడితే",
+        "character": "shopkeeper",
+        "before_label": "2019, అదే నెల",
+        "before_value": "600 కోట్లు",
+        "before_sub": "సుమారు వ్యాపారం",
+        "after_label": "2020 లాక్‌డౌన్",
+        "after_value": "సున్నా",
+        "after_sub": "నెల రోజులు మూత"
+      }
+    },
+    {
+      "title": "మిరపకాయ పాస్‌పోర్ట్",
+      "on_screen_text": "ఒక కాయ, ఇంత ప్రయాణం",
+      "visual": "ఒక కాయ, ఇంత ప్రయాణం",
+      "scene": "timeline",
+      "character": "farmer",
+      "narration": "ఇందులో తేజ అనే రకానికి చైనాలో పెద్ద గిరాకీ. చైనా కూడా మిర్చి పండిస్తుంది. అయినా మన ఘాటు కావాలి. మెక్సికోలో పుట్టి, పోర్చుగీసు ఓడలో వచ్చి, గుంటూరులో పేరు తెచ్చుకుని, ఇప్పుడు చైనా వంటింట్లోకి. ఒక కాయ ఇంత తిరిగింది.",
+      "scene_data": {
+        "title": "ఒక కాయ, ఇంత ప్రయాణం",
+        "character": "farmer",
+        "events": [
+          {
+            "label": "పుట్టింది",
+            "title": "మెక్సికో"
+          },
+          {
+            "label": "ఓడ దిగింది",
+            "title": "గోవా"
+          },
+          {
+            "label": "పేరు తెచ్చుకుంది",
+            "title": "గుంటూరు"
+          },
+          {
+            "label": "ఇప్పుడు",
+            "title": "చైనా"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పెదాల మీద మిరప",
+      "on_screen_text": "లిప్‌స్టిక్‌లో మిరప రంగు?",
+      "visual": "లిప్‌స్టిక్‌లో మిరప రంగు?",
+      "scene": "question_answer",
+      "character": "homemaker",
+      "narration": "ఇంకో సర్‌ప్రైజ్. కొన్ని మిరపకాయల నుంచి ఎర్రటి నూనె తీస్తారు. దాన్ని లిప్‌స్టిక్‌లో, నెయిల్ పాలిష్‌లో కూడా వాడతారు. ముఖ్యంగా కర్ణాటక బ్యాడిగి రకం. అంటే కొంతమంది పెదాల మీద ఉన్నది ఒకప్పటి మిరపకాయ రంగు కావచ్చు.",
+      "scene_data": {
+        "title": "లిప్‌స్టిక్‌లో మిరప రంగు?",
+        "character": "homemaker",
+        "question": "ఈ రంగు ఎక్కడిది?",
+        "answer": "కొన్నిటిలో బ్యాడిగి మిరప నూనె"
+      }
+    },
+    {
+      "title": "రైతు నోట్‌బుక్",
+      "on_screen_text": "క్వింటాల్ రేటు",
+      "visual": "క్వింటాల్ రేటు",
+      "scene": "big_number",
+      "character": "farmer",
+      "narration": "ఇక్కడి వరకు నవ్వుకున్నాం. ఇప్పుడు అసలు కారం. ఇది రైతు నోట్‌బుక్. లెక్కలు వేద్దాం. ఒక సీజన్‌లో క్వింటాల్ రేటు 28 వేల దాకా వెళ్లింది. ఊళ్లో అందరూ చూశారు. పక్కింటాయన బండి కొన్నాడు. వచ్చే ఏడాది మనమూ మిర్చి వేద్దాం అనుకున్నారు. మీరైనా అదే అనుకుంటారు.",
+      "scene_data": {
+        "title": "క్వింటాల్ రేటు",
+        "character": "farmer",
+        "value": 28000,
+        "prefix": "₹",
+        "unit": "",
+        "subtitle": "ఒక సీజన్‌లో పలికిన గరిష్ఠ రేటు"
+      }
+    },
+    {
+      "title": "28 వేల నుంచి 7 వేలకి",
+      "on_screen_text": "క్వింటాల్ రేటు పడిపోయింది",
+      "visual": "క్వింటాల్ రేటు పడిపోయింది",
+      "scene": "bar_race",
+      "character": "farmer",
+      "narration": "2025 మొదట్లో పంట మార్కెట్‌కి వచ్చింది. రేటు కొన్ని చోట్ల ఏడు వేల కంటే కిందకి పడిపోయింది. పెట్టుబడి? ఎకరానికి రెండున్నర లక్షల దాకా పెట్టిన వాళ్లున్నారు.",
+      "scene_data": {
+        "title": "క్వింటాల్ రేటు పడిపోయింది",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "అప్పటి రేటు",
+            "value": 28000,
+            "display": "₹28,000"
+          },
+          {
+            "label": "2025 మొదట్లో",
+            "value": 7000,
+            "display": "₹7,000"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పంట వచ్చింది, అయినా నష్టం",
+      "on_screen_text": "ఉదాహరణ లెక్క: ఒక ఎకరం",
+      "visual": "ఉదాహరణ లెక్క: ఒక ఎకరం",
+      "scene": "bill_breakdown",
+      "character": "farmer",
+      "narration": "ఎకరానికి సుమారు 24 క్వింటాళ్లు వచ్చాయి అనుకుందాం. ఏడు వేల చొప్పున ఎంత? లక్షా 68 వేలు. పెట్టుబడి రెండున్నర లక్షలు. అంటే ఎండలో ఒళ్లు మండి, పంట బాగా పండి, చివరికి 82 వేలు మన జేబులోంచి కట్టాలి. పంట పోలేదు. పంట వచ్చింది. అయినా నష్టం.",
+      "scene_data": {
+        "title": "ఉదాహరణ లెక్క: ఒక ఎకరం",
+        "character": "farmer",
+        "header": "24 క్వింటాళ్లు × ₹7,000",
+        "items": [
+          {
+            "label": "పెట్టుబడి",
+            "value": 250000,
+            "display": "₹2,50,000"
+          },
+          {
+            "label": "అమ్మితే వచ్చేది",
+            "value": 168000,
+            "display": "₹1,68,000"
+          }
+        ],
+        "total_label": "నష్టం",
+        "total_display": "₹82,000"
+      }
+    },
+    {
+      "title": "కేంద్రం స్కీమ్",
+      "on_screen_text": "కేంద్రం ఇచ్చిన రేటు",
+      "visual": "కేంద్రం ఇచ్చిన రేటు",
+      "scene": "document_check",
+      "character": "officer",
+      "narration": "కేంద్రం మార్కెట్ ఇంటర్వెన్షన్ స్కీమ్ అంది. క్వింటాల్‌కి 11 వేల 781 రూపాయలు. అది కూడా పంటలో పావు వంతుకే. విచిత్రం ఏంటంటే, కొంతమంది రైతులే ఇది ఇప్పుడే అమలు చెయ్యకండి అన్నారు. ఆ రేటే ఫిక్స్ అయిపోతుందేమో అని భయం.",
+      "scene_data": {
+        "title": "కేంద్రం ఇచ్చిన రేటు",
+        "character": "officer",
+        "doc_header": "మార్కెట్ ఇంటర్వెన్షన్ స్కీమ్",
+        "subtitle": "రైతుల్లో ఒక భయం",
+        "lines": [
+          "రేటు: ₹11,781 క్వింటాల్‌కి",
+          "ఎంత పంటకి: 25%"
+        ],
+        "stamp_text": "",
+        "stamp_ok": true
+      }
+    },
+    {
+      "title": "ఎప్పుడూ ఒక ఏడాది లేటు",
+      "on_screen_text": "ఏపీలో మిర్చి సాగు",
+      "visual": "ఏపీలో మిర్చి సాగు",
+      "scene": "bar_race",
+      "character": "farmer",
+      "narration": "దెబ్బ తిన్న రైతులు ఏం చేశారు? మిర్చి మానేశారు. ఏపీలో సాగు 1 లక్షా 96 వేల హెక్టార్ల నుంచి 1 లక్షా 6 వేలకి పడిపోయింది. దాదాపు సగం.",
+      "scene_data": {
+        "title": "ఏపీలో మిర్చి సాగు",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "అంతకుముందు",
+            "value": 1.96,
+            "display": "1.96 లక్షల హెక్టార్లు"
+          },
+          {
+            "label": "ఆ తర్వాత",
+            "value": 1.06,
+            "display": "1.06 లక్షల హెక్టార్లు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "మళ్లీ అదే 28 వేలు",
+      "on_screen_text": "కథ మొదలైన చోటే",
+      "visual": "కథ మొదలైన చోటే",
+      "scene": "timeline",
+      "character": "farmer",
+      "narration": "పంట తగ్గింది. ఏమైంది? రేటు పెరిగింది. 2026 జనవరిలో 20 నుంచి 25 వేలు. డిసెంబర్‌లో 334 రకం మళ్లీ 28 వేలు పలికిందని వార్త. అదే 28 వేలు. కథ మొదలైన చోటే మళ్లీ నిలబడింది.",
+      "scene_data": {
+        "title": "కథ మొదలైన చోటే",
+        "character": "farmer",
+        "events": [
+          {
+            "label": "2025 మొదట్లో",
+            "title": "₹7,000 కంటే కిందకి"
+          },
+          {
+            "label": "2026 జనవరి",
+            "title": "₹20,000 – ₹25,000"
+          },
+          {
+            "label": "2026 డిసెంబర్",
+            "title": "334 రకం ₹28,000"
+          }
+        ]
+      }
+    },
+    {
+      "title": "సాలెగూడు",
+      "on_screen_text": "రైతు చిక్కుకున్న సాలెగూడు",
+      "visual": "రైతు చిక్కుకున్న సాలెగూడు",
+      "scene": "step_by_step",
+      "character": "farmer",
+      "narration": "ఇప్పుడు ఊళ్లో ఏం మాట్లాడుకుంటారో ఊహించండి. ఈసారి మిర్చి వేద్దాం. అందరూ వేస్తే వచ్చే ఏడాది ఏమవుతుంది? దీన్ని ఎకనామిక్స్‌లో కాబ్‌వెబ్ అంటారు. సాలెగూడు. రేటు చూసి పంట వేస్తాం. పంట వచ్చేసరికి రేటు మారిపోతుంది. రైతు ఎప్పుడూ ఒక ఏడాది లేటు. తప్పు తెలివిది కాదు. టైమింగ్‌ది.",
+      "scene_data": {
+        "title": "రైతు చిక్కుకున్న సాలెగూడు",
+        "character": "farmer",
+        "steps": [
+          "రేటు పెరుగుతుంది",
+          "అందరూ మిర్చి వేస్తారు",
+          "పంట పోటెత్తుతుంది",
+          "రేటు పడిపోతుంది"
+        ]
+      }
+    },
+    {
+      "title": "రైతు ఫోన్‌కి ఒక నంబర్",
+      "on_screen_text": "ఊహ మాత్రమే",
+      "visual": "ఊహ మాత్రమే",
+      "scene": "question_answer",
+      "character": "farmer",
+      "narration": "దీనికి మందు లేదా? ఒక్క మాయ మందు లేదు. కానీ విత్తనం వేసే ముందే, ఈ ఏడాది ఎన్ని ఎకరాల్లో మిర్చి పడుతోంది అనే లెక్క రైతు ఫోన్‌కి వస్తే ఎలా ఉంటుంది? ఇప్పుడు రైతుకి నిన్నటి రేటు తెలుసు. రేపటి పోటీ తెలియదు. ఆ ఒక్క నంబర్ చాలామంది నిర్ణయాన్ని మార్చొచ్చు.",
+      "scene_data": {
+        "title": "ఊహ మాత్రమే",
+        "character": "farmer",
+        "question": "ఈ ఏడాది ఎన్ని ఎకరాల్లో మిర్చి పడుతోంది?",
+        "answer": "విత్తనం వేసే ముందే ఈ లెక్క తెలిస్తే?"
+      }
+    },
+    {
+      "title": "మీ ఇంటి కారం ప్యాకెట్",
+      "on_screen_text": "రైతుకి కేజీ రేటు",
+      "visual": "రైతుకి కేజీ రేటు",
+      "scene": "before_after",
+      "character": "homemaker",
+      "narration": "మరి మనం కొనే కారం ప్యాకెట్ రేటు? రైతుకి క్వింటాల్ 28 వేల నుంచి 7 వేలకి పడినప్పుడు, అంటే కేజీ 280 నుంచి 70కి పడినప్పుడు, మీ ఇంట్లో ప్యాకెట్ రేటు నాలుగో వంతుకి తగ్గిందా? పాత బిల్లు ఉంటే తీసి చూడండి.",
+      "scene_data": {
+        "title": "రైతుకి కేజీ రేటు",
+        "character": "homemaker",
+        "before_label": "రేటు ఉన్నప్పుడు",
+        "before_value": "₹280",
+        "before_sub": "కేజీకి",
+        "after_label": "రేటు పడినప్పుడు",
+        "after_value": "₹70",
+        "after_sub": "మీ ప్యాకెట్ రేటు తగ్గిందా?"
+      }
+    },
+    {
+      "title": "ఆఖరి ముద్ద",
+      "on_screen_text": "పరాయి కాయ మన ఇంటి మనిషైంది",
+      "visual": "పరాయి కాయ మన ఇంటి మనిషైంది",
+      "scene": "quote_card",
+      "character": "farmer",
+      "narration": "ఈ కాయ మనది కాదు. కానీ దాన్ని మనదిగా మార్చింది మన నేల, మన వంటిల్లు, మన రైతు. ఐదు వందల ఏళ్లలో పరాయి కాయ మన ఇంటి మనిషైంది. దాన్ని ఇంటి మనిషిగా మార్చిన రైతు మాత్రం ప్రతి ఏడాదీ జూదం ఆడుతున్నాడు. మనకి కారం ఎక్కువైతే నీళ్లు తాగుతాం. రేటు పడిపోతే ఆయన చేతిలో మిగిలేది అప్పు కాగితం మాత్రమే.",
+      "scene_data": {
+        "title": "పరాయి కాయ మన ఇంటి మనిషైంది",
+        "character": "farmer",
+        "quote": "మనది కాని కాయని మనదిగా మార్చింది మన రైతు",
+        "speaker": "మన నేల, మన వంటిల్లు",
+        "role_label": ""
+      }
+    },
+    {
+      "title": "మీ రెండు నంబర్లు",
+      "on_screen_text": "2025లో ఎంత? ఈ ఏడాది ఎంత?",
+      "visual": "2025లో ఎంత? ఈ ఏడాది ఎంత?",
+      "scene": "question_ending",
+      "character": "farmer",
+      "narration": "మీ ఇంట్లో గానీ, బంధువుల్లో గానీ మిర్చి వేసినవాళ్లు ఉన్నారా? 2025లో ఎంత రేటుకి అమ్మారు, ఈ ఏడాది ఎంతకి అమ్మారు? రెండు నంబర్లు మాత్రమే కామెంట్‌లో రాయండి. ఆ రెండు నంబర్ల మధ్యే అసలు కథ ఉంది.",
+      "scene_data": {
+        "title": "2025లో ఎంత? ఈ ఏడాది ఎంత?",
+        "character": "farmer",
+        "question": "2025లో ఎంత రేటుకి అమ్మారు? ఈ ఏడాది ఎంతకి?",
+        "cta": "రెండు నంబర్లు కామెంట్‌లో రాయండి"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "hook": "పంట బాగా పండింది. అయినా 82 వేలు నష్టం!",
+      "point": "24 క్వింటాళ్లు × ₹7,000 = ₹1,68,000. పెట్టుబడి ₹2,50,000. ఇది ఉదాహరణ లెక్క."
+    },
+    {
+      "hook": "మిరపకాయ మన పంట కాదు!",
+      "point": "మెక్సికోలో పుట్టి, పోర్చుగీసు ఓడల్లో గోవాకి వచ్చింది."
+    }
+  ],
+  "claims": [
+    {
+      "text": "మిరపను తూర్పు మధ్య మెక్సికోలో వేల ఏళ్ల క్రితమే (సుమారు ఆరున్నర వేల ఏళ్లు) పండించారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Chili_pepper",
+      "source_quote": "cultivated in east-central Mexico some 6,000 years ago",
+      "context_keywords": [
+        "mexico",
+        "cultivated"
+      ],
+      "backup_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4861191",
+      "backup_source_quote": "central-east Mexico over 6,500 y ago"
+    },
+    {
+      "text": "1492 కొలంబస్ ప్రయాణానికి ముందు పాత ప్రపంచంలో మిరపకాయ తెలియదు.",
+      "value": "1492",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4861191",
+      "source_quote": "chillies were unknown in the old world",
+      "context_keywords": [
+        "columbus",
+        "voyage"
+      ],
+      "backup_source_url": "https://en.wikipedia.org/wiki/Columbian_exchange",
+      "backup_source_quote": "Columbus"
+    },
+    {
+      "text": "కాకతీయ రాజుల పాలన 1323లో ముగిసింది, అంటే మిరప ఇండియాకి రాకముందే.",
+      "value": "1323",
+      "source_url": "https://en.wikipedia.org/wiki/Kakatiya_dynasty",
+      "context_keywords": [
+        "kakatiya",
+        "dynasty"
+      ]
+    },
+    {
+      "text": "కారం కాయల్ని పక్షులు తింటాయి, ఎలుకల లాంటి జంతువులు తినవు. జంతువులు తిన్న గింజలు మొలకెత్తలేదు.",
+      "source_url": "https://www.scientificamerican.com/article/chilis-heat-deters-poor-s/",
+      "source_quote": "cactus mice packrats thrashers seeds germinate capsaicin",
+      "context_keywords": [
+        "packrats",
+        "thrashers",
+        "seeds"
+      ]
+    },
+    {
+      "text": "కొలంబస్ 1493లో మిరపను స్పెయిన్ కొలువుకి తెచ్చాడు. తర్వాత దానికి పేదవాడి మిరియం అని పేరు వచ్చింది.",
+      "value": "1493",
+      "source_url": "https://www.alimentarium.org/en/magazine/history/globetrotting-chilli-peppers",
+      "source_quote": "relegated to the rank of 'poor man's pepper'",
+      "context_keywords": [
+        "spanish",
+        "court",
+        "chilli"
+      ]
+    },
+    {
+      "text": "కొలంబస్ మనుషులు ఘాటు చూసి మిరపకి పెప్పర్ అని పేరు పెట్టారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Chili_pepper",
+      "source_quote": "Columbus peppers black pepper hot spicy taste",
+      "context_keywords": [
+        "columbus",
+        "peppers"
+      ]
+    },
+    {
+      "text": "పోర్చుగీసు వాళ్లు మిరపను గోవాకి తెచ్చారు.",
+      "source_url": "https://www.deccanherald.com/features/scarlet-spice-961182.html",
+      "source_quote": "chillies were introduced first in the Portuguese colonies in Goa",
+      "context_keywords": [
+        "portuguese",
+        "goa"
+      ],
+      "backup_source_url": "https://www.alimentarium.org/en/magazine/history/globetrotting-chilli-peppers",
+      "backup_source_quote": "Portuguese colonised Goa brought chilli pepper"
+    },
+    {
+      "text": "మిరప రాకముందు మన ఘాటు పిప్పళ్లు, మిరియాలు.",
+      "source_url": "https://www.deccanherald.com/features/scarlet-spice-961182.html",
+      "source_quote": "pipalli (long pepper) and maricham (black pepper)",
+      "context_keywords": [
+        "pipalli",
+        "maricham"
+      ]
+    },
+    {
+      "text": "1590లో రాసిన అయినీ అక్బరీలో 50 వంటలు ఉన్నాయి, మిరపకాయ లేదు.",
+      "value": "1590",
+      "source_url": "https://www.deccanherald.com/features/scarlet-spice-961182.html",
+      "source_quote": "mentions 50 dishes",
+      "context_keywords": [
+        "akbar",
+        "dishes"
+      ]
+    },
+    {
+      "text": "పురందరదాసు మిరపకాయ గురించి రాశారు: చూడ్డానికి బాగుంటుంది, రుచిగా ఉంటుంది, ఎక్కువైతే కారం.",
+      "source_url": "https://www.deccanherald.com/features/scarlet-spice-961182.html",
+      "source_quote": "nice to look at, and tasty in a dish",
+      "context_keywords": [
+        "purandaradasa"
+      ]
+    },
+    {
+      "text": "మిరప ఎక్కడైనా సులభంగా పండుతుంది, ఖరీదైన మిరియాల స్థానాన్ని తీసుకుంది.",
+      "source_url": "https://www.deccanherald.com/features/scarlet-spice-961182.html",
+      "source_quote": "quickly replaced the more expensive black pepper",
+      "context_keywords": [
+        "easier",
+        "grow"
+      ]
+    },
+    {
+      "text": "గుంటూరు మార్కెట్ యార్డ్ 49.73 ఎకరాలు (సుమారు 50 ఎకరాలు), ఆసియాలో అతిపెద్ద మిర్చి మార్కెట్ అంటారు.",
+      "value": "49.73",
+      "source_url": "https://guntur.ap.gov.in/?p=34303",
+      "context_keywords": [
+        "acres",
+        "market",
+        "yard"
+      ]
+    },
+    {
+      "text": "గుంటూరు సన్నం మిర్చికి 2009లో జీఐ గుర్తింపు వచ్చింది. సన్నం అంటే తెలుగులో సన్నగా, పొడుగ్గా.",
+      "value": "2009",
+      "source_url": "https://guntur.ap.gov.in/?p=34303",
+      "context_keywords": [
+        "sannam",
+        "geographical",
+        "registered"
+      ]
+    },
+    {
+      "text": "2023 జనవరిలో ఒక్క రోజులో 1 లక్షా 1,786 బస్తాలు వచ్చాయి.",
+      "value": "101786",
+      "source_url": "https://www.thehansindia.com/andhra-pradesh/guntur-mirchi-yard-gets-101786-bags-of-red-chilli-stocks-779559",
+      "context_keywords": [
+        "bags",
+        "yard",
+        "chilli"
+      ]
+    },
+    {
+      "text": "గుంటూరు చుట్టూ 86 కోల్డ్ స్టోరేజీలు ఉన్నాయి.",
+      "value": "86",
+      "source_url": "https://www.thehansindia.com/andhra-pradesh/guntur-chilli-market-is-in-red-zone-farmers-traders-and-workers-in-distress-618486",
+      "source_quote": "86 Cold Storages available around Guntur",
+      "context_keywords": [
+        "cold",
+        "storages"
+      ]
+    },
+    {
+      "text": "2020 లాక్‌డౌన్‌లో యార్డ్ నెల రోజులు మూతపడింది. 2019లో అదే నెలలో సుమారు 600 కోట్ల వ్యాపారం జరిగింది.",
+      "value": "600",
+      "source_url": "https://www.thehansindia.com/andhra-pradesh/guntur-chilli-market-is-in-red-zone-farmers-traders-and-workers-in-distress-618486",
+      "context_keywords": [
+        "crore",
+        "trade",
+        "market"
+      ]
+    },
+    {
+      "text": "2023-24లో ఆంధ్రప్రదేశ్ మిర్చి ఉత్పత్తి 14.44 లక్షల టన్నులు, దేశంలో 49.57 శాతం.",
+      "value": "49.57",
+      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
+      "context_keywords": [
+        "andhra",
+        "pradesh",
+        "production"
+      ]
+    },
+    {
+      "text": "2023-24లో తెలంగాణ మిర్చి ఉత్పత్తి 7.15 లక్షల టన్నులు.",
+      "value": "7.15",
+      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
+      "context_keywords": [
+        "telangana",
+        "production",
+        "area"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "దేశం మిర్చిలో ఏపీ, తెలంగాణ కలిపి సుమారు 74 శాతం, అంటే దాదాపు నాలుగింట మూడు వంతులు.",
+      "formula": "(ap+tg)/ap*share",
+      "inputs": {
+        "ap": 14.44,
+        "tg": 7.15,
+        "share": 49.57
+      },
+      "rounding": "round",
+      "value": 74
+    },
+    {
+      "type": "derived",
+      "text": "తెలంగాణ వాటా దాదాపు పావు వంతు (సుమారు 25 శాతం).",
+      "formula": "tg/ap*share",
+      "inputs": {
+        "ap": 14.44,
+        "tg": 7.15,
+        "share": 49.57
+      },
+      "rounding": "round",
+      "value": 25
+    },
+    {
+      "text": "2023-24లో ఏపీ సగటు దిగుబడి హెక్టారుకి 5,846 కేజీలు.",
+      "value": "5846",
+      "source_url": "https://angrau.ac.in/downloads/AMIC/OutlookReports/2023_24/chillis%20outlook-June-july-2023-24.pdf",
+      "context_keywords": [
+        "andhra",
+        "productivity",
+        "yield",
+        "production"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "అంటే ఎకరానికి సుమారు 24 క్వింటాళ్లు.",
+      "formula": "yield_ha/acres/100",
+      "inputs": {
+        "yield_ha": 5846,
+        "acres": 2.471
+      },
+      "rounding": "round",
+      "value": 24
+    },
+    {
+      "text": "తేజ రకానికి చైనా మార్కెట్లో గిరాకీ ఎక్కువ.",
+      "source_url": "https://theprint.in/opinion/china-loves-guntur-chilis-andhra-district-spicy-global-product/834285",
+      "source_quote": "in Chinese markets, the spicy Teja variety",
+      "context_keywords": [
+        "chinese",
+        "teja"
+      ]
+    },
+    {
+      "text": "బ్యాడిగి మిరప నూనెను నెయిల్ పాలిష్, లిప్‌స్టిక్‌లో వాడతారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Byadagi_chilli",
+      "source_quote": "used in the preparation of nail polish and lipstick",
+      "context_keywords": [
+        "oleoresin",
+        "lipstick"
+      ]
+    },
+    {
+      "text": "మిర్చి రేటు క్వింటాల్‌కి 28 వేల (28,000) నుంచి 7 వేల (7,000) కంటే కిందకి పడింది. 2025 మార్చి వార్త.",
+      "value": "28000",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Fmarket-intervention-scheme-sends-signal-to-market-chilli-prices-go-up-3431214",
+      "context_keywords": [
+        "quintal",
+        "prices",
+        "chilli"
+      ]
+    },
+    {
+      "text": "రేటు 7,000 కంటే కిందకి పడింది.",
+      "value": "7000",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Fmarket-intervention-scheme-sends-signal-to-market-chilli-prices-go-up-3431214",
+      "context_keywords": [
+        "quintal",
+        "prices",
+        "chilli"
+      ]
+    },
+    {
+      "text": "కేంద్రం స్కీమ్ రేటు క్వింటాల్‌కి 11 వేల 781 (11,781) రూపాయలు, పంటలో 25 శాతానికి. కొంతమంది రైతులు దాన్ని ఆలస్యం చేయమన్నారు.",
+      "value": "11781",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Fmarket-intervention-scheme-sends-signal-to-market-chilli-prices-go-up-3431214",
+      "context_keywords": [
+        "quintal",
+        "scheme",
+        "chilli"
+      ]
+    },
+    {
+      "text": "కొంతమంది ఎకరానికి రెండున్నర లక్షల (2.5 లక్షలు, 2,50,000) దాకా పెట్టుబడి పెట్టారు.",
+      "value": "2.5",
+      "source_url": "https://thewire.in/agriculture/andhra-pradesh-chili-farmers-in-distress-as-prices-crash",
+      "source_quote": "Rs 2.5 lakh per acre",
+      "context_keywords": [
+        "lakh",
+        "acre",
+        "investing"
+      ],
+      "backup_source_url": "https://m.thewire.in/article/agriculture/andhra-pradesh-chili-farmers-in-distress-as-prices-crash"
+    },
+    {
+      "type": "derived",
+      "text": "ఉదాహరణ: 24 క్వింటాళ్లు × 7,000 = లక్షా 68 వేలు (1,68,000).",
+      "formula": "quintals*price",
+      "inputs": {
+        "quintals": 24,
+        "price": 7000
+      },
+      "rounding": "exact",
+      "value": 168000
+    },
+    {
+      "type": "derived",
+      "text": "ఉదాహరణ నష్టం: 2,50,000 − 1,68,000 = 82 వేలు (82,000).",
+      "formula": "cost-quintals*price",
+      "inputs": {
+        "cost": 250000,
+        "quintals": 24,
+        "price": 7000
+      },
+      "rounding": "exact",
+      "value": 82000
+    },
+    {
+      "type": "derived",
+      "text": "కేజీ రేటు 28,000 / 100 = 280 రూపాయలు.",
+      "formula": "price/100",
+      "inputs": {
+        "price": 28000
+      },
+      "rounding": "exact",
+      "value": 280
+    },
+    {
+      "type": "derived",
+      "text": "కేజీ రేటు 7,000 / 100 = 70 రూపాయలు.",
+      "formula": "price/100",
+      "inputs": {
+        "price": 7000
+      },
+      "rounding": "exact",
+      "value": 70
+    },
+    {
+      "text": "ఏపీలో మిర్చి సాగు 1 లక్షా 96 వేల (1.96 లక్షల) హెక్టార్ల నుంచి 1 లక్షా 6 వేల (1.06 లక్షల) హెక్టార్లకి తగ్గింది.",
+      "value": "1.96",
+      "source_url": "https://assets.thehansindia.com/andhra-pradesh/red-chilli-prices-touch-new-highs-at-guntur-mirchi-yard-1042508",
+      "context_keywords": [
+        "hectares",
+        "lakh",
+        "cultivation"
+      ]
+    },
+    {
+      "text": "2026 జనవరిలో మిర్చి రేట్లు 20 నుంచి 25 వేలు (20,000 నుంచి 25,000).",
+      "value": "25000",
+      "source_url": "https://assets.thehansindia.com/andhra-pradesh/red-chilli-prices-touch-new-highs-at-guntur-mirchi-yard-1042508",
+      "context_keywords": [
+        "quintal",
+        "deluxe",
+        "prices"
+      ]
+    },
+    {
+      "text": "2026 డిసెంబర్‌లో 334 రకం క్వింటాల్‌కి 28 వేలు (28,000) పలికిందని వార్త.",
+      "value": "28000",
+      "source_url": "https://www.telugu360.com/video-ap-mirchi-prices-surge-334-variety-hits-%E2%82%B928000-per-quintal-at-guntur-yard/",
+      "context_keywords": [
+        "variety",
+        "quintal",
+        "guntur",
+        "334"
+      ]
+    },
+    {
+      "text": "కాబ్‌వెబ్ మోడల్: రేటు తెలియకముందే ఎంత పండించాలో నిర్ణయించాలి, పాత రేటు చూసి అంచనా వేస్తారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Cobweb_model",
+      "source_quote": "amount produced must be chosen before prices are observed",
+      "context_keywords": [
+        "cobweb",
+        "prices"
+      ]
+    }
+  ]
+}
