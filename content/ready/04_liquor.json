@@ -1,0 +1,100 @@
+{
+  "id": "avva_04_liquor",
+  "type": "short",
+  "format": "avva_lekka",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_lekka",
+  "setting": "village_street",
+  "topic": "liquor_revenue",
+  "publish_date": "2027-01-03",
+  "title": "మద్యం నుంచి రోజుకు ₹80 కోట్లు!",
+  "thumbnail_text": "రోజుకు ₹80 కోట్లు",
+  "claims": [
+    {
+      "text": "2025-26లో ఎక్సైజ్ ఆదాయం 29,042 కోట్లు.",
+      "value": "29042",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/excise-wing-earns-revenue-of-rs-29042-crore-in-202526-in-andhra-pradesh-1951155",
+      "source_quote": "The Andhra Pradesh excise department earned a revenue of Rs 29,042 crore in 2025-26"
+    },
+    {
+      "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+      "value": 4000,
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+      "context_keywords": [
+        "pension",
+        "month"
+      ],
+      "backup_source_url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf"
+    },
+    {
+      "type": "derived",
+      "text": "రోజుకు సుమారు ₹80 కోట్లు.",
+      "formula": "y/365",
+      "inputs": {
+        "y": 29042
+      },
+      "rounding": "round",
+      "value": 80
+    },
+    {
+      "type": "derived",
+      "text": "ఒక రోజు ఆదాయం సుమారు 2 లక్షల మంది ఒక నెల పెన్షన్.",
+      "formula": "y/365/unit",
+      "inputs": {
+        "y": "29042 crore",
+        "unit": 4000
+      },
+      "rounding": "round",
+      "value": 198918
+    }
+  ],
+  "avva_conversion": {
+    "value": 2,
+    "formatted": "2 లక్షల మంది",
+    "formula": "₹80 కోట్లు ÷ ₹4,000",
+    "label_te": "అవ్వలకి ఒక నెల పెన్షన్"
+  },
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "మద్యం నుంచి ప్రభుత్వానికి ఏడాదిలో వచ్చింది 29,042 కోట్లు!",
+      "on_screen_text": "₹29,042 కోట్లు",
+      "scene_data": {
+        "title": "ఏడాది మద్యం ఆదాయం",
+        "prefix": "₹",
+        "value": 29042,
+        "display": "₹29,042",
+        "unit": "కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "నా లెక్కలో చెప్పు!",
+      "on_screen_text": "నా లెక్కలో చెప్పు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "ఒక్క రోజు ఆదాయంతో, 2 లక్షల మంది అవ్వలకి ఒక నెల పెన్షన్ ఇవ్వొచ్చు!",
+      "on_screen_text": "ఒక్క రోజు ఆదాయం"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "అయితే మా ఆయన తాగి పోగొట్టిన డబ్బు కూడా ఇందులోనే ఉందన్నమాట!",
+      "on_screen_text": "మా ఆయన పోగొట్టిన డబ్బు కూడా ఇందులోనే!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ఈ ఆదాయం మంచిదేనా?",
+      "on_screen_text": "ఈ ఆదాయం మంచిదేనా?"
+    }
+  ]
+}

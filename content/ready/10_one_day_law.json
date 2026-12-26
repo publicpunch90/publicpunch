@@ -1,0 +1,58 @@
+{
+  "id": "avva_10_one_day_law",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "setting": "office_queue",
+  "topic": "assembly",
+  "publish_date": "2027-01-06",
+  "title": "చట్టానికి ఒక్క రోజు.. మరి మన పనికి?",
+  "thumbnail_text": "చట్టానికి ఒక్క రోజు!",
+  "claims": [
+    {
+      "text": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది.",
+      "value": "Seven Assemblies, namely Andhra Pradesh",
+      "source_url": "https://prsindia.org/legislatures/states/annual-review-of-state-laws/annual-review-of-state-laws-2025",
+      "source_quote": "Seven Assemblies, namely Andhra Pradesh, Bihar, Gujarat, Jharkhand, Mizoram, Puducherry and Punjab"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఒక చట్టం చేయడానికి ఎన్ని రోజులు పడుతుంది?",
+      "on_screen_text": "చట్టం చేయడానికి ఎన్ని రోజులు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ, పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది!",
+      "on_screen_text": "పెట్టిన రోజే లేదా మర్నాడే!",
+      "scene_data": {
+        "title": "2025లో ఏపీ అసెంబ్లీ",
+        "lines": [
+          "ప్రతి బిల్లు ఆమోదం:",
+          "పెట్టిన రోజే లేదా మర్నాడే!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అంత తొందరగానా? మరి ఈ ఆఫీసులో నా కాగితం ఎప్పుడు కదులుతుంది?",
+      "on_screen_text": "మరి నా కాగితం ఎప్పుడు కదులుతుంది?"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ పని ఎన్ని రోజులుగా ఆగింది?",
+      "on_screen_text": "మీ పని ఎన్ని రోజులుగా ఆగింది?"
+    }
+  ]
+}

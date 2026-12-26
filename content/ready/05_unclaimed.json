@@ -1,0 +1,77 @@
+{
+  "id": "avva_05_unclaimed",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "setting": "bank",
+  "topic": "unclaimed_deposits",
+  "publish_date": "2026-12-29",
+  "title": "మీ తాతగారి డబ్బు బ్యాంకులో ఉందా?",
+  "thumbnail_text": "₹98,073 కోట్లు ఎవరివి?",
+  "claims": [
+    {
+      "text": "ఎవరూ అడగని బ్యాంకు డిపాజిట్లు 98,073 కోట్లు (సుమారు 98 వేల కోట్లు).",
+      "value": "98073",
+      "source_url": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
+      "source_quote": "rose to ₹98,073 crore as of January 31, 2026"
+    },
+    {
+      "text": "ఉద్గమ్ పోర్టల్‌లో వెతకొచ్చు.",
+      "value": "UDGAM",
+      "source_url": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
+      "source_quote": "UDGAM is only a centralised search portal for unclaimed deposits"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "మా ఆయన బ్యాంకులో డబ్బు దాచానన్నాడు. ఎక్కడ దాచాడో చెప్పకుండా పోయాడు!",
+      "on_screen_text": "డబ్బు ఎక్కడ దాచాడో చెప్పకుండా పోయాడు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "నువ్వొక్కదానివే కాదు అవ్వా. దేశంలో ఎవరూ అడగని బ్యాంకు డబ్బు 98 వేల కోట్లు!",
+      "on_screen_text": "98 వేల కోట్లు",
+      "scene_data": {
+        "title": "ఎవరూ అడగని బ్యాంకు డబ్బు",
+        "prefix": "₹",
+        "value": 98073,
+        "display": "₹98,073",
+        "unit": "కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అమ్మో! మరి నాది ఎలా వెతకాలి?",
+      "on_screen_text": "మరి నాది ఎలా వెతకాలి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఆర్‌బీఐ ఉద్గమ్ పోర్టల్‌లో పేరుతో వెతకొచ్చు. దొరికితే ఆ బ్యాంకుకే వెళ్ళి అడగాలి.",
+      "on_screen_text": "ఉద్గమ్ పోర్టల్",
+      "scene_data": {
+        "title": "ఆర్‌బీఐ ఉద్గమ్ పోర్టల్",
+        "lines": [
+          "పేరుతో వెతకండి",
+          "దొరికితే బ్యాంకులో అడగండి"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "మీ ఇంట్లో వాళ్ళకి ఇది పంపండి.",
+      "on_screen_text": "మీ ఇంట్లో వాళ్ళకి ఇది పంపండి."
+    }
+  ]
+}

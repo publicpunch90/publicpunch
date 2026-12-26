@@ -1,0 +1,93 @@
+{
+  "id": "avva_09_dog_bite",
+  "type": "short",
+  "format": "avva_jagratta",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_jagratta",
+  "setting": "village_street",
+  "topic": "dog_bites",
+  "publish_date": "2027-01-02",
+  "title": "రెండున్నర నిమిషాలకి ఒక కుక్క కాటు!",
+  "thumbnail_text": "పసుపు కాదు, టీకా!",
+  "claims": [
+    {
+      "text": "ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి.",
+      "value": "2.16",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-sees-alarming-surge-in-dog-bite-cases-216-lakh-victims-in-one-year-1950429",
+      "source_quote": "more than 2.16 lakh people bitten during the past year"
+    },
+    {
+      "type": "derived",
+      "text": "సుమారు ప్రతి 2.4 నిమిషాలకి ఒకటి.",
+      "formula": "minutes/bites",
+      "inputs": {
+        "minutes": 525600,
+        "bites": "2.16 lakh"
+      },
+      "rounding": "to1",
+      "value": 2.4
+    },
+    {
+      "text": "గాయాన్ని సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగాలి.",
+      "value": "15",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "context_keywords": [
+        "soap",
+        "water",
+        "minutes",
+        "wound"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "ఏపీలో ప్రతి రెండున్నర నిమిషాలకి ఒకరిని కుక్క కరుస్తోంది!",
+      "on_screen_text": "2.16 లక్షల కాట్లు",
+      "scene_data": {
+        "title": "ఏడాదిలో కుక్క కాట్లు",
+        "prefix": "",
+        "value": 2.16,
+        "display": "2.16",
+        "unit": "లక్షలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "అందుకే ఈ కర్ర వదలను! మరి కరిస్తే పసుపు రాయాలా?",
+      "on_screen_text": "కరిస్తే పసుపు రాయాలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "step_by_step",
+      "line": "వద్దు! సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగండి. ఆలస్యం చేయకుండా ఆసుపత్రికి వెళ్ళి టీకా వేయించుకోండి.",
+      "on_screen_text": "పసుపు వద్దు!",
+      "scene_data": {
+        "title": "పసుపు కాదు, టీకా!",
+        "steps": [
+          {
+            "title": "సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగండి"
+          },
+          {
+            "title": "వెంటనే ఆసుపత్రికి వెళ్ళండి"
+          },
+          {
+            "title": "టీకా వేయించుకోండి"
+          }
+        ],
+        "character": "granny"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "మీ ఇంట్లో వాళ్ళకి ఇప్పుడే చెప్పండి.",
+      "on_screen_text": "మీ ఇంట్లో వాళ్ళకి ఇప్పుడే చెప్పండి."
+    }
+  ]
+}

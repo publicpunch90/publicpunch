@@ -159,9 +159,9 @@ export function buildCaption(data = {}, env = process.env) {
   if (Array.isArray(data.dialogue)) {
     data.dialogue.forEach((d) => {
       if (d?.line) pushLine(d.line);
-      if (d?.on_screen_text) pushLine(d.on_screen_text);
     });
   }
+  if (Array.isArray(data.caption_extra)) data.caption_extra.forEach(pushLine);
   if (data.summary_te) pushLine(data.summary_te);
   else if (data.summary_en) pushLine(data.summary_en);
   if (data.avva_line) pushLine(data.avva_line);

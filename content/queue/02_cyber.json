@@ -1,0 +1,110 @@
+{
+  "id": "avva_02_cyber",
+  "type": "short",
+  "format": "avva_jagratta",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_jagratta",
+  "setting": "home",
+  "topic": "cyber_fraud",
+  "publish_date": "2026-12-28",
+  "title": "పోయిన ₹100లో తిరిగొచ్చింది 37 పైసలే!",
+  "thumbnail_text": "₹100లో 37 పైసలే!",
+  "caption_extra": [
+    "మరో ₹98 కోట్లు ఖాతాల్లో ఫ్రీజ్ చేశారు."
+  ],
+  "claims": [
+    {
+      "text": "2025లో ఏపీలో సైబర్ మోసాలకి పోయిన మొత్తం 815 కోట్లు.",
+      "value": "815",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/cyber-fraudsters-swindle-815-crore-during-the-year-from-ap-people-1939557",
+      "source_quote": "Total Amount Lost ₹815 crore"
+    },
+    {
+      "text": "రికవరీ అయిన మొత్తం 3 కోట్లు.",
+      "value": "3",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/cyber-fraudsters-swindle-815-crore-during-the-year-from-ap-people-1939557",
+      "source_quote": "Amount Recovered ₹3 crore"
+    },
+    {
+      "text": "ఖాతాల్లో ఫ్రీజ్ చేసినది 98 కోట్లు.",
+      "value": "98",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/cyber-fraudsters-swindle-815-crore-during-the-year-from-ap-people-1939557",
+      "source_quote": "Amount Frozen in Fraud Accounts ₹98 crore"
+    },
+    {
+      "text": "సైబర్ మోసాల హెల్ప్‌లైన్ 1930.",
+      "value": "1930",
+      "source_url": "https://en.wikipedia.org/wiki/National_Cybercrime_Reporting_Portal",
+      "source_quote": "",
+      "context_keywords": [
+        "helpline",
+        "cyber"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ప్రతి ₹100లో తిరిగొచ్చింది 37 పైసలు.",
+      "formula": "back/lost*100",
+      "inputs": {
+        "back": 3,
+        "lost": 815
+      },
+      "rounding": "to2",
+      "value": 0.37
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఎవరో పోలీసునని ఫోన్ చేసి, డబ్బులు పంపమంటున్నాడు!",
+      "on_screen_text": "పోలీసునని ఫోన్.. డబ్బు పంపమంటున్నాడు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "పంపకు అవ్వా! 2025లో ఏపీలో సైబర్ మోసాలకి పోయింది 815 కోట్లు. రికవరీ అయ్యింది 3 కోట్లే!",
+      "on_screen_text": "815 కోట్లు",
+      "scene_data": {
+        "title": "2025లో పోయిన డబ్బు",
+        "prefix": "₹",
+        "value": 815,
+        "display": "₹815",
+        "unit": "కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "అంటే వంద పోతే, పావలా అర్ధా వచ్చిందన్నమాట! ఒరేయ్ దొంగ పోలీసూ, ఫోన్ పెట్టెయ్!",
+      "on_screen_text": "ఒరేయ్ దొంగ పోలీసూ, ఫోన్ పెట్టెయ్!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "phone_scam",
+      "line": "మోసపోతే వెంటనే 1930కి కాల్ చేయండి.",
+      "on_screen_text": "1930కి కాల్ చేయండి",
+      "scene_data": {
+        "title": "మోసపోతే వెంటనే 1930",
+        "caller_label": "దొంగ కాల్",
+        "alert_sub": "డబ్బు పంపకండి",
+        "stop_label": "ఆగండి",
+        "tips": [
+          "ఫోన్ పెట్టేయండి",
+          "1930కి కాల్ చేయండి"
+        ],
+        "character": "granny"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "మీ ఇంట్లో పెద్దవాళ్ళకి ఇప్పుడే పంపండి.",
+      "on_screen_text": "మీ ఇంట్లో పెద్దవాళ్ళకి ఇప్పుడే పంపండి."
+    }
+  ]
+}

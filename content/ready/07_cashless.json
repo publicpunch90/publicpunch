@@ -1,0 +1,77 @@
+{
+  "id": "avva_07_cashless",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "serious",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "setting": "roadside",
+  "topic": "cashless_treatment",
+  "publish_date": "2027-01-04",
+  "title": "ప్రమాదం జరిగితే ₹1.5 లక్షల వైద్యం!",
+  "thumbnail_text": "₹1.5 లక్షల వైద్యం",
+  "claims": [
+    {
+      "text": "అర్హులైన ప్రమాద బాధితులకి 7 రోజుల వరకు ₹1.5 లక్షల దాకా నగదు లేని వైద్యం.",
+      "value": "1.5",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
+      "source_quote": "cashless treatment up to ₹1.5 lakh per victim"
+    },
+    {
+      "text": "112కి కాల్ చేస్తే దగ్గర్లోని ఆసుపత్రి, అంబులెన్స్ వివరాలు.",
+      "value": "112",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
+      "source_quote": "dial 112 to obtain details of the nearest designated hospital"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "రోడ్డు ప్రమాదం జరిగితే, జేబులో డబ్బు లేకపోతే ఎలా?",
+      "on_screen_text": "జేబులో డబ్బు లేకపోతే ఎలా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అర్హులైన బాధితులకి, ఏడు రోజుల వరకు లక్షన్నర దాకా నగదు లేకుండా వైద్యం!",
+      "on_screen_text": "₹1.5 లక్షలు",
+      "scene_data": {
+        "title": "నగదు లేకుండా వైద్యం",
+        "prefix": "₹",
+        "value": 1.5,
+        "display": "₹1.5",
+        "unit": "లక్షల దాకా"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఇది ఇన్నాళ్ళూ ఎవరూ చెప్పలేదే! ఎవరికి ఫోన్ చేయాలి?",
+      "on_screen_text": "ఎవరికి ఫోన్ చేయాలి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "112కి కాల్ చేయండి. దగ్గర్లోని ఆసుపత్రి, అంబులెన్స్ వివరాలు చెప్తారు.",
+      "on_screen_text": "112కి కాల్ చేయండి",
+      "scene_data": {
+        "title": "112కి కాల్ చేయండి",
+        "lines": [
+          "దగ్గర్లోని ఆసుపత్రి",
+          "అంబులెన్స్ వివరాలు"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "worried",
+      "line": "ఈ నంబర్ ఇప్పుడే సేవ్ చేసుకోండి.",
+      "on_screen_text": "ఈ నంబర్ ఇప్పుడే సేవ్ చేసుకోండి."
+    }
+  ]
+}

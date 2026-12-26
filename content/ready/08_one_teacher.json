@@ -1,0 +1,57 @@
+{
+  "id": "avva_08_one_teacher",
+  "type": "short",
+  "format": "avva_adigindi",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "setting": "school",
+  "topic": "schools",
+  "publish_date": "2027-01-05",
+  "title": "ఈ బడిలో టీచర్ ఒక్కరే!",
+  "thumbnail_text": "ఒక్కరే టీచర్!",
+  "claims": [
+    {
+      "text": "ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్.",
+      "value": "16357",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ls-data-reveals-16357-government-schools-in-ap-run-with-just-one-teacher-1975074",
+      "source_quote": "16,357 government schools in Andhra Pradesh are functioning with just one teacher"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "మా మనవడి బడిలో అన్ని తరగతులకీ ఒక్కరే టీచర్. మా ఊళ్ళోనేనా ఇలా?",
+      "on_screen_text": "అన్ని తరగతులకీ ఒక్కరే టీచర్!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "కాదు అవ్వా! ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్!",
+      "on_screen_text": "16,357 బడులు",
+      "scene_data": {
+        "title": "ఒక్కరే టీచర్ ఉన్న బడులు",
+        "prefix": "",
+        "value": 16357,
+        "display": "16,357",
+        "unit": "ప్రభుత్వ బడులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఆ టీచర్‌కి జ్వరం వస్తే, బడికే జ్వరం వచ్చినట్టు కదా!",
+      "on_screen_text": "టీచర్‌కి జ్వరం వస్తే, బడికే జ్వరం!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు?",
+      "on_screen_text": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు?"
+    }
+  ]
+}

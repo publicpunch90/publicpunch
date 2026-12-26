@@ -1,0 +1,114 @@
+{
+  "id": "avva_03_mla_assets",
+  "type": "short",
+  "format": "avva_lekka",
+  "mood": "normal",
+  "evergreen": true,
+  "series": "avva_lekka",
+  "setting": "tea_stall",
+  "topic": "mla_assets",
+  "publish_date": "2027-01-01",
+  "title": "ఎమ్మెల్యే అంత ఆస్తికి అవ్వకి ఎన్నేళ్ళు?",
+  "thumbnail_text": "13,500 ఏళ్ళు!",
+  "claims": [
+    {
+      "text": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65.07 కోట్లు (సుమారు 65 కోట్లు).",
+      "value": "65.07",
+      "source_url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+      "source_quote": "",
+      "context_keywords": [
+        "average",
+        "assets",
+        "andhra"
+      ]
+    },
+    {
+      "text": "దేశ సగటు 20.65 కోట్లు (సుమారు 20 కోట్లు).",
+      "value": "20.65",
+      "source_url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+      "source_quote": "",
+      "context_keywords": [
+        "national",
+        "average"
+      ]
+    },
+    {
+      "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+      "value": 4000,
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+      "context_keywords": [
+        "pension",
+        "month"
+      ],
+      "backup_source_url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf"
+    },
+    {
+      "type": "derived",
+      "text": "సుమారు 13,500 ఏళ్ళు (÷ 12 నెలలు).",
+      "formula": "assets/unit/12",
+      "inputs": {
+        "assets": "65.07 crore",
+        "unit": 4000
+      },
+      "rounding": "round",
+      "value": 13556
+    }
+  ],
+  "avva_conversion": {
+    "value": 13500,
+    "formatted": "13,500 ఏళ్ళు",
+    "formula": "₹65 కోట్లు ÷ ₹4,000 ÷ 12",
+    "label_te": "పెన్షన్ దాచుకుంటే"
+  },
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "మన ఎమ్మెల్యేల అంత ఆస్తి కావాలంటే, నా పెన్షన్ ఎన్నేళ్ళు దాచుకోవాలి?",
+      "on_screen_text": "ఎమ్మెల్యే అంత ఆస్తికి నాకు ఎన్నేళ్ళు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65 కోట్లు. అంటే 13,500 ఏళ్ళు అవ్వా!",
+      "on_screen_text": "సగటు ప్రకటిత ఆస్తి"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "అయితే ఇప్పుడే మొదలుపెడతా! ముందు కాస్త టీ ఇవ్వు.",
+      "on_screen_text": "ఇప్పుడే మొదలుపెడతా! ముందు టీ ఇవ్వు."
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "ఇది దేశంలోనే ఎక్కువ. దేశ సగటు 20 కోట్లే.",
+      "on_screen_text": "సగటు ప్రకటిత ఆస్తి",
+      "scene_data": {
+        "title": "ఎమ్మెల్యేల సగటు ఆస్తి",
+        "bars": [
+          {
+            "label": "ఆంధ్రప్రదేశ్",
+            "value": 65.07,
+            "display": "₹65 కోట్లు"
+          },
+          {
+            "label": "దేశ సగటు",
+            "value": 20.65,
+            "display": "₹20 కోట్లు"
+          }
+        ],
+        "character": "granny"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ధనవంతులైతే బాగా పనిచేస్తారా?",
+      "on_screen_text": "ధనవంతులైతే బాగా పనిచేస్తారా?"
+    }
+  ]
+}

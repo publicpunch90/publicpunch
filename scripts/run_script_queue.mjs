@@ -249,14 +249,10 @@ async function main() {
       if (script.is_sample === true || script.is_draft === true) {
         throw new Error(`Refusing to publish sample/draft script "${script.id}".`);
       }
-      const keyLines = episode.chapters
-        .flatMap((ch) => [
-          ...(Array.isArray(ch.bullets) ? ch.bullets : []),
-          ch.scene_data?.line || '',
-          ch.scene_data?.formula || '',
-          ch.stat_value && ch.stat_sub ? `${ch.stat_value} ${ch.stat_sub}` : '',
-          ch.narration || ''
-        ])
+      const keyLines = [
+        ...episode.chapters.map((ch) => String(ch.narration || '').trim()),
+        ...(Array.isArray(script.caption_extra) ? script.caption_extra : [])
+      ]
         .map((l) => String(l || '').trim())
         .filter(Boolean);
 
