@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "engine": "node engine/cli.mjs",
     "select": "node scripts/select_series.mjs",
     "collect": "node scripts/collect_district.mjs",
     "validate": "node scripts/validate_payload.mjs",

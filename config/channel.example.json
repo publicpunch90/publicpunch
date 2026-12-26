@@ -1,0 +1,13 @@
+{
+  "name": "My Channel",
+  "handle": "@mychannel",
+  "language": "ta",
+  "region": "IN",
+  "script_regex": "[\\u0B80-\\u0BFF]",
+  "promise": "One sentence: what a viewer gets here that they get nowhere else.",
+  "words_per_minute": 120,
+  "short_seconds": { "min": 25, "max": 58 },
+  "long_minutes_min": 8,
+  "review": { "human_must_release": true },
+  "radar": { "days": 90, "min_views": 20000, "queries": ["a search your viewers type", "another one"] }
+}

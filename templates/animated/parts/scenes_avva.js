@@ -55,9 +55,11 @@
     const titleCol = titleColorForSetting(K, data.setting, data.mood);
 
     if (isVert) {
-      if (hasText(title)) popWrap(title, safe.cx, 195, 64, titleCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
+      // Do not print the same words twice: when the title is the spoken line, the bubble carries it.
+      const showTitle = hasText(title) && title.trim() !== String(line).trim();
+      if (showTitle) popWrap(title, safe.cx, 195, 64, titleCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
       if (hasText(line)) {
-        PR.speechBubble(K, safe.cx, 540, safe.width, 360, line, { scale: kLine, tail: 'bottom', fontSize: 56, bg: PALETTE.paper, fg: PALETTE.crimsonDark });
+        PR.speechBubble(K, safe.cx, showTitle ? 550 : 460, safe.width, showTitle ? 400 : 560, line, { scale: kLine, tail: 'bottom', fontSize: showTitle ? 92 : 112, maxLines: 4, bg: PALETTE.paper, fg: PALETTE.crimsonDark });
       }
       CH.granny(K, safe.cx, floorY + 12, 1.24, t, {
         expression: expr,
@@ -171,11 +173,12 @@
 
     if (isVert) {
       K.at(safe.cx, 540, () => {
-        const cardH = String(line).length > 36 ? 440 : 350;
+        const cardH = String(line).length > 36 ? 520 : 440;
         rr(-safe.width / 2 + 10, -cardH / 2 + 12, safe.width, cardH, 36, 'rgba(0,0,0,.22)');
         rr(-safe.width / 2, -cardH / 2, safe.width, cardH, 36, PALETTE.cream, PALETTE.crimson, 8);
         if (hasText(tag)) K.pill(tag, 0, -cardH / 2 + 48, 34, PALETTE.crimson, PALETTE.white, 'center', 420);
-        K.txWrap(line, 0, tag ? 8 : -20, 62, PALETTE.ink, safe.width - 76, 'center', 'Rama', { maxLines: 4, lineGap: 1.24, minSize: 52, trackKey: true });
+        const textTop = hasText(tag) ? 84 : 0;
+        PR.drawCentredText(K, line, 0, textTop / 2, 100, PALETTE.ink, safe.width - 76, cardH - 60 - textTop, 4);
       }, 0, kCard);
       CH.granny(K, safe.cx, floorY + 12, 1.22, t, {
         expression: expr,
@@ -200,6 +203,35 @@
         bor: PALETTE.gold
       });
     }
+  };
+
+  // 23. source_proof: a redrawn source card (never a fake screenshot). Opt-in; needs publisher + exact quote.
+  A.source_proof = (K, t, dur, data = {}) => {
+    const { c, PALETTE, p, out, back, at, rr, txFit, isVert, safe, W, H } = K;
+    c.fillStyle = '#5B3318';
+    c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 14; i++) {
+      c.fillStyle = i % 2 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.03)';
+      c.fillRect(0, (H / 14) * i, W, H / 14);
+    }
+    const w = isVert ? safe.width : 1180;
+    const h = isVert ? 900 : 740;
+    const cy = isVert ? 720 : H / 2;
+    const quote = String(data.quote || '');
+    at(safe.cx, cy + 30 * (1 - out(p(t, 0, 0.3))), () => {
+      rr(-w / 2 + 14, -h / 2 + 18, w, h, 10, 'rgba(0,0,0,.35)');
+      rr(-w / 2, -h / 2, w, h, 10, PALETTE.paper);
+      rr(-w / 2, -h / 2, w, 16, 0, PALETTE.crimson);
+      txFit(String(data.publisher || ''), -w / 2 + 48, -h / 2 + 100, 58, PALETTE.ink, w - 96, 'left', 'Noto', 36);
+      if (hasText(data.date)) txFit(String(data.date), -w / 2 + 48, -h / 2 + 156, 38, '#5B5148', w - 96, 'left', 'Noto', 34);
+      rr(-w / 2 + 48, -h / 2 + 190, w - 96, 4, 0, PALETTE.ink);
+      const boxH = h - 390;
+      rr(-w / 2 + 34, -h / 2 + 226, (w - 68) * out(p(t, 0.25, 0.9)), boxH, 8, 'rgba(255,194,46,.55)');
+      PR.drawCentredText(K, quote, 0, -h / 2 + 226 + boxH / 2, isVert ? 78 : 72, PALETTE.ink, w - 120, boxH - 40, 6);
+      txFit(String(data.note || 'మూలంలోని మాటలు'), -w / 2 + 48, h / 2 - 86, 40, PALETTE.crimsonDark, w - 96, 'left', 'Noto', 34);
+      if (hasText(data.domain)) txFit(String(data.domain), -w / 2 + 48, h / 2 - 34, 36, '#5B5148', w - 96, 'left', 'Noto', 34);
+    }, isVert ? -0.018 : -0.012, 0.96 + 0.04 * back(p(t, 0, 0.35)));
+    drawSeriesTag(K, data);
   };
 
   root.PP_SCENES = Object.assign(root.PP_SCENES || {}, A);

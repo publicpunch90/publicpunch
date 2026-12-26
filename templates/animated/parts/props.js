@@ -45,6 +45,23 @@
   }
 
   /** Speech bubble with optional tail side ('bottom', 'left', 'right'). */
+  /** Largest wrapped text that fits a box, vertically centred (phone-readable captions). */
+  function drawCentredText(K, text, x, y, maxSize, fg, w, h, maxLines = 4) {
+    const gap = 1.22;
+    let size = maxSize;
+    let lines = K.wrapLines(text, size, w, 'Rama', 20);
+    const fits = () => lines.length <= maxLines && lines.length * size * gap <= h && lines.every((l) => {
+      K.setFont(size, 'Rama');
+      return K.c.measureText(l).width <= w;
+    });
+    while (!fits() && size > 52) {
+      size -= 2;
+      lines = K.wrapLines(text, size, w, 'Rama', 20);
+    }
+    const startY = y - ((lines.length - 1) * size * gap) / 2 + size * 0.3;
+    K.txWrap(text, x, startY, size, fg, w, 'center', 'Rama', { maxLines, lineGap: gap, minSize: 52, trackKey: true });
+  }
+
   function speechBubble(K, x, y, w, h, text, o = {}) {
     const { at, rr, pa, txWrap, PALETTE } = K;
     const k = o.scale ?? 1;
@@ -64,6 +81,10 @@
         pa(`M${w / 2 - 4} -14 L${w / 2 + 42} 14 L${w / 2 - 4} 28 Z`, bg);
       }
       const maxTextW = w - 56;
+      if (o.maxLines > 2) {
+        drawCentredText(K, text, 0, 0, fontSize, fg, maxTextW, h - 56, o.maxLines);
+        return;
+      }
       const lines = K.wrapLines(text, fontSize, maxTextW, 'Rama', 2);
       const lineH = fontSize * 1.15;
       const startY = lines.length === 2 ? -lineH * 0.2 : fontSize * 0.24;
@@ -468,6 +489,7 @@
     coin,
     truck,
     speechBubble,
+    drawCentredText,
     gavel,
     scalesOfJustice,
     documentPage,

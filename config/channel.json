@@ -1,0 +1,26 @@
+{
+  "name": "Public Punch",
+  "handle": "@publicpunch90",
+  "language": "te",
+  "region": "IN",
+  "script_regex": "[\\u0C00-\\u0C7F]",
+  "promise": "Your village, your money, your vote: explained by Avva, proved with a document.",
+  "words_per_minute": 110,
+  "short_seconds": { "min": 25, "max": 58 },
+  "long_minutes_min": 8,
+  "review": { "human_must_release": true },
+  "radar": {
+    "days": 90,
+    "min_views": 20000,
+    "queries": [
+      "ఆంధ్రప్రదేశ్ చరిత్ర",
+      "తెలంగాణ చరిత్ర",
+      "ప్రభుత్వ పథకాలు తెలుగు",
+      "గ్రామ పంచాయతీ నిధులు",
+      "నియోజకవర్గాల పునర్విభజన",
+      "జనగణన 2027 తెలుగు",
+      "cyber fraud telugu",
+      "AP politics explained telugu"
+    ]
+  }
+}

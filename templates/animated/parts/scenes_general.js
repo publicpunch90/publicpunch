@@ -66,7 +66,13 @@
         c.lineWidth = 22;
         c.lineCap = 'round';
         c.stroke();
-        txFit(displayStr, 0, 42, 138, PALETTE.white, 510, 'center', 'Rama', 44, true);
+        if (hasVal && suffix) {
+          // The figure is the story: give it its own line, and put the unit under it.
+          txFit(`${prefix}${C.fmt(rawVal * k, decimals)}`, 0, 24, 190, PALETTE.white, 500, 'center', 'Rama', 52, true);
+          PR.drawCentredText(K, suffix, 0, 124, 64, PALETTE.gold, 440, 130, 2);
+        } else {
+          txFit(displayStr, 0, 42, 138, PALETTE.white, 510, 'center', 'Rama', 44, true);
+        }
       }, 0, pulse);
       if (hasText(subtitle)) popWrap(subtitle, safe.cx, 1085, 50, PALETTE.cream, p(t, sTime(cues, 1, dur, 0.38), sTime(cues, 1, dur, 0.38) + 0.45), safe.width, 'center', 'Noto', { maxLines: 3, trackKey: true });
       if (data.show_character !== false) {
@@ -484,7 +490,7 @@
       if (hasText(title)) popWrap(title, safe.cx, 195, 68, isSerious ? '#ECEFF1' : PALETTE.gold, p(t, 0.05, 0.45), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
       const bScale = back(p(t, 0.08, 0.45));
       if (hasText(activeLine)) {
-        PR.speechBubble(K, safe.cx, 620, safe.width, 360, activeLine, { scale: bScale, tail: 'bottom', fontSize: 54, bg: PALETTE.paper, fg: PALETTE.ink });
+        PR.speechBubble(K, safe.cx, 620, safe.width, 360, activeLine, { scale: bScale, tail: 'bottom', fontSize: 92, maxLines: 4, bg: PALETTE.paper, fg: PALETTE.ink });
       }
       CH.roleCharacter(K, role, safe.cx, floorY + 12, 1.08, t, {
         mood: charMood,

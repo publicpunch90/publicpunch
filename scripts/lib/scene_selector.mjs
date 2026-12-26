@@ -26,7 +26,9 @@ export const ALL_SCENES = Object.freeze([
   // Signature Avva 3
   'avva_reaction',
   'avva_slate',
-  'avva_punchline'
+  'avva_punchline',
+  // Evidence 1 (opt-in)
+  'source_proof'
 ]);
 
 export const TRANSITIONS = Object.freeze([
@@ -185,6 +187,7 @@ export function rankScenesForChapter(chapter = {}, { isFirst = false, isLast = f
   const ordered = ALL_SCENES
     .filter((name) => {
       if (name === 'coin_counter' && (!isMoneyText || isSerious)) return false;
+      if (name === 'source_proof') return false; // opt-in only: never auto-picked without a real quote
       return true;
     })
     .map((name, idx) => {
@@ -546,6 +549,11 @@ export function validateSceneData(sceneName, data = {}) {
     case 'avva_punchline':
       if (!nonEmpty(data.line) && !nonEmpty(data.reaction_line) && !nonEmpty(data.avva_line) && !nonEmpty(data.title)) {
         return { ok: false, reason: `${sceneName} requires "line" or "title".` };
+      }
+      return { ok: true };
+    case 'source_proof':
+      if (!nonEmpty(data.publisher) || !nonEmpty(data.quote)) {
+        return { ok: false, reason: 'source_proof requires "publisher" and the source\'s exact "quote".' };
       }
       return { ok: true };
     case 'avva_slate':

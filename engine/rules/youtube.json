@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-12-26",
+  "sources": [
+    "https://support.google.com/youtube/answer/72851",
+    "https://support.google.com/youtube/answer/12843009",
+    "https://support.google.com/youtube/answer/13429240"
+  ],
+  "fan_funding": { "subscribers": 500, "uploads_90d": 3, "watch_hours_365d": 3000, "shorts_views_90d": 3000000 },
+  "ad_revenue": [
+    { "from": "2023-01-01", "subscribers": 1000, "watch_hours_365d": 4000, "shorts_views_90d": 10000000 },
+    { "from": "2027-02-01", "subscribers": 1000, "watch_hours_365d": 8000, "shorts_views_90d": 20000000 }
+  ]
+}
