@@ -51,7 +51,7 @@ Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins. They 
 
 ## Posting time
 
-`schedule` in the profile holds your times. With `test_short_times` on, Shorts alternate between two times in random order, and `learn` compares them after 14, 28 and 48 pairs. YouTube says posting time is not known to affect how a video does in the long run, so expect a small difference. If you change the times, change the `cron` lines in `.github/workflows/publish.yml` too. A test fails when they disagree.
+`schedule` in the profile holds your times. With `test_short_times` on, Shorts alternate between two times in random order, and `learn` compares them after 14, 28 and 48 pairs. YouTube says posting time [is not known to affect](https://support.google.com/youtube/answer/141805?hl=en) how a video does in the long run, so expect a small difference. If you change the times, change the `cron` lines in `.github/workflows/publish.yml` too. A test fails when they disagree.
 
 ## Subtitles, English titles and rights
 
