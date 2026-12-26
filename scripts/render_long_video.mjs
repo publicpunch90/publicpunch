@@ -612,7 +612,7 @@ if (hasVoiceAudio) {
         '-filter_complex',
         `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}[vo];` +
         `[2:a]volume=${bgmVol},atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
-        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]`,
+        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.84:level=false[aout]`,
         '-map', '0:v', '-map', '[aout]',
         '-c:v', 'copy',
         '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
