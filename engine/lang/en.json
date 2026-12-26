@@ -3,5 +3,11 @@
   "farewell": "\\b(?:thanks for watching|thank you for watching|subscribe|smash|like and share|see you next)\\b",
   "turn": "\\b(?:but|so|yet|however|instead|until|except|therefore|because)\\b",
   "big_unit": "\\b(?:thousand|lakh|crore|million|billion|trillion)s?\\b",
-  "comparison": "\\b(?:times|per|each|every|average|enough to|more than|less than|equal to|that is|means)\\b"
+  "comparison": "\\b(?:times|per|each|every|average|enough to|more than|less than|equal to|that is|means)\\b",
+  "accusation": "\\b(?:scam|corrupt\\w*|stole|thief|bribe\\w*|loot\\w*|cheated)\\b",
+  "office": "\\b(?:minister|mla|mp|mayor|collector|officer|party|senator|councillor)\\b",
+  "election": "\\b(?:vote\\w*|election\\w*|ballot\\w*|polling)\\b",
+  "sensitive": "\\b(?:died|deaths?|killed|suicide|rape|abuse|caste|riots?|terror\\w*|alcohol|liquor)\\b",
+  "graphic": "\\b(?:gore|corpse\\w*|dead bod\\w+|mutilat\\w*)\\b",
+  "expert_claim": "\\b(?:i am|i'm|as) (?:a|an|your) (?:doctor|lawyer|advocate|financial advis\\w+|expert)\\b"
 }

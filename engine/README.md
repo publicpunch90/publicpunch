@@ -11,16 +11,53 @@ It does not buy, fake or trade views or subscribers, and it cannot promise any.
 
 ## The loop
 
-| Step | Command | What it does | Needs |
-| --- | --- | --- | --- |
-| 1. Find | `npm run engine -- radar` | Finds videos that got far more views than their channel size explains | `YOUTUBE_API_KEY` |
-| 2. Brief | `npm run engine -- brief` | Writes instructions for the next script from your profile, the radar and your results | Nothing |
-| 3. Check | `npm run engine -- check` | Flags slow openings, titles the video does not deliver, numbers that are hard to follow, flat stretches and repeated structure | Nothing |
-| 3b. Guess | `npm run engine -- predict <id> above` | Saves your guess before posting, so `learn` can show how good your judgement is | Nothing |
-| 4. Release | `npm run engine -- release 3` | Moves scripts you have reviewed into the posting queue | You |
-| 5. Learn | `npm run engine -- learn` | Ranks each video against your own videos of similar length, compares series, scores your guesses, and shows the distance to YouTube's income thresholds | YouTube sign-in |
+| Step | Command | What it does |
+| --- | --- | --- |
+| 1. Choose | `topics` | Scores ideas in `content/topics.json`, holds the unproven ones, and says Short or long |
+| | `radar` | Finds videos that got far more views than their channel size explains. Needs `YOUTUBE_API_KEY` |
+| | `when` | The next two weeks of posting times, and dates to prepare for |
+| 2. Write | `brief` | Instructions for the next script, from your profile, the radar and your results |
+| | `check` | Openings, promises, hard numbers, flat stretches, repeated structure, title, description, safety |
+| 3. Package | `thumbs <id>` | Draws up to three different thumbnail ideas at real size and at phone sizes, and checks each one |
+| | `post <id>` | The exact title, description, hashtags and captions for each platform |
+| 4. Record | `listen <id>` | English words and figures to practise |
+| | `voice <file>` | Level, noise and length of a recording. See [RECORDING.md](RECORDING.md) |
+| 5. Finish | `video <file>` | Size, sound level, still or silent stretches |
+| | `predict <id> above` | Saves your guess, so `learn` can show how good your judgement is |
+| | `release <n>` | Moves scripts you reviewed into the posting queue |
+| 6. Follow up | `launch <id>` | What to do the day before, in the first hour, and in the first week |
+| | `correct <id> <time> "<fact>"` | Logs a mistake and writes the correction in the form YouTube recognises |
+| 7. Learn | `learn` | Compares each video with your own of similar length, compares series and posting times, and names videos that deserve a new thumbnail. Needs a YouTube sign-in |
+
+Run each as `npm run engine -- <command>`.
 
 `npm run engine -- stock` shows what will post and what is finished but stuck in `content/ready`.
+
+## Thumbnails
+
+Add ideas to a script, then run `thumbs`:
+
+```json
+"cover_options": [
+  { "concept": "number", "big": "₹60,518 కోట్లు", "label": "ఎవరివి?" },
+  { "concept": "pair", "big": "ఎందుకు?", "left": { "label": "2015" }, "right": { "label": "2025" } },
+  { "concept": "object", "object": "passbook", "big": "మర్చిపోయారా?" }
+]
+```
+
+`thumbs <id> 2` saves idea 2 as the cover. For long videos, upload all the ideas to Test & Compare in YouTube Studio: viewers choose better than any rule. YouTube does not offer that test for Shorts.
+
+Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins. They are drawn, so no picture licence is needed.
+
+## Posting time
+
+`schedule` in the profile holds your times. With `test_short_times` on, Shorts alternate between two times in random order, and `learn` compares them after 14, 28 and 48 pairs. YouTube says posting time is not known to affect how a video does in the long run, so expect a small difference. If you change the times, change the `cron` lines in `.github/workflows/publish.yml` too. A test fails when they disagree.
+
+## Subtitles, English titles and rights
+
+- The long-video renderer writes `captions.srt` from the measured speech, and posting adds it to YouTube. This needs the new permission from `npm run yt:auth`. If it is missing, the video still posts.
+- `title_en` and `summary_en` in a script are shown to viewers who use YouTube in English.
+- `assets/rights.json` lists who made every track and font. Add your own voice recordings and pictures there.
 
 ## Where the rules come from
 
@@ -39,7 +76,7 @@ Reports are saved in `output/engine`, which Git ignores.
 ## Connecting YouTube
 
 - **Radar:** create a key for YouTube Data API v3 in Google Cloud and set `YOUTUBE_API_KEY`. Each search in your profile uses one of YouTube's 100 daily search calls.
-- **Learn:** enable the YouTube Analytics API, then run `npm run yt:auth` again. Older tokens can only upload. The new permissions only read your numbers.
+- **Learn:** enable the YouTube Analytics API, then run `npm run yt:auth` again. Older tokens can only upload. The new permissions read your numbers and manage subtitles.
 
 ## Showing a source on screen
 
@@ -57,6 +94,9 @@ Add this beat to a script. The card is drawn by the engine and is not a screensh
 
 ## Limits
 
+- No command can say how many views a video will get. The thumbnail check finds small text and clutter. It cannot see whether an idea is interesting.
+- The safety check looks for words, not meaning. It is not legal advice.
+- `calendar_te_2027.json` has dates for Telugu viewers. Check each date before planning around it.
 - The checks are editorial rules of thumb, not a prediction of views.
 - `learn` will not judge a series with fewer than 5 videos.
 - Its watch hours and Shorts views are close to YouTube's official count. YouTube Studio decides.

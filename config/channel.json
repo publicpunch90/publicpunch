@@ -9,6 +9,17 @@
   "short_words_per_minute": 94,
   "short_seconds": { "min": 25, "max": 58 },
   "long_minutes_min": 8,
+  "region_tags": ["Andhra Pradesh", "Telangana"],
+  "tags": ["Telugu", "Andhra Pradesh", "Telangana"],
+  "post_words": { "sources": "ఆధారాలు", "as_of": "లెక్క తేదీ", "next": "తర్వాత చూడండి" },
+  "schedule": {
+    "time_zone": "Asia/Kolkata",
+    "short_times": ["20:00", "07:30"],
+    "test_short_times": true,
+    "seed": "public-punch-2027",
+    "long_slots": [{ "day": "Sat", "time": "19:00" }, { "day": "Tue", "time": "19:00" }],
+    "calendar": "engine/rules/calendar_te_2027.json"
+  },
   "review": { "human_must_release": true },
   "radar": {
     "days": 90,

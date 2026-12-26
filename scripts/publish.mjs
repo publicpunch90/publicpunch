@@ -6,10 +6,12 @@ import { validateNotSampleData } from './lib/validator.mjs';
 import { checkInstagramTokenExpiry, sendOpsAlert } from './lib/ops_alert.mjs';
 import { buildCleanTitleTe } from './lib/cover_meta.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
+import { uploadCaptions } from '../engine/lib/captions.mjs';
 import { recordAuditEntry } from './lib/audit_log.mjs';
 
 const DEFAULT_PATHS = {
   coverPath: path.resolve('output/cover.png'),
+  captionsPath: path.resolve('output/captions.srt'),
   latestPath: path.resolve('data/latest_go.json'),
   reelPath: path.resolve('output/reel.mp4'),
   statePath: path.resolve('data/publish_state.json'),
@@ -218,7 +220,7 @@ export function buildCaption(data = {}, env = process.env) {
 }
 
 /** Publish output/reel.mp4 to Telegram via sendVideo (requires confirmed message_id). */
-async function publishReelToTelegram({ reelPath, env, fetchFn }) {
+async function publishReelToTelegram({ reelPath, caption = '', env, fetchFn }) {
   const token = env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId) return { skipped: true };
@@ -227,6 +229,7 @@ async function publishReelToTelegram({ reelPath, env, fetchFn }) {
   const videoBlob = new Blob([fs.readFileSync(reelPath)], { type: 'video/mp4' });
   form.append('chat_id', chatId);
   form.append('video', videoBlob, 'reel.mp4');
+  if (caption) form.append('caption', caption);
 
   const res = await fetchFn(`https://api.telegram.org/bot${token}/sendVideo`, {
     method: 'POST',
@@ -317,9 +320,10 @@ async function uploadReelToGitHubRelease(videoBuffer, { env, fetchFn }) {
 async function uploadCoverToImgbb(coverPath, { env, fetchFn }) {
   const imgbbKey = env.IMGBB_API_KEY?.trim();
   if (!imgbbKey || !fs.existsSync(coverPath)) return '';
+  const jpeg = coverPath.replace(/\.png$/, '.jpg');
   const form = new URLSearchParams({
     key: imgbbKey,
-    image: fs.readFileSync(coverPath).toString('base64')
+    image: fs.readFileSync(fs.existsSync(jpeg) ? jpeg : coverPath).toString('base64')
   });
   const r = await fetchFn('https://api.imgbb.com/1/upload', { method: 'POST', body: form });
   if (!r.ok) throw new Error(`imgbb cover upload failed (HTTP ${r.status}): ${await r.text()}`);
@@ -397,7 +401,7 @@ async function publishReelToInstagram(caption, { reelPath, coverPath, env, fetch
 }
 
 /** Upload output/reel.mp4 as a YouTube Short via Data API v3 resumable upload. */
-async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, fetchFn }) {
+async function publishReelToYouTube(data, caption, { reelPath, coverPath, captionsPath, env, fetchFn, sleepFn }) {
   const clientId = env.YOUTUBE_CLIENT_ID?.trim();
   const clientSecret = env.YOUTUBE_CLIENT_SECRET?.trim();
   const refreshToken = env.YOUTUBE_REFRESH_TOKEN?.trim();
@@ -420,13 +424,16 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
   if (!accessToken) throw new Error('YouTube OAuth token response missing access_token.');
 
   const baseTitle = buildCleanTitleTe(data.title_te || data.headline_te || data.hook_te || 'Public Punch', 60);
-  const shortTitle = `${baseTitle} #Shorts`;
-  const description = `${caption}\n\n#Shorts #PublicPunch #AndhraPradesh`;
+  // YouTube recognises a Short by its shape and length. It needs no hashtag in the title.
+  const shortTitle = data.post_text?.youtube?.title || baseTitle;
+  const description = data.post_text?.youtube?.description || `${caption}\n\n#PublicPunch #AndhraPradesh`;
   const privacyStatus = env.YOUTUBE_PRIVACY_STATUS?.trim() || 'private';
+
+  const english = data.post_text?.youtube?.localizations;
 
   const videoBuffer = fs.readFileSync(reelPath);
   const initRes = await fetchFn(
-    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    `https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status${english ? ',localizations' : ''}`,
     {
       method: 'POST',
       headers: {
@@ -439,6 +446,7 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
         snippet: {
           title: shortTitle,
           description,
+          tags: data.post_text?.youtube?.tags || [],
           categoryId: '25',
           defaultLanguage: 'te',
           defaultAudioLanguage: 'te'
@@ -446,7 +454,8 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
         status: {
           privacyStatus,
           selfDeclaredMadeForKids: false
-        }
+        },
+        ...(english ? { localizations: english } : {})
       })
     }
   );
@@ -478,6 +487,8 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
   if (fs.existsSync(coverPath)) {
     try {
       const thumbBuf = fs.readFileSync(coverPath);
+      // YouTube can ignore a Shorts cover that arrives before it has processed the video.
+      await sleepFn(120000);
       const thumbRes = await fetchFn(
         `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`,
         {
@@ -494,6 +505,10 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
     } catch (err) {
       console.log(`YouTube Short thumbnail upload skipped: ${err.message}`);
     }
+  }
+  if (data.post_text && captionsPath && fs.existsSync(captionsPath)) {
+    const res = await uploadCaptions({ token: accessToken, videoId, srt: fs.readFileSync(captionsPath, 'utf-8'), language: 'te', fetchFn });
+    console.log(`YouTube subtitles: ${res.ok ? 'added' : res.reason}`);
   }
   return { skipped: false, confirmed: true, id: String(videoId) };
 }
@@ -543,7 +558,7 @@ export async function runPublish({
 
   const contentId = buildContentId(data);
   const state = loadPublishState(contentId, paths.statePath);
-  const caption = buildCaption(data, env);
+  const caption = data.post_text?.instagram || buildCaption(data, env);
 
   const postedThisRun = [];
   const failedPlatforms = [];
@@ -552,7 +567,7 @@ export async function runPublish({
   // 1. Telegram Reel
   if (!state.platforms.telegram_reel) {
     try {
-      const res = await publishReelToTelegram({ reelPath: paths.reelPath, env, fetchFn });
+      const res = await publishReelToTelegram({ reelPath: paths.reelPath, caption: data.post_text?.telegram, env, fetchFn });
       if (res.confirmed) {
         state.platforms.telegram_reel = true;
         state.confirmations.telegram_reel = res.id;
@@ -607,7 +622,9 @@ export async function runPublish({
         reelPath: paths.reelPath,
         coverPath: paths.coverPath,
         env,
-        fetchFn
+        captionsPath: paths.captionsPath,
+        fetchFn,
+        sleepFn
       });
       if (res.confirmed) {
         state.platforms.youtube_short = true;

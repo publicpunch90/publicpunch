@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const KEYS = ['greeting', 'farewell', 'turn', 'big_unit', 'comparison'];
+const KEYS = ['greeting', 'farewell', 'turn', 'big_unit', 'comparison', 'accusation', 'office', 'election', 'sensitive', 'graphic', 'expert_claim'];
 
 /** Word patterns for one language, or null when nobody has written engine/lang/<code>.json yet. */
 export function loadLanguage(code) {

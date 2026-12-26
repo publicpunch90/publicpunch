@@ -1,0 +1,12 @@
+{
+  "note": "Every font, track, picture and voice used in a video. Add a line before using a new file.",
+  "files": [
+    { "file": "assets/bgm/unanswered_questions.mp3", "by": "Kevin MacLeod", "licence": "CC BY 4.0", "from": "https://incompetech.com", "credit_needed": true },
+    { "file": "assets/bgm/the_complex.mp3", "by": "Kevin MacLeod", "licence": "CC BY 4.0", "from": "https://incompetech.com", "credit_needed": true },
+    { "file": "assets/bgm/division.mp3", "by": "Kevin MacLeod", "licence": "CC BY 4.0", "from": "https://incompetech.com", "credit_needed": true },
+    { "file": "templates/animated/fonts/noto-sans-telugu-latin-800-normal.woff2", "by": "Google Noto", "licence": "SIL Open Font License 1.1", "from": "https://fonts.google.com/noto/specimen/Noto+Sans+Telugu", "credit_needed": false },
+    { "file": "templates/animated/fonts/noto-sans-telugu-latin-ext-800-normal.woff2", "by": "Google Noto", "licence": "SIL Open Font License 1.1", "from": "https://fonts.google.com/noto/specimen/Noto+Sans+Telugu", "credit_needed": false },
+    { "file": "templates/animated/fonts/noto-sans-telugu-telugu-800-normal.woff2", "by": "Google Noto", "licence": "SIL Open Font License 1.1", "from": "https://fonts.google.com/noto/specimen/Noto+Sans+Telugu", "credit_needed": false },
+    { "file": "templates/animated/fonts/ramabhadra-telugu-400-normal.woff2", "by": "Silicon Andhra", "licence": "SIL Open Font License 1.1", "from": "https://fonts.google.com/specimen/Ramabhadra", "credit_needed": false }
+  ]
+}

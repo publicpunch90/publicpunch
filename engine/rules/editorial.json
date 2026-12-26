@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-26",
+  "checked_on": "2026-12-27",
   "tiers": {
     "official": "YouTube says so",
     "experiment": "Randomised test, but not on YouTube or not in your language",
@@ -8,23 +8,261 @@
     "house": "This project's own choice"
   },
   "rules": {
-    "title_length": { "tier": "observed", "why": "Short titles did better in a sample of successful videos. English-heavy data; Telugu words are longer.", "source": "https://1of10.com/blog/what-actually-makes-a-youtube-video-go-viral-in-2025" },
-    "title_question": { "tier": "observed", "why": "Titles ending in a question got 0.82 times the average views across 4 million videos. Language not stated.", "source": "https://vidiq.com/research/youtube-title-formulas-study/" },
-    "promise_match": { "tier": "official", "why": "When early viewers leave, YouTube says to make the title and thumbnail match the content.", "source": "https://support.google.com/youtube/answer/9314415" },
-    "cold_open": { "tier": "craft", "why": "Producers of successful videos start inside the story and leave greetings out.", "source": "https://sozai.app/transcript/johnny-harris-writing-youtube-videos/" },
-    "hook_length": { "tier": "craft", "why": "Shorts are swiped away in the first seconds; the exact limit is a judgement.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
-    "hook_silent": { "tier": "craft", "why": "The opening should make sense with the sound off.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
-    "turns": { "tier": "craft", "why": "Beats joined by but or so hold attention better than a list of facts.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
-    "round_numbers": { "tier": "experiment", "why": "68% recalled a rounded number closely, against 49% for a precise one (1,047 people).", "source": "https://huy-nguyen-hci.github.io/papers/CHI2022_RoundNumbers.pdf" },
-    "compare_number": { "tier": "experiment", "why": "Comparisons helped people remember and judge large numbers (over 3,200 people). This is about understanding, not views.", "source": "https://microsoft.com/en-us/research/?p=215388" },
-    "clean_ending": { "tier": "craft", "why": "A Short should stop soon after its last good line. No evidence was found that subscribe requests add growth.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
-    "re_hook": { "tier": "craft", "why": "Experienced producers give a long video a new reason to stay near minutes 3 and 6.", "source": "https://gwern.net/doc/economics/advertising/2024-mrbeast-howtosucceedinmrbeastproduction.pdf" },
-    "length": { "tier": "house", "why": "Studies disagree on the best length for a Short, so this follows your channel profile. Test it.", "source": "https://www.overseeros.com/blog/best-youtube-shorts-length" },
-    "proof": { "tier": "house", "why": "For accuracy. One study found that showing sources can even lower trust, so it is not a growth trick.", "source": "https://cogitatiopress.com/mediaandcommunication/article/download/7018/3450" },
-    "two_sources": { "tier": "house", "why": "One wrong number costs a facts channel more than one missed view.", "source": "" },
-    "own_voice": { "tier": "experiment", "why": "People trusted speakers labelled human more, in small studies outside India.", "source": "https://journalpub.escholarship.org/cognitivesciencesociety/article/49426/galley/37388/download" },
-    "ending_question": { "tier": "house", "why": "Good for community. A study of 5,400 Shorts found no strong link between comments and reach.", "source": "https://threadreaderapp.com/thread/1646898356419981315.html" },
-    "fresh_structure": { "tier": "official", "why": "YouTube does not pay for mass-produced or repetitive videos.", "source": "https://support.google.com/youtube/answer/1311392" }
+    "title_length": {
+      "tier": "observed",
+      "why": "Short titles did better in a sample of successful videos. English-heavy data; Telugu words are longer.",
+      "source": "https://1of10.com/blog/what-actually-makes-a-youtube-video-go-viral-in-2025"
+    },
+    "title_question": {
+      "tier": "observed",
+      "why": "Titles ending in a question got 0.82 times the average views across 4 million videos. Language not stated.",
+      "source": "https://vidiq.com/research/youtube-title-formulas-study/"
+    },
+    "promise_match": {
+      "tier": "official",
+      "why": "When early viewers leave, YouTube says to make the title and thumbnail match the content.",
+      "source": "https://support.google.com/youtube/answer/9314415"
+    },
+    "cold_open": {
+      "tier": "craft",
+      "why": "Producers of successful videos start inside the story and leave greetings out.",
+      "source": "https://sozai.app/transcript/johnny-harris-writing-youtube-videos/"
+    },
+    "hook_length": {
+      "tier": "craft",
+      "why": "Shorts are swiped away in the first seconds; the exact limit is a judgement.",
+      "source": "https://creatorscience.com/podcast/jenny-hoyos/"
+    },
+    "hook_silent": {
+      "tier": "craft",
+      "why": "The opening should make sense with the sound off.",
+      "source": "https://creatorscience.com/podcast/jenny-hoyos/"
+    },
+    "turns": {
+      "tier": "craft",
+      "why": "Beats joined by but or so hold attention better than a list of facts.",
+      "source": "https://creatorscience.com/podcast/jenny-hoyos/"
+    },
+    "round_numbers": {
+      "tier": "experiment",
+      "why": "68% recalled a rounded number closely, against 49% for a precise one (1,047 people).",
+      "source": "https://huy-nguyen-hci.github.io/papers/CHI2022_RoundNumbers.pdf"
+    },
+    "compare_number": {
+      "tier": "experiment",
+      "why": "Comparisons helped people remember and judge large numbers (over 3,200 people). This is about understanding, not views.",
+      "source": "https://microsoft.com/en-us/research/?p=215388"
+    },
+    "clean_ending": {
+      "tier": "craft",
+      "why": "A Short should stop soon after its last good line. No evidence was found that subscribe requests add growth.",
+      "source": "https://creatorscience.com/podcast/jenny-hoyos/"
+    },
+    "re_hook": {
+      "tier": "craft",
+      "why": "Experienced producers give a long video a new reason to stay near minutes 3 and 6.",
+      "source": "https://gwern.net/doc/economics/advertising/2024-mrbeast-howtosucceedinmrbeastproduction.pdf"
+    },
+    "length": {
+      "tier": "house",
+      "why": "Studies disagree on the best length for a Short, so this follows your channel profile. Test it.",
+      "source": "https://www.overseeros.com/blog/best-youtube-shorts-length"
+    },
+    "proof": {
+      "tier": "house",
+      "why": "For accuracy. One study found that showing sources can even lower trust, so it is not a growth trick.",
+      "source": "https://cogitatiopress.com/mediaandcommunication/article/download/7018/3450"
+    },
+    "two_sources": {
+      "tier": "house",
+      "why": "One wrong number costs a facts channel more than one missed view.",
+      "source": ""
+    },
+    "own_voice": {
+      "tier": "experiment",
+      "why": "People trusted speakers labelled human more, in small studies outside India.",
+      "source": "https://journalpub.escholarship.org/cognitivesciencesociety/article/49426/galley/37388/download"
+    },
+    "ending_question": {
+      "tier": "house",
+      "why": "Good for community. A study of 5,400 Shorts found no strong link between comments and reach.",
+      "source": "https://threadreaderapp.com/thread/1646898356419981315.html"
+    },
+    "fresh_structure": {
+      "tier": "official",
+      "why": "YouTube does not pay for mass-produced or repetitive videos.",
+      "source": "https://support.google.com/youtube/answer/1311392"
+    },
+    "title_rules": {
+      "tier": "official",
+      "why": "YouTube accepts 100 characters and no angle brackets.",
+      "source": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "title_shouting": {
+      "tier": "official",
+      "why": "YouTube advises limiting capitals and emoji.",
+      "source": "https://support.google.com/youtube/answer/12340300"
+    },
+    "title_hashtag": {
+      "tier": "official",
+      "why": "YouTube identifies a Short by length and shape. Its upload page asks for no hashtag.",
+      "source": "https://support.google.com/youtube/answer/12779649"
+    },
+    "search_terms": {
+      "tier": "official",
+      "why": "YouTube suggests putting one or two main words in both title and description.",
+      "source": "https://support.google.com/youtube/answer/12948449"
+    },
+    "terms_match": {
+      "tier": "official",
+      "why": "YouTube search compares the words typed with the title, description and the video itself.",
+      "source": "https://support.google.com/youtube/answer/16090438"
+    },
+    "hashtags": {
+      "tier": "official",
+      "why": "Unrelated or too many hashtags can get a video removed. Instagram allows five.",
+      "source": "https://support.google.com/youtube/answer/6390658"
+    },
+    "thumb_size": {
+      "tier": "house",
+      "why": "Tested by us: Telugu words under about 100 of 720 lines could not be read at the smallest size.",
+      "source": ""
+    },
+    "thumb_words": {
+      "tier": "observed",
+      "why": "Hits had 4 to 6 words slightly more often than flops. Telugu words are longer, so we stop at 5.",
+      "source": "https://eden.so/blog/what-makes-a-good-youtube-thumbnail/"
+    },
+    "thumb_badge": {
+      "tier": "craft",
+      "why": "YouTube prints the video length in the bottom right corner. The exact size is our estimate.",
+      "source": ""
+    },
+    "thumb_edge": {
+      "tier": "craft",
+      "why": "Phones round the corners of thumbnails.",
+      "source": ""
+    },
+    "thumb_crop": {
+      "tier": "official",
+      "why": "YouTube shows Shorts covers cropped to a 2:3 shape in some places.",
+      "source": "https://support.google.com/youtube/answer/72431"
+    },
+    "thumb_truth": {
+      "tier": "official",
+      "why": "YouTube removes videos in India whose title or thumbnail promises something the video does not deliver.",
+      "source": "https://blog.google/intl/en-in/products/platforms/strengthening-enforcement-against-egregious-clickbait-on-youtube/"
+    },
+    "thumb_quote": {
+      "tier": "house",
+      "why": "A document on screen must show real words.",
+      "source": ""
+    },
+    "thumb_scale": {
+      "tier": "house",
+      "why": "A picture of two amounts must not shrink the true gap.",
+      "source": ""
+    },
+    "thumb_title": {
+      "tier": "craft",
+      "why": "The thumbnail and title work as a pair. Repeating words showed no measured harm; it only wastes space.",
+      "source": "https://eden.so/blog/what-makes-a-good-youtube-thumbnail/"
+    },
+    "thumb_fresh": {
+      "tier": "house",
+      "why": "YouTube asks test versions to differ clearly. We ask the same of videos next to each other.",
+      "source": "https://support.google.com/youtube/answer/16391400"
+    },
+    "thumb_exact": {
+      "tier": "house",
+      "why": "A long figure is slow to read at stamp size.",
+      "source": ""
+    },
+    "video_size": {
+      "tier": "official",
+      "why": "YouTube recommends at least full HD for these shapes.",
+      "source": "https://support.google.com/youtube/answer/1722171"
+    },
+    "video_format": {
+      "tier": "official",
+      "why": "YouTube recommends H.264 video.",
+      "source": "https://support.google.com/youtube/answer/1722171"
+    },
+    "video_sound": {
+      "tier": "house",
+      "why": "A talking video without sound is a failed render.",
+      "source": ""
+    },
+    "video_loudness": {
+      "tier": "observed",
+      "why": "Most platforms play sound near -14. YouTube publishes no official number.",
+      "source": ""
+    },
+    "video_peak": {
+      "tier": "craft",
+      "why": "Leaves room for the platform to compress the sound.",
+      "source": ""
+    },
+    "video_silence": {
+      "tier": "craft",
+      "why": "A long gap feels like the video ended.",
+      "source": ""
+    },
+    "video_still": {
+      "tier": "craft",
+      "why": "No study gives a proven number. This catches frozen renders.",
+      "source": ""
+    },
+    "video_minute": {
+      "tier": "official",
+      "why": "A Short over one minute with an active copyright claim is blocked.",
+      "source": "https://support.google.com/youtube/answer/15424877"
+    },
+    "title_en": {
+      "tier": "official",
+      "why": "YouTube says translated titles and descriptions may increase reach. It gives no size.",
+      "source": "https://support.google.com/youtube/answer/4792576"
+    },
+    "safe_persona": {
+      "tier": "official",
+      "why": "YouTube does not pay for AI characters that present themselves as human experts on health, law, money or politics.",
+      "source": "https://support.google.com/youtube/answer/1311392"
+    },
+    "safe_accusation": {
+      "tier": "house",
+      "why": "Protects people from false claims and the channel from a defamation case. Not legal advice.",
+      "source": ""
+    },
+    "safe_election": {
+      "tier": "official",
+      "why": "False claims that undermine elections earn no ads.",
+      "source": "https://support.google.com/youtube/answer/6162278"
+    },
+    "safe_ads": {
+      "tier": "official",
+      "why": "Documentary treatment of controversial issues can earn limited ads.",
+      "source": "https://support.google.com/youtube/answer/6162278"
+    },
+    "voice_clip": {
+      "tier": "craft",
+      "why": "Crackle cannot be repaired later.",
+      "source": ""
+    },
+    "voice_level": {
+      "tier": "craft",
+      "why": "A quiet recording becomes noisy when raised.",
+      "source": ""
+    },
+    "voice_noise": {
+      "tier": "craft",
+      "why": "Background noise is the clearest sign of a careless recording.",
+      "source": ""
+    },
+    "voice_length": {
+      "tier": "house",
+      "why": "Catches missing or repeated lines before rendering.",
+      "source": ""
+    }
   },
   "do_not_use": [
     "Tags or hashtags as a growth lever. YouTube says tags play a minimal role.",
@@ -33,6 +271,10 @@
     "A fixed best length for Shorts.",
     "Posting more as a cause of growth. The data only shows that the two go together.",
     "Fear or anger to win clicks. In 12,448 headline tests fear lowered clicks and anger had no clear effect.",
-    "A predicted view count or a title score. No evidence supports one for a small channel."
+    "A predicted view count or a title score. No evidence supports one for a small channel.",
+    "A shocked face, bright colours or arrows as a trick. In one study of 2,960 videos a shocked face made under 1 point of difference.",
+    "Picking a thumbnail by clicks alone. YouTube's own test uses watch time.",
+    "A 'winning' posting time after a few videos. With 5 videos at each time, luck alone often shows a 20% gap.",
+    "Copying India-wide 'best time' charts. None we found used Telugu viewers."
   ]
 }

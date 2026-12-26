@@ -23,6 +23,10 @@ import {
   isPermanentFailure,
   buildEpisodeFromQueuedScript
 } from './lib/script_queue.mjs';
+import { selectBgmTrack } from './lib/bgm.mjs';
+import { buildPostText } from '../engine/lib/post_text.mjs';
+import { loadProfile } from '../engine/lib/profile.mjs';
+import { localDate, shortSlot } from '../engine/lib/schedule.mjs';
 
 function getFlag(name, fallback = '') {
   const args = process.argv.slice(2);
@@ -82,6 +86,14 @@ async function runChecksForScript(script, history, { skipSourceFetch, skipAiFact
   return { ok: true, fetchedSources };
 }
 
+/** Subtitles of this run only: an old file must never be attached to a new video. */
+function copyCaptions(outDir) {
+  const target = path.resolve('output/captions.srt');
+  fs.rmSync(target, { force: true });
+  const made = path.join(outDir, 'captions.srt');
+  if (fs.existsSync(made)) fs.copyFileSync(made, target);
+}
+
 async function main() {
   if (process.env.PAUSE_POSTING === 'true') {
     console.log('PAUSE_POSTING=true — skipping automatic script queue run.');
@@ -99,6 +111,17 @@ async function main() {
 
   if (!['long', 'short'].includes(type)) {
     throw new Error(`Invalid --type "${type}". Expected "long" or "short".`);
+  }
+
+  const profile = loadProfile();
+  // A scheduled Short run says which time it was started for. Only one of the two test times posts each day.
+  const plannedTime = (process.env.PLANNED_TIME || '').trim();
+  if (type === 'short' && plannedTime) {
+    const slot = shortSlot(localDate(new Date(), profile.schedule.time_zone), profile.schedule);
+    if (slot.time !== plannedTime) {
+      console.log(`Today's Short goes out at ${slot.time}, not ${plannedTime}. Posting nothing now.`);
+      return;
+    }
   }
 
   const requiredPlatforms = type === 'long'
@@ -148,6 +171,10 @@ async function main() {
     console.log(`MY VIEW resolution for ${script.id}: ${myView.mode}`);
 
     const episode = buildEpisodeFromQueuedScript(script, { myView });
+    episode.post_text = buildPostText(script, profile, {
+      includeSources: process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false',
+      credits: [selectBgmTrack(episode).credit]
+    });
     const outDir = path.resolve('output/queue', script.id.replace(/[^a-zA-Z0-9._-]/g, '_'));
     fs.mkdirSync(outDir, { recursive: true });
     const epPath = path.join(outDir, 'episode.json');
@@ -218,6 +245,7 @@ async function main() {
         fs.copyFileSync(outVideo, path.resolve('output/long_video.mp4'));
         if (fs.existsSync(outThumb)) fs.copyFileSync(outThumb, path.resolve('output/thumbnail.png'));
         if (fs.existsSync(chaptersOut)) fs.copyFileSync(chaptersOut, path.resolve('data/long_chapters.json'));
+        copyCaptions(outDir);
         execFileSync('node', ['scripts/publish_youtube_long.mjs'], { stdio: 'inherit' });
         markPlatformPosted(state, script.id, 'youtube_long', { title: script.title }, statePath);
       }
@@ -265,6 +293,7 @@ async function main() {
       const latestOut = path.resolve('data/latest_go.json');
       const shortPayload = {
         content_id: script.id,
+        post_text: episode.post_text,
         series: seriesKey,
         series_label_te: SERIES_LABELS[seriesKey] || '',
         is_sample: Boolean(script.is_sample),
@@ -289,6 +318,11 @@ async function main() {
       fs.writeFileSync(latestOut, `${JSON.stringify(shortPayload, null, 2)}\n`);
       if (fs.existsSync(outVideo)) {
         fs.copyFileSync(outVideo, path.resolve('output/reel.mp4'));
+      }
+      copyCaptions(outDir);
+      if (fs.existsSync(coverOut)) {
+        // Instagram accepts covers only as JPEG.
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', coverOut, '-q:v', '2', path.resolve('output/cover.jpg')]);
       }
       let confirmedAny = false;
       try {

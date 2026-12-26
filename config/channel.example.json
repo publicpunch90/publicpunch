@@ -8,6 +8,16 @@
   "words_per_minute": 120,
   "short_seconds": { "min": 25, "max": 58 },
   "long_minutes_min": 8,
+  "region_tags": ["Tamil Nadu"],
+  "tags": ["Tamil"],
+  "post_words": { "sources": "Sources", "as_of": "As of", "next": "Watch next" },
+  "schedule": {
+    "time_zone": "Asia/Kolkata",
+    "short_times": ["20:00"],
+    "test_short_times": false,
+    "seed": "my-channel",
+    "long_slots": [{ "day": "Sat", "time": "19:00" }]
+  },
   "review": { "human_must_release": true },
   "radar": { "days": 90, "min_views": 20000, "queries": ["a search your viewers type", "another one"] }
 }
