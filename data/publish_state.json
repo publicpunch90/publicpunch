@@ -1,10 +1,13 @@
 {
-  "content_id": "2026-12-25:1pm:0e505d67c013",
+  "content_id": "avva_02_cyber",
   "platforms": {
-    "telegram_card": false,
-    "instagram_card": false,
     "telegram_reel": true,
     "instagram_reel": true,
     "youtube_short": true
+  },
+  "confirmations": {
+    "telegram_reel": "51",
+    "instagram_reel": "18125354494981078",
+    "youtube_short": "7w8mxlN72Bo"
   }
 }
