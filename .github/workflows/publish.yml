@@ -112,6 +112,16 @@ jobs:
             git push
           fi
 
+      - name: Save dry-run video to a temporary preview branch
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w output/queue/avva_05_unclaimed/video.mp4)
+          tree=$(printf '100644 blob %s\tpreview.mp4\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Temporary dry-run preview")
+          git push origin "$commit:refs/heads/preview/unclaimed"
+
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
