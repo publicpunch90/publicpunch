@@ -1,3 +1,4 @@
+const SMALL_CHANNEL = 50000;
 const API = 'https://www.googleapis.com/youtube/v3';
 
 async function getJson(url, fetchFn) {
@@ -58,13 +59,17 @@ export async function runRadar(profile, { apiKey, fetchFn = fetch, now = new Dat
 
 export function radarMarkdown(rows, { now = new Date(), limit = 25 } = {}) {
   const cell = (s) => String(s).replace(/[|\r\n]+/g, ' ');
+  const row = (r) => `| ${r.outlier} | ${r.views} | ${r.viewsPerDay} | [${cell(r.title).replace(/[[\]]/g, '')}](https://www.youtube.com/watch?v=${r.id}) | ${cell(r.channel)} | ${cell(r.query)} |`;
+  const head = ['| Views per subscriber | Views | Views a day | Video | Channel | Search |', '| ---: | ---: | ---: | --- | --- | --- |'];
+  // A large channel's hit may come from its audience. A small channel's hit says more about the topic and packaging.
+  const small = rows.filter((r) => r.subscribers < SMALL_CHANNEL && r.views >= 2 * SMALL_CHANNEL);
   const lines = [
     `# Topic radar, ${now.toISOString().slice(0, 10)}`, '',
     'Videos that beat their channel size. Study the question they answer. Do not copy the title, script or footage.', '',
-    '| Views per subscriber | Views | Views a day | Video | Channel | Search |', '| ---: | ---: | ---: | --- | --- | --- |'
+    '## Small channels with a hit', '',
+    ...(small.length ? [...head, ...small.slice(0, limit).map(row)] : [`None this time (under ${SMALL_CHANNEL} subscribers and at least ${2 * SMALL_CHANNEL} views).`]), '',
+    '## All channels', '',
+    ...head, ...rows.slice(0, limit).map(row)
   ];
-  for (const r of rows.slice(0, limit)) {
-    lines.push(`| ${r.outlier} | ${r.views} | ${r.viewsPerDay} | [${cell(r.title).replace(/[[\]]/g, '')}](https://www.youtube.com/watch?v=${r.id}) | ${cell(r.channel)} | ${cell(r.query)} |`);
-  }
   return `${lines.join('\n')}\n`;
 }

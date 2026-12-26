@@ -11,6 +11,7 @@ export function profileErrors(profile) {
     if (!String(profile[key] || '').trim()) errors.push(`"${key}" is missing.`);
   }
   if (!(Number(profile.words_per_minute) > 0)) errors.push('"words_per_minute" must be a positive number.');
+  if (profile.short_words_per_minute !== undefined && !(Number(profile.short_words_per_minute) > 0)) errors.push('"short_words_per_minute" must be a positive number.');
   const s = profile.short_seconds || {};
   if (!(Number(s.min) > 0 && Number(s.max) > Number(s.min))) errors.push('"short_seconds" needs min and max, with max above min.');
   if (!(Number(profile.long_minutes_min) > 0)) errors.push('"long_minutes_min" must be a positive number.');

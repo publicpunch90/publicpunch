@@ -15,11 +15,24 @@ It does not buy, fake or trade views or subscribers, and it cannot promise any.
 | --- | --- | --- | --- |
 | 1. Find | `npm run engine -- radar` | Finds videos that got far more views than their channel size explains | `YOUTUBE_API_KEY` |
 | 2. Brief | `npm run engine -- brief` | Writes instructions for the next script from your profile, the radar and your results | Nothing |
-| 3. Check | `npm run engine -- check` | Flags long titles, slow openings, missing proof and repeated structure | Nothing |
+| 3. Check | `npm run engine -- check` | Flags slow openings, titles the video does not deliver, numbers that are hard to follow, flat stretches and repeated structure | Nothing |
+| 3b. Guess | `npm run engine -- predict <id> above` | Saves your guess before posting, so `learn` can show how good your judgement is | Nothing |
 | 4. Release | `npm run engine -- release 3` | Moves scripts you have reviewed into the posting queue | You |
-| 5. Learn | `npm run engine -- learn` | Compares your series and shows the distance to YouTube's income thresholds | YouTube sign-in |
+| 5. Learn | `npm run engine -- learn` | Ranks each video against your own videos of similar length, compares series, scores your guesses, and shows the distance to YouTube's income thresholds | YouTube sign-in |
 
 `npm run engine -- stock` shows what will post and what is finished but stuck in `content/ready`.
+
+## Where the rules come from
+
+`npm run engine -- rules` prints every rule with its source and how strong the evidence is: `official`, `experiment`, `observed`, `craft` or `house`. It also prints popular advice that was left out because the evidence does not support it. The list lives in `engine/rules/editorial.json`. A test fails if a check has no evidence entry.
+
+Most published data is English-language. Treat every rule as something to test on your own channel.
+
+## Adding a language
+
+Copy `engine/lang/en.json` to `engine/lang/<code>.json` and replace the word patterns. Without that file, the checks that need words (greetings, turns, comparisons, endings) are skipped.
+
+Set `words_per_minute` from a real recording: spoken words divided by finished minutes. Shorts with several speakers have more gaps, so they can have their own `short_words_per_minute`. Public Punch's 94 comes from one finished Short (87 words in 55.4 seconds).
 
 Reports are saved in `output/engine`, which Git ignores.
 

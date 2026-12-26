@@ -31,6 +31,12 @@ async function authed(url, token, fetchFn) {
   return res.json();
 }
 
+/** "PT1M5S" to 65. */
+export function isoSeconds(text) {
+  const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(text || '');
+  return m ? Number(m[1] || 0) * 86400 + Number(m[2] || 0) * 3600 + Number(m[3] || 0) * 60 + Number(m[4] || 0) : 0;
+}
+
 const rowsOf = (report) => (report.rows || []).map((r) => Object.fromEntries(report.columnHeaders.map((h, i) => [h.name, r[i]])));
 
 /** Read this channel's own numbers. Read-only. */
@@ -42,12 +48,19 @@ export async function fetchChannelData({ token, now = new Date(), fetchFn = fetc
     report({ startDate: daysAgo(now, 365), dimensions: 'creatorContentType', metrics: 'estimatedMinutesWatched' }),
     report({ startDate: daysAgo(now, 90), dimensions: 'creatorContentType', metrics: 'engagedViews' })
   ]);
+  const rows = rowsOf(videos);
+  const details = new Map();
+  for (let i = 0; i < rows.length; i += 50) {
+    const ids = rows.slice(i, i + 50).map((r) => r.video).join(',');
+    const found = await authed(`https://www.googleapis.com/youtube/v3/videos?${new URLSearchParams({ part: 'snippet,contentDetails', id: ids })}`, token, fetchFn);
+    for (const v of found.items || []) details.set(v.id, { title: v.snippet?.title || '', publishedAt: v.snippet?.publishedAt || '', seconds: isoSeconds(v.contentDetails?.duration) });
+  }
   const pick = (rep, type, metric) => rowsOf(rep).filter((r) => String(r.creatorContentType).toLowerCase() === type.toLowerCase()).reduce((s, r) => s + Number(r[metric] || 0), 0);
   return {
     subscribers: Number(channel.items?.[0]?.statistics?.subscriberCount || 0),
     watchHours365: Math.round((pick(year, 'videoOnDemand', 'estimatedMinutesWatched') + pick(year, 'liveStream', 'estimatedMinutesWatched')) / 60),
     shortsViews90: pick(quarter, 'shorts', 'engagedViews'),
-    videos: rowsOf(videos)
+    videos: rows.map((r) => ({ ...r, ...details.get(r.video) }))
   };
 }
 
@@ -66,6 +79,43 @@ export function goalReport({ subscribers, watchHours365, shortsViews90 }, rules,
   return { steps: [step('Fan funding', rules.fan_funding), step('Ad revenue', ads)], change: next || null };
 }
 
+const BANDS = [[30, 'up to 30s'], [60, '31 to 60s'], [180, '1 to 3 min'], [600, '3 to 10 min'], [Infinity, 'over 10 min']];
+export const lengthBand = (seconds) => (seconds > 0 ? BANDS.find(([max]) => seconds <= max)[1] : 'unknown');
+
+/**
+ * Rank each video's percent watched against your other videos of similar length, 0 to 100.
+ * Short videos always show a higher percentage, so raw numbers must not be compared across lengths.
+ * rank is null until the band has 5 other videos.
+ */
+export function rankRetention(videos, { minOthers = 5 } = {}) {
+  return videos.map((v) => {
+    const band = lengthBand(v.seconds);
+    const mine = Number(v.averageViewPercentage || 0);
+    const others = videos.filter((o) => o !== v && band !== 'unknown' && lengthBand(o.seconds) === band).map((o) => Number(o.averageViewPercentage || 0));
+    const beaten = others.reduce((sum, o) => sum + (o < mine ? 1 : o === mine ? 0.5 : 0), 0);
+    return { ...v, band, rank: others.length >= minOthers ? Math.round((beaten / others.length) * 100) : null };
+  });
+}
+
+/**
+ * Compare "above" or "below" guesses made before posting with what happened.
+ * A result counts once the video is 7 days old and 5 other videos of similar length are too.
+ */
+export function scorePredictions(predictions, videos, videoIdOf, { now = new Date(), minOthers = 5, minResults = 10 } = {}) {
+  const old = videos.filter((v) => v.publishedAt && now - new Date(v.publishedAt) >= 7 * 86400000);
+  const results = [];
+  for (const p of predictions) {
+    const video = old.find((v) => v.video === videoIdOf(p.id));
+    if (!video || new Date(p.at) >= new Date(video.publishedAt)) continue;
+    const others = old.filter((v) => v !== video && lengthBand(v.seconds) === lengthBand(video.seconds)).map((v) => Number(v.engagedViews || 0));
+    if (others.length < minOthers) continue;
+    const actual = Number(video.engagedViews || 0) > median(others) ? 'above' : 'below';
+    results.push({ id: p.id, guess: p.guess, actual, right: p.guess === actual });
+  }
+  const right = results.filter((r) => r.right).length;
+  return { results, right, total: results.length, enough: results.length >= minResults };
+}
+
 /** Compare series by median. Groups with fewer than 5 videos are reported as too small to judge. */
 export function compareSeries(videos, seriesOf, { minVideos = 5 } = {}) {
   const groups = new Map();
@@ -80,6 +130,7 @@ export function compareSeries(videos, seriesOf, { minVideos = 5 } = {}) {
       series, videos: list.length, enough: list.length >= minVideos,
       medianViews: median(list.map((v) => Number(v.engagedViews || 0))),
       medianWatchedPercent: Number(median(list.map((v) => Number(v.averageViewPercentage || 0))).toFixed(1)),
+      medianRank: median(list.map((v) => v.rank).filter((r) => r !== null && r !== undefined)) || null,
       subsPer1000: views ? Number(((list.reduce((s, v) => s + Number(v.subscribersGained || 0), 0) / views) * 1000).toFixed(2)) : 0
     };
   }).sort((a, b) => Number(b.enough) - Number(a.enough) || b.subsPer1000 - a.subsPer1000);
