@@ -23,15 +23,15 @@ import {
 } from '../scripts/lib/animated_renderer.mjs';
 import { verifyRenderedMedia } from '../scripts/lib/script_queue.mjs';
 
-test('all 22 animated scenes exist, have no CSS animations, no Math.random(), and zero pension wording/numbers', () => {
-  assert.equal(ALL_SCENES.length, 22);
+test('all 23 animated scenes exist, have no CSS animations, no Math.random(), and zero pension wording/numbers', () => {
+  assert.equal(ALL_SCENES.length, 23);
   const expected = [
     'coin_counter', 'bar_race', 'split_card', 'people_grid',
     'court_case', 'checklist', 'document_check', 'phone_scam',
     'bill_breakdown', 'map_location', 'question_ending',
     'big_number', 'before_after', 'timeline', 'step_by_step',
     'myth_vs_fact', 'question_answer', 'quote_card', 'character_talking',
-    'avva_reaction', 'avva_slate', 'avva_punchline'
+    'avva_reaction', 'avva_slate', 'avva_punchline', 'source_proof'
   ];
   for (const name of expected) {
     assert.ok(ALL_SCENES.includes(name), `Missing scene: ${name}`);

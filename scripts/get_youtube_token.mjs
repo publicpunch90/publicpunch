@@ -23,7 +23,12 @@ loadDotEnv();
 const clientId = process.env.YOUTUBE_CLIENT_ID?.trim();
 const clientSecret = process.env.YOUTUBE_CLIENT_SECRET?.trim();
 const redirectUri = 'http://localhost:3456/callback';
-const scope = 'https://www.googleapis.com/auth/youtube.upload';
+// upload: publish videos. readonly + analytics: let "npm run engine -- learn" read this channel's own numbers.
+const scope = [
+  'https://www.googleapis.com/auth/youtube.upload',
+  'https://www.googleapis.com/auth/youtube.readonly',
+  'https://www.googleapis.com/auth/yt-analytics.readonly'
+].join(' ');
 
 if (!clientId || !clientSecret) {
   console.error('Error: Set YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in env or .env first.');
