@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadLanguage } from './language.mjs';
 
 const words = (text = '') => String(text).trim().split(/\s+/).filter(Boolean);
 const PROOF_SCENES = new Set(['source_proof', 'document_check']);
@@ -9,6 +10,7 @@ export function beatsOf(script = {}) {
   const list = Array.isArray(script.dialogue) && script.dialogue.length ? script.dialogue : script.scenes || [];
   return list.map((b) => ({
     line: String(b.line || b.narration || '').trim(),
+    text: String(b.on_screen_text || '').trim(),
     scene: String(b.scene || b.visual || ''),
     proof: PROOF_SCENES.has(b.scene) || Boolean(b.proof_screen)
   }));
@@ -33,27 +35,64 @@ export function sceneOrderOverlap(a, b) {
   return prev[y.length] / Math.max(x.length, y.length);
 }
 
+/** Word starts, so that inflected forms of one word still match (పెన్షన్, పెన్షన్లు). */
+export function wordStems(text, size = 4) {
+  return new Set(words(String(text).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' '))
+    .map((w) => [...w])
+    .filter((w) => w.length >= size || w.every((c) => /\p{N}/u.test(c)))
+    .map((w) => w.slice(0, size).join('')));
+}
+
+/** Figures too exact to follow by ear: four or more significant digits. Plain years are left alone. */
+export function hardNumbers(text) {
+  return (String(text).match(/\d[\d,]*(?:\.\d+)?/g) || []).filter((raw) => {
+    if (/^(?:19|20)\d\d$/.test(raw)) return false;
+    const digits = raw.replace(/[,.]/g, '').replace(/^0+/, '');
+    return (raw.includes('.') ? digits : digits.replace(/0+$/, '')).length >= 4;
+  });
+}
+
 /**
  * Editorial check of one script. These are rules of thumb, not a prediction of views.
  * level "fix" = do not release yet; "improve" = worth doing.
  */
-export function checkScript(script, profile, { others = [], voiceDir = path.resolve('assets/voice') } = {}) {
+export function checkScript(script, profile, { others = [], voiceDir = path.resolve('assets/voice'), lang = loadLanguage(profile.language) } = {}) {
   const items = [];
   const add = (id, level, ok, message) => items.push({ id, level, ok, message });
   const beats = beatsOf(script);
   const isLong = script.type === 'long';
   const title = String(script.title || '').trim();
   const first = beats[0]?.line || '';
-  const seconds = estimateSeconds(script, profile.words_per_minute);
+  const last = beats[beats.length - 1]?.line || '';
+  const pace = (!isLong && profile.short_words_per_minute) || profile.words_per_minute;
+  const seconds = estimateSeconds(script, pace);
+  const secondsOf = (text) => (words(text).length / pace) * 60;
 
   add('title_length', 'fix', title.length > 0 && title.length <= (isLong ? 70 : 50),
     `Title is ${title.length} characters. Keep it within ${isLong ? 70 : 50} so phones do not cut it.`);
-  add('title_tension', 'fix', /[?!0-9]|\.\.|…/u.test(title) && !/[^.]\.$/u.test(title),
-    'Title should ask, contrast or count something. A plain statement ending in a full stop reads like an encyclopedia.');
+  add('title_question', 'improve', !/\?\s*$/u.test(title), 'Title ends in a question. Try stating the surprise instead, and keep one thing back.');
 
-  const hookSeconds = (words(first).length / profile.words_per_minute) * 60;
+  // The opening is what a viewer meets in the first 10 seconds of a Short, or 45 seconds of a long video.
+  const opening = [];
+  for (let t = 0, i = 0; i < beats.length && (t < (isLong ? 45 : 10) || i < 2); i++) {
+    opening.push(beats[i].line, beats[i].text);
+    t += secondsOf(beats[i].line);
+  }
+  const promised = wordStems(`${title} ${script.thumbnail_text || ''}`);
+  const delivered = wordStems(opening.join(' '));
+  add('promise_match', 'improve', !promised.size || [...promised].some((w) => delivered.has(w)),
+    'The opening shares no word with the title or thumbnail. Show in the first seconds what the title promised.');
+
+  if (lang) add('cold_open', 'fix', !lang.greeting.test(first), 'Opens with a greeting or "in this video". Start on the surprise.');
+  const hookSeconds = secondsOf(first);
   add('hook_length', 'improve', words(first).length > 0 && hookSeconds <= (isLong ? 15 : 8),
-    `First line takes about ${hookSeconds.toFixed(0)} seconds. Reach the surprise within ${isLong ? 15 : 8}.`);
+    `First line takes about ${Math.ceil(hookSeconds)} seconds. Reach the surprise within ${isLong ? 15 : 8}.`);
+
+  if (!isLong) {
+    const n = words(beats[0]?.text).length;
+    add('hook_silent', 'improve', n >= 1 && n <= 7,
+      n ? `First screen has ${n} words. Cut to 7 or fewer so it reads at a glance.` : 'First screen has no text. Many people meet a Short with the sound off.');
+  }
 
   if (isLong) {
     add('length', 'improve', seconds >= profile.long_minutes_min * 60,
@@ -61,6 +100,34 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
   } else {
     const { min, max } = profile.short_seconds;
     add('length', 'fix', seconds >= min && seconds <= max, `About ${seconds} seconds of speech. Target ${min} to ${max}.`);
+  }
+
+  if (lang) {
+    const turns = beats.filter((b) => lang.turn.test(b.line)).length;
+    const wanted = isLong ? Math.max(2, Math.floor(seconds / 120)) : 2;
+    add('turns', 'improve', turns >= wanted, `${turns} line(s) turn the story with a "but" or "so". Aim for ${wanted} or more.`);
+
+    const big = beats.filter((b) => lang.big_unit.test(b.line) || hardNumbers(b.line).length);
+    const compared = (script.claims || []).some((c) => c.type === 'derived') || big.some((b) => lang.comparison.test(b.line));
+    add('compare_number', 'improve', !big.length || compared, 'A large number has no everyday comparison. Say what it means per person, per day or in pensions.');
+
+    if (!isLong) {
+      add('clean_ending', 'improve', !lang.farewell.test(last) && secondsOf(last) <= 9,
+        `Last line takes about ${Math.ceil(secondsOf(last))} seconds. Stop within 9, with no thanks or subscribe request.`);
+    }
+  }
+  const exact = [...new Set(beats.flatMap((b) => hardNumbers(b.line)))];
+  add('round_numbers', 'improve', !exact.length, `Hard to follow by ear: ${exact.join(', ')}. Speak a rounded figure and keep the exact one on screen.`);
+
+  if (isLong && lang && seconds >= 360) {
+    let t = 0;
+    const hooks = [];
+    for (const b of beats) {
+      if (/\?/.test(b.line) || lang.turn.test(b.line)) hooks.push([t, t + secondsOf(b.line)]);
+      t += secondsOf(b.line);
+    }
+    const missing = [3, 6].filter((m) => m * 60 < seconds - 60 && !hooks.some(([from, to]) => from <= (m + 0.75) * 60 && to >= (m - 0.75) * 60));
+    add('re_hook', 'improve', !missing.length, `No new question or turn near minute ${missing.join(' and ')}.`);
   }
 
   add('proof', 'improve', beats.some((b) => b.proof),
@@ -72,7 +139,6 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
   const voice = ['mp3', 'wav', 'm4a'].some((ext) => fs.existsSync(path.join(voiceDir, `${script.id}.${ext}`)));
   add('own_voice', 'improve', voice, `No human recording at assets/voice/${script.id}.mp3. The renderer reads mp3 only.`);
 
-  const last = beats[beats.length - 1]?.line || '';
   add('ending_question', 'improve', /\?|కామెంట్|comment/iu.test(last), 'End on one question viewers can answer from their own life.');
 
   let closest = { id: '', overlap: 0 };

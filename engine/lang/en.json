@@ -1,0 +1,7 @@
+{
+  "greeting": "\\b(?:hi|hello|hey guys|welcome (?:back|to)|in this video|my name is)\\b",
+  "farewell": "\\b(?:thanks for watching|thank you for watching|subscribe|smash|like and share|see you next)\\b",
+  "turn": "\\b(?:but|so|yet|however|instead|until|except|therefore|because)\\b",
+  "big_unit": "\\b(?:thousand|lakh|crore|million|billion|trillion)s?\\b",
+  "comparison": "\\b(?:times|per|each|every|average|enough to|more than|less than|equal to|that is|means)\\b"
+}

@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-12-26",
+  "tiers": {
+    "official": "YouTube says so",
+    "experiment": "Randomised test, but not on YouTube or not in your language",
+    "observed": "Pattern in a large sample. It does not prove cause",
+    "craft": "Advice from creators with results, not a controlled test",
+    "house": "This project's own choice"
+  },
+  "rules": {
+    "title_length": { "tier": "observed", "why": "Short titles did better in a sample of successful videos. English-heavy data; Telugu words are longer.", "source": "https://1of10.com/blog/what-actually-makes-a-youtube-video-go-viral-in-2025" },
+    "title_question": { "tier": "observed", "why": "Titles ending in a question got 0.82 times the average views across 4 million videos. Language not stated.", "source": "https://vidiq.com/research/youtube-title-formulas-study/" },
+    "promise_match": { "tier": "official", "why": "When early viewers leave, YouTube says to make the title and thumbnail match the content.", "source": "https://support.google.com/youtube/answer/9314415" },
+    "cold_open": { "tier": "craft", "why": "Producers of successful videos start inside the story and leave greetings out.", "source": "https://sozai.app/transcript/johnny-harris-writing-youtube-videos/" },
+    "hook_length": { "tier": "craft", "why": "Shorts are swiped away in the first seconds; the exact limit is a judgement.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
+    "hook_silent": { "tier": "craft", "why": "The opening should make sense with the sound off.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
+    "turns": { "tier": "craft", "why": "Beats joined by but or so hold attention better than a list of facts.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
+    "round_numbers": { "tier": "experiment", "why": "68% recalled a rounded number closely, against 49% for a precise one (1,047 people).", "source": "https://huy-nguyen-hci.github.io/papers/CHI2022_RoundNumbers.pdf" },
+    "compare_number": { "tier": "experiment", "why": "Comparisons helped people remember and judge large numbers (over 3,200 people). This is about understanding, not views.", "source": "https://microsoft.com/en-us/research/?p=215388" },
+    "clean_ending": { "tier": "craft", "why": "A Short should stop soon after its last good line. No evidence was found that subscribe requests add growth.", "source": "https://creatorscience.com/podcast/jenny-hoyos/" },
+    "re_hook": { "tier": "craft", "why": "Experienced producers give a long video a new reason to stay near minutes 3 and 6.", "source": "https://gwern.net/doc/economics/advertising/2024-mrbeast-howtosucceedinmrbeastproduction.pdf" },
+    "length": { "tier": "house", "why": "Studies disagree on the best length for a Short, so this follows your channel profile. Test it.", "source": "https://www.overseeros.com/blog/best-youtube-shorts-length" },
+    "proof": { "tier": "house", "why": "For accuracy. One study found that showing sources can even lower trust, so it is not a growth trick.", "source": "https://cogitatiopress.com/mediaandcommunication/article/download/7018/3450" },
+    "two_sources": { "tier": "house", "why": "One wrong number costs a facts channel more than one missed view.", "source": "" },
+    "own_voice": { "tier": "experiment", "why": "People trusted speakers labelled human more, in small studies outside India.", "source": "https://journalpub.escholarship.org/cognitivesciencesociety/article/49426/galley/37388/download" },
+    "ending_question": { "tier": "house", "why": "Good for community. A study of 5,400 Shorts found no strong link between comments and reach.", "source": "https://threadreaderapp.com/thread/1646898356419981315.html" },
+    "fresh_structure": { "tier": "official", "why": "YouTube does not pay for mass-produced or repetitive videos.", "source": "https://support.google.com/youtube/answer/1311392" }
+  },
+  "do_not_use": [
+    "Tags or hashtags as a growth lever. YouTube says tags play a minimal role.",
+    "A best time to post. Best and worst hours nearly level out within a month, except for news.",
+    "Deleting or reposting weak videos.",
+    "A fixed best length for Shorts.",
+    "Posting more as a cause of growth. The data only shows that the two go together.",
+    "Fear or anger to win clicks. In 12,448 headline tests fear lowered clicks and anger had no clear effect.",
+    "A predicted view count or a title score. No evidence supports one for a small channel."
+  ]
+}
