@@ -653,14 +653,28 @@ export async function runAiFactCheck(
     .map((s, idx) => `SOURCE ${idx + 1} (${s.url}):\n${String(s.excerpt || '').slice(0, 3000)}`)
     .join('\n\n');
 
+  // Calculated figures never appear in an article, so show the checker the formula our code already verified.
+  const calculations = (script.claims || [])
+    .filter((c) => c?.type === 'derived')
+    .map((c) => `- ${c.text} [${c.formula}; ${JSON.stringify(c.inputs)}; result ${c.value}]`);
+  const assumptions = (script.assumptions || []).map((a) => `- ${a.key} = ${a.value} (${a.label || ''})`);
+
   const prompt = [
     'You are a strict civic fact-checker.',
-    'Compare the SCRIPT below ONLY against the provided SOURCES. Do NOT use outside memory. Do NOT rewrite the script.',
+    'Compare the SCRIPT below ONLY against the provided SOURCES and VERIFIED CALCULATIONS. Do NOT use outside memory. Do NOT rewrite the script.',
     'Return ONLY JSON: { "verdict": "PASS" | "FAIL", "issues": ["..."] }',
-    'Mark FAIL if any number, date, name, or factual claim in SCRIPT is unsupported or contradicted by SOURCES.',
+    'Mark FAIL if any number, date, name, or factual claim in SCRIPT is unsupported or contradicted.',
+    'How to judge support:',
+    '- Treat all SOURCES as one combined set. A fact is supported if ANY ONE source supports it. Different facts may come from different sources; never require a fact to appear in more than one source, or two facts to appear in the same source.',
+    '- A figure listed under VERIFIED CALCULATIONS is supported; its arithmetic was already checked. Rounding such as "about" or "more than" is fine.',
+    '- The script is a dialogue with a fictional grandmother (Avva). Her jokes, feelings, questions, family remarks and everyday advice are not factual claims. Any real-world number, event, name, or statement about a person, party, government or institution still needs support, even inside a joke.',
+    '- List in "issues" only problems that justify FAIL, and quote the exact script words.',
     '',
     'SOURCES:',
     sourceBundle || '(no source text fetched)',
+    '',
+    'VERIFIED CALCULATIONS:',
+    [...calculations, ...assumptions].join('\n') || '(none)',
     '',
     'SCRIPT:',
     getScriptTextForChecks(script)

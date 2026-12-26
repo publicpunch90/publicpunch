@@ -168,6 +168,27 @@ test('AI fact check receives the passage behind every claim, even near the end o
   assert.match(sources[2], /Helpline number for cyber fraud is 1,930/);
 });
 
+test('AI fact check prompt accepts support from any one source and shows verified calculations', async () => {
+  let prompt = '';
+  const script = {
+    title: 't',
+    scenes: [{ narration: 'రోజుకు సుమారు 80 కోట్లు' }],
+    claims: [{ type: 'derived', text: 'రోజుకు సుమారు ₹80 కోట్లు.', formula: 'y/365', inputs: { y: 29042 }, value: 80 }],
+    assumptions: [{ key: 'days', value: 350, label: 'to 16 Dec' }]
+  };
+  await runAiFactCheck(script, [{ url: 'https://a', excerpt: 'A' }, { url: 'https://b', excerpt: 'B' }], {
+    apiKey: 'fake-key',
+    fetchFn: async (_url, opts) => {
+      prompt = JSON.parse(opts.body).contents[0].parts[0].text;
+      return { ok: false };
+    }
+  });
+  assert.match(prompt, /supported if ANY ONE source supports it/);
+  assert.match(prompt, /Mark FAIL if any number, date, name, or factual claim/);
+  assert.match(prompt, /still needs support, even inside a joke/);
+  assert.match(prompt, /VERIFIED CALCULATIONS:\n- రోజుకు సుమారు ₹80 కోట్లు\. \[y\/365; \{"y":29042\}; result 80\]\n- days = 350/);
+});
+
 test('policy blocks expired scripts, party opinions, accusations, and >30% similarity to last 20', () => {
   const now = new Date('2026-12-25T10:00:00Z');
   const expired = {
