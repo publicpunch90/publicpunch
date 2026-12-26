@@ -53,9 +53,9 @@
   ],
   "voices": {
     "narrator": {
-      "note": "Keep current narrator voice unchanged.",
+      "note": "Friendly, conversational male voice (owner approved the change on 2026-12-26).",
       "gemini_env": "GEMINI_TTS_VOICE",
-      "gemini_default": "Charon",
+      "gemini_default": "Achird",
       "edge_env": "REEL_VOICE",
       "edge_default": "te-IN-MohanNeural"
     },
@@ -63,7 +63,7 @@
       "note": "Older Telugu female voice. If unavailable, Avva lines stay on-screen as speech bubbles read by the narrator.",
       "enabled_env": "AVVA_VOICE_ENABLED",
       "gemini_env": "AVVA_GEMINI_TTS_VOICE",
-      "gemini_default": "Aoede",
+      "gemini_default": "Gacrux",
       "edge_env": "AVVA_EDGE_VOICE",
       "edge_default": "te-IN-ShrutiNeural",
       "edge_rate": "-8%",

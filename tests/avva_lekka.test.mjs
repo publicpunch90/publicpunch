@@ -66,7 +66,7 @@ test('avva_lekka builds exact 5-beat signature scene order and registers all 3 A
 test('dual voice keeps narrator unchanged and falls back to narrator speech bubble when Avva voice is unavailable', () => {
   const narr = resolveSpeakerVoice('narrator', { avvaVoiceAvailable: true });
   assert.equal(narr.voiceMode, 'narrator');
-  assert.equal(narr.geminiVoice, 'Charon');
+  assert.equal(narr.geminiVoice, 'Achird');
   assert.equal(narr.edgeVoice, 'te-IN-MohanNeural');
   assert.equal(narr.speechBubbleFallback, false);
 

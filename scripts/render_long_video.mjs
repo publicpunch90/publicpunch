@@ -19,6 +19,12 @@ import {
 } from './lib/animated_renderer.mjs';
 import { resolveSpeakerVoice } from './lib/avva_lekka.mjs';
 import {
+  GEMINI_TTS_BACKUP,
+  GEMINI_TTS_PRIMARY,
+  styleForExpression,
+  synthesizeGeminiLine
+} from './lib/gemini_tts.mjs';
+import {
   DEFAULT_VOICE_CACHE_DIR,
   assertAllScenesHaveAudio,
   synthesizeSpeakerConsistent
@@ -74,42 +80,6 @@ function supportsMp4(ffmpegBin) {
   return /libx264/.test(res.stdout || '');
 }
 
-function pcmToWav(pcmBuffer, sampleRate = 24000) {
-  const header = Buffer.alloc(44);
-  header.write('RIFF', 0);
-  header.writeUInt32LE(36 + pcmBuffer.length, 4);
-  header.write('WAVE', 8);
-  header.write('fmt ', 12);
-  header.writeUInt32LE(16, 16);
-  header.writeUInt16LE(1, 20);
-  header.writeUInt16LE(1, 22);
-  header.writeUInt32LE(sampleRate, 24);
-  header.writeUInt32LE(sampleRate * 2, 28);
-  header.writeUInt16LE(2, 32);
-  header.writeUInt16LE(16, 34);
-  header.write('data', 36);
-  header.writeUInt32LE(pcmBuffer.length, 40);
-  return Buffer.concat([header, pcmBuffer]);
-}
-
-function getWavDurationSeconds(wavBuffer, fallbackSampleRate = 24000) {
-  if (!wavBuffer || wavBuffer.length < 44) return 0;
-  if (wavBuffer.toString('ascii', 0, 4) === 'RIFF' && wavBuffer.toString('ascii', 8, 12) === 'WAVE') {
-    const byteRate = wavBuffer.readUInt32LE(28);
-    if (byteRate > 0) {
-      let offset = 12;
-      while (offset + 8 <= wavBuffer.length) {
-        const chunkId = wavBuffer.toString('ascii', offset, offset + 4);
-        const chunkSize = wavBuffer.readUInt32LE(offset + 4);
-        if (chunkId === 'data') return chunkSize / byteRate;
-        offset += 8 + chunkSize + (chunkSize % 2);
-      }
-      return (wavBuffer.length - 44) / byteRate;
-    }
-  }
-  return wavBuffer.length / (fallbackSampleRate * 2);
-}
-
 function probeDurationSeconds(ffmpegBin, mediaPath) {
   const ffprobeBin = ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe)?$/, 'ffprobe$1');
   const d = probeDurationWithFfprobe(mediaPath, ffprobeBin);
@@ -123,67 +93,25 @@ function formatTimestamp(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-/** Synthesize a single short pure-Telugu sentence (NO English prompt instructions so TTS never reads English aloud!). */
-async function synthesizePureTeluguChunk(chunkText, apiKey, voiceName, models) {
-  const maxExpectedSeconds = Math.max(10, Math.ceil(chunkText.length / 9.5) + 5);
-  for (const model of models) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: chunkText }] }],
-              generationConfig: {
-                responseModalities: ['AUDIO'],
-                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-              }
-            })
-          }
-        );
-        if (!res.ok) break;
-        const data = await res.json();
-        const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-        if (!audioPart) continue;
-        const raw = Buffer.from(audioPart.inlineData.data, 'base64');
-        const mime = audioPart.inlineData.mimeType || '';
-        const wav = mime.includes('wav') ? raw : pcmToWav(raw, 24000);
-        const dur = getWavDurationSeconds(wav, 24000);
-        if (dur > maxExpectedSeconds) {
-          console.log(`TTS sentence (${model}) too long (${dur.toFixed(1)}s > ${maxExpectedSeconds}s); retrying.`);
-          continue;
-        }
-        return wav;
-      } catch {
-        // try next
-      }
-    }
-  }
-  return null;
-}
-
 /** Synthesize ALL lines for one speaker using ONE consistent engine across the whole video.
- *  - narrator: EXACT locked voice settings unchanged (Charon / edge-tts MohanNeural).
+ *  - Natural Gemini voices only: best model first, lite model as backup (never mixed for one speaker).
+ *  - If both fail, the render fails and is retried next run. The robotic edge-tts voice is used
+ *    only when ALLOW_ROBOT_VOICE=true.
  *  - avva: older Telugu female voice; if unavailable across both engines, caller falls back to narrator speech bubble.
  */
 async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir = DEFAULT_VOICE_CACHE_DIR, ffmpegBin = 'ffmpeg', ffprobeBin = 'ffprobe' }) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
   const cfg = resolveSpeakerVoice(speaker, { avvaVoiceAvailable: speaker === 'avva' });
   const isAvvaVoice = speaker === 'avva' && !cfg.speechBubbleFallback;
 
-  const primaryEngine = apiKey
-    ? async (text, rawOut) => {
-        const wav = await synthesizePureTeluguChunk(text, apiKey, cfg.geminiVoice, models);
-        if (!wav) return null;
-        fs.writeFileSync(rawOut, wav);
-        return rawOut;
-      }
-    : null;
+  const geminiEngine = (model) => async (text, rawOut, item = {}) => {
+    const wav = await synthesizeGeminiLine(text, { apiKey, model, voiceName: cfg.geminiVoice, style: item.style });
+    if (!wav) return null;
+    fs.writeFileSync(rawOut, wav);
+    return rawOut;
+  };
 
-  const backupEngine = async (text, rawOut) => {
+  const robotEngine = async (text, rawOut) => {
     const probe = spawnSync('edge-tts', ['--version'], { stdio: 'ignore' });
     if (probe.status !== 0) return null;
     const args = ['--voice', cfg.edgeVoice];
@@ -194,7 +122,7 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
     return r.status === 0 && fs.existsSync(rawOut) ? rawOut : null;
   };
 
-  return synthesizeSpeakerConsistent({
+  const shared = {
     speaker,
     voiceLabel: `${cfg.geminiVoice}/${cfg.edgeVoice}`,
     lines,
@@ -202,10 +130,26 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
     cacheDir,
     ffmpegBin,
     ffprobeBin,
-    primaryEngine,
-    backupEngine,
     normalize: true
-  });
+  };
+
+  if (apiKey) {
+    const natural = await synthesizeSpeakerConsistent({
+      ...shared,
+      primaryName: GEMINI_TTS_PRIMARY,
+      primaryEngine: geminiEngine(GEMINI_TTS_PRIMARY),
+      backupName: GEMINI_TTS_BACKUP,
+      backupEngine: geminiEngine(GEMINI_TTS_BACKUP)
+    });
+    if (natural.ok) return natural;
+  } else {
+    console.log('GEMINI_API_KEY is missing, so the natural voice cannot run.');
+  }
+
+  if (process.env.ALLOW_ROBOT_VOICE === 'true') {
+    return synthesizeSpeakerConsistent({ ...shared, backupName: 'edge-tts', backupEngine: robotEngine });
+  }
+  return { ok: false, speaker, engineUsed: 'none', clips: [], reason: `Natural voice unavailable for "${speaker}"; not using the robotic voice.` };
 }
 
 /** Helper to render the legacy HTML text slide for a single chapter (used as fallback & preview). */
@@ -433,7 +377,11 @@ if (creatorVoicePath) {
     for (let i = 0; i < chapters.length; i++) {
       const spk = String(chapters[i].speaker || 'narrator').toLowerCase() === 'avva' ? 'avva' : 'narrator';
       chapterSentences[i].forEach((text, sIdx) => {
-        bySpeaker[spk].push({ key: `ch_${i}_s_${sIdx}`, text });
+        bySpeaker[spk].push({
+          key: `ch_${i}_s_${sIdx}`,
+          text,
+          style: spk === 'avva' ? styleForExpression(chapters[i].expression) : ''
+        });
       });
     }
 
@@ -457,6 +405,7 @@ if (creatorVoicePath) {
         console.log(`Narrator TTS failed: ${narrRes.reason || 'all engines failed'}`);
       }
     }
+    console.log(`Voices used: ${voiceMeta.join(', ') || 'none'}`);
   }
 
   for (let i = 0; i < chapters.length; i++) {

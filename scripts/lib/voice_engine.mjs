@@ -55,7 +55,7 @@ export function normalizeClipLoudness(
 export async function synthesizeSpeakerConsistent({
   speaker = 'narrator',
   voiceLabel = '',
-  lines = [], // [{ key, text }]
+  lines = [], // [{ key, text, style? }]
   outDir,
   cacheDir = DEFAULT_VOICE_CACHE_DIR,
   ffmpegBin = 'ffmpeg',
@@ -76,7 +76,7 @@ export async function synthesizeSpeakerConsistent({
       const item = lines[i];
       const text = String(item.text || '').trim();
       if (!text) continue;
-      const cacheKey = getVoiceCacheKey({ engine: engineName, voice: `${speaker}:${voiceLabel}`, text });
+      const cacheKey = getVoiceCacheKey({ engine: engineName, voice: `${speaker}:${voiceLabel}`, rate: item.style || '', text });
       const cachedPath = path.join(cacheDir, `${cacheKey}.wav`);
       const targetPath = path.join(outDir, `${speaker}_${i}_${cacheKey.slice(0, 8)}.wav`);
       let fromCache = false;
@@ -86,7 +86,7 @@ export async function synthesizeSpeakerConsistent({
         fromCache = true;
       } else {
         const rawOut = path.join(outDir, `${speaker}_${i}_raw.wav`);
-        const produced = await engineFn(text, rawOut);
+        const produced = await engineFn(text, rawOut, item);
         if (!produced || !fs.existsSync(produced) || fs.statSync(produced).size < 100) {
           return null; // Fail this entire engine pass so ALL lines switch cleanly to backup!
         }
