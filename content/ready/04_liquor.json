@@ -9,15 +9,19 @@
   "topic": "liquor_revenue",
   "publish_date": "2027-01-03",
   "title": "మా ఆయన ప్రభుత్వానికి పెద్ద దాత!",
-  "thumbnail_text": "₹5.5 లక్షలు!",
+  "thumbnail_text": "నిమిషానికి\n₹5.5 లక్షలు",
   "cover": {
     "top": "మద్యం.. ఒక్క నిమిషానికి",
     "prop": "coins",
-    "expression": "shocked"
+    "expression": "shocked",
+    "concept": "object",
+    "object": "bottle",
+    "big": "నిమిషానికి\n₹5.5 లక్షలు",
+    "palette": "teal"
   },
   "claims": [
     {
-      "text": "2025-26లో ఎక్సైజ్ ఆదాయం 29,042 కోట్లు.",
+      "text": "2025-26లో ఎక్సైజ్ ఆదాయం 29,042 కోట్లు (సుమారు 29 వేల కోట్లు).",
       "value": "29042",
       "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/excise-wing-earns-revenue-of-rs-29042-crore-in-202526-in-andhra-pradesh-1951155",
       "source_quote": "The Andhra Pradesh excise department earned a revenue of Rs 29,042 crore in 2025-26"
@@ -34,7 +38,7 @@
     },
     {
       "type": "derived",
-      "text": "రోజుకు సుమారు ₹80 కోట్లు.",
+      "text": "రోజుకు సుమారు ₹80 కోట్లు (÷ 365 రోజులు).",
       "formula": "y/365",
       "inputs": {
         "y": 29042
@@ -73,7 +77,7 @@
   "avva_conversion": {
     "value": 2,
     "formatted": "2 లక్షల మంది",
-    "formula": "₹80 కోట్లు ÷ ₹4,000",
+    "formula": "₹29,042 కోట్లు ÷ 365 ÷ ₹4,000",
     "label_te": "అవ్వలకి ఒక నెల పెన్షన్"
   },
   "dialogue": [
@@ -100,7 +104,7 @@
     {
       "speaker": "narrator",
       "scene": "avva_slate",
-      "line": "2025-26లో మొత్తం 29,042 కోట్లు. ఒక్క రోజు ఆదాయంతో, దాదాపు 2 లక్షల మంది అవ్వలకి ఒక నెల పెన్షన్ ఇవ్వొచ్చు!",
+      "line": "2025-26లో మొత్తం సుమారు 29 వేల కోట్లు. ఒక్క రోజు ఆదాయంతో, దాదాపు 2 లక్షల మంది అవ్వలకి ఒక నెల పెన్షన్ ఇవ్వొచ్చు!",
       "on_screen_text": "ఒక్క రోజు ఆదాయం"
     },
     {
@@ -113,7 +117,7 @@
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "ఆగు అవ్వా, ఇంకా ఉంది! పేరున్న బ్రాండ్ల ధరలు తగ్గించారు. దాని వల్ల 972 కోట్లు తగ్గినా, ఇంత ఆదాయం వచ్చింది!",
+      "line": "కానీ ఇంకో మాట అవ్వా! పేరున్న బ్రాండ్ల ధరలు తగ్గించారు. దాని వల్ల 972 కోట్లు తగ్గినా, ఇంత ఆదాయం వచ్చింది!",
       "on_screen_text": "ధరలు తగ్గించినా ఇంత ఆదాయం!",
       "scene_data": {
         "title": "బ్రాండ్ల ధరలు తగ్గించారు",
@@ -143,6 +147,31 @@
       "expression": "doubtful",
       "line": "ఈ ఆదాయం రాష్ట్రానికి లాభమా, ఇంటికి నష్టమా? మీరేమంటారు? కామెంట్‌లో చెప్పండి.",
       "on_screen_text": "రాష్ట్రానికి లాభమా? ఇంటికి నష్టమా?"
+    }
+  ],
+  "title_en": "My husband was a big donor to the government",
+  "search_terms": [
+    "AP liquor revenue Telugu",
+    "AP excise income 2025-26"
+  ],
+  "hashtags": [
+    "#APExcise"
+  ],
+  "summary": "మద్యం నుంచి ఏపీ ప్రభుత్వానికి నిమిషానికి ఎంత వస్తుంది? అవ్వ పెన్షన్ లెక్కలో చూడండి.",
+  "summary_en": "What Andhra Pradesh earned from liquor each minute in 2025-26, and what one day of it could pay for.",
+  "facts_as_of": "2025-26",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "₹5.5 లక్షలు\nనిమిషానికి!",
+      "palette": "red",
+      "expression": "shocked"
+    },
+    {
+      "concept": "object",
+      "object": "pot",
+      "big": "వంటింట్లో\nఖాళీ!",
+      "palette": "slate"
     }
   ]
 }

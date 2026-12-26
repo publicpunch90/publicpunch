@@ -20,11 +20,15 @@
   "cover": {
     "top": "ఇప్పుడే వస్తానన్నాడు",
     "prop": "none",
-    "expression": "worried"
+    "expression": "worried",
+    "concept": "object",
+    "object": "plate",
+    "big": "ఇంకా ఇంటికి\nరాలేదు..",
+    "palette": "slate"
   },
   "claims": [
     {
-      "text": "2026లో ఏపీ రోడ్డు ప్రమాదాల్లో 7,529 మంది చనిపోయారు.",
+      "text": "2026లో ఏపీ రోడ్డు ప్రమాదాల్లో 7,529 మంది చనిపోయారు (7,500 మందికి పైగా).",
       "value": "7529",
       "source_url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
       "source_quote": "7,529 lives this year"
@@ -64,7 +68,7 @@
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "2026లో ఏపీలో 16,724 రోడ్డు ప్రమాదాలు. 7,529 మంది చనిపోయారు. అంటే, రోజుకు 20 మందికి పైగా.",
+      "line": "2026లో ఏపీ రోడ్డు ప్రమాదాల్లో, 7,500 మందికి పైగా చనిపోయారు. అంటే, రోజుకు 20 మందికి పైగా.",
       "on_screen_text": "7,529 మంది",
       "scene_data": {
         "title": "2026లో ఏపీ రోడ్లపై",
@@ -83,14 +87,15 @@
     },
     {
       "speaker": "narrator",
-      "scene": "character_talking",
-      "line": "ఎక్కువ మంది చనిపోయింది బైక్ ప్రమాదాల్లోనే అవ్వా. హెల్మెట్ బండికి కాదు, తలకి పెట్టుకోవాలి.",
+      "scene": "myth_vs_fact",
+      "line": "ఎక్కువ మంది చనిపోయింది బైక్ ప్రమాదాల్లోనే అవ్వా. అందుకే, హెల్మెట్ బండికి కాదు, తలకి పెట్టుకోవాలి.",
       "on_screen_text": "హెల్మెట్ తలకి పెట్టుకోండి",
       "scene_data": {
-        "title": "హెల్మెట్ పెట్టుకోండి",
-        "lines": [
-          "హెల్మెట్ బండికి కాదు, తలకి!"
-        ],
+        "title": "హెల్మెట్ ఎక్కడ ఉండాలి?",
+        "myth_label": "చాలామంది",
+        "fact_label": "ఉండాల్సింది",
+        "myth": "బండికి తగిలిస్తారు",
+        "fact": "తలకి పెట్టుకోవాలి",
         "character": "officer"
       }
     },
@@ -98,7 +103,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "మావాడూ అంతే. పక్క వీధికేగా, హెల్మెట్ ఎందుకు అంటాడు!",
+      "line": "కానీ మావాడు వింటాడా? పక్క వీధికేగా, హెల్మెట్ ఎందుకు అంటాడు!",
       "on_screen_text": "పక్క వీధికేగా, హెల్మెట్ ఎందుకు అంటాడు!"
     },
     {
@@ -112,8 +117,34 @@
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "worried",
-      "line": "మీ కోసం ఇంట్లో ఎదురు చూసేది ఎవరు? కామెంట్‌లో రాయండి. బయలుదేరే ముందు, వాళ్ళని గుర్తు చేసుకోండి.",
+      "line": "బయలుదేరే ముందు గుర్తు చేసుకోండి. మీ కోసం ఇంట్లో ఎదురు చూసేది ఎవరు? కామెంట్‌లో రాయండి.",
       "on_screen_text": "మీ కోసం ఇంట్లో ఎదురు చూసేది ఎవరు?"
+    }
+  ],
+  "title_en": "The plate is still waiting",
+  "search_terms": [
+    "helmet awareness Telugu",
+    "AP road accidents 2026"
+  ],
+  "hashtags": [
+    "#Helmet",
+    "#RoadSafety"
+  ],
+  "summary": "ఇప్పుడే వస్తానని వెళ్ళినవాడి కోసం అవ్వ ఎదురు చూస్తోంది. ఏపీ రోడ్ల మీద రోజుకు 20 మందికి పైగా ఇంటికి రావడం లేదు.",
+  "summary_en": "More than 20 people a day did not come home from Andhra Pradesh roads in 2026. Most deaths were in two-wheeler accidents.",
+  "facts_as_of": "16 డిసెంబర్ 2026",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "helmet",
+      "big": "పక్క వీధికేగా\nఅన్నాడు..",
+      "palette": "navy"
+    },
+    {
+      "concept": "number",
+      "big": "రోజుకు\n20 మంది",
+      "palette": "red",
+      "expression": "worried"
     }
   ]
 }

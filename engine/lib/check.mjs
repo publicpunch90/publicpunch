@@ -45,8 +45,8 @@ export function wordStems(text, size = 4) {
 
 /** Figures too exact to follow by ear: four or more significant digits. Plain years are left alone. */
 export function hardNumbers(text) {
-  return (String(text).match(/\d[\d,]*(?:\.\d+)?/g) || []).filter((raw) => {
-    if (/^(?:19|20)\d\d$/.test(raw)) return false;
+  return (String(text).match(/\d(?:[\d,]*\d)?(?:\.\d+)?/g) || []).filter((raw) => {
+    if (/^(?:1\d|20)\d\d$/.test(raw)) return false;
     const digits = raw.replace(/[,.]/g, '').replace(/^0+/, '');
     return (raw.includes('.') ? digits : digits.replace(/0+$/, '')).length >= 4;
   });

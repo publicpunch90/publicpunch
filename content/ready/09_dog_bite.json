@@ -8,17 +8,20 @@
   "setting": "village_street",
   "topic": "dog_bites",
   "publish_date": "2027-01-02",
-  "title": "కుక్క కరిస్తే పసుపు రాస్తున్నారా?",
-  "thumbnail_text": "పసుపు రాస్తే\nసరిపోదు!",
+  "title": "కుక్క కాటుకి అమ్మమ్మ వైద్యం.. పెద్ద తప్పు!",
+  "thumbnail_text": "పసుపు కాదు\nటీకా!",
   "cover": {
     "top": "కుక్క కరిచిందా?",
     "prop": "shield",
     "prop_label": "టీకా",
-    "expression": "shocked"
+    "expression": "shocked",
+    "concept": "number",
+    "big": "పసుపు కాదు\nటీకా!",
+    "palette": "amber"
   },
   "claims": [
     {
-      "text": "ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి.",
+      "text": "ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి (2 లక్షల మందికి పైగా).",
       "value": "2.16",
       "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-sees-alarming-surge-in-dog-bite-cases-216-lakh-victims-in-one-year-1950429",
       "source_quote": "more than 2.16 lakh people bitten during the past year"
@@ -69,7 +72,7 @@
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "ఆగు అవ్వా, ఆ తప్పు చేయకు! ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి. ప్రతి రెండున్నర నిమిషాలకి ఒకరిని!",
+      "line": "ఆగు అవ్వా, ఆ తప్పు చేయకు! ఏపీలో ఏడాదిలో 2 లక్షల మందికి పైగా కుక్కలు కరిచాయి. ప్రతి రెండున్నర నిమిషాలకి ఒకరిని!",
       "on_screen_text": "2.16 లక్షల కాట్లు",
       "scene_data": {
         "title": "ఏడాదిలో కుక్క కాట్లు",
@@ -141,6 +144,25 @@
       "expression": "doubtful",
       "line": "మీ ఇంట్లో ఇంకా పసుపు రాసేది ఎవరు? వాళ్ళకి ఇది పంపండి.",
       "on_screen_text": "ఇంకా పసుపు రాసేది ఎవరు? వాళ్ళకి పంపండి"
+    }
+  ],
+  "title_en": "Dog bite: why grandmother's turmeric is a mistake",
+  "search_terms": [
+    "dog bite treatment Telugu",
+    "కుక్క కాటు"
+  ],
+  "hashtags": [
+    "#DogBite",
+    "#Rabies"
+  ],
+  "summary": "కుక్క కరిస్తే సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగాలి. వెంటనే ఆసుపత్రికి వెళ్ళి టీకా వేయించుకోవాలి.",
+  "summary_en": "After a dog bite, wash the wound with soap and water for 15 minutes, go to a hospital at once and complete every vaccine dose.",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "15 నిమిషాలు\nకడగండి!",
+      "palette": "teal",
+      "expression": "worried"
     }
   ]
 }

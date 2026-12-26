@@ -9,15 +9,19 @@
   "topic": "schools",
   "publish_date": "2027-01-05",
   "title": "హెడ్‌మాస్టర్, లెక్కల మాస్టర్.. అందరూ ఒక్కరే!",
-  "thumbnail_text": "బడి మొత్తానికి\nఒక్కరే!",
+  "thumbnail_text": "16 వేల\nబడుల్లో!",
   "cover": {
     "top": "16,357 బడుల్లో..",
     "prop": "question",
-    "expression": "shocked"
+    "expression": "shocked",
+    "concept": "object",
+    "object": "school",
+    "big": "16 వేల\nబడుల్లో!",
+    "palette": "navy"
   },
   "claims": [
     {
-      "text": "ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్.",
+      "text": "ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్ (16 వేలకు పైగా).",
       "value": "16357",
       "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ls-data-reveals-16357-government-schools-in-ap-run-with-just-one-teacher-1975074",
       "source_quote": "16,357 government schools in Andhra Pradesh are functioning with just one teacher"
@@ -34,13 +38,13 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "proud",
-      "line": "మా మనవడి బడిలో హెడ్‌మాస్టర్, లెక్కల మాస్టర్, తెలుగు మాస్టర్, అందరూ ఉన్నారు. కానీ, అందరూ ఒక్కరే!",
+      "line": "మా మనవడి బడిలో హెడ్‌మాస్టర్, లెక్కల మాస్టర్, తెలుగు మాస్టర్.. అందరూ ఒక్కరే!",
       "on_screen_text": "హెడ్‌మాస్టర్, లెక్కల మాస్టర్.. అందరూ ఒక్కరే!"
     },
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "మీ ఊళ్ళోనే కాదు అవ్వా. ఏపీలో 16,357 ప్రభుత్వ బడుల్లో, ఉన్నది ఒక్కరే టీచర్!",
+      "line": "మీ ఊళ్ళోనే కాదు అవ్వా. ఏపీలో 16 వేలకు పైగా ప్రభుత్వ బడుల్లో, ఉన్నది ఒక్కరే టీచర్!",
       "on_screen_text": "16,357 బడులు",
       "scene_data": {
         "title": "ఒక్కరే టీచర్ ఉన్న బడులు",
@@ -59,15 +63,14 @@
     },
     {
       "speaker": "narrator",
-      "scene": "character_talking",
+      "scene": "quote_card",
       "line": "నవ్వొస్తుంది అవ్వా. కానీ ఆయన సెలవు పెడితే, ఆ రోజు పాఠం ఎవరు చెప్పాలి?",
       "on_screen_text": "ఆ రోజు పాఠం ఎవరు చెప్పాలి?",
       "scene_data": {
         "title": "టీచర్ సెలవు పెడితే?",
-        "lines": [
-          "ఆ రోజు పాఠం ఎవరు చెప్పాలి?"
-        ],
-        "character": "officer"
+        "quote": "ఆ రోజు పాఠం ఎవరు చెప్పాలి?",
+        "speaker": "16,357 బడుల ప్రశ్న",
+        "character": "student"
       }
     },
     {
@@ -79,15 +82,18 @@
     },
     {
       "speaker": "narrator",
-      "scene": "big_number",
+      "scene": "before_after",
       "line": "దేశ సగటు చూస్తే, ప్రాథమిక బడుల్లో 19 మంది పిల్లలకి ఒక టీచర్. కానీ ఇక్కడ, అన్ని తరగతులకీ ఒక్కరే!",
       "on_screen_text": "19 మందికి ఒక టీచర్",
       "scene_data": {
-        "title": "దేశ సగటు: ఒక టీచర్‌కి",
-        "prefix": "",
-        "value": 19,
-        "display": "19",
-        "unit": "మంది పిల్లలు"
+        "title": "ఒక్క టీచర్‌కి ఎంతమంది?",
+        "before_label": "దేశ సగటు (ప్రాథమిక)",
+        "before_value": "19 మంది",
+        "before_sub": "పిల్లలకి ఒక టీచర్",
+        "after_label": "ఈ బడుల్లో",
+        "after_value": "ఒక్కరే",
+        "after_sub": "అన్ని తరగతులకీ",
+        "character": "student"
       }
     },
     {
@@ -103,6 +109,26 @@
       "expression": "doubtful",
       "line": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు? ఊరి పేరుతో కామెంట్ చేయండి.",
       "on_screen_text": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు?"
+    }
+  ],
+  "title_en": "Headmaster, maths teacher, Telugu teacher: all one person",
+  "search_terms": [
+    "AP government schools Telugu",
+    "single teacher schools",
+    "ప్రభుత్వ బడుల్లో టీచర్"
+  ],
+  "hashtags": [
+    "#GovernmentSchools",
+    "#APSchools"
+  ],
+  "summary": "ఏపీలో 16 వేలకు పైగా ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్. ఆయనకి జ్వరం వస్తే ఏమవుతుంది?",
+  "summary_en": "More than 16,000 government schools in Andhra Pradesh have just one teacher. What happens on the day that teacher is ill?",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "మాస్టారికి\nజ్వరం వస్తే?",
+      "palette": "teal",
+      "expression": "worried"
     }
   ]
 }

@@ -47,7 +47,7 @@ Add ideas to a script, then run `thumbs`:
 
 `thumbs <id> 2` saves idea 2 as the cover. For long videos, upload all the ideas to Test & Compare in YouTube Studio: viewers choose better than any rule. YouTube does not offer that test for Shorts.
 
-Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins. They are drawn, so no picture licence is needed.
+Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins, chilli, drowned_pillar, land_plot, job_form, clapper. They are drawn, so no picture licence is needed.
 
 ## Posting time
 

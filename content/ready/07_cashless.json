@@ -9,13 +9,18 @@
   "topic": "cashless_treatment",
   "publish_date": "2027-01-04",
   "title": "వీడియో తీయకండి.. 112కి కాల్ చేయండి!",
-  "thumbnail_text": "వీడియో కాదు\n112!",
+  "thumbnail_text": "మొదటి గంటే\nప్రాణం!",
   "cover": {
     "top": "ప్రమాదం చూస్తే..",
     "prop": "phone",
     "prop_label": "112",
     "prop_sub": "కాల్ చేయండి",
-    "expression": "worried"
+    "expression": "worried",
+    "concept": "object",
+    "object": "phone",
+    "label": "112",
+    "big": "మొదటి గంటే\nప్రాణం!",
+    "palette": "red"
   },
   "claims": [
     {
@@ -35,6 +40,27 @@
       "value": "50",
       "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
       "source_quote": "nearly 50% of road accident deaths can be averted if victims are admitted to hospital within the first hour"
+    },
+    {
+      "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+      "value": 4000,
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+      "context_keywords": [
+        "pension",
+        "month"
+      ],
+      "backup_source_url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf"
+    },
+    {
+      "type": "derived",
+      "text": "₹1.5 లక్షలు అంటే 3 ఏళ్ళ పెన్షన్ (మూడేళ్ళు, ÷ 12 నెలలు).",
+      "formula": "amount/unit/12",
+      "inputs": {
+        "amount": 150000,
+        "unit": 4000
+      },
+      "rounding": "round",
+      "value": 3
     }
   ],
   "dialogue": [
@@ -42,19 +68,26 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "రోడ్డు మీద ఒకాయన పడిపోయి ఉన్నాడు. అందరూ ఫోన్లు తీశారు. కాల్ చేయడానికి కాదు, వీడియో తీయడానికి!",
+      "line": "రోడ్డు మీద ఒకాయన పడిపోయాడు. అందరూ ఫోన్లు తీశారు. కాల్ చేయడానికి కాదు, వీడియో తీయడానికి!",
       "on_screen_text": "అందరూ ఫోన్లు తీశారు. వీడియో తీయడానికి!"
     },
     {
       "speaker": "narrator",
-      "scene": "character_talking",
+      "scene": "step_by_step",
       "line": "ఎవరైనా సరే, 112కి కాల్ చేయండి! దగ్గర్లోని ఆసుపత్రి, అంబులెన్స్ వివరాలు చెప్తారు.",
       "on_screen_text": "112కి కాల్ చేయండి",
       "scene_data": {
         "title": "112కి కాల్ చేయండి",
-        "lines": [
-          "దగ్గర్లోని ఆసుపత్రి",
-          "అంబులెన్స్ వివరాలు"
+        "steps": [
+          {
+            "title": "112కి కాల్ చేయండి"
+          },
+          {
+            "title": "దగ్గర్లోని ఆసుపత్రి వివరాలు చెప్తారు"
+          },
+          {
+            "title": "అంబులెన్స్ వివరాలు చెప్తారు"
+          }
         ],
         "character": "officer"
       }
@@ -103,15 +136,40 @@
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "proud",
-      "line": "విన్నారుగా! చేతిలో ఫోన్ ఉన్నది వీడియో తీయడానికి కాదు. ప్రాణం కాపాడటానికి!",
+      "line": "లక్షన్నరా! అంటే నా మూడేళ్ళ పెన్షన్! విన్నారుగా, ఫోన్ ఉన్నది వీడియోకి కాదు. ప్రాణం కాపాడటానికి!",
       "on_screen_text": "ఫోన్ ఉన్నది ప్రాణం కాపాడటానికి!"
     },
     {
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "worried",
-      "line": "112 ఇప్పుడే సేవ్ చేసుకోండి. మీ వాళ్ళకీ పంపండి. రేపు కాపాడేది, మీ ఇంటి మనిషినే కావచ్చు.",
-      "on_screen_text": "112 ఇప్పుడే సేవ్ చేసుకోండి"
+      "line": "112 ఇప్పుడే సేవ్ చేసుకోండి. రేపు కాపాడేది, మీ ఇంటి మనిషినే కావచ్చు. సేవ్ చేశారా?",
+      "on_screen_text": "112 సేవ్ చేశారా?"
+    }
+  ],
+  "title_en": "Do not film the accident. Call 112.",
+  "search_terms": [
+    "112 emergency Telugu",
+    "cashless treatment road accident Telugu"
+  ],
+  "hashtags": [
+    "#112",
+    "#RoadSafety"
+  ],
+  "summary": "రోడ్డు ప్రమాదం చూస్తే ఏం చేయాలి? 112కి కాల్ చేస్తే దగ్గర్లోని ఆసుపత్రి వివరాలు, అర్హులకి నగదు లేని వైద్యం.",
+  "summary_en": "What to do when you see a road accident in India: call 112. Eligible victims can get cashless treatment up to 1.5 lakh rupees for up to 7 days.",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "చివరికి\nఎవరూ చేయరు!",
+      "palette": "slate",
+      "expression": "worried"
+    },
+    {
+      "concept": "object",
+      "object": "road",
+      "big": "ఎవరు కాల్\nచేశారు?",
+      "palette": "navy"
     }
   ]
 }

@@ -8,12 +8,15 @@
   "setting": "tea_stall",
   "topic": "mla_assets",
   "publish_date": "2027-01-01",
-  "title": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే?",
-  "thumbnail_text": "13,500 ఏళ్ళు!",
+  "title": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే..",
+  "thumbnail_text": "13,500\nఏళ్ళు!",
   "cover": {
     "top": "ఎమ్మెల్యే అంత ఆస్తికి..",
     "prop": "coins",
-    "expression": "shocked"
+    "expression": "shocked",
+    "concept": "number",
+    "big": "13,500\nఏళ్ళు!",
+    "palette": "navy"
   },
   "claims": [
     {
@@ -107,7 +110,7 @@
     {
       "speaker": "narrator",
       "scene": "bar_race",
-      "line": "ఆగు అవ్వా, ఇంకా ఉంది! ఇది దేశంలోనే అత్యధిక సగటు. దేశ సగటు 20 కోట్లే. మనది మూడు రెట్లకి పైగా!",
+      "line": "కానీ ఆగు అవ్వా, ఇంకా ఉంది! ఇది దేశంలోనే అత్యధిక సగటు. దేశ సగటు 20 కోట్లే!",
       "on_screen_text": "దేశ సగటుకి మూడు రెట్లకి పైగా",
       "scene_data": {
         "title": "ఎమ్మెల్యేల సగటు ఆస్తి",
@@ -157,8 +160,40 @@
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "ఆస్తి ఉండటం తప్పు కాదు. కానీ, నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా, తెలియదా? ఒక్క మాటలో కామెంట్ చేయండి.",
-      "on_screen_text": "నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా? తెలియదా?"
+      "line": "ఆస్తి ఉండటం తప్పు కాదు. కానీ, నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా? కామెంట్ చేయండి.",
+      "on_screen_text": "నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా?"
+    }
+  ],
+  "title_en": "How long would Avva save to be as rich as an MLA?",
+  "search_terms": [
+    "AP MLA assets Telugu",
+    "richest MLAs India",
+    "ఏపీ ఎమ్మెల్యేల ఆస్తి"
+  ],
+  "hashtags": [
+    "#MLAAssets"
+  ],
+  "summary": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65 కోట్లు. పెన్షన్ దాచుకుంటే అంత ఎప్పటికి వస్తుంది?",
+  "summary_en": "The average declared wealth of Andhra Pradesh MLAs, counted in old-age pensions. Figures come from their own election affidavits.",
+  "cover_options": [
+    {
+      "concept": "pair",
+      "big": "₹65 కోట్లు!",
+      "left": {
+        "label": "దేశ సగటు",
+        "value": 20.65
+      },
+      "right": {
+        "label": "ఏపీ",
+        "value": 65.07
+      },
+      "palette": "teal"
+    },
+    {
+      "concept": "object",
+      "object": "coins",
+      "big": "₹65\nకోట్లు!",
+      "palette": "red"
     }
   ]
 }

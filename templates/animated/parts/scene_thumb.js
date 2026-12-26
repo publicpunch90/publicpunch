@@ -147,6 +147,43 @@
       for (const x of [-150, 80]) K.rr(x, 0, 70, 70, 6, '#7FC4DE', INK, 8);
       K.ci(0, -110, 26, '#FFD21F', INK, 6);
     },
+    chilli: (K) => {
+      K.pa('M-60 -120 C-190 -20 -160 170 90 215 C120 220 125 205 105 192 C10 130 30 0 70 -100 Z', '#D7263D', INK, 12);
+      K.pa('M-95 -10 C-115 60 -70 120 -10 155', null, 'rgba(255,255,255,.6)', 16);
+      K.pa('M-75 -105 C-50 -165 50 -165 85 -90 C50 -70 -30 -80 -75 -105 Z', '#3E8E41', INK, 10);
+      K.pa('M10 -145 C10 -185 40 -210 80 -215', null, INK, 34);
+      K.pa('M10 -145 C10 -185 40 -210 80 -215', null, '#3E8E41', 16);
+    },
+    drowned_pillar: (K) => {
+      K.rr(-70, -200, 140, 330, 8, '#EADFC4', INK, 12);
+      K.rr(-105, -220, 210, 46, 8, '#D8C9A3', INK, 10);
+      for (const x of [-34, 0, 34]) K.rr(x - 5, -160, 10, 260, 5, '#B9A87C');
+      K.pa('M-215 20 C-160 -15 -110 55 -55 20 C0 -15 50 55 105 20 C150 -10 185 15 215 20 L215 210 L-215 210 Z', 'rgba(23,122,166,.88)', INK, 10);
+      K.pa('M-170 95 C-120 65 -80 125 -30 95 C20 65 70 125 170 95', null, 'rgba(255,255,255,.7)', 12);
+    },
+    land_plot: (K) => {
+      K.pa('M-215 60 L0 -70 L215 60 L0 200 Z', '#9A6236', INK, 12);
+      for (const o of [-60, 0, 60]) K.pa(`M${-130 + o} ${72 + o * 0.6} L${30 + o} ${-24 + o * 0.6}`, null, '#6E4222', 10);
+      K.rr(-14, -190, 28, 230, 6, '#F3E7C6', INK, 8);
+      K.rr(-120, -215, 240, 110, 12, '#FFFFFF', INK, 10);
+      K.tx('?', 0, -128, 96, '#B3122B', 'center');
+    },
+    job_form: (K) => {
+      K.rr(-160, -205, 320, 410, 12, '#FBF6E6', INK, 12);
+      K.rr(80, -175, 60, 74, 6, '#C3CCD3', INK, 6);
+      for (let i = 0; i < 4; i++) K.rr(-130, -150 + i * 58, i < 2 ? 180 : 260, 16, 8, '#CFC3A2');
+      K.ci(50, 120, 66, null, '#C2452D', 12);
+      K.pa('M10 158 L90 82', null, '#C2452D', 14);
+    },
+    clapper: (K) => {
+      K.rr(-200, -70, 400, 270, 14, '#1B2430', INK, 12);
+      for (const y of [10, 80]) K.rr(-170, y, 340, 10, 5, '#74879A');
+      K.at(-200, -70, () => {
+        K.rr(0, -74, 400, 66, 8, '#FFFFFF', INK, 10);
+        for (let x = 24; x < 380; x += 96) K.pa(`M${x} -12 L${x + 40} -70 L${x + 78} -70 L${x + 38} -12 Z`, INK);
+      }, -0.2);
+      K.tx('?', 0, 172, 90, '#FFD21F', 'center');
+    },
     phone: (K, label) => PR.smartphone(K, 0, 0, 250, 430, { t: 0, title: label, sub: '' }),
     coins: (K) => { for (const [x, y, r] of [[-110, 130, 80], [70, 150, 80], [-20, 20, 92], [120, 10, 70], [-130, -60, 68], [40, -120, 96]]) PR.coin(K, x, y, r); }
   };
@@ -173,7 +210,9 @@
       const maxH = isVert ? 620 : 520;
       const base = isVert ? 1420 : 560;
       const sw = isVert ? 300 : 250;
-      const xs = isVert ? [300, 780] : [250, 1000];
+      const xs = isVert ? [300, 780] : [262, 830];
+      // Sideways, the words go over the shorter stack so that nothing overlaps.
+      const wordsX = a > b ? 400 : 52;
       backdrop(K, p);
       rr(0, base, W, H - base, 0, 'rgba(0,0,0,.35)');
       [a, b].forEach((v, i) => {
@@ -181,9 +220,9 @@
         stack(K, xs[i], base, sw, h, i ? '#7BC47F' : '#FFD21F');
         const side = i ? d.right : d.left;
         const fs = isVert ? 100 : 104;
-        hero(K, side?.label, { x: xs[i], y: base + 16, w: isVert ? 460 : 470, h: 142, al: 'center' }, fs, ['#FFFFFF', '#FFFFFF'], rep);
+        hero(K, side?.label, { x: xs[i], y: base + 16, w: isVert ? 460 : 430, h: 142, al: 'center' }, fs, ['#FFFFFF', '#FFFFFF'], rep);
       });
-      hero(K, d.big, isVert ? { x: W / 2, y: 400, w: 940, h: 330, al: 'center' } : { x: 52, y: 36, w: 800, h: 270, v: 0 }, 210, [p.hot, '#FFFFFF'], rep);
+      hero(K, d.big, isVert ? { x: W / 2, y: 400, w: 940, h: 330, al: 'center' } : { x: wordsX, y: 36, w: a > b ? 820 : 620, h: 270, v: 0 }, 210, [p.hot, '#FFFFFF'], rep);
       rep.scale = { ratio: Math.min(a, b) ? top / Math.min(a, b) : 0, drawn: maxH / Math.max(6, (Math.min(a, b) / top) * maxH) };
       rep.elements = 2;
     },

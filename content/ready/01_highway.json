@@ -10,15 +10,19 @@
   "publish_date": "2026-12-30",
   "expires_on": "2027-01-31",
   "title": "ఒక్క మీటరు రోడ్డుకి తొమ్మిదేళ్ళ పెన్షన్!",
-  "thumbnail_text": "₹4.5 లక్షలు!",
+  "thumbnail_text": "₹4.5\nలక్షలు!",
   "cover": {
     "top": "ఒక్క మీటరు రోడ్డుకి..",
     "prop": "coins",
-    "expression": "shocked"
+    "expression": "shocked",
+    "concept": "object",
+    "object": "road",
+    "big": "₹4.5\nలక్షలు!",
+    "palette": "red"
   },
   "claims": [
     {
-      "text": "హైదరాబాద్–విజయవాడ హైవే విస్తరణ అంచనా వ్యయం 10,287 కోట్లు.",
+      "text": "హైదరాబాద్–విజయవాడ హైవే విస్తరణ అంచనా వ్యయం 10,287 కోట్లు (10 వేల కోట్లకు పైగా).",
       "value": "10287.08",
       "source_url": "https://www.andhrajyothy.com/2026/mukhyaamshalu/abn-andhrajyothy-breaking-news-and-live-updates-in-telugu-news-25th-december-2026-kjr-3754.html",
       "source_quote": "ప్రాజెక్టు అంచనా వ్యయం రూ.10,287.08 కోట్లు"
@@ -123,7 +127,7 @@
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "ఇది హైదరాబాద్–విజయవాడ హైవే విస్తరణ. మొత్తం అంచనా 10,287 కోట్లు. ఒక్క కిలోమీటరుకే సుమారు 45 కోట్లు!",
+      "line": "ఇది హైదరాబాద్–విజయవాడ హైవే విస్తరణ. మొత్తం అంచనా 10 వేల కోట్లకు పైగా. ఒక్క కిలోమీటరుకే సుమారు 45 కోట్లు!",
       "on_screen_text": "₹10,287 కోట్లు",
       "scene_data": {
         "title": "హైదరాబాద్–విజయవాడ హైవే",
@@ -137,7 +141,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "doubtful",
-      "line": "ఇంత డబ్బు పోస్తే, మనకి ఏం మిగులుతుంది?",
+      "line": "కానీ ఇంత డబ్బు పోస్తే, మనకి ఏం మిగులుతుంది?",
       "on_screen_text": "మనకి ఏం మిగులుతుంది?"
     },
     {
@@ -164,8 +168,35 @@
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "పెద్ద రోడ్డు మంచిదే. మరి మా ఊరి గుంతల రోడ్డు ఎప్పుడు? మీ ఊరి రోడ్డు ఎలా ఉంది? కామెంట్‌లో చెప్పండి.",
+      "line": "పెద్ద రోడ్డు మంచిదే. మరి మా ఊరి గుంతల రోడ్డు? మీ ఊరిది ఎలా ఉంది? కామెంట్ చేయండి.",
       "on_screen_text": "మీ ఊరి రోడ్డు ఎలా ఉంది?"
+    }
+  ],
+  "title_en": "One metre of this highway costs nine years of pension",
+  "search_terms": [
+    "Hyderabad Vijayawada highway Telugu",
+    "NH 65 six lane",
+    "హైదరాబాద్–విజయవాడ హైవే"
+  ],
+  "hashtags": [
+    "#HyderabadVijayawadaHighway",
+    "#NH65"
+  ],
+  "summary": "హైదరాబాద్–విజయవాడ హైవే విస్తరణకి మీటరుకి ఎంత ఖర్చు? అవ్వ తన పెన్షన్‌తో లెక్క వేసింది.",
+  "summary_en": "What each metre of the Hyderabad to Vijayawada highway widening costs, counted in one old-age pension.",
+  "facts_as_of": "25 డిసెంబర్ 2026",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "₹4.5\nలక్షలు!",
+      "palette": "navy",
+      "expression": "shocked"
+    },
+    {
+      "concept": "object",
+      "object": "coins",
+      "big": "9 ఏళ్ళ\nపెన్షన్?",
+      "palette": "teal"
     }
   ]
 }

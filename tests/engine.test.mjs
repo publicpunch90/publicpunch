@@ -42,6 +42,7 @@ test('every check has an evidence entry, and every entry names a known tier', ()
 
 test('numbers and title words are read the way a listener meets them', () => {
   assert.deepEqual(hardNumbers('2026లో 16,724 ప్రమాదాలు, 13,500 ఏళ్ళు, 10,287.08 కోట్లు, 112'), ['16,724', '10,287.08']);
+  assert.deepEqual(hardNumbers('1492లో, 2019, నిజామాబాద్'), []);
   assert.ok(wordStems('పెన్షన్లు').has([...wordStems('పెన్షన్')][0]));
   const s = { id: 'p', type: 'short', title: 'పెన్షన్ రహస్యం', dialogue: [{ scene: 'a', line: 'పెన్షన్లు ఆగాయి', on_screen_text: 'ఆగాయి' }, { scene: 'b', line: 'కానీ ఎందుకు?' }] };
   const failed = (script, p = profile) => checkScript(script, p).improvements.map((i) => i.id);
