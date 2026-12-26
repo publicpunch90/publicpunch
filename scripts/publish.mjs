@@ -120,21 +120,35 @@ function commitPendingState(pendingStatePath = DEFAULT_PATHS.pendingStatePath) {
   }
 }
 
+const SERIES_LABELS_TE = {
+  avva_lekka: 'అవ్వ లెక్క',
+  avva_jagratta: 'అవ్వ జాగ్రత్త',
+  avva_adigindi: 'అవ్వ అడిగింది'
+};
+
 /**
  * Format a Telugu caption built from:
- * title, ALL key lines, closing question, and sources (when enabled).
+ * Telugu series name, title, ALL key lines, closing question, and sources (when enabled).
  */
 export function buildCaption(data = {}, env = process.env) {
   const includeSources = env.INCLUDE_DESCRIPTION_SOURCES !== 'false';
+  const seriesKey = String(data.series || data.format || '').trim();
+  const seriesNameTe = String(data.series_label_te || SERIES_LABELS_TE[seriesKey] || '').trim();
   const title = String(data.title_te || data.headline_te || data.title || data.hook_te || '').trim();
-  const badgeLine = [data.badge_te || data.badge, data.date_te || data.date].filter(Boolean).join(' • ');
+  const badgeLine = [
+    seriesNameTe,
+    data.badge_te || (!SERIES_LABELS_TE[data.badge] ? data.badge : ''),
+    data.date_te || data.date
+  ]
+    .filter((v, i, a) => v && a.indexOf(v) === i)
+    .join(' • ');
 
   // Collect ALL key lines without duplicates
   const seen = new Set();
   const keyLines = [];
   const pushLine = (raw) => {
     const line = String(raw || '').trim();
-    if (!line || seen.has(line) || line === title) return;
+    if (!line || seen.has(line) || line === title || line === seriesNameTe) return;
     seen.add(line);
     keyLines.push(line);
   };
@@ -142,6 +156,12 @@ export function buildCaption(data = {}, env = process.env) {
   if (Array.isArray(data.key_lines)) data.key_lines.forEach(pushLine);
   if (Array.isArray(data.bullets)) data.bullets.forEach(pushLine);
   if (Array.isArray(data.lines)) data.lines.forEach(pushLine);
+  if (Array.isArray(data.dialogue)) {
+    data.dialogue.forEach((d) => {
+      if (d?.line) pushLine(d.line);
+      if (d?.on_screen_text) pushLine(d.on_screen_text);
+    });
+  }
   if (data.summary_te) pushLine(data.summary_te);
   else if (data.summary_en) pushLine(data.summary_en);
   if (data.avva_line) pushLine(data.avva_line);
@@ -173,8 +193,9 @@ export function buildCaption(data = {}, env = process.env) {
   const bgmCreditLine = selectBgmTrack(data).credit;
 
   const parts = [
+    seriesNameTe && !title.includes(seriesNameTe) ? seriesNameTe : '',
     title,
-    badgeLine,
+    badgeLine && badgeLine !== seriesNameTe ? badgeLine : '',
     '',
     ...keyLines,
     question ? '' : '',

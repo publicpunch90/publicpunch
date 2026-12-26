@@ -67,8 +67,24 @@ export function validateQueueSchema(script = {}) {
         continue;
       }
       if (c?.type === 'derived') {
-        const dCheck = validateDerivedClaim(c);
+        let pensionUnit = 4000;
+        try {
+          const cfg = JSON.parse(fs.readFileSync(path.resolve('config/avva_config.json'), 'utf-8'));
+          if (Number(cfg?.unit?.amount_inr) > 0) pensionUnit = Number(cfg.unit.amount_inr);
+        } catch {
+          // keep default
+        }
+        const dCheck = validateDerivedClaim(c, {
+          claims: script.claims,
+          pensionUnit,
+          assumptions: script.assumptions || []
+        });
         if (!dCheck.ok) errors.push(`Claim ${i + 1} (derived): ${dCheck.reason}`);
+      } else if (script.is_sample || script.is_draft) {
+        const u = String(c?.source_url || '').trim();
+        if (u && /^https?:\/\//i.test(u) && !/example\.(invalid|test)/i.test(u)) {
+          errors.push(`Claim ${i + 1}: Sample/draft data must never attach a real source_url ("${u}").`);
+        }
       } else if (!String(c?.source_url || '').trim()) {
         errors.push(`Claim ${i + 1} must include "source_url".`);
       }
@@ -480,7 +496,18 @@ export async function verifyClaimSources(claims = [], options = {}) {
   for (let i = 0; i < claims.length; i++) {
     const claim = claims[i];
     if (claim?.type === 'derived') {
-      const d = validateDerivedClaim(claim);
+      let pensionUnit = 4000;
+      try {
+        const cfg = JSON.parse(fs.readFileSync(path.resolve('config/avva_config.json'), 'utf-8'));
+        if (Number(cfg?.unit?.amount_inr) > 0) pensionUnit = Number(cfg.unit.amount_inr);
+      } catch {
+        // keep default
+      }
+      const d = validateDerivedClaim(claim, {
+        claims,
+        pensionUnit,
+        assumptions: options.assumptions || []
+      });
       results.push({ claimIndex: i, ok: d.ok, derived: true, retryable: false, primaryError: d.ok ? '' : d.reason });
       continue;
     }
@@ -811,6 +838,7 @@ export function getEligibleCandidates(
   const today = getTodayIST(now);
   const eligible = scripts.filter((s) => {
     if (!s || s.__parseError) return false;
+    if (s.is_sample === true || s.is_draft === true) return false;
     if (String(s.type || '').toLowerCase() !== type) return false;
     if (state.skipped?.[s.id]) return false;
     if (isScriptFullyPosted(state, s.id, requiredPlatforms)) return false;

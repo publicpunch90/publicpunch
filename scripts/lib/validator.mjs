@@ -173,8 +173,8 @@ export function validateNotSampleData(payload = {}, sampleData = null) {
   if (!payload || typeof payload !== 'object') {
     return { ok: false, reason: 'Payload is missing or invalid.' };
   }
-  if (payload.is_sample === true || String(payload.go_number || '').includes('[Sample-')) {
-    return { ok: false, reason: 'Sample data cannot be published.' };
+  if (payload.is_sample === true || payload.is_draft === true || String(payload.go_number || '').includes('[Sample-')) {
+    return { ok: false, reason: 'Sample or draft data cannot be published.' };
   }
   const sample =
     sampleData ||

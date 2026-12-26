@@ -12,25 +12,37 @@ export function getVoiceCacheKey({ engine = 'gemini', voice = '', text = '', rat
   return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 32);
 }
 
-/** Normalize any audio clip to target broadcast loudness (-16 LUFS) so narrator and Avva match. */
+/** Normalize any audio clip to target broadcast loudness (-16 LUFS) so narrator and Avva match.
+ *  Writes to a temp file first and atomically renames so inPath === outPath is always safe.
+ */
 export function normalizeClipLoudness(
   inPath,
   outPath,
   { targetI = -16, targetTP = -1.5, targetLRA = 11, ffmpegBin = 'ffmpeg' } = {}
 ) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  execFileSync(
-    ffmpegBin,
-    [
-      '-y', '-loglevel', 'error',
-      '-i', inPath,
-      '-af', `loudnorm=I=${targetI}:TP=${targetTP}:LRA=${targetLRA}`,
-      '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le',
-      outPath
-    ],
-    { stdio: 'inherit' }
-  );
-  return outPath;
+  const tmpOut = `${outPath}.norm.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.wav`;
+  try {
+    execFileSync(
+      ffmpegBin,
+      [
+        '-y', '-loglevel', 'error',
+        '-i', inPath,
+        '-af', `loudnorm=I=${targetI}:TP=${targetTP}:LRA=${targetLRA}`,
+        '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le',
+        tmpOut
+      ],
+      { stdio: 'inherit' }
+    );
+    if (!fs.existsSync(tmpOut) || fs.statSync(tmpOut).size < 44) {
+      throw new Error(`normalizeClipLoudness produced empty output for ${inPath}`);
+    }
+    fs.renameSync(tmpOut, outPath);
+    return outPath;
+  } catch (err) {
+    fs.rmSync(tmpOut, { force: true });
+    throw err;
+  }
 }
 
 /**

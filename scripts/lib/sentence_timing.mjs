@@ -108,6 +108,91 @@ export function pcmToWavBuffer(pcmBuffer, sampleRate = 24000) {
 }
 
 /**
+ * Join already-synthesized, already-normalized sentence clips with natural silence pauses,
+ * measuring each clip and final joined WAV with ffprobe.
+ */
+export function joinMeasuredClips(
+  items = [], // [{ text, audioPath }]
+  {
+    outPath,
+    pauseSec = DEFAULT_SENTENCE_PAUSE_SEC,
+    ffmpegBin = 'ffmpeg',
+    ffprobeBin = ''
+  } = {}
+) {
+  const probeBin = ffprobeBin || (ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe|-win64\.exe|-linux|-mac)?$/, 'ffprobe$1'));
+  const valid = (items || []).filter((it) => it && it.audioPath && fs.existsSync(it.audioPath));
+  if (valid.length === 0) {
+    return { audioPath: null, totalDurationSec: 0, sentenceTimings: [] };
+  }
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+
+  const sentenceTimings = [];
+  let cursor = 0;
+  for (let i = 0; i < valid.length; i++) {
+    const dur = probeDurationWithFfprobe(valid[i].audioPath, probeBin);
+    if (!(dur > 0)) {
+      return { audioPath: null, totalDurationSec: 0, sentenceTimings: [], failedSentenceIndex: i };
+    }
+    const startSec = Number(cursor.toFixed(3));
+    const endSec = Number((cursor + dur).toFixed(3));
+    sentenceTimings.push({
+      index: i,
+      text: valid[i].text || '',
+      audioPath: valid[i].audioPath,
+      startSec,
+      endSec,
+      durationSec: Number(dur.toFixed(3))
+    });
+    cursor += dur + (i < valid.length - 1 ? pauseSec : 0);
+  }
+
+  const clips = valid.map((v) => v.audioPath);
+  if (clips.length === 1) {
+    execFileSync(
+      ffmpegBin,
+      ['-y', '-loglevel', 'error', '-i', clips[0], '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', outPath],
+      { stdio: 'inherit' }
+    );
+  } else {
+    const args = ['-y', '-loglevel', 'error'];
+    const normInputs = [];
+    let inputIdx = 0;
+    for (let i = 0; i < clips.length; i++) {
+      args.push('-i', clips[i]);
+      normInputs.push(`[${inputIdx}:a]aresample=24000,aformat=sample_fmts=s16:channel_layouts=mono[a${i}]`);
+      inputIdx++;
+    }
+    args.push('-f', 'lavfi', '-t', String(pauseSec), '-i', 'anullsrc=r=24000:cl=mono');
+    const silenceIdx = inputIdx;
+
+    const gaps = clips.length - 1;
+    let concatInputs = '';
+    if (gaps === 1) {
+      concatInputs = `[a0][${silenceIdx}:a][a1]`;
+    } else {
+      const splitLabels = Array.from({ length: gaps }, (_, g) => `[sil${g}]`).join('');
+      normInputs.push(`[${silenceIdx}:a]asplit=${gaps}${splitLabels}`);
+      for (let i = 0; i < clips.length; i++) {
+        concatInputs += `[a${i}]`;
+        if (i < gaps) concatInputs += `[sil${i}]`;
+      }
+    }
+    const totalParts = clips.length + gaps;
+    normInputs.push(`${concatInputs}concat=n=${totalParts}:v=0:a=1[outa]`);
+    args.push('-filter_complex', normInputs.join(';'), '-map', '[outa]', '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', outPath);
+    execFileSync(ffmpegBin, args, { stdio: 'inherit' });
+  }
+
+  const measuredTotal = probeDurationWithFfprobe(outPath, probeBin) || cursor;
+  return {
+    audioPath: outPath,
+    totalDurationSec: Number(measuredTotal.toFixed(3)),
+    sentenceTimings
+  };
+}
+
+/**
  * Generate voice ONE sentence at a time, measure each clip with ffprobe,
  * concatenate with natural silence pauses, and return exact sentenceTimings.
  * Voice settings are passed strictly via generateSentenceClip(sentence, outWav, outMp3).
@@ -131,10 +216,7 @@ export async function generateSentenceTimedAudio(
   const probeBin = ffprobeBin || (ffmpegBin === 'ffmpeg' ? 'ffprobe' : ffmpegBin.replace(/ffmpeg(\.exe|-win64\.exe|-linux|-mac)?$/, 'ffprobe$1'));
   fs.mkdirSync(outDir, { recursive: true });
 
-  const clips = [];
-  const sentenceTimings = [];
-  let cursor = 0;
-
+  const items = [];
   for (let i = 0; i < sentences.length; i++) {
     const sentence = sentences[i];
     const wavPath = path.join(outDir, `${prefix}_s${i + 1}.wav`);
@@ -144,74 +226,19 @@ export async function generateSentenceTimedAudio(
 
     const produced = await generateSentenceClip(sentence, wavPath, mp3Path, i);
     if (!produced || !fs.existsSync(produced)) {
-      // If any sentence fails, abort sentence-level mode so caller can cleanly handle
       return { audioPath: null, totalDurationSec: 0, sentenceTimings: [], failedSentenceIndex: i };
     }
-
     const dur = probeDurationWithFfprobe(produced, probeBin);
     if (!(dur > 0)) {
       return { audioPath: null, totalDurationSec: 0, sentenceTimings: [], failedSentenceIndex: i };
     }
-
-    clips.push(produced);
-    const startSec = Number(cursor.toFixed(3));
-    const endSec = Number((cursor + dur).toFixed(3));
-    sentenceTimings.push({
-      index: i,
-      text: sentence,
-      audioPath: produced,
-      startSec,
-      endSec,
-      durationSec: Number(dur.toFixed(3))
-    });
-    cursor += dur + (i < sentences.length - 1 ? pauseSec : 0);
+    items.push({ text: sentence, audioPath: produced });
   }
 
-  const finalWav = path.join(outDir, `${prefix}_joined.wav`);
-  if (clips.length === 1) {
-    // Normalize single clip to 24kHz mono WAV for consistent downstream mixing
-    execFileSync(
-      ffmpegBin,
-      ['-y', '-loglevel', 'error', '-i', clips[0], '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', finalWav],
-      { stdio: 'inherit' }
-    );
-  } else {
-    // Build ffmpeg filter_complex concatenating each sentence clip with exact silence pause
-    const args = ['-y', '-loglevel', 'error'];
-    const normInputs = [];
-    let inputIdx = 0;
-    for (let i = 0; i < clips.length; i++) {
-      args.push('-i', clips[i]);
-      normInputs.push(`[${inputIdx}:a]aresample=24000,aformat=sample_fmts=s16:channel_layouts=mono[a${i}]`);
-      inputIdx++;
-    }
-    args.push('-f', 'lavfi', '-t', String(pauseSec), '-i', 'anullsrc=r=24000:cl=mono');
-    const silenceIdx = inputIdx;
-
-    // Create split silence streams when > 1 gap
-    const gaps = clips.length - 1;
-    let concatInputs = '';
-    if (gaps === 1) {
-      concatInputs = `[a0][${silenceIdx}:a][a1]`;
-    } else {
-      const splitLabels = Array.from({ length: gaps }, (_, g) => `[sil${g}]`).join('');
-      normInputs.push(`[${silenceIdx}:a]asplit=${gaps}${splitLabels}`);
-      for (let i = 0; i < clips.length; i++) {
-        concatInputs += `[a${i}]`;
-        if (i < gaps) concatInputs += `[sil${i}]`;
-      }
-    }
-
-    const totalParts = clips.length + gaps;
-    normInputs.push(`${concatInputs}concat=n=${totalParts}:v=0:a=1[outa]`);
-    args.push('-filter_complex', normInputs.join(';'), '-map', '[outa]', '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', finalWav);
-    execFileSync(ffmpegBin, args, { stdio: 'inherit' });
-  }
-
-  const measuredTotal = probeDurationWithFfprobe(finalWav, probeBin) || cursor;
-  return {
-    audioPath: finalWav,
-    totalDurationSec: Number(measuredTotal.toFixed(3)),
-    sentenceTimings
-  };
+  return joinMeasuredClips(items, {
+    outPath: path.join(outDir, `${prefix}_joined.wav`),
+    pauseSec,
+    ffmpegBin,
+    ffprobeBin: probeBin
+  });
 }

@@ -12,7 +12,10 @@
   const BG = root.PP_BG;
   const { sTime } = root.PP_SCENE_TIME;
 
-  function drawBgForSetting(K, setting, t) {
+  function drawBgForSetting(K, setting, t, mood = 'normal') {
+    if (String(mood || '').toLowerCase() === 'serious') {
+      return BG.bgSeriousSlate(K, t);
+    }
     if (setting && ST && ST.SETTINGS[setting]) {
       return ST.drawSetting(K, setting, t);
     }
@@ -25,7 +28,10 @@
     K.pill(tag, K.safe.left, K.isVert ? 82 : 54, K.isVert ? 34 : 26, K.PALETTE.gold, K.PALETTE.brown, 'left', K.safe.width);
   }
 
-  function titleColorForSetting(K, setting) {
+  function titleColorForSetting(K, setting, mood = 'normal') {
+    if (String(mood || '').toLowerCase() === 'serious') {
+      return '#ECEFF1';
+    }
     const bgHex = (setting && ST && ST.SETTING_BG_HEX && ST.SETTING_BG_HEX[setting]) || '#24126A';
     return K.pickContrastColor(bgHex, ['#FFFFFF', '#1C120C', '#FFC22E', '#06343A']);
   }
@@ -42,11 +48,11 @@
     const expr = data.mood === 'serious' && data.expression === 'laughing' ? 'sad' : (data.expression || 'shocked');
     const line = data.line || data.reaction_line || '';
     const title = data.title || '';
-    const floorY = drawBgForSetting(K, data.setting, t);
+    const floorY = drawBgForSetting(K, data.setting, t, data.mood);
     drawSeriesTag(K, data);
 
     const kLine = Math.max(0.88, back(p(t, sTime(cues, 0, dur, 0.05), sTime(cues, 0, dur, 0.05) + 0.35)));
-    const titleCol = titleColorForSetting(K, data.setting);
+    const titleCol = titleColorForSetting(K, data.setting, data.mood);
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 64, titleCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
@@ -86,14 +92,14 @@
     const unitNote = String(data.unit_note || '');
     const expr = data.mood === 'serious' && data.expression === 'laughing' ? 'worried' : (data.expression || 'proud');
 
-    const floorY = drawBgForSetting(K, data.setting, t);
+    const floorY = drawBgForSetting(K, data.setting, t, data.mood);
     drawSeriesTag(K, data);
 
-    const tFormula = sTime(cues, 0, dur, 0.08);
-    const tResult = sTime(cues, 1, dur, 0.42);
-    const formulaProg = Math.max(0.75, out(p(t, tFormula, tFormula + 0.85)));
-    const resProg = out(p(t, tResult, tResult + 0.7));
-    const chalkPulse = 1 + 0.04 * Math.sin(t * 5);
+    const tFormula = 0.0;
+    const tResult = 0.14;
+    const formulaProg = Math.max(0.85, out(p(t, tFormula, 0.5)));
+    const resProg = out(p(t, tResult, 0.78));
+    const chalkPulse = 1 + 0.03 * Math.sin(t * 4.5);
 
     const drawSlateBoard = (cx, cy, w, h) => {
       at(cx, cy, () => {
@@ -138,7 +144,7 @@
       });
     };
 
-    const titleCol = titleColorForSetting(K, data.setting);
+    const titleCol = titleColorForSetting(K, data.setting, data.mood);
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 64, titleCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
@@ -157,7 +163,7 @@
     const expr = data.mood === 'serious' && data.expression === 'laughing' ? 'worried' : (data.expression || 'proud');
     const line = data.line || data.avva_line || '';
     const tag = data.speaker_label || '';
-    const floorY = drawBgForSetting(K, data.setting, t);
+    const floorY = drawBgForSetting(K, data.setting, t, data.mood);
     drawSeriesTag(K, data);
 
     const kCard = Math.max(0.88, back(p(t, sTime(cues, 0, dur, 0.05), sTime(cues, 0, dur, 0.05) + 0.35)));

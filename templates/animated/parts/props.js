@@ -444,6 +444,26 @@
     }, wobble, s * pulse);
   }
 
+  /** Original animated share icon badge for non-question endings. */
+  function shareIconBurst(K, x, y, s, t, color = '#FFFFFF') {
+    const { at, ci, pa, PALETTE } = K;
+    const pulse = 1 + Math.sin(t * 3.2) * 0.04;
+    at(x, y, () => {
+      for (let i = 0; i < 8; i++) {
+        const ang = i * (Math.PI / 4) + t * 0.45;
+        const dist = 148 + Math.sin(t * 2.4 + i) * 10;
+        ci(Math.cos(ang) * dist, Math.sin(ang) * dist, 9 + (i % 2) * 5, 'rgba(255,255,255,.32)');
+      }
+      ci(0, 12, 122, 'rgba(0,0,0,.22)');
+      ci(0, 0, 122, color, PALETTE.white, 10);
+      // Clean geometric share-node glyph (3 dots + 2 connector lines)
+      pa('M-34 0 L32 -36 M-34 0 L32 36', null, PALETTE.tealDark, 14);
+      ci(-34, 0, 20, PALETTE.crimson);
+      ci(32, -36, 20, PALETTE.tealDark);
+      ci(32, 36, 20, PALETTE.tealDark);
+    }, 0, s * pulse);
+  }
+
   root.PP_PROPS = {
     coin,
     truck,
@@ -458,6 +478,7 @@
     receiptBill,
     abstractRegionMap,
     checklistRow,
-    questionMarkBurst
+    questionMarkBurst,
+    shareIconBurst
   };
 })(window);

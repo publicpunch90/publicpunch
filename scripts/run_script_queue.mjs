@@ -55,7 +55,7 @@ async function runChecksForScript(script, history, { skipSourceFetch, skipAiFact
 
   let fetchedSources = [];
   if (!skipSourceFetch) {
-    const srcCheck = await verifyClaimSources(script.claims);
+    const srcCheck = await verifyClaimSources(script.claims, { assumptions: script.assumptions || [] });
     if (!srcCheck.ok) {
       return {
         ok: false,
@@ -198,10 +198,9 @@ async function main() {
       });
 
       if (!qa.ok) {
-        const msg = `⏭️ Skipped "${script.id}" (post-render QA failed): ${qa.reason}`;
+        const msg = `🔄 Will retry "${script.id}" after fix (post-render QA / text-fit failed): ${qa.reason}`;
         console.log(msg);
         if (!dryRun) {
-          markScriptSkipped(state, script.id, `qa: ${qa.reason}`, statePath);
           await sendOpsAlert(msg);
         }
         continue;
@@ -247,14 +246,33 @@ async function main() {
         execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '0.05', '-i', outVideo, '-frames:v', '1', coverOut]);
       }
 
+      if (script.is_sample === true || script.is_draft === true) {
+        throw new Error(`Refusing to publish sample/draft script "${script.id}".`);
+      }
       const keyLines = episode.chapters
-        .flatMap((ch) => [...(Array.isArray(ch.bullets) ? ch.bullets : []), ch.stat_value && ch.stat_sub ? `${ch.stat_value} ${ch.stat_sub}` : ''])
+        .flatMap((ch) => [
+          ...(Array.isArray(ch.bullets) ? ch.bullets : []),
+          ch.scene_data?.line || '',
+          ch.scene_data?.formula || '',
+          ch.stat_value && ch.stat_sub ? `${ch.stat_value} ${ch.stat_sub}` : '',
+          ch.narration || ''
+        ])
         .map((l) => String(l || '').trim())
         .filter(Boolean);
 
+      const SERIES_LABELS = {
+        avva_lekka: 'అవ్వ లెక్క',
+        avva_jagratta: 'అవ్వ జాగ్రత్త',
+        avva_adigindi: 'అవ్వ అడిగింది'
+      };
+      const seriesKey = String(script.series || script.format || '').trim();
       const latestOut = path.resolve('data/latest_go.json');
       const shortPayload = {
         content_id: script.id,
+        series: seriesKey,
+        series_label_te: SERIES_LABELS[seriesKey] || '',
+        is_sample: Boolean(script.is_sample),
+        is_draft: Boolean(script.is_draft),
         hook_te: episode.chapters[0]?.title || script.title,
         title_te: script.title,
         headline_te: script.title,

@@ -242,6 +242,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       const sceneName = turn.scene || (speaker === 'avva' ? (idx === script.dialogue.length - 1 ? 'question_ending' : 'avva_punchline') : 'character_talking');
       const baseData = {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         setting,
         mood,
@@ -259,12 +261,14 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         baseData.title = baseData.title || script.title || '';
       } else if (sceneName === 'question_ending') {
         baseData.question = baseData.question || turn.on_screen_text || turn.line;
+        baseData.character = baseData.character || 'granny';
       } else if (sceneName === 'character_talking') {
         baseData.lines = baseData.lines || [turn.on_screen_text || turn.line];
         baseData.title = baseData.title || script.title || '';
         baseData.character = baseData.character || (speaker === 'avva' ? 'granny' : 'officer');
       } else if (sceneName === 'big_number') {
         baseData.display = baseData.display || turn.on_screen_text || '';
+        baseData.character = baseData.character || 'granny';
       } else {
         baseData.title = baseData.title || turn.on_screen_text || script.title || '';
       }
@@ -352,6 +356,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       duration_sec: 4.0,
       scene_data: {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         mood,
         title: script.title || '',
@@ -360,7 +366,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         unit: script.big_number_unit ?? '',
         display: bigNumDisplay,
         subtitle: script.big_number_sub || '',
-        show_character: false,
+        character: 'granny',
+        show_character: script.opening_show_character !== false,
         ...(script.opening_data || {})
       }
     },
@@ -373,6 +380,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       duration_sec: 4.0,
       scene_data: {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         setting,
         mood,
@@ -390,6 +399,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       duration_sec: 4.8,
       scene_data: script.middle_data || {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         setting,
         mood,
@@ -411,6 +422,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       duration_sec: 4.4,
       scene_data: {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         setting,
         mood,
@@ -429,6 +442,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       duration_sec: 4.2,
       scene_data: {
         is_sample: Boolean(script.is_sample),
+        is_avva: true,
+        series,
         badge_tag: badgeTag,
         mood,
         title: seriesLabel,

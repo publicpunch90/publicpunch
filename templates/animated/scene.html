@@ -97,9 +97,33 @@ canvas{display:block}
     const K = CORE.createDrawKit(ctx, state.width, state.height, trackOverflows ? state.overflows : null);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
-    fn(K, t, dur, data, cues);
-    if (state.showProgress) {
-      K.drawProgressBar(dur > 0 ? t / dur : 0);
+    const isSerious = String(data?.mood || '').toLowerCase() === 'serious';
+    const CHARS = window.PP_CHARS;
+    const origRole = CHARS && CHARS.roleCharacter;
+    const origGranny = CHARS && CHARS.granny;
+    if (isSerious) {
+      ctx.filter = 'saturate(0.38) brightness(0.92)';
+      if (CHARS && origRole) {
+        CHARS.roleCharacter = (k2, role, x, y, s, tt, opts = {}) => origRole(k2, role, x, y, s, tt, { ...opts, mood: -1, wave: 0 });
+      }
+      if (CHARS && origGranny) {
+        CHARS.granny = (k2, x, y, s, tt, opts = {}) => {
+          const ex = opts.expression === 'sad' ? 'sad' : 'worried';
+          return origGranny(k2, x, y, s, tt, { ...opts, expression: ex, wave: 0 });
+        };
+      }
+    }
+    try {
+      fn(K, t, dur, data, cues);
+      if (state.showProgress) {
+        K.drawProgressBar(dur > 0 ? t / dur : 0, isSerious ? '#90A4AE' : undefined);
+      }
+    } finally {
+      if (isSerious) {
+        ctx.filter = 'none';
+        if (CHARS && origRole) CHARS.roleCharacter = origRole;
+        if (CHARS && origGranny) CHARS.granny = origGranny;
+      }
     }
   }
 

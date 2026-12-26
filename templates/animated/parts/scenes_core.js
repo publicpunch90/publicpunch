@@ -71,55 +71,67 @@
     const title = data.title || data.label || '';
     const subtitle = data.subtitle || '';
     const decimals = Number.isInteger(data.decimals) ? data.decimals : (val !== null && !Number.isInteger(val) ? 2 : 0);
-    const role = data.character || 'granny';
+    const isAvva = Boolean(data.is_avva || String(data.series || '').startsWith('avva_'));
+    const isSerious = String(data.mood || '').toLowerCase() === 'serious';
+    const role = data.character || (isAvva ? 'granny' : 'granny');
 
-    const t1 = sTime(cues, 0, dur, 0.03);
-    const t2 = sTime(cues, 1, dur, 0.35);
-    const tEnd = sEnd(cues, 0, dur, 0.68);
-    const countStart = t1 + 0.25;
-    const countEnd = Math.max(countStart + 1.2, Math.min(dur * 0.78, Math.max(tEnd, t2 + 0.6)));
+    // Requirement 7: Reach final value within 0.8 seconds
+    const countStart = 0.0;
+    const countEnd = Math.min(0.75, Math.max(0.4, dur * 0.45));
 
     if (isVert) {
-      const floorY = BG.bgIndigoRays(K, t, safe.cx, 920);
-      drawTag(K, data, PALETTE.gold);
-      if (hasText(title)) popWrap(title, safe.left, 195, 64, PALETTE.gold, p(t, 0.05, 0.5), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
-      if (hasText(subtitle)) popWrap(subtitle, safe.left, 345, 76, PALETTE.white, p(t, 0.18, 0.65), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      const floorY = isSerious ? BG.bgSeriousSlate(K, t) : BG.bgIndigoRays(K, t, safe.cx, 920);
+      drawTag(K, data, isSerious ? '#90A4AE' : PALETTE.gold);
+      if (hasText(title)) popWrap(title, safe.left, 195, 64, isSerious ? '#ECEFF1' : PALETTE.gold, p(t, 0, 0.35), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(subtitle)) popWrap(subtitle, safe.left, 345, 76, PALETTE.white, p(t, 0.08, 0.45), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
       if (hasVal) {
         const k = out(p(t, countStart, countEnd));
-        const b = 1 + 0.06 * Math.sin(p(t, countEnd, countEnd + 0.35) * Math.PI);
+        const b = 1 + 0.05 * Math.sin(p(t, countEnd, countEnd + 0.3) * Math.PI);
         at(safe.left, 565, () => txFit(prefix + C.fmt(val * k, decimals), 0, 0, 178, PALETTE.white, safe.width, 'left', 'Rama', 54, true), 0, b);
       }
-      if (hasText(unit)) popWrap(unit, safe.left, 690, 86, PALETTE.gold, p(t, Math.max(0.4, countEnd - 0.6), Math.min(dur, countEnd)), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(unit)) popWrap(unit, safe.left, 690, 86, isSerious ? '#CFD8DC' : PALETTE.gold, p(t, 0.25, 0.72), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
 
-      const pile = makePile(safe.cx - 80, floorY - 22, 11, 56, 34);
-      for (const [x, y, i] of pile) {
-        const s = 0.2 + (i / pile.length) * Math.min(dur * 0.55, 2.8) + C.R(i + 9) * 0.12;
-        const k = p(t, s, s + 0.65);
-        if (k > 0) PR.coin(K, x, -70 + (y + 70) * bounce(k), 34, k < 0.7 ? Math.cos(k * 14) : 1);
+      if (!isSerious) {
+        const pile = makePile(safe.cx - 80, floorY - 22, 11, 56, 34);
+        for (const [x, y, i] of pile) {
+          const s = 0.08 + (i / pile.length) * Math.min(dur * 0.45, 1.8) + C.R(i + 9) * 0.08;
+          const k = p(t, s, s + 0.55);
+          if (k > 0) PR.coin(K, x, -70 + (y + 70) * bounce(k), 34, k < 0.7 ? Math.cos(k * 14) : 1);
+        }
       }
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, safe.right - 65, floorY + 8, 0.88, t, { wave: 1, mood: 1 });
+        if (role === 'granny') {
+          CH.granny(K, safe.right - 65, floorY + 8, 0.9, t, { expression: isSerious ? 'worried' : (data.expression || 'shocked'), wave: 0 });
+        } else {
+          CH.roleCharacter(K, role, safe.right - 65, floorY + 8, 0.88, t, { wave: isSerious ? 0 : 1, mood: isSerious ? -1 : 1 });
+        }
       }
     } else {
-      const floorY = BG.bgIndigoRays(K, t, 1130, 560);
-      drawTag(K, data, PALETTE.gold);
-      const pile = makePile(1130, floorY - 20, 15, 62, 38);
-      for (const [x, y, i] of pile) {
-        const s = 0.2 + (i / pile.length) * Math.min(dur * 0.55, 2.8) + C.R(i + 9) * 0.15;
-        const k = p(t, s, s + 0.7);
-        if (k > 0) PR.coin(K, x, -80 + (y + 80) * bounce(k), 38, k < 0.7 ? Math.cos(k * 14) : 1);
+      const floorY = isSerious ? BG.bgSeriousSlate(K, t) : BG.bgIndigoRays(K, t, 1130, 560);
+      drawTag(K, data, isSerious ? '#90A4AE' : PALETTE.gold);
+      if (!isSerious) {
+        const pile = makePile(1130, floorY - 20, 15, 62, 38);
+        for (const [x, y, i] of pile) {
+          const s = 0.08 + (i / pile.length) * Math.min(dur * 0.45, 1.8) + C.R(i + 9) * 0.1;
+          const k = p(t, s, s + 0.6);
+          if (k > 0) PR.coin(K, x, -80 + (y + 80) * bounce(k), 38, k < 0.7 ? Math.cos(k * 14) : 1);
+        }
       }
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, 1730, floorY + 5, 1.02, t, { wave: 1, mood: 1 });
+        if (role === 'granny') {
+          CH.granny(K, 1730, floorY + 5, 1.04, t, { expression: isSerious ? 'worried' : (data.expression || 'shocked'), wave: 0 });
+        } else {
+          CH.roleCharacter(K, role, 1730, floorY + 5, 1.02, t, { wave: isSerious ? 0 : 1, mood: isSerious ? -1 : 1 });
+        }
       }
-      if (hasText(title)) popWrap(title, 120, 260, 78, PALETTE.gold, p(t, 0.08, 0.55), 880, 'left', 'Rama', { maxLines: 2, trackKey: true });
-      if (hasText(subtitle)) pop(subtitle, 120, 420, 96, PALETTE.white, p(t, 0.25, 0.75), 'left', 'Rama', 880);
+      if (hasText(title)) popWrap(title, 120, 260, 78, isSerious ? '#ECEFF1' : PALETTE.gold, p(t, 0, 0.35), 880, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(subtitle)) pop(subtitle, 120, 420, 96, PALETTE.white, p(t, 0.08, 0.45), 'left', 'Rama', 880);
       if (hasVal) {
         const k = out(p(t, countStart, countEnd));
-        const b = 1 + 0.06 * Math.sin(p(t, countEnd, countEnd + 0.35) * Math.PI);
+        const b = 1 + 0.05 * Math.sin(p(t, countEnd, countEnd + 0.3) * Math.PI);
         at(120, 640, () => txFit(prefix + C.fmt(val * k, decimals), 0, 0, 230, PALETTE.white, 860, 'left', 'Rama', 64, true), 0, b);
       }
-      if (hasText(unit)) popWrap(unit, 120, 810, 120, PALETTE.gold, p(t, Math.max(0.4, countEnd - 0.55), Math.min(dur, countEnd)), 860, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(unit)) popWrap(unit, 120, 810, 120, isSerious ? '#CFD8DC' : PALETTE.gold, p(t, 0.25, 0.72), 860, 'left', 'Rama', { maxLines: 2, trackKey: true });
     }
   };
 
@@ -131,47 +143,54 @@
       .slice(0, 4);
     const title = data.title || '';
     const maxVal = Math.max(...bars.map((b) => Math.abs(C.parseNumeric(b.value) || 0)), 1);
-    const colors = [PALETTE.road, PALETTE.pink, PALETTE.orange, PALETTE.indigo];
+    const isSerious = String(data.mood || '').toLowerCase() === 'serious';
+    const colors = isSerious
+      ? ['#546E7A', '#78909C', '#90A4AE', '#455A64']
+      : [PALETTE.road, PALETTE.pink, PALETTE.orange, PALETTE.indigo];
     const unitPrefix = data.prefix ?? '';
     const unitSuffix = data.unit ?? '';
 
-    const roadY = BG.bgTealHills(K, t);
-    drawTag(K, data, PALETTE.gold);
+    const roadY = isSerious ? BG.bgSeriousSlate(K, t) : BG.bgTealHills(K, t);
+    drawTag(K, data, isSerious ? '#90A4AE' : PALETTE.gold);
+    const labelCol = isSerious ? '#ECEFF1' : PALETTE.tealDeep;
 
-    const truckX = isVert ? -260 + io(p(t, 0.1, dur * 0.55)) * 760 : -420 + io(p(t, 0.15, Math.min(dur * 0.65, 3.2))) * 880;
-    PR.truck(K, truckX, roadY + (isVert ? 68 : 80), t, isVert ? 0.72 : 1.0);
+    if (!isSerious) {
+      const truckX = isVert ? -260 + io(p(t, 0.1, dur * 0.55)) * 760 : -420 + io(p(t, 0.15, Math.min(dur * 0.65, 3.2))) * 880;
+      PR.truck(K, truckX, roadY + (isVert ? 68 : 80), t, isVert ? 0.72 : 1.0);
+    }
 
     if (isVert) {
-      if (hasText(title)) popWrap(title, safe.left, 200, 74, PALETTE.white, p(t, 0.05, 0.5), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(title)) popWrap(title, safe.left, 200, 74, PALETTE.white, p(t, 0, 0.3), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
       const topStart = 420;
       const availH = Math.max(420, roadY - topStart - 110);
       const step = Math.min(250, availH / Math.max(1, bars.length));
       const barH = Math.min(110, step * 0.54);
       bars.forEach((b, i) => {
         const val = Math.abs(C.parseNumeric(b.value) || 0);
-        const start = sTime(cues, Math.min(i, (cues.sentences?.length || 1) - 1), dur, 0.12 + i * 0.2);
-        const end = Math.min(dur - 0.15, start + Math.max(0.9, dur * 0.28));
+        // Requirement 7: Bars reach final value within 0.8 seconds
+        const start = Math.min(0.18, i * 0.05);
+        const end = 0.78;
         const prog = p(t, start, end);
         const disp = b.display && prog >= 0.96
           ? String(b.display)
           : `${unitPrefix}${C.fmt(val * K.out(prog))}${unitSuffix}`;
-        CT.animatedBarRow(K, safe.left, topStart + i * step, safe.width, barH, val, maxVal, b.color || colors[i % colors.length], prog, b.label, b.sub || '', disp, PALETTE.tealDeep);
+        CT.animatedBarRow(K, safe.left, topStart + i * step, safe.width, barH, val, maxVal, b.color || colors[i % colors.length], prog, b.label, b.sub || '', disp, labelCol);
       });
     } else {
-      if (hasText(title)) popWrap(title, 120, 185, 92, PALETTE.white, p(t, 0.05, 0.55), 1400, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(title)) popWrap(title, 120, 185, 92, PALETTE.white, p(t, 0, 0.3), 1400, 'left', 'Rama', { maxLines: 2, trackKey: true });
       const topStart = 320;
       const availH = Math.max(360, roadY - topStart - 70);
       const step = Math.min(220, availH / Math.max(1, bars.length));
       const barH = Math.min(116, step * 0.56);
       bars.forEach((b, i) => {
         const val = Math.abs(C.parseNumeric(b.value) || 0);
-        const start = sTime(cues, Math.min(i, (cues.sentences?.length || 1) - 1), dur, 0.12 + i * 0.22);
-        const end = Math.min(dur - 0.2, start + Math.max(0.9, dur * 0.3));
+        const start = Math.min(0.18, i * 0.05);
+        const end = 0.78;
         const prog = p(t, start, end);
         const disp = b.display && prog >= 0.96
           ? String(b.display)
           : `${unitPrefix}${C.fmt(val * K.out(prog))}${unitSuffix}`;
-        CT.animatedBarRow(K, 120, topStart + i * step, 1200, barH, val, maxVal, b.color || colors[i % colors.length], prog, b.label, b.sub || '', disp, PALETTE.tealDeep);
+        CT.animatedBarRow(K, 120, topStart + i * step, 1200, barH, val, maxVal, b.color || colors[i % colors.length], prog, b.label, b.sub || '', disp, labelCol);
       });
     }
   };
@@ -630,42 +649,82 @@
     }
   };
 
+  /** Detect whether ending text is actually a question. */
+  function isQuestionLine(txt = '') {
+    const s = String(txt || '').trim();
+    if (!s) return true;
+    if (s.includes('?')) return true;
+    return /(ఏమిటి|ఎందుకు|ఎలా|ఎవరు|ఎక్కడ|ఎప్పుడు|ఎంత|ఏది|ఏవి|(?:ందా|న్నారా|తారా|డారా|వచ్చా|గలరా|లేదా|కాదా|ఉందా)\s*[.?!]*$)/u.test(s);
+  }
+
   // 11. question_ending
   SCENES.question_ending = (K, t, dur, data = {}, cues = {}) => {
     const { PALETTE, p, back, rr, popWrap, txFit, isVert, safe } = K;
     const question = data.question || data.title || '';
     const cta = data.cta || '';
-    const role = data.character || 'granny';
+    const isAvva = Boolean(data.is_avva || String(data.series || '').startsWith('avva_'));
+    const isSerious = String(data.mood || '').toLowerCase() === 'serious';
+    const role = data.character || (isAvva ? 'granny' : 'granny');
+    const expr = isSerious ? (data.expression === 'sad' ? 'sad' : 'worried') : (data.expression || 'proud');
+    const isQ = isQuestionLine(question);
     const tCta = sTime(cues, 1, dur, 0.45);
 
-    const floorY = BG.bgAmberFloor(K, t);
-    drawTag(K, data, PALETTE.crimson);
+    const floorY = isSerious ? BG.bgSeriousSlate(K, t) : BG.bgAmberFloor(K, t);
+    drawTag(K, data, isSerious ? '#90A4AE' : PALETTE.crimson);
+    const textCol = isSerious ? '#ECEFF1' : PALETTE.brown;
+    const ctaBg = isSerious ? '#546E7A' : PALETTE.crimson;
+
+    const drawTopBadge = (x, y, s) => {
+      if (isQ) {
+        PR.questionMarkBurst(K, x, y, s, t, PALETTE.white);
+      } else {
+        PR.shareIconBurst(K, x, y, s, t, PALETTE.white);
+      }
+    };
+
+    const drawEndingChar = (x, y, s) => {
+      if (role === 'granny') {
+        CH.granny(K, x, y, s, t, {
+          expression: expr,
+          wave: isSerious ? 0 : 1,
+          sari: isSerious ? '#546E7A' : (data.sari || PALETTE.indigo),
+          bor: PALETTE.gold
+        });
+      } else {
+        CH.roleCharacter(K, role, x, y, s, t, {
+          wave: isSerious ? 0 : 1,
+          mood: isSerious ? -1 : 1,
+          sari: isSerious ? '#546E7A' : PALETTE.indigo,
+          bor: PALETTE.gold
+        });
+      }
+    };
 
     if (isVert) {
-      PR.questionMarkBurst(K, safe.cx, 400, 1.15, t, PALETTE.white);
-      if (hasText(question)) popWrap(question, safe.cx, 735, 74, PALETTE.brown, p(t, 0.08, 0.52), safe.width, 'center', 'Rama', { maxLines: 4, trackKey: true });
+      drawTopBadge(safe.cx, 400, 1.15);
+      if (hasText(question)) popWrap(question, safe.cx, 735, 74, textCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 4, trackKey: true });
       const kc = p(t, tCta, tCta + 0.4);
       if (kc > 0 && hasText(cta)) {
         K.at(safe.cx, 1140, () => {
-          rr(-safe.width / 2, -62, safe.width, 124, 62, PALETTE.crimson);
+          rr(-safe.width / 2, -62, safe.width, 124, 62, ctaBg);
           txFit(cta, 0, 18, 46, PALETTE.white, safe.width - 72, 'center', 'Rama', 34, true);
         }, 0, back(kc));
       }
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, safe.cx, floorY + 8, 1.04, t, { wave: 1, mood: 1, sari: PALETTE.indigo, bor: PALETTE.gold });
+        drawEndingChar(safe.cx, floorY + 8, 1.06);
       }
     } else {
-      PR.questionMarkBurst(K, 380, 480, 1.28, t, PALETTE.white);
-      if (hasText(question)) popWrap(question, 660, 360, 82, PALETTE.brown, p(t, 0.08, 0.52), 820, 'left', 'Rama', { maxLines: 3, trackKey: true });
+      drawTopBadge(380, 480, 1.28);
+      if (hasText(question)) popWrap(question, 660, 360, 82, textCol, p(t, 0, 0.35), 820, 'left', 'Rama', { maxLines: 3, trackKey: true });
       const kc = p(t, tCta, tCta + 0.4);
       if (kc > 0 && hasText(cta)) {
         K.at(1070, 740, () => {
-          rr(-410, -70, 820, 140, 70, PALETTE.crimson);
+          rr(-410, -70, 820, 140, 70, ctaBg);
           txFit(cta, 0, 22, 54, PALETTE.white, 740, 'center', 'Rama', 26, true);
         }, 0, back(kc));
       }
       if (data.show_character !== false) {
-        CH.roleCharacter(K, role, 1690, floorY + 10, 1.04, t, { wave: 1, mood: 1, sari: PALETTE.indigo, bor: PALETTE.gold });
+        drawEndingChar(1690, floorY + 10, 1.08);
       }
     }
   };

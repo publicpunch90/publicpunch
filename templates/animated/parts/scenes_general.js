@@ -34,48 +34,68 @@
     const decimals = Number.isInteger(data.decimals) ? data.decimals : (rawVal !== null && !Number.isInteger(rawVal) ? 2 : 0);
     const title = data.title || data.label || '';
     const subtitle = data.subtitle || data.stat_sub || '';
-    const role = data.character || 'homemaker';
+    const isAvva = Boolean(data.is_avva || String(data.series || '').startsWith('avva_'));
+    const isSerious = String(data.mood || '').toLowerCase() === 'serious';
+    const role = data.character || (isAvva ? 'granny' : 'homemaker');
+    const expr = isSerious ? (data.expression === 'sad' ? 'sad' : 'worried') : (data.expression || 'shocked');
 
-    const tEnd = Math.max(1.2, Math.min(dur * 0.72, sEnd(cues, 0, dur, 0.55)));
-    const k = out(p(t, 0.15, tEnd));
-    const pulse = 1 + 0.05 * Math.sin(p(t, tEnd, tEnd + 0.35) * Math.PI);
+    // Requirement 7: Big numbers reach final value within 0.8 seconds
+    const tEnd = Math.min(0.75, Math.max(0.45, Math.min(dur * 0.5, 0.72)));
+    const k = out(p(t, 0.0, tEnd));
+    const pulse = 1 + 0.04 * Math.sin(p(t, tEnd, tEnd + 0.3) * Math.PI);
 
-    const floorY = BG.bgIndigoRays(K, t, isVert ? safe.cx : 760, isVert ? 660 : 540);
-    drawTag(K, data, PALETTE.gold);
+    const floorY = isSerious
+      ? BG.bgSeriousSlate(K, t)
+      : BG.bgIndigoRays(K, t, isVert ? safe.cx : 760, isVert ? 660 : 540);
+    drawTag(K, data, isSerious ? '#90A4AE' : PALETTE.gold);
 
     const displayStr = hasVal
       ? `${prefix}${C.fmt(rawVal * k, decimals)}${suffix ? ' ' + suffix : ''}`
       : String(data.display || '');
+    const titleCol = isSerious ? '#ECEFF1' : PALETTE.gold;
+    const ringCol = isSerious ? '#CFD8DC' : PALETTE.gold;
+    const ringTrack = isSerious ? 'rgba(207,216,220,.3)' : 'rgba(255,194,46,.35)';
 
     if (isVert) {
-      if (hasText(title)) popWrap(title, safe.cx, 220, 68, PALETTE.gold, p(t, 0.05, 0.45), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      // Orbiting hero ring
+      if (hasText(title)) popWrap(title, safe.cx, 220, 68, titleCol, p(t, 0, 0.3), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
       at(safe.cx, 660, () => {
-        ci(0, 0, 290, 'rgba(255,255,255,.06)', 'rgba(255,194,46,.35)', 10);
+        ci(0, 0, 290, 'rgba(255,255,255,.06)', ringTrack, 10);
         c.beginPath();
         c.arc(0, 0, 290, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
-        c.strokeStyle = PALETTE.gold;
+        c.strokeStyle = ringCol;
         c.lineWidth = 22;
         c.lineCap = 'round';
         c.stroke();
         txFit(displayStr, 0, 42, 138, PALETTE.white, 510, 'center', 'Rama', 44, true);
       }, 0, pulse);
       if (hasText(subtitle)) popWrap(subtitle, safe.cx, 1085, 50, PALETTE.cream, p(t, sTime(cues, 1, dur, 0.38), sTime(cues, 1, dur, 0.38) + 0.45), safe.width, 'center', 'Noto', { maxLines: 3, trackKey: true });
-      if (data.show_character !== false) CH.roleCharacter(K, role, safe.cx, floorY + 8, 0.72, t, { mood: 1, wave: 1 });
+      if (data.show_character !== false) {
+        if (role === 'granny') {
+          CH.granny(K, safe.cx, floorY + 8, 0.88, t, { expression: expr, wave: 0 });
+        } else {
+          CH.roleCharacter(K, role, safe.cx, floorY + 8, 0.72, t, { mood: isSerious ? -1 : 1, wave: isSerious ? 0 : 1 });
+        }
+      }
     } else {
-      if (hasText(title)) popWrap(title, 120, 215, 78, PALETTE.gold, p(t, 0.05, 0.45), 1100, 'left', 'Rama', { maxLines: 2, trackKey: true });
+      if (hasText(title)) popWrap(title, 120, 215, 78, titleCol, p(t, 0, 0.3), 1100, 'left', 'Rama', { maxLines: 2, trackKey: true });
       at(720, 580, () => {
-        ci(0, 0, 295, 'rgba(255,255,255,.06)', 'rgba(255,194,46,.32)', 10);
+        ci(0, 0, 295, 'rgba(255,255,255,.06)', ringTrack, 10);
         c.beginPath();
         c.arc(0, 0, 295, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
-        c.strokeStyle = PALETTE.gold;
+        c.strokeStyle = ringCol;
         c.lineWidth = 22;
         c.lineCap = 'round';
         c.stroke();
         txFit(displayStr, 0, 44, 148, PALETTE.white, 520, 'center', 'Rama', 48, true);
       }, 0, pulse);
       if (hasText(subtitle)) popWrap(subtitle, 1090, 520, 56, PALETTE.cream, p(t, sTime(cues, 1, dur, 0.35), sTime(cues, 1, dur, 0.35) + 0.45), 500, 'left', 'Noto', { maxLines: 4, trackKey: true });
-      if (data.show_character !== false) CH.roleCharacter(K, role, 1705, floorY + 10, 1.0, t, { mood: 1, wave: 1 });
+      if (data.show_character !== false) {
+        if (role === 'granny') {
+          CH.granny(K, 1705, floorY + 10, 1.04, t, { expression: expr, wave: 0 });
+        } else {
+          CH.roleCharacter(K, role, 1705, floorY + 10, 1.0, t, { mood: isSerious ? -1 : 1, wave: isSerious ? 0 : 1 });
+        }
+      }
     }
   };
 
@@ -453,20 +473,9 @@
       : (sArr[activeIdx]?.text || '');
 
     const isSerious = String(data.mood || '').toLowerCase() === 'serious';
-    let floorY;
-    if (isSerious) {
-      const { c, W, H } = K;
-      const g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#455A64');
-      g.addColorStop(1, '#263238');
-      c.fillStyle = g;
-      c.fillRect(0, 0, W, H);
-      floorY = isVert ? H - 300 : H - 150;
-      c.fillStyle = '#1E272C';
-      c.fillRect(0, floorY, W, H - floorY);
-    } else {
-      floorY = BG.bgIndigoRays(K, t, isVert ? safe.cx : 1380, isVert ? 860 : 540);
-    }
+    const floorY = isSerious
+      ? BG.bgSeriousSlate(K, t)
+      : BG.bgIndigoRays(K, t, isVert ? safe.cx : 1380, isVert ? 860 : 540);
     drawTag(K, data, PALETTE.gold);
     const charMood = isSerious ? -1 : (typeof data.mood === 'number' ? data.mood : 1);
     const charWave = isSerious ? 0 : (data.wave ?? (t < 2.2 ? 1 : 0));

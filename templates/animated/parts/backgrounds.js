@@ -190,6 +190,24 @@
     c.fillRect(0, 0, W, K.isVert ? 26 : 18);
   }
 
+  function bgSeriousSlate(K, t) {
+    const { c, W, H, ci } = K;
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#455A64');
+    g.addColorStop(1, '#263238');
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+    // Subtle slow drifting soft light circles so frames stay dignified yet alive
+    const drift = (t * 10) % 240;
+    for (let i = 0; i < 6; i++) {
+      ci((i * 260 + drift) % (W + 120) - 60, (i % 3) * (H * 0.28) + 180, 120 + (i % 2) * 40, 'rgba(236,239,241,0.03)');
+    }
+    const floorY = K.isVert ? H - 350 : H - 130;
+    c.fillStyle = '#1C252A';
+    c.fillRect(0, floorY, W, H - floorY);
+    return floorY;
+  }
+
   root.PP_BG = {
     bgIndigoRays,
     bgTealHills,
@@ -197,6 +215,7 @@
     bgAmberFloor,
     bgNavyCourt,
     bgDeepTealGrid,
-    bgWarmPaper
+    bgWarmPaper,
+    bgSeriousSlate
   };
 })(window);

@@ -185,8 +185,110 @@ export function evaluateDerivedFormula(formula = '', inputs = {}) {
   return result;
 }
 
+export const FIXED_DERIVED_CONSTANTS = Object.freeze(new Set([365, 12, 100, 525600]));
+
+const UNIT_MULTIPLIERS = [
+  { re: /(crores?|cr\.?|కోట్ల|కోట్లు|కోటి)/iu, factor: 1e7 },
+  { re: /(lakhs?|lacs?|లక్షల|లక్షలు|లక్ష)/iu, factor: 1e5 },
+  { re: /(thousands?|వేల|వేలు|వేయి)/iu, factor: 1e3 }
+];
+
+/** Parse numeric strings with optional Indian unit words (crore/lakh/thousand, కోటి/లక్ష/వేయి). */
+export function parseIndianNumberWithUnit(raw) {
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+  const s = String(raw ?? '').trim();
+  if (!s) return NaN;
+  const m = s.match(/([+-]?\d[\d,]*(?:\.\d+)?)\s*([a-zA-Z\u0C00-\u0C7F.]+)?/u);
+  if (!m) return NaN;
+  const base = Number(m[1].replace(/,/g, ''));
+  if (!Number.isFinite(base)) return NaN;
+  const unit = m[2] || '';
+  for (const u of UNIT_MULTIPLIERS) {
+    if (u.re.test(unit)) return base * u.factor;
+  }
+  return base;
+}
+
+/** Collect every verified numeric value from non-derived claims, including unit-converted values. */
+export function extractClaimNumericSet(claims = []) {
+  const vals = [];
+  for (const c of claims || []) {
+    if (!c || c.type === 'derived') continue;
+    if (c.value !== undefined && c.value !== null && c.value !== '') {
+      const n = parseIndianNumberWithUnit(c.unit ? `${c.value} ${c.unit}` : c.value);
+      if (Number.isFinite(n)) vals.push(n);
+    }
+    const text = `${c.text || ''} ${c.source_quote || ''}`;
+    for (const m of text.matchAll(/(\d[\d,]*(?:\.\d+)?)(?:\s*(crores?|cr\.?|lakhs?|lacs?|thousands?|కోట్ల|కోట్లు|కోటి|లక్షల|లక్షలు|లక్ష|వేల|వేలు|వేయి))?/giu)) {
+      const base = Number(m[1].replace(/,/g, ''));
+      if (!Number.isFinite(base)) continue;
+      vals.push(base);
+      const unit = m[2] || '';
+      if (unit) {
+        for (const u of UNIT_MULTIPLIERS) {
+          if (u.re.test(unit)) {
+            vals.push(base * u.factor);
+            break;
+          }
+        }
+      }
+    }
+  }
+  return vals;
+}
+
+function approxEqual(a, b) {
+  return Math.abs(a - b) <= Math.max(0.01, Math.abs(b) * 1e-4);
+}
+
+function getAssumptionEntries(assumptions) {
+  const out = [];
+  if (Array.isArray(assumptions)) {
+    for (const a of assumptions) {
+      if (!a || typeof a !== 'object') continue;
+      const key = String(a.key || a.name || '').trim();
+      const val = parseIndianNumberWithUnit(a.value);
+      const label = String(a.label || a.note || a.reason || a.description || '').trim();
+      if (Number.isFinite(val) && label) out.push({ key, value: val, label });
+    }
+  } else if (assumptions && typeof assumptions === 'object') {
+    for (const [k, v] of Object.entries(assumptions)) {
+      if (v && typeof v === 'object') {
+        const val = parseIndianNumberWithUnit(v.value);
+        const label = String(v.label || v.note || v.reason || v.description || '').trim();
+        if (Number.isFinite(val) && label) out.push({ key: k, value: val, label });
+      }
+    }
+  }
+  return out;
+}
+
+/** Validate that every derived input matches a verified claim, config pension unit, fixed constant, or labelled assumption. */
+export function validateDerivedInputs(claim = {}, { claims = [], pensionUnit = 4000, assumptions = [] } = {}) {
+  const inputs = claim.inputs || {};
+  const claimVals = extractClaimNumericSet(claims);
+  const labelledAssumptions = getAssumptionEntries(assumptions);
+
+  for (const [k, rawVal] of Object.entries(inputs)) {
+    const num = parseIndianNumberWithUnit(rawVal);
+    if (!Number.isFinite(num)) {
+      return { ok: false, reason: `Derived input "${k}" is not a valid finite number.` };
+    }
+    if (FIXED_DERIVED_CONSTANTS.has(num)) continue;
+    if (Number.isFinite(pensionUnit) && pensionUnit > 0 && approxEqual(num, pensionUnit)) continue;
+    if (claimVals.some((cv) => approxEqual(num, cv))) continue;
+    if (labelledAssumptions.some((a) => (!a.key || a.key === k) && approxEqual(num, a.value))) continue;
+
+    return {
+      ok: false,
+      reason: `Derived input "${k}=${num}" does not match any verified claim, config pension unit (${pensionUnit}), fixed constant (365/12/100/525600), or labelled assumption.`
+    };
+  }
+  return { ok: true };
+}
+
 /** Validate a derived claim: formula + verified inputs + code calculation + stated rounding. */
-export function validateDerivedClaim(claim = {}) {
+export function validateDerivedClaim(claim = {}, context = null) {
   if (claim?.type !== 'derived') return { ok: true, isDerived: false };
   if (!String(claim.formula || '').trim()) {
     return { ok: false, isDerived: true, reason: 'Derived claim missing "formula".' };
@@ -194,14 +296,32 @@ export function validateDerivedClaim(claim = {}) {
   if (!claim.inputs || typeof claim.inputs !== 'object' || Object.keys(claim.inputs).length === 0) {
     return { ok: false, isDerived: true, reason: 'Derived claim missing "inputs" object.' };
   }
-  const expected = Number(String(claim.value ?? '').replace(/[,₹\s]/g, ''));
+
+  // Convert crore/lakh/thousand inputs in code before verifying/evaluating
+  const normalizedInputs = {};
+  for (const [k, rawVal] of Object.entries(claim.inputs)) {
+    const n = parseIndianNumberWithUnit(rawVal);
+    if (!Number.isFinite(n)) {
+      return { ok: false, isDerived: true, reason: `Derived claim input "${k}" is not a valid finite number.` };
+    }
+    normalizedInputs[k] = n;
+  }
+
+  if (context && Array.isArray(context.claims)) {
+    const inCheck = validateDerivedInputs({ ...claim, inputs: normalizedInputs }, context);
+    if (!inCheck.ok) {
+      return { ok: false, isDerived: true, reason: inCheck.reason };
+    }
+  }
+
+  const expected = parseIndianNumberWithUnit(claim.value);
   if (!Number.isFinite(expected)) {
     return { ok: false, isDerived: true, reason: 'Derived claim missing numeric "value".' };
   }
 
   let computed;
   try {
-    computed = evaluateDerivedFormula(claim.formula, claim.inputs);
+    computed = evaluateDerivedFormula(claim.formula, normalizedInputs);
   } catch (err) {
     return { ok: false, isDerived: true, reason: err.message };
   }
