@@ -8,12 +8,25 @@
   "setting": "home",
   "topic": "cyber_fraud",
   "publish_date": "2026-12-28",
-  "title": "పోయిన ₹100లో తిరిగొచ్చింది 37 పైసలే!",
-  "thumbnail_text": "₹100లో 37 పైసలే!",
+  "title": "ఒక్క బటన్.. లక్షా 70 వేలు మాయం!",
+  "thumbnail_text": "₹1.70 లక్షలు\nమాయం!",
+  "cover": {
+    "top": "ఈ లింక్ నొక్కితే..",
+    "prop": "phone",
+    "prop_label": "కరెంట్ కట్!",
+    "prop_sub": "ఇప్పుడే నొక్కండి",
+    "expression": "shocked"
+  },
   "caption_extra": [
     "మరో ₹98 కోట్లు ఖాతాల్లో ఫ్రీజ్ చేశారు."
   ],
   "claims": [
+    {
+      "text": "నంద్యాలలో ఒక రిటైర్డ్ ఉద్యోగి, కరెంట్ కట్ చేస్తామన్న రాత్రి కాల్ నమ్మి లింక్ నొక్కితే 1.70 లక్షలు (లక్షా 70 వేలు) పోయాయి.",
+      "value": "1.70",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/cyber-fraudsters-swindle-815-crore-during-the-year-from-ap-people-1939557",
+      "source_quote": "₹1.70 lakh got siphoned off from his bank account"
+    },
     {
       "text": "2025లో ఏపీలో సైబర్ మోసాలకి పోయిన మొత్తం 815 కోట్లు.",
       "value": "815",
@@ -43,32 +56,91 @@
       ]
     },
     {
-      "type": "derived",
-      "text": "ప్రతి ₹100లో తిరిగొచ్చింది 37 పైసలు.",
-      "formula": "back/lost*100",
-      "inputs": {
-        "back": 3,
-        "lost": 815
-      },
-      "rounding": "to2",
-      "value": 0.37
+      "text": "అన్నమయ్య జిల్లాలో ఒక వ్యక్తి, ఏఐతో తయారు చేసిన స్నేహితుడి గొంతు నమ్మి 2 లక్షలు పంపారు.",
+      "value": "2",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/cyber-fraudsters-swindle-815-crore-during-the-year-from-ap-people-1939557",
+      "source_quote": "fraudsters recently used AI-based voice cloning technology to cheat a victim of ₹2 lakh"
     }
   ],
   "dialogue": [
     {
       "speaker": "avva",
       "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "అర్ధరాత్రి ఫోన్! ఈ లింక్ నొక్కకపోతే, ఇప్పుడే కరెంట్ కట్ అంట! నొక్కేయనా?",
+      "on_screen_text": "ఈ లింక్ నొక్కేయనా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "phone_scam",
+      "line": "ఆగు అవ్వా, నొక్కకు! నంద్యాలలో ఒక రిటైర్డ్ ఉద్యోగి ఇలాగే నొక్కారు. లక్షా 70 వేలు పోయాయి!",
+      "on_screen_text": "లక్షా 70 వేలు పోయాయి!",
+      "scene_data": {
+        "title": "ఆ లింక్ నొక్కకు!",
+        "caller_label": "కరెంట్ ఆఫీస్?",
+        "alert_sub": "లింక్ నొక్కకండి",
+        "stop_label": "ఆగండి",
+        "tips": [
+          "నంద్యాలలో ఒక్క లింక్‌తో",
+          "లక్షా 70 వేలు పోయాయి"
+        ],
+        "character": "granny"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "ఒక్క నొక్కుడికి లక్షా 70 వేలా? ఇంత ఖరీదైన బటన్ నేనెప్పుడూ చూడలేదు!",
+      "on_screen_text": "ఇంత ఖరీదైన బటన్ నేనెప్పుడూ చూడలేదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఇంకా భయంకరమైనది ఉంది అవ్వా! నీకు తెలిసినవాళ్ళ గొంతుతోనే ఫోన్ చేస్తారు!",
+      "on_screen_text": "తెలిసినవాళ్ళ గొంతుతోనే ఫోన్!",
+      "scene_data": {
+        "title": "కొత్త మోసం!",
+        "lines": [
+          "తెలిసినవాళ్ళ గొంతుతోనే ఫోన్ చేస్తారు!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
       "expression": "doubtful",
-      "line": "ఎవరో పోలీసునని ఫోన్ చేసి, డబ్బులు పంపమంటున్నాడు!",
-      "on_screen_text": "పోలీసునని ఫోన్.. డబ్బు పంపమంటున్నాడు!"
+      "line": "నా మనవడి గొంతుతోనా? వాడు రోజూ డబ్బు అడుగుతాడు. ఏది మోసమో ఎలా తెలుస్తుంది?",
+      "on_screen_text": "ఏది మోసమో ఎలా తెలుస్తుంది?"
     },
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "పంపకు అవ్వా! 2025లో ఏపీలో సైబర్ మోసాలకి పోయింది 815 కోట్లు. రికవరీ అయ్యింది 3 కోట్లే!",
-      "on_screen_text": "815 కోట్లు",
+      "line": "అన్నమయ్య జిల్లాలో ఒకాయన, స్నేహితుడి గొంతు నమ్మి 2 లక్షలు పంపారు. తీరా చూస్తే, అది ఏఐ గొంతు!",
+      "on_screen_text": "అది ఏఐ గొంతు!",
       "scene_data": {
-        "title": "2025లో పోయిన డబ్బు",
+        "title": "ఏఐ గొంతుతో మోసం",
+        "prefix": "₹",
+        "value": 2,
+        "display": "₹2",
+        "unit": "లక్షలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అయితే నేనొక ప్రశ్న అడుగుతా. నా పచ్చడి దొంగతనంగా తిన్నది ఎవరు? అసలు మనవడికే తెలుస్తుంది!",
+      "on_screen_text": "నా పచ్చడి దొంగతనంగా తిన్నది ఎవరు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "2025లో ఏపీలో సైబర్ మోసాలకి పోయింది 815 కోట్లు. రికవరీ 3 కోట్లే! మోసపోతే, వెంటనే 1930కి కాల్ చేయండి.",
+      "on_screen_text": "మోసపోతే 1930",
+      "scene_data": {
+        "title": "మోసపోతే వెంటనే 1930",
         "prefix": "₹",
         "value": 815,
         "display": "₹815",
@@ -77,34 +149,10 @@
     },
     {
       "speaker": "avva",
-      "scene": "avva_punchline",
-      "expression": "angry",
-      "line": "అంటే వంద పోతే, పావలా అర్ధా వచ్చిందన్నమాట! ఒరేయ్ దొంగ పోలీసూ, ఫోన్ పెట్టెయ్!",
-      "on_screen_text": "ఒరేయ్ దొంగ పోలీసూ, ఫోన్ పెట్టెయ్!"
-    },
-    {
-      "speaker": "narrator",
-      "scene": "phone_scam",
-      "line": "మోసపోతే వెంటనే 1930కి కాల్ చేయండి.",
-      "on_screen_text": "1930కి కాల్ చేయండి",
-      "scene_data": {
-        "title": "మోసపోతే వెంటనే 1930",
-        "caller_label": "దొంగ కాల్",
-        "alert_sub": "డబ్బు పంపకండి",
-        "stop_label": "ఆగండి",
-        "tips": [
-          "ఫోన్ పెట్టేయండి",
-          "1930కి కాల్ చేయండి"
-        ],
-        "character": "granny"
-      }
-    },
-    {
-      "speaker": "avva",
       "scene": "question_ending",
-      "expression": "proud",
-      "line": "మీ ఇంట్లో పెద్దవాళ్ళకి ఇప్పుడే పంపండి.",
-      "on_screen_text": "మీ ఇంట్లో పెద్దవాళ్ళకి ఇప్పుడే పంపండి."
+      "expression": "doubtful",
+      "line": "మీకు వచ్చిన వింత ఫోన్ కాల్ ఏంటి? కామెంట్‌లో చెప్పండి.",
+      "on_screen_text": "మీకు వచ్చిన వింత ఫోన్ కాల్ ఏంటి?"
     }
   ]
 }

@@ -13,6 +13,7 @@ import {
 import { checkSceneDataNumbersGrounded } from './scene_selector.mjs';
 import { checkSharedNeutralityPolicy, validateDerivedClaim } from './policy_rules.mjs';
 import { buildAvvaEpisode, validateAvvaScript } from './avva_lekka.mjs';
+import { buildCoverFromScript } from './cover_render.mjs';
 
 export const PERMANENT_FAILURE_STEPS = new Set(['schema', 'claims', 'policy', 'ai_fact_check', 'source_mismatch']);
 export const RETRYABLE_FAILURE_STEPS = new Set(['network', 'sources_network', 'gemini', 'ai_unavailable', 'voice', 'render']);
@@ -265,6 +266,9 @@ export function getScriptTextForChecks(script = {}) {
   return [
     script.title || '',
     script.thumbnail_text || '',
+    script.cover?.top || '',
+    script.cover?.prop_label || '',
+    script.cover?.prop_sub || '',
     script.avva_line || '',
     script.closing_question || '',
     ...(script.scenes || []).map((s) => [s.narration || '', s.on_screen_text || ''].join(' ')),
@@ -930,6 +934,7 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
   const isAvva = String(script.series || '').startsWith('avva_') || Array.isArray(script.dialogue);
   if (isAvva) {
     const ep = buildAvvaEpisode(script);
+    ep.cover = buildCoverFromScript(script, { badge: ep.series_badge });
     if (myView.mode === 'text_line' && myView.text) {
       ep.chapters.push({
         chapter_title: 'నా అభిప్రాయం',
@@ -990,6 +995,7 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
     district_te: script.district_te || 'ఆంధ్రప్రదేశ్',
     series_badge: script.series_badge || script.format,
     title_te: script.title,
+    cover: buildCoverFromScript(script, { badge: script.series_badge || 'పబ్లిక్ పంచ్' }),
     thumbnail: {
       pill: script.format,
       big_num: '',

@@ -8,8 +8,13 @@
   "setting": "tea_stall",
   "topic": "mla_assets",
   "publish_date": "2027-01-01",
-  "title": "ఎమ్మెల్యే అంత ఆస్తికి అవ్వకి ఎన్నేళ్ళు?",
+  "title": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే?",
   "thumbnail_text": "13,500 ఏళ్ళు!",
+  "cover": {
+    "top": "ఎమ్మెల్యే అంత ఆస్తికి..",
+    "prop": "coins",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65.07 కోట్లు (సుమారు 65 కోట్లు).",
@@ -33,6 +38,12 @@
       ]
     },
     {
+      "text": "ఏపీలో 27 మంది ఎమ్మెల్యేల ప్రకటిత ఆస్తి 100 కోట్లకు పైగా.",
+      "value": "27",
+      "source_url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+      "source_quote": "27 MLAs in Andhra Pradesh have assets exceeding Rs 100 crore"
+    },
+    {
       "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
       "value": 4000,
       "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
@@ -52,6 +63,18 @@
       },
       "rounding": "round",
       "value": 13556
+    },
+    {
+      "text": "ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి దేశ సగటుకి 3 రెట్లకి పైగా (మూడు రెట్లు).",
+      "value": "three times",
+      "source_url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+      "source_quote": "more than three times the national average"
+    },
+    {
+      "text": "ఎన్నికల అఫిడవిట్లలో ప్రకటించిన లెక్క.",
+      "value": "election affidavits",
+      "source_url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+      "source_quote": "analysing the election affidavits"
     }
   ],
   "avva_conversion": {
@@ -64,28 +87,28 @@
     {
       "speaker": "avva",
       "scene": "avva_reaction",
-      "expression": "doubtful",
-      "line": "మన ఎమ్మెల్యేల అంత ఆస్తి కావాలంటే, నా పెన్షన్ ఎన్నేళ్ళు దాచుకోవాలి?",
-      "on_screen_text": "ఎమ్మెల్యే అంత ఆస్తికి నాకు ఎన్నేళ్ళు?"
+      "expression": "proud",
+      "line": "నేనూ ఎమ్మెల్యే అంత ధనవంతురాలిని అవుతా! ఈ నెల నుంచి పెన్షన్ మొత్తం దాచుకుంటా!",
+      "on_screen_text": "నేనూ ఎమ్మెల్యే అంత ధనవంతురాలిని అవుతా!"
     },
     {
       "speaker": "narrator",
       "scene": "avva_slate",
-      "line": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65 కోట్లు. అంటే 13,500 ఏళ్ళు అవ్వా!",
-      "on_screen_text": "సగటు ప్రకటిత ఆస్తి"
+      "line": "సరే అవ్వా. ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65 కోట్లు. నువ్వు దాచాల్సింది, 13,500 ఏళ్ళు!",
+      "on_screen_text": "సగటు ఆస్తి 65 కోట్లు"
     },
     {
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "laughing",
-      "line": "అయితే ఇప్పుడే మొదలుపెడతా! ముందు కాస్త టీ ఇవ్వు.",
-      "on_screen_text": "ఇప్పుడే మొదలుపెడతా! ముందు టీ ఇవ్వు."
+      "line": "13,500 ఏళ్ళా? అయితే ఈ రోజు నుంచి టీ మానేస్తా. కాస్త తొందరగా అయిపోతుంది!",
+      "on_screen_text": "టీ మానేస్తా. కాస్త తొందరగా అయిపోతుంది!"
     },
     {
       "speaker": "narrator",
       "scene": "bar_race",
-      "line": "ఇది దేశంలోనే ఎక్కువ. దేశ సగటు 20 కోట్లే.",
-      "on_screen_text": "సగటు ప్రకటిత ఆస్తి",
+      "line": "ఆగు అవ్వా, ఇంకా ఉంది! ఇది దేశంలోనే అత్యధిక సగటు. దేశ సగటు 20 కోట్లే. మనది మూడు రెట్లకి పైగా!",
+      "on_screen_text": "దేశ సగటుకి మూడు రెట్లకి పైగా",
       "scene_data": {
         "title": "ఎమ్మెల్యేల సగటు ఆస్తి",
         "bars": [
@@ -97,7 +120,7 @@
           {
             "label": "దేశ సగటు",
             "value": 20.65,
-            "display": "₹20 కోట్లు"
+            "display": "₹20.65 కోట్లు"
           }
         ],
         "character": "granny"
@@ -105,10 +128,37 @@
     },
     {
       "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఒరేయ్, ఈ లెక్క నీకెవరు చెప్పారు? పక్కింటావిడ చెప్పిందా?",
+      "on_screen_text": "ఈ లెక్క నీకెవరు చెప్పారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "కాదు అవ్వా! ఎన్నికల అఫిడవిట్లలో, వాళ్ళే ప్రకటించిన లెక్క. 100 కోట్లు దాటినవాళ్ళే 27 మంది!",
+      "on_screen_text": "100 కోట్లు దాటినవాళ్ళు 27 మంది",
+      "scene_data": {
+        "title": "వాళ్ళే ప్రకటించిన లెక్క",
+        "lines": [
+          "100 కోట్లు దాటినవాళ్ళు 27 మంది"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "మా ఇంట్లోనూ ఒకటి దాటుతుంది. ప్రతి నెలా, పెన్షన్‌ని ఖర్చు దాటుతుంది!",
+      "on_screen_text": "మా ఇంట్లో పెన్షన్‌ని ఖర్చు దాటుతుంది!"
+    },
+    {
+      "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "ధనవంతులైతే బాగా పనిచేస్తారా?",
-      "on_screen_text": "ధనవంతులైతే బాగా పనిచేస్తారా?"
+      "line": "ఆస్తి ఉండటం తప్పు కాదు. కానీ, నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా, తెలియదా? ఒక్క మాటలో కామెంట్ చేయండి.",
+      "on_screen_text": "నా 4,000 విలువ వాళ్ళకి తెలుస్తుందా? తెలియదా?"
     }
   ]
 }

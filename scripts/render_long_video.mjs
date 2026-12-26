@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import { renderCoverPngs } from './lib/cover_render.mjs';
 import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authenticity.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
@@ -274,7 +275,13 @@ const bgDataUri =
     : '';
 const photoCreditOnly = bgDataUri && episode.bg_credit ? `ఫోటో: ${episode.bg_credit}` : '';
 
-// Render 1280x720 YouTube thumbnail
+// Queued scripts use the channel cover design: 1080x1920 for Shorts, 1280x720 for long videos.
+// Older episodes without `cover` keep the original 1280x720 template.
+if (episode.cover) {
+  const [tw, th] = height > width ? [1080, 1920] : [1280, 720];
+  await renderCoverPngs(episode.cover, [{ width: tw, height: th, outPath: OUT_THUMB }]);
+  console.log(`Generated ${tw}x${th} cover: ${OUT_THUMB}`);
+} else {
 const thumbBrowser = await chromium.launch({ headless: true });
 try {
   const thumbPage = await thumbBrowser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -310,6 +317,7 @@ try {
   console.log(`Generated YouTube thumbnail: ${OUT_THUMB}`);
 } finally {
   await thumbBrowser.close();
+}
 }
 
 const ffmpegBin = findFfmpeg();

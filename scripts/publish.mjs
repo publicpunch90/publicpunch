@@ -478,7 +478,7 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
   if (fs.existsSync(coverPath)) {
     try {
       const thumbBuf = fs.readFileSync(coverPath);
-      await fetchFn(
+      const thumbRes = await fetchFn(
         `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`,
         {
           method: 'POST',
@@ -490,6 +490,7 @@ async function publishReelToYouTube(data, caption, { reelPath, coverPath, env, f
           body: thumbBuf
         }
       );
+      console.log(`YouTube Short thumbnail: ${thumbRes?.ok ? 'set' : `not accepted (HTTP ${thumbRes?.status})`}.`);
     } catch (err) {
       console.log(`YouTube Short thumbnail upload skipped: ${err.message}`);
     }

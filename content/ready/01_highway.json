@@ -9,8 +9,13 @@
   "topic": "highway_cost",
   "publish_date": "2026-12-30",
   "expires_on": "2027-01-31",
-  "title": "ఒక్క మీటరు రోడ్డుకి ఇంత ఖర్చా?",
-  "thumbnail_text": "1 మీటరుకి ఎంత?",
+  "title": "ఒక్క మీటరు రోడ్డుకి తొమ్మిదేళ్ళ పెన్షన్!",
+  "thumbnail_text": "₹4.5 లక్షలు!",
+  "cover": {
+    "top": "ఒక్క మీటరు రోడ్డుకి..",
+    "prop": "coins",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "హైదరాబాద్–విజయవాడ హైవే విస్తరణ అంచనా వ్యయం 10,287 కోట్లు.",
@@ -23,6 +28,12 @@
       "value": "226.30",
       "source_url": "https://www.andhrajyothy.com/2026/mukhyaamshalu/abn-andhrajyothy-breaking-news-and-live-updates-in-telugu-news-25th-december-2026-kjr-3754.html",
       "source_quote": "226.30 కి.మీ. మేర ఆరు వరుసలుగా"
+    },
+    {
+      "text": "ప్రయాణ సమయం 4.5 గంటల నుంచి 3 గంటలకు తగ్గుతుందని చెప్తున్నారు.",
+      "value": "4.5",
+      "source_url": "https://www.andhrajyothy.com/2026/mukhyaamshalu/abn-andhrajyothy-breaking-news-and-live-updates-in-telugu-news-25th-december-2026-kjr-3754.html",
+      "source_quote": "ప్రయాణ సమయం 4.5 గంటల నుంచి 3 గంటలకు తగ్గింపు"
     },
     {
       "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
@@ -45,6 +56,28 @@
       },
       "rounding": "to1",
       "value": 9.5
+    },
+    {
+      "type": "derived",
+      "text": "1 కిలోమీటరుకి సుమారు ₹45 కోట్లు.",
+      "formula": "cost/km",
+      "inputs": {
+        "cost": 10287.08,
+        "km": 226.3
+      },
+      "rounding": "to1",
+      "value": 45.5
+    },
+    {
+      "type": "derived",
+      "text": "ఆదా అయ్యే సమయం 1.5 గంటలు (గంటన్నర).",
+      "formula": "before-after",
+      "inputs": {
+        "before": 4.5,
+        "after": 3
+      },
+      "rounding": "to1",
+      "value": 1.5
     }
   ],
   "avva_conversion": {
@@ -56,8 +89,41 @@
   "dialogue": [
     {
       "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అవ్వా, ఒక్క మీటరు హైవేకి ఎంత ఖర్చవుతుందో చెప్పు చూద్దాం!",
+      "on_screen_text": "1 మీటరు హైవేకి ఎంత ఖర్చు?",
+      "scene_data": {
+        "title": "అవ్వకి ఒక ప్రశ్న",
+        "lines": [
+          "1 మీటరు హైవేకి ఎంత ఖర్చు?"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "ఒక్క మీటరా? నా కర్రంత పొడవు! నా ఒక నెల పెన్షన్ చాలదూ?",
+      "on_screen_text": "నా ఒక నెల పెన్షన్ చాలదూ?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "నెల కాదు అవ్వా. తొమ్మిదేళ్ళ పెన్షన్! ఒక్క మీటరుకి సుమారు నాలుగున్నర లక్షలు.",
+      "on_screen_text": "1 మీటరు రోడ్డు ఖర్చు"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అమ్మో! అయితే ఈ రోడ్డు మీద చెప్పులు విప్పి నడవాలి!",
+      "on_screen_text": "ఈ రోడ్డు మీద చెప్పులు విప్పి నడవాలి!"
+    },
+    {
+      "speaker": "narrator",
       "scene": "big_number",
-      "line": "హైదరాబాద్–విజయవాడ హైవే విస్తరణకి 10,287 కోట్లు!",
+      "line": "ఇది హైదరాబాద్–విజయవాడ హైవే విస్తరణ. మొత్తం అంచనా 10,287 కోట్లు. ఒక్క కిలోమీటరుకే సుమారు 45 కోట్లు!",
       "on_screen_text": "₹10,287 కోట్లు",
       "scene_data": {
         "title": "హైదరాబాద్–విజయవాడ హైవే",
@@ -71,28 +137,35 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "doubtful",
-      "line": "అంత పెద్ద లెక్క నాకొద్దు. నా లెక్కలో చెప్పు!",
-      "on_screen_text": "నా లెక్కలో చెప్పు!"
+      "line": "ఇంత డబ్బు పోస్తే, మనకి ఏం మిగులుతుంది?",
+      "on_screen_text": "మనకి ఏం మిగులుతుంది?"
     },
     {
       "speaker": "narrator",
-      "scene": "avva_slate",
-      "line": "ఒక్క మీటరుకి, నీ తొమ్మిదేళ్ళ పెన్షన్ అవ్వా!",
-      "on_screen_text": "1 మీటరు రోడ్డు ఖర్చు"
+      "scene": "character_talking",
+      "line": "సమయం మిగులుతుంది అవ్వా! నాలుగున్నర గంటల ప్రయాణం, మూడు గంటలకి తగ్గుతుందంటున్నారు.",
+      "on_screen_text": "4.5 గంటల నుంచి 3 గంటలకి",
+      "scene_data": {
+        "title": "ప్రయాణ సమయం",
+        "lines": [
+          "4.5 గంటల నుంచి 3 గంటలకి"
+        ],
+        "character": "officer"
+      }
     },
     {
       "speaker": "avva",
       "scene": "avva_punchline",
-      "expression": "shocked",
-      "line": "ఒక్క మీటరుకా?! అయితే ఆ రోడ్డు ఎన్నేళ్ళు ఉంటుందో కూడా చెప్పమను!",
-      "on_screen_text": "ఆ రోడ్డు ఎన్నేళ్ళు ఉంటుందో కూడా చెప్పమను!"
+      "expression": "laughing",
+      "line": "గంటన్నర మిగులుతుందా? మా ఊళ్ళో బస్సు కోసం ఎదురు చూడటానికే, అది సరిపోతుంది!",
+      "on_screen_text": "బస్సు కోసం ఎదురు చూడటానికే సరిపోతుంది!"
     },
     {
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "ఈ ఖర్చు సరైనదేనా?",
-      "on_screen_text": "ఈ ఖర్చు సరైనదేనా?"
+      "line": "పెద్ద రోడ్డు మంచిదే. మరి మా ఊరి గుంతల రోడ్డు ఎప్పుడు? మీ ఊరి రోడ్డు ఎలా ఉంది? కామెంట్‌లో చెప్పండి.",
+      "on_screen_text": "మీ ఊరి రోడ్డు ఎలా ఉంది?"
     }
   ]
 }

@@ -8,28 +8,39 @@
   "setting": "school",
   "topic": "schools",
   "publish_date": "2027-01-05",
-  "title": "ఈ బడిలో టీచర్ ఒక్కరే!",
-  "thumbnail_text": "ఒక్కరే టీచర్!",
+  "title": "హెడ్‌మాస్టర్, లెక్కల మాస్టర్.. అందరూ ఒక్కరే!",
+  "thumbnail_text": "బడి మొత్తానికి\nఒక్కరే!",
+  "cover": {
+    "top": "16,357 బడుల్లో..",
+    "prop": "question",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్.",
       "value": "16357",
       "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ls-data-reveals-16357-government-schools-in-ap-run-with-just-one-teacher-1975074",
       "source_quote": "16,357 government schools in Andhra Pradesh are functioning with just one teacher"
+    },
+    {
+      "text": "దేశ సగటు: ప్రాథమిక బడుల్లో 19 మంది పిల్లలకి 1 టీచర్.",
+      "value": "19:1",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ls-data-reveals-16357-government-schools-in-ap-run-with-just-one-teacher-1975074",
+      "source_quote": "national average PTR stands at 19:1 at the primary level"
     }
   ],
   "dialogue": [
     {
       "speaker": "avva",
       "scene": "avva_reaction",
-      "expression": "doubtful",
-      "line": "మా మనవడి బడిలో అన్ని తరగతులకీ ఒక్కరే టీచర్. మా ఊళ్ళోనేనా ఇలా?",
-      "on_screen_text": "అన్ని తరగతులకీ ఒక్కరే టీచర్!"
+      "expression": "proud",
+      "line": "మా మనవడి బడిలో హెడ్‌మాస్టర్, లెక్కల మాస్టర్, తెలుగు మాస్టర్, అందరూ ఉన్నారు. కానీ, అందరూ ఒక్కరే!",
+      "on_screen_text": "హెడ్‌మాస్టర్, లెక్కల మాస్టర్.. అందరూ ఒక్కరే!"
     },
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "కాదు అవ్వా! ఏపీలో 16,357 ప్రభుత్వ బడుల్లో ఒక్కరే టీచర్!",
+      "line": "మీ ఊళ్ళోనే కాదు అవ్వా. ఏపీలో 16,357 ప్రభుత్వ బడుల్లో, ఉన్నది ఒక్కరే టీచర్!",
       "on_screen_text": "16,357 బడులు",
       "scene_data": {
         "title": "ఒక్కరే టీచర్ ఉన్న బడులు",
@@ -42,15 +53,55 @@
     {
       "speaker": "avva",
       "scene": "avva_punchline",
-      "expression": "shocked",
-      "line": "ఆ టీచర్‌కి జ్వరం వస్తే, బడికే జ్వరం వచ్చినట్టు కదా!",
-      "on_screen_text": "టీచర్‌కి జ్వరం వస్తే, బడికే జ్వరం!"
+      "expression": "laughing",
+      "line": "అందుకేనా, మావాడు రోజూ పొద్దున్నే అడుగుతాడు. మాస్టారు తుమ్మారా అని!",
+      "on_screen_text": "మావాడు రోజూ అడుగుతాడు.. మాస్టారు తుమ్మారా అని!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "నవ్వొస్తుంది అవ్వా. కానీ ఆయన సెలవు పెడితే, ఆ రోజు పాఠం ఎవరు చెప్పాలి?",
+      "on_screen_text": "ఆ రోజు పాఠం ఎవరు చెప్పాలి?",
+      "scene_data": {
+        "title": "టీచర్ సెలవు పెడితే?",
+        "lines": [
+          "ఆ రోజు పాఠం ఎవరు చెప్పాలి?"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "అంటే ఆయనకి జ్వరం వస్తే, బడి మొత్తానికి జ్వరం వచ్చినట్టే కదా!",
+      "on_screen_text": "మాస్టారికి జ్వరం వస్తే, బడికే జ్వరం!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "దేశ సగటు చూస్తే, ప్రాథమిక బడుల్లో 19 మంది పిల్లలకి ఒక టీచర్. కానీ ఇక్కడ, అన్ని తరగతులకీ ఒక్కరే!",
+      "on_screen_text": "19 మందికి ఒక టీచర్",
+      "scene_data": {
+        "title": "దేశ సగటు: ఒక టీచర్‌కి",
+        "prefix": "",
+        "value": 19,
+        "display": "19",
+        "unit": "మంది పిల్లలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "ఒక తరగతికి అ ఆ, ఇంకో తరగతికి లెక్కలు, ఒకేసారి! పాపం, మాస్టారికి రెండు నోళ్ళు కావాలి!",
+      "on_screen_text": "మాస్టారికి రెండు నోళ్ళు కావాలి!"
     },
     {
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు?",
+      "line": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు? ఊరి పేరుతో కామెంట్ చేయండి.",
       "on_screen_text": "మీ ఊరి బడిలో ఎంతమంది టీచర్లు?"
     }
   ]

@@ -239,8 +239,8 @@ async function main() {
     } else {
       // Short: ensure 1080x1920 cover.png exists, pass full title/key_lines/question/sources for caption
       const coverOut = path.resolve('output/cover.png');
-      const shortThumb = path.join(outDir, 'chapter_1.png');
-      if (fs.existsSync(shortThumb)) {
+      const shortThumb = [outThumb, path.join(outDir, 'chapter_1.png')].find((p) => fs.existsSync(p));
+      if (shortThumb) {
         fs.copyFileSync(shortThumb, coverOut);
       } else if (fs.existsSync(outVideo)) {
         execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '0.05', '-i', outVideo, '-frames:v', '1', coverOut]);

@@ -15,8 +15,13 @@
   ],
   "topic": "road_safety",
   "publish_date": "2026-12-31",
-  "title": "రోజుకు 20 మంది ఇంటికి తిరిగి రాలేదు",
-  "thumbnail_text": "హెల్మెట్ ఏది?",
+  "title": "వడ్డించిన కంచం అలాగే ఉంది..",
+  "thumbnail_text": "ఇంకా ఇంటికి\nరాలేదు..",
+  "cover": {
+    "top": "ఇప్పుడే వస్తానన్నాడు",
+    "prop": "none",
+    "expression": "worried"
+  },
   "claims": [
     {
       "text": "2026లో ఏపీ రోడ్డు ప్రమాదాల్లో 7,529 మంది చనిపోయారు.",
@@ -34,6 +39,18 @@
       },
       "rounding": "floor",
       "value": 21
+    },
+    {
+      "text": "ఎక్కువ మంది చనిపోయింది బైక్ (ద్విచక్ర వాహన) ప్రమాదాల్లోనే.",
+      "value": "Two-wheeler",
+      "source_url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
+      "source_quote": "Two-wheeler accidents contributed to the highest number of fatalities"
+    },
+    {
+      "text": "2026లో ఏపీలో 16,724 రోడ్డు ప్రమాదాలు.",
+      "value": "16724",
+      "source_url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
+      "source_quote": "The State reported 16,724 road accidents during the year"
     }
   ],
   "dialogue": [
@@ -41,13 +58,13 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "ఒరేయ్, హెల్మెట్ ఏదిరా?",
-      "on_screen_text": "ఒరేయ్, హెల్మెట్ ఏదిరా?"
+      "line": "అన్నం వడ్డించి పెట్టాను. ఇప్పుడే వస్తానన్నాడు. ఇంకా రాలేదు. ఫోన్ కూడా ఎత్తడం లేదు!",
+      "on_screen_text": "ఇప్పుడే వస్తానన్నాడు. ఇంకా రాలేదు."
     },
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "2026లో ఏపీ రోడ్లపై 7,529 మంది చనిపోయారు. అంటే రోజుకు 20 మందికి పైగా.",
+      "line": "2026లో ఏపీలో 16,724 రోడ్డు ప్రమాదాలు. 7,529 మంది చనిపోయారు. అంటే, రోజుకు 20 మందికి పైగా.",
       "on_screen_text": "7,529 మంది",
       "scene_data": {
         "title": "2026లో ఏపీ రోడ్లపై",
@@ -61,28 +78,42 @@
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "sad",
-      "line": "వాళ్ళ ఇంట్లో కూడా, ఎవరో ఒకరు తలుపు దగ్గర ఎదురు చూసే ఉంటారు.",
-      "on_screen_text": "వాళ్ళ కోసం కూడా ఎవరో ఎదురు చూసే ఉంటారు."
+      "line": "వాళ్ళు కూడా, ఇప్పుడే వస్తానని చెప్పే వెళ్ళి ఉంటారు. వాళ్ళ కంచాలు ఇంకా ఎదురు చూస్తూనే ఉంటాయి.",
+      "on_screen_text": "ఇప్పుడే వస్తానని చెప్పే వెళ్ళి ఉంటారు."
     },
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "హెల్మెట్ పెట్టుకోండి. ఎవరో మీ కోసం ఎదురు చూస్తున్నారు.",
-      "on_screen_text": "హెల్మెట్ పెట్టుకోండి",
+      "line": "ఎక్కువ మంది చనిపోయింది బైక్ ప్రమాదాల్లోనే అవ్వా. హెల్మెట్ బండికి కాదు, తలకి పెట్టుకోవాలి.",
+      "on_screen_text": "హెల్మెట్ తలకి పెట్టుకోండి",
       "scene_data": {
         "title": "హెల్మెట్ పెట్టుకోండి",
         "lines": [
-          "ఎవరో మీ కోసం ఎదురు చూస్తున్నారు"
+          "హెల్మెట్ బండికి కాదు, తలకి!"
         ],
         "character": "officer"
       }
     },
     {
       "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "మావాడూ అంతే. పక్క వీధికేగా, హెల్మెట్ ఎందుకు అంటాడు!",
+      "on_screen_text": "పక్క వీధికేగా, హెల్మెట్ ఎందుకు అంటాడు!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "worried",
+      "line": "అదిగో, బండి చప్పుడు! వచ్చాడు. ఒరేయ్, అన్నం తర్వాత. ముందు చెప్పు, హెల్మెట్ పెట్టుకున్నావా?",
+      "on_screen_text": "ముందు చెప్పు, హెల్మెట్ పెట్టుకున్నావా?"
+    },
+    {
+      "speaker": "avva",
       "scene": "question_ending",
       "expression": "worried",
-      "line": "మీ వాళ్ళకి ఇది పంపండి.",
-      "on_screen_text": "మీ వాళ్ళకి ఇది పంపండి."
+      "line": "మీ కోసం ఇంట్లో ఎదురు చూసేది ఎవరు? కామెంట్‌లో రాయండి. బయలుదేరే ముందు, వాళ్ళని గుర్తు చేసుకోండి.",
+      "on_screen_text": "మీ కోసం ఇంట్లో ఎదురు చూసేది ఎవరు?"
     }
   ]
 }

@@ -8,8 +8,13 @@
   "setting": "bank",
   "topic": "unclaimed_deposits",
   "publish_date": "2026-12-29",
-  "title": "మీ తాతగారి డబ్బు బ్యాంకులో ఉందా?",
-  "thumbnail_text": "₹98,073 కోట్లు ఎవరివి?",
+  "title": "మా ఆయన చెప్పకుండా పోయిన రహస్యం!",
+  "thumbnail_text": "₹98,073 కోట్లు\nఎవరివి?",
+  "cover": {
+    "top": "బ్యాంకుల్లో మర్చిపోయిన డబ్బు",
+    "prop": "question",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "ఎవరూ అడగని బ్యాంకు డిపాజిట్లు 98,073 కోట్లు (సుమారు 98 వేల కోట్లు).",
@@ -22,6 +27,18 @@
       "value": "UDGAM",
       "source_url": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
       "source_quote": "UDGAM is only a centralised search portal for unclaimed deposits"
+    },
+    {
+      "text": "ఉద్గమ్‌లో 30 బ్యాంకులు ఉన్నాయి.",
+      "value": "30",
+      "source_url": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
+      "source_quote": "30 banks are currently part of UDGAM"
+    },
+    {
+      "text": "2026 జూన్ 30 నాటికి ఎవరూ అడగని ఆర్థిక ఆస్తుల్లో 7,320 కోట్లు అసలు యజమానులకి తిరిగొచ్చాయి.",
+      "value": "7320",
+      "source_url": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
+      "source_quote": "unclaimed financial assets worth ₹7,320 crore had been successfully restituted to their rightful owners"
     }
   ],
   "dialogue": [
@@ -29,13 +46,13 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "మా ఆయన బ్యాంకులో డబ్బు దాచానన్నాడు. ఎక్కడ దాచాడో చెప్పకుండా పోయాడు!",
-      "on_screen_text": "డబ్బు ఎక్కడ దాచాడో చెప్పకుండా పోయాడు!"
+      "line": "మా ఆయన ఒక రహస్యం చెప్పకుండానే పోయాడు. ఏ బ్యాంకులో డబ్బు దాచాడో!",
+      "on_screen_text": "ఏ బ్యాంకులో డబ్బు దాచాడో!"
     },
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "నువ్వొక్కదానివే కాదు అవ్వా. దేశంలో ఎవరూ అడగని బ్యాంకు డబ్బు 98 వేల కోట్లు!",
+      "line": "నీ ఒక్కదాని కథే కాదు అవ్వా. దేశంలో ఎవరూ అడగని బ్యాంకు డబ్బు, 98 వేల కోట్లు!",
       "on_screen_text": "98 వేల కోట్లు",
       "scene_data": {
         "title": "ఎవరూ అడగని బ్యాంకు డబ్బు",
@@ -49,29 +66,55 @@
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "shocked",
-      "line": "అమ్మో! మరి నాది ఎలా వెతకాలి?",
-      "on_screen_text": "మరి నాది ఎలా వెతకాలి?"
+      "line": "అమ్మో! అయితే భార్యకి చెప్పకుండా దాచింది, మా ఆయన ఒక్కడే కాదన్నమాట!",
+      "on_screen_text": "చెప్పకుండా దాచింది మా ఆయన ఒక్కడే కాదన్నమాట!"
     },
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "ఆర్‌బీఐ ఉద్గమ్ పోర్టల్‌లో పేరుతో వెతకొచ్చు. దొరికితే ఆ బ్యాంకుకే వెళ్ళి అడగాలి.",
-      "on_screen_text": "ఉద్గమ్ పోర్టల్",
+      "line": "ఆ రహస్యం కనిపెట్టే దారి ఉంది! ఆర్‌బీఐ ఉద్గమ్ పోర్టల్‌లో, 30 బ్యాంకుల్లో ఒకేసారి వెతకొచ్చు.",
+      "on_screen_text": "ఉద్గమ్ పోర్టల్‌లో వెతకండి",
       "scene_data": {
         "title": "ఆర్‌బీఐ ఉద్గమ్ పోర్టల్",
         "lines": [
-          "పేరుతో వెతకండి",
-          "దొరికితే బ్యాంకులో అడగండి"
+          "30 బ్యాంకుల్లో ఒకేసారి వెతకండి"
         ],
         "character": "officer"
       }
     },
     {
       "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "వెతికితే నిజంగా తిరిగొస్తుందా? లేక, ఫోటోలో మా ఆయనలా, నవ్వి ఊరుకుంటారా?",
+      "on_screen_text": "నిజంగా తిరిగొస్తుందా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "వస్తుంది అవ్వా! ఇలా మర్చిపోయిన ఆస్తుల్లో, 7,320 కోట్లు అసలు యజమానులకి తిరిగొచ్చాయి.",
+      "on_screen_text": "7,320 కోట్లు తిరిగొచ్చాయి",
+      "scene_data": {
+        "title": "అసలు యజమానులకి తిరిగొచ్చింది",
+        "prefix": "₹",
+        "value": 7320,
+        "display": "₹7,320",
+        "unit": "కోట్లు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "దొరికితే ముందు నాకు కొత్త చీర! ఆ తర్వాతే ఆయన ఫోటోకి దండ!",
+      "on_screen_text": "ముందు నాకు కొత్త చీర! తర్వాతే ఆయన ఫోటోకి దండ!"
+    },
+    {
+      "speaker": "avva",
       "scene": "question_ending",
-      "expression": "proud",
-      "line": "మీ ఇంట్లో వాళ్ళకి ఇది పంపండి.",
-      "on_screen_text": "మీ ఇంట్లో వాళ్ళకి ఇది పంపండి."
+      "expression": "doubtful",
+      "line": "మీ ఇంట్లో కూడా ఇలాంటి రహస్యం ఉందా? ఈ రోజే పెద్దవాళ్ళని అడగండి. ఈ వీడియో వాళ్ళకి పంపండి.",
+      "on_screen_text": "మీ ఇంట్లో కూడా ఇలాంటి రహస్యం ఉందా?"
     }
   ]
 }

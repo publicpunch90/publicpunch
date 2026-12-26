@@ -8,34 +8,46 @@
   "setting": "office_queue",
   "topic": "assembly",
   "publish_date": "2027-01-06",
-  "title": "చట్టానికి ఒక్క రోజు.. మరి మన పనికి?",
-  "thumbnail_text": "చట్టానికి ఒక్క రోజు!",
+  "title": "నా కాగితాన్ని కూడా అసెంబ్లీకే పంపండి!",
+  "thumbnail_text": "చట్టం ఒక్క రోజులో\nనా కాగితం?",
+  "cover": {
+    "top": "అసెంబ్లీ vs ఆఫీసు",
+    "prop": "document",
+    "prop_label": "దరఖాస్తు",
+    "prop_sub": "రేపు రా!",
+    "expression": "angry"
+  },
   "claims": [
     {
       "text": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది.",
       "value": "Seven Assemblies, namely Andhra Pradesh",
       "source_url": "https://prsindia.org/legislatures/states/annual-review-of-state-laws/annual-review-of-state-laws-2025",
       "source_quote": "Seven Assemblies, namely Andhra Pradesh, Bihar, Gujarat, Jharkhand, Mizoram, Puducherry and Punjab"
+    },
+    {
+      "text": "2025లో ఇలా చేసినవి మొత్తం 7 (ఏడు) అసెంబ్లీలు.",
+      "value": "Seven Assemblies",
+      "source_url": "https://prsindia.org/legislatures/states/annual-review-of-state-laws/annual-review-of-state-laws-2025",
+      "source_quote": "passed all Bills either on the day of introduction or the very next day"
     }
   ],
   "dialogue": [
     {
       "speaker": "avva",
       "scene": "avva_reaction",
-      "expression": "doubtful",
-      "line": "ఒక చట్టం చేయడానికి ఎన్ని రోజులు పడుతుంది?",
-      "on_screen_text": "చట్టం చేయడానికి ఎన్ని రోజులు?"
+      "expression": "angry",
+      "line": "రేపు రా అవ్వా, రేపు రా అవ్వా! ఈ ఆఫీసులో ఆ రేపు ఎప్పుడొస్తుందో!",
+      "on_screen_text": "ఆ రేపు ఎప్పుడొస్తుందో!"
     },
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ, పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది!",
+      "line": "ఒక వింత చెప్పనా? 2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ, పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది!",
       "on_screen_text": "పెట్టిన రోజే లేదా మర్నాడే!",
       "scene_data": {
         "title": "2025లో ఏపీ అసెంబ్లీ",
         "lines": [
-          "ప్రతి బిల్లు ఆమోదం:",
-          "పెట్టిన రోజే లేదా మర్నాడే!"
+          "ప్రతి బిల్లు ఆమోదం: పెట్టిన రోజే లేదా మర్నాడే!"
         ],
         "character": "officer"
       }
@@ -44,14 +56,54 @@
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "shocked",
-      "line": "అంత తొందరగానా? మరి ఈ ఆఫీసులో నా కాగితం ఎప్పుడు కదులుతుంది?",
-      "on_screen_text": "మరి నా కాగితం ఎప్పుడు కదులుతుంది?"
+      "line": "అంత తొందరగానా! అయితే నా కాగితాన్ని కూడా అసెంబ్లీకే పంపండి!",
+      "on_screen_text": "నా కాగితాన్ని కూడా అసెంబ్లీకే పంపండి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఏపీ ఒక్కటే కాదు అవ్వా. ఆ ఏడాది, మొత్తం ఏడు అసెంబ్లీలు ఇలాగే చేశాయి!",
+      "on_screen_text": "మొత్తం ఏడు అసెంబ్లీలు!",
+      "scene_data": {
+        "title": "ఏపీ ఒక్కటే కాదు",
+        "lines": [
+          "మొత్తం ఏడు అసెంబ్లీలు ఇలాగే చేశాయి!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "ఒక్క రోజులో బిల్లు మొత్తం చదివేస్తారా? నాకు కరెంట్ బిల్లు చదవడానికే వారం పడుతుంది!",
+      "on_screen_text": "నాకు కరెంట్ బిల్లు చదవడానికే వారం పడుతుంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అదే అసలు ప్రశ్న అవ్వా! చట్టం మన అందరికీ వర్తిస్తుంది. దాని మీద చర్చకి, ఆ సమయం సరిపోతుందా?",
+      "on_screen_text": "చర్చకి ఆ సమయం సరిపోతుందా?",
+      "scene_data": {
+        "title": "ఒక ప్రశ్న",
+        "lines": [
+          "చర్చకి ఆ సమయం సరిపోతుందా?"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "నా కాగితం మీద మాత్రం రోజూ చర్చే! రేపు, ఎల్లుండి, వచ్చే వారం!",
+      "on_screen_text": "రేపు, ఎల్లుండి, వచ్చే వారం!"
     },
     {
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "మీ పని ఎన్ని రోజులుగా ఆగింది?",
+      "line": "మీ పని ఏ ఆఫీసులో, ఎన్ని రోజులుగా ఆగింది? కామెంట్‌లో చెప్పండి. ఎవరిది ఎక్కువ రోజులో చూద్దాం!",
       "on_screen_text": "మీ పని ఎన్ని రోజులుగా ఆగింది?"
     }
   ]

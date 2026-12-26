@@ -8,8 +8,14 @@
   "setting": "village_street",
   "topic": "dog_bites",
   "publish_date": "2027-01-02",
-  "title": "రెండున్నర నిమిషాలకి ఒక కుక్క కాటు!",
-  "thumbnail_text": "పసుపు కాదు, టీకా!",
+  "title": "కుక్క కరిస్తే పసుపు రాస్తున్నారా?",
+  "thumbnail_text": "పసుపు రాస్తే\nసరిపోదు!",
+  "cover": {
+    "top": "కుక్క కరిచిందా?",
+    "prop": "shield",
+    "prop_label": "టీకా",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి.",
@@ -38,13 +44,32 @@
         "minutes",
         "wound"
       ]
+    },
+    {
+      "text": "ఇప్పటి టీకాలు చేతికి వేసే మామూలు ఇంజెక్షన్లే. బొడ్డు చుట్టూ వేసేది పాత పద్ధతి.",
+      "value": "normal injection in the arm",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10752235/",
+      "source_quote": "Modern vaccines only require a few doses and a normal injection in the arm"
+    },
+    {
+      "text": "టీకా 4 (నాలుగు) డోసులూ తప్పకుండా వేయించుకోవాలి.",
+      "value": "four doses",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-sees-alarming-surge-in-dog-bite-cases-216-lakh-victims-in-one-year-1950429",
+      "source_quote": "Victims must take all four doses without fail"
     }
   ],
   "dialogue": [
     {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "కుక్క కరిచిందా? కాస్త పసుపు, కాస్త కారం రాసెయ్. మా అమ్మమ్మ వైద్యం!",
+      "on_screen_text": "కాస్త పసుపు, కాస్త కారం రాసెయ్!"
+    },
+    {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "ఏపీలో ప్రతి రెండున్నర నిమిషాలకి ఒకరిని కుక్క కరుస్తోంది!",
+      "line": "ఆగు అవ్వా, ఆ తప్పు చేయకు! ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి. ప్రతి రెండున్నర నిమిషాలకి ఒకరిని!",
       "on_screen_text": "2.16 లక్షల కాట్లు",
       "scene_data": {
         "title": "ఏడాదిలో కుక్క కాట్లు",
@@ -56,15 +81,15 @@
     },
     {
       "speaker": "avva",
-      "scene": "avva_reaction",
-      "expression": "angry",
-      "line": "అందుకే ఈ కర్ర వదలను! మరి కరిస్తే పసుపు రాయాలా?",
-      "on_screen_text": "కరిస్తే పసుపు రాయాలా?"
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "అమ్మో! మరి కరిస్తే ఏం చేయాలి?",
+      "on_screen_text": "మరి కరిస్తే ఏం చేయాలి?"
     },
     {
       "speaker": "narrator",
       "scene": "step_by_step",
-      "line": "వద్దు! సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగండి. ఆలస్యం చేయకుండా ఆసుపత్రికి వెళ్ళి టీకా వేయించుకోండి.",
+      "line": "సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగాలి. వెంటనే ఆసుపత్రికి వెళ్ళి, టీకా వేయించుకోవాలి.",
       "on_screen_text": "పసుపు వద్దు!",
       "scene_data": {
         "title": "పసుపు కాదు, టీకా!",
@@ -84,10 +109,38 @@
     },
     {
       "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "టీకానా? బొడ్డు చుట్టూ పొడుస్తారంటగా! అందుకే నేను వెళ్ళను!",
+      "on_screen_text": "బొడ్డు చుట్టూ పొడుస్తారంటగా!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "అది పాత రోజుల మాట అవ్వా! ఇప్పుడు చేతికి వేసే మామూలు ఇంజెక్షనే. కానీ నాలుగు డోసులూ పూర్తి చేయాలి.",
+      "on_screen_text": "చేతికి వేసే మామూలు ఇంజెక్షనే",
+      "scene_data": {
+        "title": "భయపడకండి",
+        "lines": [
+          "చేతికి వేసే మామూలు ఇంజెక్షనే",
+          "నాలుగు డోసులూ పూర్తి చేయండి"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "సరే! పసుపు కూరలోకి, కారం పచ్చడిలోకి. కుక్క కాటుకి మాత్రం టీకా!",
+      "on_screen_text": "పసుపు కూరలోకి.. కుక్క కాటుకి టీకా!"
+    },
+    {
+      "speaker": "avva",
       "scene": "question_ending",
-      "expression": "proud",
-      "line": "మీ ఇంట్లో వాళ్ళకి ఇప్పుడే చెప్పండి.",
-      "on_screen_text": "మీ ఇంట్లో వాళ్ళకి ఇప్పుడే చెప్పండి."
+      "expression": "doubtful",
+      "line": "మీ ఇంట్లో ఇంకా పసుపు రాసేది ఎవరు? వాళ్ళకి ఇది పంపండి.",
+      "on_screen_text": "ఇంకా పసుపు రాసేది ఎవరు? వాళ్ళకి పంపండి"
     }
   ]
 }

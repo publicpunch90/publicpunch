@@ -8,8 +8,13 @@
   "setting": "village_street",
   "topic": "liquor_revenue",
   "publish_date": "2027-01-03",
-  "title": "మద్యం నుంచి రోజుకు ₹80 కోట్లు!",
-  "thumbnail_text": "రోజుకు ₹80 కోట్లు",
+  "title": "మా ఆయన ప్రభుత్వానికి పెద్ద దాత!",
+  "thumbnail_text": "₹5.5 లక్షలు!",
+  "cover": {
+    "top": "మద్యం.. ఒక్క నిమిషానికి",
+    "prop": "coins",
+    "expression": "shocked"
+  },
   "claims": [
     {
       "text": "2025-26లో ఎక్సైజ్ ఆదాయం 29,042 కోట్లు.",
@@ -47,6 +52,22 @@
       },
       "rounding": "round",
       "value": 198918
+    },
+    {
+      "type": "derived",
+      "text": "నిమిషానికి సుమారు ₹5.5 లక్షలు (ఐదున్నర లక్షలు).",
+      "formula": "y/525600",
+      "inputs": {
+        "y": "29042 crore"
+      },
+      "rounding": "round",
+      "value": 552549
+    },
+    {
+      "text": "పేరున్న బ్రాండ్ల ధరలు తగ్గించడం వల్ల ఆదాయం 972 కోట్లు తగ్గింది.",
+      "value": "972",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/excise-wing-earns-revenue-of-rs-29042-crore-in-202526-in-andhra-pradesh-1951155",
+      "source_quote": "Rs 972 crore in reduction of prices of popular brands"
     }
   ],
   "avva_conversion": {
@@ -59,42 +80,69 @@
     {
       "speaker": "narrator",
       "scene": "big_number",
-      "line": "మద్యం నుంచి ప్రభుత్వానికి ఏడాదిలో వచ్చింది 29,042 కోట్లు!",
-      "on_screen_text": "₹29,042 కోట్లు",
+      "line": "ఒక్క నిమిషం ఆగు అవ్వా. మద్యం నుంచి ప్రభుత్వానికి, నిమిషానికి సుమారు ఐదున్నర లక్షలు వచ్చాయి!",
+      "on_screen_text": "నిమిషానికి ₹5.5 లక్షలు",
       "scene_data": {
-        "title": "ఏడాది మద్యం ఆదాయం",
+        "title": "మద్యం ఆదాయం: నిమిషానికి",
         "prefix": "₹",
-        "value": 29042,
-        "display": "₹29,042",
-        "unit": "కోట్లు"
+        "value": 5.5,
+        "display": "₹5.5",
+        "unit": "లక్షలు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "నిమిషానికా?! మా ఆయన ఒక్కడే అంత తాగలేదే!",
+      "on_screen_text": "మా ఆయన ఒక్కడే అంత తాగలేదే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "2025-26లో మొత్తం 29,042 కోట్లు. ఒక్క రోజు ఆదాయంతో, దాదాపు 2 లక్షల మంది అవ్వలకి ఒక నెల పెన్షన్ ఇవ్వొచ్చు!",
+      "on_screen_text": "ఒక్క రోజు ఆదాయం"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "తూలుకుంటూ ఇంటికొస్తే రోజూ తిట్టాను. ప్రభుత్వానికి అంత పెద్ద దాత అని తెలియలేదు!",
+      "on_screen_text": "ప్రభుత్వానికి అంత పెద్ద దాత అని తెలియలేదు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "ఆగు అవ్వా, ఇంకా ఉంది! పేరున్న బ్రాండ్ల ధరలు తగ్గించారు. దాని వల్ల 972 కోట్లు తగ్గినా, ఇంత ఆదాయం వచ్చింది!",
+      "on_screen_text": "ధరలు తగ్గించినా ఇంత ఆదాయం!",
+      "scene_data": {
+        "title": "బ్రాండ్ల ధరలు తగ్గించారు",
+        "lines": [
+          "972 కోట్లు తగ్గినా ఇంత ఆదాయం!"
+        ],
+        "character": "officer"
       }
     },
     {
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "doubtful",
-      "line": "నా లెక్కలో చెప్పు!",
-      "on_screen_text": "నా లెక్కలో చెప్పు!"
-    },
-    {
-      "speaker": "narrator",
-      "scene": "avva_slate",
-      "line": "ఒక్క రోజు ఆదాయంతో, 2 లక్షల మంది అవ్వలకి ఒక నెల పెన్షన్ ఇవ్వొచ్చు!",
-      "on_screen_text": "ఒక్క రోజు ఆదాయం"
+      "line": "మందు ధర తగ్గిందా? మరి నా పప్పు, నూనె ధర ఎప్పుడు తగ్గుతుంది?",
+      "on_screen_text": "నా పప్పు, నూనె ధర ఎప్పుడు తగ్గుతుంది?"
     },
     {
       "speaker": "avva",
       "scene": "avva_punchline",
-      "expression": "angry",
-      "line": "అయితే మా ఆయన తాగి పోగొట్టిన డబ్బు కూడా ఇందులోనే ఉందన్నమాట!",
-      "on_screen_text": "మా ఆయన పోగొట్టిన డబ్బు కూడా ఇందులోనే!"
+      "expression": "sad",
+      "line": "ఖజానా నిండింది సరే. మా వంటింట్లో డబ్బుల డబ్బా మాత్రం ఖాళీ అయ్యింది!",
+      "on_screen_text": "మా వంటింట్లో డబ్బుల డబ్బా మాత్రం ఖాళీ!"
     },
     {
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "ఈ ఆదాయం మంచిదేనా?",
-      "on_screen_text": "ఈ ఆదాయం మంచిదేనా?"
+      "line": "ఈ ఆదాయం రాష్ట్రానికి లాభమా, ఇంటికి నష్టమా? మీరేమంటారు? కామెంట్‌లో చెప్పండి.",
+      "on_screen_text": "రాష్ట్రానికి లాభమా? ఇంటికి నష్టమా?"
     }
   ]
 }
