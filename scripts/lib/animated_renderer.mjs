@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { validateSceneData } from './scene_selector.mjs';
+import { configureSceneWithPhotos } from './subject_shots.mjs';
 import { sendOpsAlert } from './ops_alert.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -82,10 +83,9 @@ export async function renderAnimatedSceneClip({
   const tmpOut = `${outPath}.tmp.mp4`;
   fs.rmSync(tmpOut, { force: true });
 
-  const cfgRes = await page.evaluate(
-    (cfg) => window.configureScene(cfg),
-    { scene, width, height, duration: safeDur, data, cues, transition, prevScene, prevData, prevDuration, showProgress }
-  );
+  const cfgRes = await configureSceneWithPhotos(page, {
+    scene, width, height, duration: safeDur, data, cues, transition, prevScene, prevData, prevDuration, showProgress
+  });
   if (!cfgRes || !cfgRes.ok) {
     return { ok: false, reason: `Scene "${scene}" not registered in scene.html.` };
   }
@@ -317,10 +317,7 @@ export async function captureSceneStillPng({ scene, data, cues = {}, width = 192
       await activePage.goto('file://' + SCENE_HTML_PATH);
       await activePage.evaluate(() => window.ready);
     }
-    await activePage.evaluate(
-      (cfg) => window.configureScene(cfg),
-      { scene, width, height, duration: durationSec, data, cues }
-    );
+    await configureSceneWithPhotos(activePage, { scene, width, height, duration: durationSec, data, cues });
     await activePage.evaluate((tv) => window.draw(tv), atSec);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     await activePage.screenshot({ path: outPath, type: 'png' });

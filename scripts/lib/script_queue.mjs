@@ -273,7 +273,10 @@ export function getScriptTextForChecks(script = {}) {
     script.avva_line || '',
     script.closing_question || '',
     ...(script.scenes || []).map((s) => [s.narration || '', s.on_screen_text || ''].join(' ')),
-    ...(script.dialogue || []).map((d) => [d.line || '', d.on_screen_text || ''].join(' '))
+    ...(script.dialogue || []).map((d) => [d.line || '', d.on_screen_text || ''].join(' ')),
+    // Words printed over a picture need a source just like spoken words do.
+    ...(script.dialogue || []).flatMap((d) => (Array.isArray(d.scene_data?.shots) ? d.scene_data.shots : []))
+      .map((s) => [s?.big, s?.sub, s?.label, s?.text].filter(Boolean).join(' '))
   ]
     .filter(Boolean)
     .join('\n');

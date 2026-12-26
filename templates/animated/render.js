@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
+import { configureSceneWithPhotos } from '../../scripts/lib/subject_shots.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,10 +32,7 @@ try {
   page.on('pageerror', (e) => console.error('[scene pageerror]', e.message));
   await page.goto('file://' + path.join(__dirname, 'scene.html'));
   await page.evaluate(() => window.ready);
-  const cfgRes = await page.evaluate(
-    (cfg) => window.configureScene(cfg),
-    { scene: sceneName, width, height, duration, data }
-  );
+  const cfgRes = await configureSceneWithPhotos(page, { scene: sceneName, width, height, duration, data });
   if (!cfgRes.ok) throw new Error(`Unknown scene: ${sceneName}`);
 
   if (snapshotTimes.length > 0) {

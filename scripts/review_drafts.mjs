@@ -10,6 +10,7 @@ import {
 } from './lib/script_queue.mjs';
 import { validateAvvaScript } from './lib/avva_lekka.mjs';
 import { validateSceneData, buildSceneData } from './lib/scene_selector.mjs';
+import { configureSceneWithPhotos } from './lib/subject_shots.mjs';
 
 const DRAFTS_DIR = path.resolve('content/drafts');
 const REVIEW_DIR = path.resolve('output/review');
@@ -81,10 +82,7 @@ try {
         }
 
         pageErrors = [];
-        const cfgRes = await page.evaluate(
-          (cfg) => window.configureScene(cfg),
-          { scene: sceneName, width: WIDTH, height: HEIGHT, duration: DURATION, data }
-        );
+        const cfgRes = await configureSceneWithPhotos(page, { scene: sceneName, width: WIDTH, height: HEIGHT, duration: DURATION, data });
         if (!cfgRes.ok) {
           reasons.push(`scene[${i + 1}:${sceneName}]: unknown scene`);
           continue;

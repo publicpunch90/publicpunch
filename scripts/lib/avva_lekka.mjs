@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { hashSeed } from './scene_selector.mjs';
 import { checkSharedNeutralityPolicy } from './policy_rules.mjs';
+import { checkShots } from './subject_shots.mjs';
 
 export const AVVA_CONFIG_PATH = path.resolve('config/avva_config.json');
 
@@ -147,6 +148,9 @@ export function validateAvvaScript(script = {}, config = null) {
       if (d?.expression && !cfg.expressions.includes(String(d.expression).toLowerCase())) {
         errors.push(`dialogue[${i}] has unknown expression "${d.expression}".`);
       }
+      if (d?.scene === 'subject_view') {
+        for (const e of checkShots(d.scene_data?.shots)) errors.push(`dialogue[${i}] subject_view: ${e}`);
+      }
       const nCheck = validateAvvaNeutrality(`${d?.line || ''} ${d?.on_screen_text || ''}`, { namedEntities });
       if (!nCheck.ok) errors.push(`dialogue[${i}]: ${nCheck.reason}`);
     }
@@ -269,6 +273,11 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       } else if (sceneName === 'big_number') {
         baseData.display = baseData.display || turn.on_screen_text || '';
         baseData.character = baseData.character || 'granny';
+      } else if (sceneName === 'subject_view') {
+        baseData.spoken = String(turn.line).trim();
+        baseData.inset = baseData.inset ?? speaker === 'avva';
+        baseData.talk = speaker === 'avva';
+        baseData.title = baseData.title || turn.on_screen_text || script.title || '';
       } else {
         baseData.title = baseData.title || turn.on_screen_text || script.title || '';
       }

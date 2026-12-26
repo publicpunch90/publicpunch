@@ -1,4 +1,5 @@
 import { splitTeluguSentences } from './sentence_timing.mjs';
+import { checkShots } from './subject_shots.mjs';
 
 export const ALL_SCENES = Object.freeze([
   // Original 4 (generalized, zero pension wording/numbers)
@@ -26,7 +27,9 @@ export const ALL_SCENES = Object.freeze([
   // Signature Avva 3
   'avva_reaction',
   'avva_slate',
-  'avva_punchline'
+  'avva_punchline',
+  // The subject itself fills the screen (photo, map, sign, flags, crowd)
+  'subject_view'
 ]);
 
 export const TRANSITIONS = Object.freeze([
@@ -38,6 +41,9 @@ export const TRANSITIONS = Object.freeze([
 ]);
 
 const SCENE_SET = new Set(ALL_SCENES);
+
+// Every subject_view shows different pictures, so two in a row do not look repeated.
+const REPEATABLE_SCENES = new Set(['subject_view']);
 
 /** Deterministic seeded integer hash from a string (no Math.random()). */
 export function hashSeed(str = '') {
@@ -553,6 +559,10 @@ export function validateSceneData(sceneName, data = {}) {
         return { ok: false, reason: 'avva_slate requires "formula", "value", or "result_display".' };
       }
       return { ok: true };
+    case 'subject_view': {
+      const errors = checkShots(data.shots);
+      return errors.length ? { ok: false, reason: `subject_view: ${errors.join('; ')}` } : { ok: true };
+    }
     default:
       if (!nonEmpty(data.title) && !nonEmpty(data.doc_header) && !nonEmpty(data.location) && !nonEmpty(data.caller_label)) {
         return { ok: false, reason: `${sceneName} is missing title/content data.` };
@@ -565,7 +575,7 @@ export function validateSceneData(sceneName, data = {}) {
  * Assign scenes for every chapter in an episode:
  *  - Respects explicit scene choice when valid
  *  - Auto-selects from content otherwise (comparison -> bar_race, steps -> step_by_step, one figure -> big_number)
- *  - NEVER repeats the same scene twice in a row
+ *  - NEVER repeats the same scene twice in a row (except subject_view, whose pictures change every time)
  *  - Varies order deterministically between videos using episode_id seed
  */
 export function assignScenesForEpisode(episode = {}) {
@@ -585,7 +595,7 @@ export function assignScenesForEpisode(episode = {}) {
     });
 
     let chosen = null;
-    if (requested && SCENE_SET.has(requested) && requested !== prevScene) {
+    if (requested && SCENE_SET.has(requested) && (requested !== prevScene || REPEATABLE_SCENES.has(requested))) {
       const candidateData = buildSceneData(requested, ch, episode);
       if (validateSceneData(requested, candidateData).ok) {
         chosen = requested;
