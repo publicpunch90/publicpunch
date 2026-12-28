@@ -1,0 +1,877 @@
+{
+  "id": "long_padavi_asalu_lekka",
+  "type": "long",
+  "format": "explainer",
+  "mood": "serious",
+  "evergreen": false,
+  "topic": "politician_money",
+  "publish_date": "2027-01-09",
+  "expires_on": "2027-06-30",
+  "district_te": "ఆంధ్రప్రదేశ్",
+  "series_badge": "పదవి వెనక లెక్క",
+  "title": "జీతం లక్షే, ఖర్చు కోట్లు! MLA, MP పదవి వెనక అసలు లెక్క",
+  "thumbnail_text": "జీతం 74 లక్షలు\nఖర్చు కోట్లు!",
+  "cover": {
+    "top": "ఎంపీ ఐదేళ్ల జీతం..",
+    "prop": "coins",
+    "expression": "shocked",
+    "concept": "number",
+    "big": "జీతం 74 లక్షలు\nఖర్చు కోట్లు!",
+    "palette": "red"
+  },
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "ఓటుకి ₹2,000\nరోజుకి ₹1.10!",
+      "palette": "amber",
+      "expression": "doubtful"
+    },
+    {
+      "concept": "number",
+      "big": "5 ఏళ్లలో\n+18 కోట్లు!",
+      "palette": "navy",
+      "expression": "shocked"
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "paid_voters",
+      "value": 100000,
+      "label": "ఉదాహరణ: ఒక నియోజకవర్గంలో 1 లక్ష మందికి మాత్రమే డబ్బు ఇచ్చారనుకుంటే"
+    },
+    {
+      "key": "per_vote",
+      "value": 1500,
+      "label": "ఉదాహరణ: పత్రిక రాసిన కనీస సగటు, ఓటుకి ₹1,500"
+    },
+    {
+      "key": "vote_price",
+      "value": 2000,
+      "label": "ఉదాహరణ: ఓటుకి ₹2,000 తీసుకుంటే"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "జీతం లక్షే",
+      "on_screen_text": "ఎంపీ నెల జీతం",
+      "visual": "ఎంపీ నెల జీతం",
+      "scene": "big_number",
+      "character": "officer",
+      "narration": "ఒక ఎంపీకి నెల జీతం లక్షా ఇరవై నాలుగు వేలు. బాగానే ఉంది కదా? కానీ ఈ జీతం ఐదేళ్లు దాచినా, ఒక్క ఎన్నిక ఖర్చుకి సరిపోదు.",
+      "scene_data": {
+        "title": "ఎంపీ నెల జీతం",
+        "character": "officer",
+        "value": 124000,
+        "unit": " రూపాయలు",
+        "subtitle": "2025 ఏప్రిల్ నుంచి"
+      }
+    },
+    {
+      "title": "ఐదేళ్ల జీతం vs ఒక్క ఎన్నిక",
+      "on_screen_text": "ఎంపీ ఐదేళ్ల లెక్క",
+      "visual": "ఎంపీ ఐదేళ్ల లెక్క",
+      "scene": "bill_breakdown",
+      "character": "shopkeeper",
+      "narration": "ఒక చిన్న లెక్క వేద్దాం. ఐదేళ్ల జీతం మొత్తం కలిపితే సుమారు డెబ్బై నాలుగు లక్షలు. కానీ ఒక్క ఎన్నికలో ఖర్చు పెట్టుకోవచ్చని ఎన్నికల సంఘమే ఇచ్చిన లిమిట్ తొంభై ఐదు లక్షలు. అంటే చట్టం ప్రకారమే నడుచుకున్నా, లెక్క నష్టమే.",
+      "scene_data": {
+        "title": "ఎంపీ ఐదేళ్ల లెక్క",
+        "character": "shopkeeper",
+        "header": "₹1,24,000 × 60 నెలలు",
+        "items": [
+          {
+            "label": "ఐదేళ్ల జీతం",
+            "value": 7440000,
+            "display": "₹74.4 లక్షలు"
+          },
+          {
+            "label": "ఒక్క ఎన్నిక ఖర్చు లిమిట్",
+            "value": 9500000,
+            "display": "₹95 లక్షలు"
+          }
+        ],
+        "total_label": "జీతం కంటే ఎక్కువ",
+        "total_display": "₹20.6 లక్షలు"
+      }
+    },
+    {
+      "title": "నష్టాల బిజినెస్",
+      "on_screen_text": "నష్టం వచ్చినా ఎందుకు క్యూ?",
+      "visual": "నష్టం వచ్చినా ఎందుకు క్యూ?",
+      "scene": "question_answer",
+      "character": "farmer",
+      "narration": "నష్టం వచ్చే బిజినెస్‌లో ఎవరైనా డబ్బు పెడతారా? పెట్టరు. కానీ రాజకీయాల్లో మాత్రం టికెట్ కోసం క్యూ కడతారు. పార్టీ ఆఫీసుల చుట్టూ నెలల తరబడి తిరుగుతారు. ఓడిపోయినా మళ్లీ వస్తారు. ఎందుకు? ఈ వీడియోలో ఆ ప్రశ్నకి లెక్కలతోనే జవాబు వెతుకుదాం. ఏ పార్టీ పేరు చెప్పకుండా. అన్ని పార్టీలకీ ఒకటే లెక్క.",
+      "scene_data": {
+        "title": "నష్టం వచ్చినా ఎందుకు క్యూ?",
+        "character": "farmer",
+        "question": "జీతం కంటే ఖర్చు ఎక్కువ. అయినా ఎందుకు పోటీ?",
+        "answer": "లెక్కలతోనే జవాబు"
+      }
+    },
+    {
+      "title": "ఎమ్మెల్యే జీతం",
+      "on_screen_text": "ఎమ్మెల్యే నెల జీతం, అలవెన్సులతో",
+      "visual": "ఎమ్మెల్యే నెల జీతం, అలవెన్సులతో",
+      "scene": "bar_race",
+      "character": "homemaker",
+      "narration": "ఎమ్మెల్యేల సంగతి కూడా అంతే. జీతం రాష్ట్రాన్ని బట్టి మారుతుంది. ఢిల్లీలో అలవెన్సులతో కలిపి నెలకు సుమారు తొంభై వేలు. తెలంగాణలో సుమారు రెండున్నర లక్షలు. ఇది దేశంలో ఎక్కువ ఇచ్చే రాష్ట్రాల్లో ఒకటి. అంత తీసుకున్నా ఐదేళ్లకి సుమారు ఒకటిన్నర కోటి. అసెంబ్లీ ఎన్నికకి ఖర్చు లిమిట్ నలభై లక్షలు. కాగితం మీద లెక్క సరిపోతుంది. కానీ కాగితం మీద ఉన్నదే నిజమా?",
+      "scene_data": {
+        "title": "ఎమ్మెల్యే నెల జీతం, అలవెన్సులతో",
+        "character": "homemaker",
+        "bars": [
+          {
+            "label": "ఢిల్లీ",
+            "value": 90000,
+            "display": "₹90,000"
+          },
+          {
+            "label": "తెలంగాణ",
+            "value": 250000,
+            "display": "₹2.5 లక్షలు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పన్నెండున్నర వేలు",
+      "on_screen_text": "ఒక ఎంపీ చూపిన ఎన్నిక ఖర్చు",
+      "visual": "ఒక ఎంపీ చూపిన ఎన్నిక ఖర్చు",
+      "scene": "big_number",
+      "character": "student",
+      "narration": "ఎన్నిక అయిపోయాక ప్రతి అభ్యర్థి తను ఎంత ఖర్చు పెట్టాడో లెక్క ఇవ్వాలి. 2024లో గెలిచిన ఎంపీలు చూపించిన సగటు ఖర్చు సుమారు యాభై ఏడు లక్షలు. ఒక ఎంపీ అయితే మొత్తం ఎన్నికకి పన్నెండున్నర వేలు మాత్రమే ఖర్చయిందని లెక్క ఇచ్చారు. పన్నెండున్నర వేలు. మన ఊళ్లో ఒక చిన్న ఫంక్షన్ ఖర్చు అంత.",
+      "scene_data": {
+        "title": "ఒక ఎంపీ చూపిన ఎన్నిక ఖర్చు",
+        "character": "student",
+        "value": 12500,
+        "unit": " రూపాయలు",
+        "subtitle": "లోక్‌సభ 2024, సగటు ₹57.23 లక్షలు"
+      }
+    },
+    {
+      "title": "మిగతా డబ్బు ఎక్కడ?",
+      "on_screen_text": "చూపిన ఖర్చు vs అంచనా",
+      "visual": "చూపిన ఖర్చు vs అంచనా",
+      "scene": "before_after",
+      "character": "officer",
+      "narration": "ఇప్పుడు అసలు విషయం. 2024 లోక్‌సభ ఎన్నికకి దేశం మొత్తం అయిన ఖర్చు సుమారు లక్షా ముప్పై ఐదు వేల కోట్లు అని ఎన్నికల ఖర్చు మీద పరిశోధన చేసే ఒక సంస్థ అంచనా వేసింది. ఇందులో ప్రభుత్వ ఖర్చు, పార్టీల ఖర్చు, ఓడినవాళ్ల ఖర్చు అన్నీ ఉన్నాయి. 2019లో ఇదే అంచనా అరవై వేల కోట్లు. ఐదేళ్లలో రెండింతలకి పైగా. కానీ గెలిచిన ఐదు వందల నలభై మూడు మంది చూపించిన ఖర్చు అంతా కలిపినా సుమారు మూడు వందల పది కోట్లే. మిగతా డబ్బు ఎక్కడి నుంచి వచ్చింది? ఏ లెక్కలోకి వెళ్లింది?",
+      "scene_data": {
+        "title": "చూపిన ఖర్చు vs అంచనా",
+        "character": "officer",
+        "before_label": "గెలిచిన 543 మంది చూపింది",
+        "before_value": "సుమారు ₹310 కోట్లు",
+        "before_sub": "ఎన్నికల సంఘానికి ఇచ్చిన లెక్క",
+        "after_label": "మొత్తం ఎన్నిక ఖర్చు అంచనా",
+        "after_value": "₹1.35 లక్షల కోట్లు",
+        "after_sub": "ప్రభుత్వం, పార్టీలు, అభ్యర్థులు అందరూ కలిపి"
+      }
+    },
+    {
+      "title": "పోలింగ్ ముందు రాత్రి",
+      "on_screen_text": "పోలింగ్ ముందు రాత్రి",
+      "visual": "పోలింగ్ ముందు రాత్రి",
+      "scene": "timeline",
+      "character": "farmer",
+      "narration": "ఈ ప్రశ్నకి జవాబు మన ఆంధ్రప్రదేశ్‌లోనే దొరుకుతుంది. 2024 మే పన్నెండు రాత్రి. పోలింగ్‌కి ముందు రోజు. కొన్ని ఊళ్లలో జనం రోడ్డెక్కారు. ఎందుకో తెలుసా? చెప్పిన డబ్బు ఇంకా అందలేదని. ఓటుకి వెయ్యి నుంచి ఆరు వేల వరకు పంచారని పత్రికలు రాశాయి. డబ్బు ఇచ్చేవాడు భయపడాలి. కానీ ఇక్కడ డబ్బు రాలేదని ఓటరే నిరసన చేశాడు. అంత మామూలు అయిపోయింది.",
+      "scene_data": {
+        "title": "పోలింగ్ ముందు రాత్రి",
+        "character": "farmer",
+        "events": [
+          {
+            "label": "12 మే 2024",
+            "title": "పోలింగ్ ముందు రోజు రాత్రి"
+          },
+          {
+            "label": "రిపోర్టులు",
+            "title": "ఓటుకి ₹1,000 నుంచి ₹6,000"
+          },
+          {
+            "label": "కొన్ని ఊళ్లలో",
+            "title": "డబ్బు అందలేదని నిరసనలు"
+          },
+          {
+            "label": "13 మే 2024",
+            "title": "పోలింగ్"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ఒక నియోజకవర్గం లెక్క",
+      "on_screen_text": "ఉదాహరణ లెక్క: ఒక నియోజకవర్గం",
+      "visual": "ఉదాహరణ లెక్క: ఒక నియోజకవర్గం",
+      "scene": "bill_breakdown",
+      "character": "shopkeeper",
+      "narration": "ఒక ఉదాహరణ లెక్క వేద్దాం. ఇది అంచనా మాత్రమే. ఏపీలో నాలుగు కోట్ల పధ్నాలుగు లక్షల ఓటర్లు. నూట డెబ్బై ఐదు నియోజకవర్గాలు. అంటే ఒక్కో నియోజకవర్గంలో సగటున రెండు లక్షల ముప్పై ఏడు వేల మంది. అందులో ఒక లక్ష మందికి మాత్రమే, ఓటుకి పదిహేను వందలు ఇచ్చారనుకుందాం. పదిహేను వందలు అనేది పత్రికలు రాసిన కనీస సగటు. అయినా ఒక్క పార్టీకి, ఒక్క నియోజకవర్గంలో పదిహేను కోట్లు. చట్టం ఇచ్చిన లిమిట్ నలభై లక్షలు. అంటే లిమిట్ కంటే దాదాపు ముప్పై ఏడు రెట్లు.",
+      "scene_data": {
+        "title": "ఉదాహరణ లెక్క: ఒక నియోజకవర్గం",
+        "character": "shopkeeper",
+        "header": "1 లక్ష మంది × ₹1,500",
+        "items": [
+          {
+            "label": "ఉదాహరణ పంపకం",
+            "value": 150000000,
+            "display": "₹15 కోట్లు"
+          },
+          {
+            "label": "చట్టం లిమిట్",
+            "value": 4000000,
+            "display": "₹40 లక్షలు"
+          }
+        ],
+        "total_label": "లిమిట్ కంటే",
+        "total_display": "దాదాపు 37 రెట్లు"
+      }
+    },
+    {
+      "title": "పట్టుబడింది మాత్రమే",
+      "on_screen_text": "2024 ఎన్నికల్లో పట్టుబడింది",
+      "visual": "2024 ఎన్నికల్లో పట్టుబడింది",
+      "scene": "big_number",
+      "character": "officer",
+      "narration": "ఈ డబ్బు బ్యాంకు ద్వారా రాదు. సంచుల్లో వస్తుంది. 2024 లోక్‌సభ ఎన్నికల టైంలో దేశమంతా పట్టుబడిన నగదు, బంగారం, ఫ్రీ గిఫ్ట్‌లు, ఇతర సామాన్లు అన్నీ కలిపి సుమారు పది వేల కోట్లు. 2019లో ఇది సుమారు మూడున్నర వేల కోట్లు. దాదాపు మూడు రెట్లు. కానీ గుర్తుంచుకోండి. ఇది పట్టుబడింది మాత్రమే. పట్టుబడనిది ఎంతో ఎవరికీ తెలియదు.",
+      "scene_data": {
+        "title": "2024 ఎన్నికల్లో పట్టుబడింది",
+        "character": "officer",
+        "value": 10106,
+        "unit": " కోట్లు",
+        "subtitle": "నగదు, బంగారం, గిఫ్ట్‌లు, ఇతర సామాన్లు"
+      }
+    },
+    {
+      "title": "మన రాష్ట్రంలో",
+      "on_screen_text": "ఏపీ 2024: పోలీసులు పట్టుకున్నది",
+      "visual": "ఏపీ 2024: పోలీసులు పట్టుకున్నది",
+      "scene": "checklist",
+      "character": "homemaker",
+      "narration": "మన రాష్ట్రంలో 2024 ఎన్నికల్లో పోలీసులు పట్టుకున్న లెక్క ఇది. లెక్కలో లేని నగదు సుమారు నూట ఏడు కోట్లు. మద్యం సుమారు యాభై ఎనిమిది కోట్లు. బంగారం, వెండి సుమారు నూట ఇరవై నాలుగు కోట్లు. డ్రగ్స్ సుమారు ముప్పై ఆరు కోట్లు. ఈ నగదుకి లెక్క లేదు. పన్ను కట్టిన డబ్బు అని ఎవరూ చూపించలేదు. దీన్నే మనం నల్లధనం అంటాం.",
+      "scene_data": {
+        "title": "ఏపీ 2024: పోలీసులు పట్టుకున్నది",
+        "character": "homemaker",
+        "items": [
+          {
+            "text": "లెక్కలో లేని నగదు: ₹107 కోట్లు"
+          },
+          {
+            "text": "మద్యం: సుమారు ₹58 కోట్లు"
+          },
+          {
+            "text": "బంగారం, వెండి: సుమారు ₹124 కోట్లు"
+          },
+          {
+            "text": "డ్రగ్స్: సుమారు ₹36 కోట్లు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పేరు లేని విరాళాలు",
+      "on_screen_text": "ఎలక్టోరల్ బాండ్లు",
+      "visual": "ఎలక్టోరల్ బాండ్లు",
+      "scene": "document_check",
+      "character": "officer",
+      "narration": "ఇంకో దారి కూడా ఉండేది. ఎలక్టోరల్ బాండ్లు. 2018 నుంచి ఈ బాండ్ల ద్వారా పార్టీలకి సుమారు పదహారున్నర వేల కోట్లు వచ్చాయి. ఎవరు ఇచ్చారో ప్రజలకి తెలియకుండా. 2024 ఫిబ్రవరిలో సుప్రీం కోర్టు ఈ స్కీమ్ రాజ్యాంగానికి విరుద్ధం అని కొట్టేసింది. కానీ ఒక ప్రశ్న మిగిలిపోయింది. కోట్లు ఇచ్చేవాళ్లు ఊరికే ఇస్తారా? ఇచ్చినదానికి తిరిగి ఏం ఆశిస్తారు?",
+      "scene_data": {
+        "title": "ఎలక్టోరల్ బాండ్లు",
+        "character": "officer",
+        "doc_header": "సుప్రీం కోర్టు తీర్పు, 15 ఫిబ్రవరి 2024",
+        "subtitle": "అమ్మిన బాండ్ల విలువ: లోక్‌సభకి కేంద్రం ఇచ్చిన లెక్క",
+        "lines": [
+          "బాండ్లు: సుమారు ₹16,518 కోట్లు",
+          "ఇచ్చింది ఎవరో: ప్రజలకి తెలియదు",
+          "తీర్పు: రాజ్యాంగ విరుద్ధం"
+        ],
+        "stamp_text": "రద్దు",
+        "stamp_ok": false
+      }
+    },
+    {
+      "title": "ఐదేళ్లలో 18 కోట్లు",
+      "on_screen_text": "మళ్లీ పోటీ చేసిన ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి",
+      "visual": "మళ్లీ పోటీ చేసిన ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి",
+      "scene": "bar_race",
+      "character": "farmer",
+      "narration": "ఇప్పుడు అసలు ప్రశ్నకి వద్దాం. ఇంత ఖర్చు పెట్టినవాళ్లకి తిరిగి ఏం వస్తుంది? దానికి వాళ్ల సొంత అఫిడవిట్లే సాక్ష్యం. 2024లో మళ్లీ పోటీ చేసిన ఏపీ ఎమ్మెల్యేలు నూట ముప్పై నాలుగు మంది. 2019లో వాళ్ల సగటు ఆస్తి సుమారు ముప్పై ఒక్క కోట్లు. ఐదేళ్ల తర్వాత సుమారు నలభై తొమ్మిది కోట్లు. ఒక్కొక్కరికి సగటున పద్దెనిమిది కోట్లు పెరిగింది. యాభై ఏడు శాతం. ఇది ఒక్క పార్టీ కథ కాదు. రెండు పెద్ద పార్టీల ఎమ్మెల్యేల్లోనూ సగటు ఆస్తి యాభై శాతానికి పైగా పెరిగింది.",
+      "scene_data": {
+        "title": "మళ్లీ పోటీ చేసిన ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "2019",
+            "value": 31.39,
+            "display": "₹31.39 కోట్లు"
+          },
+          {
+            "label": "2024",
+            "value": 49.4,
+            "display": "₹49.40 కోట్లు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "జీతానికి 12 రెట్లు",
+      "on_screen_text": "జీతం vs ఆస్తి పెరుగుదల",
+      "visual": "జీతం vs ఆస్తి పెరుగుదల",
+      "scene": "before_after",
+      "character": "student",
+      "narration": "జీతం మొత్తం ఒక్క రూపాయి ఖర్చు పెట్టకుండా దాచినా, ఎక్కువ జీతం ఇచ్చే రాష్ట్రాల రేంజ్‌లో కూడా ఐదేళ్లకి ఒకటిన్నర కోటి. కానీ సగటు ఆస్తి పెరిగింది పద్దెనిమిది కోట్లు. అంటే జీతానికి పన్నెండు రెట్లు. ఇక్కడ నిజాయితీగా ఒక మాట చెప్పాలి. ఆస్తి పెరగడం అంటే అవినీతి అని అర్థం కాదు. భూముల రేట్లు పెరుగుతాయి. కొందరికి వ్యాపారాలు ఉంటాయి. కుటుంబ ఆస్తి ఉంటుంది. కానీ మన లాంటి సామాన్యుడి ఆస్తి ఐదేళ్లలో ఇలా పెరుగుతుందా? ప్రశ్న అడగడం మన హక్కు.",
+      "scene_data": {
+        "title": "జీతం vs ఆస్తి పెరుగుదల",
+        "character": "student",
+        "before_label": "ఐదేళ్ల జీతం (₹2.5 లక్షల రేంజ్)",
+        "before_value": "సుమారు ₹1.5 కోట్లు",
+        "before_sub": "మొత్తం దాచినా",
+        "after_label": "సగటు ఆస్తి పెరుగుదల",
+        "after_value": "₹18 కోట్లు",
+        "after_sub": "మళ్లీ పోటీ చేసిన ఏపీ ఎమ్మెల్యేలు"
+      }
+    },
+    {
+      "title": "దేశమంతా ఇదే కథ",
+      "on_screen_text": "మూడుసార్లు గెలిచిన 102 ఎంపీల సగటు ఆస్తి",
+      "visual": "మూడుసార్లు గెలిచిన 102 ఎంపీల సగటు ఆస్తి",
+      "scene": "bar_race",
+      "character": "shopkeeper",
+      "narration": "దేశం మొత్తం చూసినా ఇదే కథ. 2014, 2019, 2024, మూడుసార్లు వరుసగా గెలిచిన ఎంపీలు నూట రెండు మంది. 2014లో వాళ్ల సగటు ఆస్తి సుమారు పదహారు కోట్లు. 2024 కి సుమారు ముప్పై మూడు కోట్లు. పదేళ్లలో రెట్టింపు కంటే ఎక్కువ. అదే టైంలో మన దేశంలో ఒక్కో మనిషి సగటు ఆదాయం నెలకు సుమారు పదిహేడు వేలు.",
+      "scene_data": {
+        "title": "మూడుసార్లు గెలిచిన 102 ఎంపీల సగటు ఆస్తి",
+        "character": "shopkeeper",
+        "bars": [
+          {
+            "label": "2014",
+            "value": 15.83,
+            "display": "₹15.83 కోట్లు"
+          },
+          {
+            "label": "2019",
+            "value": 24.21,
+            "display": "₹24.21 కోట్లు"
+          },
+          {
+            "label": "2024",
+            "value": 33.13,
+            "display": "₹33.13 కోట్లు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "పదవే పెట్టుబడి",
+      "on_screen_text": "గెలిస్తే ఆస్తి ఎంత వేగం?",
+      "visual": "గెలిస్తే ఆస్తి ఎంత వేగం?",
+      "scene": "quote_card",
+      "character": "student",
+      "narration": "ఇది మన అనుమానం మాత్రమే కాదు. కొంతమంది విదేశీ ఆర్థికవేత్తలు మన అభ్యర్థుల అఫిడవిట్ల మీద రీసర్చ్ చేశారు. గెలిచినవాళ్లని, రెండో స్థానంలో ఓడినవాళ్లని పోల్చారు. గెలిచినవాళ్ల ఆస్తి ఏడాదికి మూడు నుంచి ఆరు శాతం ఎక్కువ వేగంగా పెరిగింది. మంత్రి పదవి వస్తే ఆ తేడా పదమూడు నుంచి ఇరవై తొమ్మిది శాతం. అంటే పదవే ఒక పెట్టుబడి. గెలుపే రిటర్న్.",
+      "scene_data": {
+        "title": "గెలిస్తే ఆస్తి ఎంత వేగం?",
+        "character": "student",
+        "quote": "ఏటా 3 నుంచి 6 శాతం ఎక్కువ వేగం",
+        "speaker": "గెలిచినవాళ్లు vs రెండో స్థానం",
+        "role_label": "మంత్రులైతే 13 నుంచి 29 శాతం"
+      }
+    },
+    {
+      "title": "పేదవాడికి దారి లేదు",
+      "on_screen_text": "గెలిచిన ఎంపీల్లో కోటీశ్వరులు",
+      "visual": "గెలిచిన ఎంపీల్లో కోటీశ్వరులు",
+      "scene": "big_number",
+      "character": "granny",
+      "narration": "మరి ఈ ఆట ఎవరు ఆడగలరు? 2024లో గెలిచిన ఎంపీల్లో తొంభై మూడు శాతం మంది కోటీశ్వరులు. కోటి కంటే ఎక్కువ ఆస్తి ఉన్న అభ్యర్థికి గెలిచే ఛాన్స్ సుమారు ఇరవై శాతం. కోటి కంటే తక్కువ ఉన్నవాళ్లకి ఒక్క శాతం కూడా లేదు. మన రాష్ట్రంలో అయితే ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి సుమారు అరవై ఐదు కోట్లు. దేశంలోనే నంబర్ వన్. తాజా రిపోర్ట్ ప్రకారం ఏపీలో ఇరవై ఏడు మంది ఎమ్మెల్యేల ఆస్తి వంద కోట్లు దాటింది. పేదవాడికి ఓటు ఉంది. పోటీ చేసే దారి లేదు.",
+      "scene_data": {
+        "title": "గెలిచిన ఎంపీల్లో కోటీశ్వరులు",
+        "character": "granny",
+        "value": 93,
+        "unit": " శాతం",
+        "subtitle": "ఏపీ ఎమ్మెల్యే సగటు ఆస్తి ₹65.07 కోట్లు"
+      }
+    },
+    {
+      "title": "కేసులున్నా గెలుపు",
+      "on_screen_text": "గెలిచే ఛాన్స్, లోక్‌సభ 2024",
+      "visual": "గెలిచే ఛాన్స్, లోక్‌సభ 2024",
+      "scene": "bar_race",
+      "character": "officer",
+      "narration": "ఇంకో షాకింగ్ నంబర్. కేసులు ఉన్నవాళ్లకి టికెట్ ఇవ్వకూడదు అని మనం అనుకుంటాం. కానీ 2024 లోక్‌సభ ఎన్నికల్లో, తమ మీద క్రిమినల్ కేసులు ఉన్నాయని అఫిడవిట్‌లో చెప్పిన అభ్యర్థులకి గెలిచే ఛాన్స్ సుమారు పదిహేను శాతం. కేసులు లేనివాళ్లకి సుమారు నాలుగున్నర శాతం. మూడు రెట్లకి పైగా. మన రాష్ట్ర ఎమ్మెల్యేల్లో దాదాపు ఎనభై శాతం మంది తమ మీద కేసులు ఉన్నాయని ప్రకటించారు. ఇవి కేసులు మాత్రమే. కోర్టులో రుజువైన శిక్షలు కావు. కానీ ఇవి ఏళ్ల తరబడి ఎందుకు తేలవు?",
+      "scene_data": {
+        "title": "గెలిచే ఛాన్స్, లోక్‌సభ 2024",
+        "character": "officer",
+        "bars": [
+          {
+            "label": "కేసులు ప్రకటించినవాళ్లు",
+            "value": 15.3,
+            "display": "15.3%"
+          },
+          {
+            "label": "కేసులు లేనివాళ్లు",
+            "value": 4.4,
+            "display": "4.4%"
+          }
+        ]
+      }
+    },
+    {
+      "title": "తేలని కేసులు",
+      "on_screen_text": "ఎంపీ, ఎమ్మెల్యేల కేసులు: 2025",
+      "visual": "ఎంపీ, ఎమ్మెల్యేల కేసులు: 2025",
+      "scene": "bar_race",
+      "character": "farmer",
+      "narration": "ఎంపీలు, ఎమ్మెల్యేల మీద, ఇప్పటివాళ్లు పాతవాళ్లు కలిపి, దేశంలో నాలుగు వేలకి పైగా కేసులు పెండింగ్‌లో ఉన్నాయి. సుప్రీం కోర్టే వీటిని పర్యవేక్షిస్తోంది. అయినా 2025లో పన్నెండు వందలకి పైగా కేసులు తేలితే, కొత్తగా దాదాపు వెయ్యి యాభై కేసులు వచ్చి పడ్డాయి. ఒక చేత్తో తీస్తే, ఇంకో చేత్తో వచ్చి చేరుతున్నాయి. అందుకే చాలామంది, పదవి ఉంటే కేసులకి భయం ఉండదు అని నమ్ముతారు.",
+      "scene_data": {
+        "title": "ఎంపీ, ఎమ్మెల్యేల కేసులు: 2025",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "తేలినవి",
+            "value": 1243,
+            "display": "1,243"
+          },
+          {
+            "label": "కొత్తగా వచ్చినవి",
+            "value": 1050,
+            "display": "1,050"
+          },
+          {
+            "label": "పెండింగ్ మొత్తం",
+            "value": 4192,
+            "display": "4,192"
+          }
+        ]
+      }
+    },
+    {
+      "title": "అసలు జీతం పవర్",
+      "on_screen_text": "జీతం కాదు, ఇవీ అసలు లాభాలు",
+      "visual": "జీతం కాదు, ఇవీ అసలు లాభాలు",
+      "scene": "checklist",
+      "character": "shopkeeper",
+      "narration": "అయితే మొత్తం కలిపి చూస్తే, జీతం కోసం ఎవరూ ఈ పదవికి రారు. ఒక ఎంపీ ఏడాదికి ఐదు కోట్ల విలువైన పనులు సిఫార్సు చేయొచ్చు. ఐదేళ్లకి ఇరవై ఐదు కోట్లు. ఏ రోడ్డు, ఏ బోరు, ఏ బిల్డింగ్ ఎక్కడ రావాలో చెప్పేది ఆయన మాటే. పదవి అయిపోయాక కూడా జీవితాంతం నెలకు ముప్పై ఒక్క వేల పెన్షన్. వీటన్నిటి కంటే పెద్దది పవర్. అధికారులు ఫోన్ ఎత్తేది, ఫైలు కదిలేది, పదవి ఉన్నవాడి మాటకే అని జనం చెప్పుకుంటారు.",
+      "scene_data": {
+        "title": "జీతం కాదు, ఇవీ అసలు లాభాలు",
+        "character": "shopkeeper",
+        "items": [
+          {
+            "text": "ఏటా ₹5 కోట్ల పనులు సిఫార్సు చేసే హక్కు"
+          },
+          {
+            "text": "మాజీ ఎంపీకి నెలకు ₹31,000 పెన్షన్"
+          },
+          {
+            "text": "అధికారుల మీద పలుకుబడి"
+          }
+        ]
+      }
+    },
+    {
+      "title": "నా మాట",
+      "on_screen_text": "నా మాట",
+      "visual": "నా మాట",
+      "scene": "quote_card",
+      "character": "granny",
+      "narration": "నా మాట సూటిగా చెబుతాను. ఇది ఒక పార్టీ సమస్య కాదు. ఒక మనిషి సమస్య కాదు. ఇది ఒక వ్యవస్థ. కోట్లు పెట్టి గెలిచినవాడు, ఆ కోట్లు తిరిగి రాబట్టుకోవడం గురించే మొదట ఆలోచించే ప్రమాదం ఉంది. అప్పుడు రోడ్డు నాణ్యత, ఆసుపత్రిలో మందులు, స్కూల్లో టీచర్లు, ఇవన్నీ తర్వాతే. పెట్టుబడి పెట్టి చేసే రాజకీయం, సేవ కాదు. బిజినెస్ అవుతుంది.",
+      "scene_data": {
+        "title": "నా మాట",
+        "character": "granny",
+        "quote": "పెట్టుబడి రాజకీయం సేవ కాదు, బిజినెస్",
+        "speaker": "ఏ పార్టీకైనా ఇదే లెక్క",
+        "role_label": "సమస్య వ్యవస్థది"
+      }
+    },
+    {
+      "title": "ఓటుకి రెండు వేలు",
+      "on_screen_text": "ఓటుకి ₹2,000 తీసుకుంటే",
+      "visual": "ఓటుకి ₹2,000 తీసుకుంటే",
+      "scene": "bill_breakdown",
+      "character": "homemaker",
+      "narration": "కానీ ఈ కథలో ఇంకో పాత్ర ఉంది. మనం. ఉదాహరణకి ఓటుకి రెండు వేలు తీసుకున్నాం అనుకోండి. ఐదేళ్లు అంటే దాదాపు పద్దెనిమిది వందల ఇరవై ఆరు రోజులు. అంటే రోజుకి సుమారు ఒక రూపాయి పది పైసలు. ఒక టీ కూడా రాదు. ఆ రూపాయికి మన ఊరి రోడ్డు, మన పిల్లల స్కూల్, మన ఆసుపత్రి, ఐదేళ్లకి అమ్మేశాం. ఇంకో విషయం. ఓటుకి డబ్బు ఇవ్వడమే కాదు, తీసుకోవడం కూడా చట్టం ప్రకారం నేరమే. ఏడాది వరకు జైలు, లేదా జరిమానా.",
+      "scene_data": {
+        "title": "ఓటుకి ₹2,000 తీసుకుంటే",
+        "character": "homemaker",
+        "header": "ఉదాహరణ: ₹2,000 ÷ 1,826 రోజులు",
+        "items": [
+          {
+            "label": "తీసుకున్నది",
+            "value": 2000,
+            "display": "₹2,000"
+          },
+          {
+            "label": "ఐదేళ్లు",
+            "value": 1826,
+            "display": "1,826 రోజులు"
+          }
+        ],
+        "total_label": "రోజుకి",
+        "total_display": "సుమారు ₹1.10"
+      }
+    },
+    {
+      "title": "మనం ఏం చేయొచ్చు",
+      "on_screen_text": "మనం చేయగలిగే మూడు పనులు",
+      "visual": "మనం చేయగలిగే మూడు పనులు",
+      "scene": "checklist",
+      "character": "student",
+      "narration": "మరి మనం ఏం చేయగలం? మూడు పనులు. ఒకటి. ప్రతి అభ్యర్థి అఫిడవిట్ ఎన్నికల సంఘం వెబ్‌సైట్‌లో ఉంటుంది. ఎవరైనా ఫ్రీగా చూడొచ్చు. మీ ఎమ్మెల్యే, మీ ఎంపీ ఆస్తి 2019లో ఎంత, 2024లో ఎంత, ఒక్కసారి చూడండి. రెండు. పెరిగిన ఆస్తి ఎలా వచ్చిందని అడగండి. ప్రశ్న అడగడం నేరం కాదు. మూడు. వచ్చే ఎన్నికలో ఎవరైనా డబ్బు ఇస్తే తీసుకోకండి. మీరు తీసుకోని ప్రతి నోటు, వాళ్ల పెట్టుబడిని నష్టంగా మారుస్తుంది.",
+      "scene_data": {
+        "title": "మనం చేయగలిగే మూడు పనులు",
+        "character": "student",
+        "items": [
+          {
+            "text": "అభ్యర్థి అఫిడవిట్ ఫ్రీగా చూడండి"
+          },
+          {
+            "text": "2019 vs 2024 ఆస్తి పోల్చి అడగండి"
+          },
+          {
+            "text": "ఓటుకి డబ్బు తీసుకోకండి"
+          }
+        ]
+      }
+    },
+    {
+      "title": "మీ ఎమ్మెల్యే లెక్క",
+      "on_screen_text": "మీ ఎమ్మెల్యే ఆస్తి ఎంత పెరిగింది?",
+      "visual": "మీ ఎమ్మెల్యే ఆస్తి ఎంత పెరిగింది?",
+      "scene": "question_ending",
+      "character": "farmer",
+      "narration": "ఇప్పుడు మీ వంతు. మీ నియోజకవర్గం పేరు, మీ ఎమ్మెల్యే ఆస్తి 2019లో ఎంత, 2024లో ఎంత, కామెంట్‌లో రాయండి. అందరి లెక్కలూ కలిపి చూద్దాం.",
+      "scene_data": {
+        "title": "మీ ఎమ్మెల్యే ఆస్తి ఎంత పెరిగింది?",
+        "character": "farmer",
+        "question": "2019లో ఎంత? 2024లో ఎంత?",
+        "cta": "నియోజకవర్గం పేరుతో కామెంట్‌లో రాయండి"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "hook": "ఎంపీ ఐదేళ్ల జీతం 74 లక్షలు. ఒక్క ఎన్నిక లిమిట్ 95 లక్షలు!",
+      "point": "₹1,24,000 × 60 నెలలు = ₹74.4 లక్షలు. ఖర్చు లిమిట్ ₹95 లక్షలు."
+    },
+    {
+      "hook": "ఓటుకి 2 వేలు తీసుకుంటే, రోజుకి ఒక రూపాయి పది పైసలు!",
+      "point": "₹2,000 ÷ 1,826 రోజులు. ఇది ఉదాహరణ లెక్క."
+    },
+    {
+      "hook": "ఐదేళ్లలో ఎమ్మెల్యే సగటు ఆస్తి 18 కోట్లు పెరిగింది!",
+      "point": "మళ్లీ పోటీ చేసిన 134 ఏపీ ఎమ్మెల్యేలు: ₹31.39 కోట్లు నుంచి ₹49.40 కోట్లు."
+    }
+  ],
+  "claims": [
+    {
+      "text": "ఎంపీ నెల జీతం ₹1.24 లక్షలు (₹1,24,000), 2025 ఏప్రిల్ 1 నుంచి; పెన్షన్ నెలకు ₹31,000.",
+      "value": "1.24",
+      "source_url": "https://theprint.in/india/centre-notifies-hike-in-salaries-pensions-for-mps/2562529",
+      "source_quote": "1.24 lakh",
+      "context_keywords": [
+        "salary",
+        "pension"
+      ],
+      "backup_source_url": "https://www.indiatvnews.com/news/india/mps-salary-daily-allowance-and-pension-hiked-here-s-how-much-parliamentarians-will-earn-per-month-now-2025-03-24-982078",
+      "backup_source_quote": "1.24 lakh"
+    },
+    {
+      "text": "మాజీ ఎంపీ పెన్షన్ నెలకు ₹31,000.",
+      "value": "31,000",
+      "source_url": "https://theprint.in/india/centre-notifies-hike-in-salaries-pensions-for-mps/2562529",
+      "source_quote": "31,000",
+      "context_keywords": [
+        "pension"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ఐదేళ్ల ఎంపీ జీతం: ₹1,24,000 × 60 = ₹74.4 లక్షలు; లిమిట్ ₹95 లక్షల కంటే ₹20.6 లక్షలు తక్కువ.",
+      "value": "74.4",
+      "source_url": "https://theprint.in/india/centre-notifies-hike-in-salaries-pensions-for-mps/2562529",
+      "source_quote": "1.24 lakh"
+    },
+    {
+      "text": "లోక్‌సభ అభ్యర్థి ఖర్చు లిమిట్ ₹95 లక్షలు, అసెంబ్లీ ₹40 లక్షలు (పెద్ద రాష్ట్రాలు, 2022 సవరణ).",
+      "value": "95",
+      "source_url": "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page129.html",
+      "source_quote": "",
+      "context_keywords": [
+        "expenses",
+        "revised"
+      ],
+      "backup_source_url": "https://www.dtnext.in/national/2022/01/06/candidates-expenditure-limit-hiked-to-rs-95l-for-ls-polls-rs-40l-for-assembly-elections",
+      "backup_source_quote": "Rs 95 lakh"
+    },
+    {
+      "text": "తెలంగాణ ఎమ్మెల్యేకి అలవెన్సులతో నెలకు సుమారు ₹2.5 లక్షలు; ఢిల్లీలో ₹90,000.",
+      "value": "2.5",
+      "source_url": "https://www.deccanherald.com/india/karnataka/salary-hike-takes-karnataka-cm-mlas-incomes-to-5th-rank-which-states-pay-higher-3457949",
+      "source_quote": "2.5 lakh",
+      "context_keywords": [
+        "telangana",
+        "delhi"
+      ],
+      "backup_source_url": "https://www.business-standard.com/india-news/a-matter-of-paychecks-legislators-v-s-citizens-125032800917_1.html",
+      "backup_source_quote": "2.5 lakh"
+    },
+    {
+      "type": "derived",
+      "text": "₹2.5 లక్షలు × 60 నెలలు = సుమారు ₹1.5 కోట్లు; ₹18 కోట్లు ÷ ₹1.5 కోట్లు = 12 రెట్లు.",
+      "value": "1.5",
+      "source_url": "https://www.deccanherald.com/india/karnataka/salary-hike-takes-karnataka-cm-mlas-incomes-to-5th-rank-which-states-pay-higher-3457949",
+      "source_quote": "2.5 lakh"
+    },
+    {
+      "text": "2024లో గెలిచిన ఎంపీల సగటు ప్రకటిత ఖర్చు ₹57.23 లక్షలు; ఒక ఎంపీ ₹12,500 మాత్రమే చూపారు.",
+      "value": "57.23",
+      "source_url": "https://www.deccanherald.com/elections/india/winning-mps-spent-an-average-ofrs-57-lakh-on-campaign-in-lok-sabha-polls-ec-3403412",
+      "source_quote": "57.23 lakh",
+      "context_keywords": [
+        "average",
+        "12,500"
+      ],
+      "backup_source_url": "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page128.html",
+      "backup_source_quote": "Avg. Expenditure Declared by Returned Candidates"
+    },
+    {
+      "type": "derived",
+      "text": "543 × ₹57.23 లక్షలు = సుమారు ₹310 కోట్లు.",
+      "value": "310",
+      "source_url": "https://www.deccanherald.com/elections/india/winning-mps-spent-an-average-ofrs-57-lakh-on-campaign-in-lok-sabha-polls-ec-3403412",
+      "source_quote": "57.23 lakh"
+    },
+    {
+      "text": "2024 లోక్‌సభ ఎన్నికల మొత్తం ఖర్చు అంచనా ₹1.35 లక్షల కోట్లు; 2019లో ₹60,000 కోట్లు (సెంటర్ ఫర్ మీడియా స్టడీస్).",
+      "value": "1.35",
+      "source_url": "https://www.indiatvnews.com/news/india/2024-lok-sabha-elections-to-be-costliest-ever-expenditure-may-rise-to-rs-1-35-lakh-crore-expert-2024-04-25-927961",
+      "source_quote": "1.35 lakh crore",
+      "context_keywords": [
+        "Centre for Media Studies",
+        "60,000"
+      ],
+      "backup_source_url": "https://adrindia.org/content/2024-ls-polls-pegged-costliest-ever-expenditure-may-touch-rs-135-lakh-crore-expert",
+      "backup_source_quote": "1.35 lakh crore"
+    },
+    {
+      "text": "2024 మే 12 పోలింగ్ ముందు రాత్రి ఏపీలో కొన్ని ఊళ్లలో చెప్పిన డబ్బు అందలేదని ఓటర్లు నిరసన చేశారు; ఓటుకి ₹1,000 నుంచి ₹6,000 వరకు పంచారని రిపోర్టులు.",
+      "value": "6,000",
+      "source_url": "https://www.deccanherald.com/elections/india/andhra-pradesh-elections-demonstrations-witnessed-on-polling-eve-after-parties-fail-to-keep-cash-for-votes-promise-3019880",
+      "source_quote": "",
+      "context_keywords": [
+        "protest",
+        "polling"
+      ]
+    },
+    {
+      "text": "2024 ఏపీ ఎన్నికల్లో ఓటుకి కనీస సగటు ₹1,500 పంచారని పత్రిక రాసింది.",
+      "value": "1,500",
+      "source_url": "https://www.deccanherald.com/elections/india/lok-sabha-elections-2024-all-set-for-polling-in-telugu-states-andhra-pradesh-to-witness-costliest-poll-of-all-time-3019440",
+      "source_quote": "1,500",
+      "context_keywords": [
+        "per vote"
+      ]
+    },
+    {
+      "text": "ఏపీ తుది ఓటర్ల జాబితా: 4,14,01,887 ఓటర్లు (4.14 కోట్లు); 175 అసెంబ్లీ నియోజకవర్గాలు.",
+      "value": "4.14",
+      "source_url": "https://thesouthfirst.com/andhrapradesh/andhra-pradesh-has-over-4-14-crore-voters-in-final-electoral-roll",
+      "source_quote": "4.14 crore",
+      "context_keywords": [
+        "voters",
+        "roll"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ఉదాహరణ లెక్క: 4.14 కోట్లు ÷ 175 = సుమారు 2.37 లక్షల ఓటర్లు; 1 లక్ష × ₹1,500 = ₹15 కోట్లు; ₹15 కోట్లు ÷ ₹40 లక్షలు = దాదాపు 37 రెట్లు.",
+      "value": "37",
+      "source_url": "https://thesouthfirst.com/andhrapradesh/andhra-pradesh-has-over-4-14-crore-voters-in-final-electoral-roll",
+      "source_quote": "4.14 crore"
+    },
+    {
+      "text": "2024 లోక్‌సభ ఎన్నికల్లో మొత్తం ₹10,106.20 కోట్ల విలువైన సీజర్లు (నగదు, మద్యం, డ్రగ్స్, లోహాలు, ఫ్రీబీలు).",
+      "value": "10106",
+      "source_url": "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page135.html",
+      "source_quote": "10106.20",
+      "context_keywords": [
+        "seizure"
+      ],
+      "backup_source_url": "https://www.republicworld.com/elections/lok-sabha-elections-2024/record-10k-crore-seized-in-2024-lok-sabha-polls-cec-rajiv-kumar/",
+      "backup_source_quote": "3,500 crore"
+    },
+    {
+      "text": "2019లో సీజర్లు సుమారు ₹3,500 కోట్లు.",
+      "value": "3,500",
+      "source_url": "https://www.republicworld.com/elections/lok-sabha-elections-2024/record-10k-crore-seized-in-2024-lok-sabha-polls-cec-rajiv-kumar/",
+      "source_quote": "3,500",
+      "context_keywords": [
+        "2019"
+      ]
+    },
+    {
+      "text": "ఏపీ 2024 ఎన్నికల్లో పోలీసులు పట్టుకున్నది: నగదు ₹107 కోట్లు, మద్యం సుమారు ₹58 కోట్లు, బంగారం వెండి ₹123.62 కోట్లు, డ్రగ్స్ ₹35.61 కోట్లు.",
+      "value": "107",
+      "source_url": "https://thehansindia.com/andhra-pradesh/rs107-cr-cash-seized-during-polls-in-ap-881681",
+      "source_quote": "107",
+      "context_keywords": [
+        "cash",
+        "liquor"
+      ],
+      "backup_source_url": "https://newsmeter.in/data-stories/elections-2024-andhra-police-seize-rs-10796-cr-cash-rs-5870-cr-worth-liquor-7305-held-730060",
+      "backup_source_quote": "107.96"
+    },
+    {
+      "text": "ఎలక్టోరల్ బాండ్లు 2018 నుంచి మొత్తం ₹16,518 కోట్లు; 2024 ఫిబ్రవరి 15న సుప్రీం కోర్టు రాజ్యాంగ విరుద్ధం అని రద్దు చేసింది.",
+      "value": "16,518",
+      "source_url": "https://business-standard.com/india-news/electoral-bond-scheme-rs-16-518-crore-collected-till-date-centre-told-ls-124021500672_1.html",
+      "source_quote": "16,518",
+      "context_keywords": [
+        "electoral bond"
+      ],
+      "backup_source_url": "https://www.business-standard.com/india-news/sc-strikes-down-electoral-bond-scheme-as-unconstitutional-against-rights-124021500717_1.html",
+      "backup_source_quote": "unconstitutional"
+    },
+    {
+      "text": "2024లో మళ్లీ పోటీ చేసిన 134 ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి 2019లో ₹31.39 కోట్లు, 2024లో ₹49.40 కోట్లు; సగటు పెరుగుదల ₹18 కోట్లు, 57%; వైఎస్ఆర్‌సీపీ 54.53%, టీడీపీ 66.09%.",
+      "value": "49.40",
+      "source_url": "https://adrindia.org/sites/default/files/Analysis_of_asset_comparison_of_Re-Contesting_MLAs_in_Andhra_Pradesh_Assembly_elections_2024_Finalver_English.pdf",
+      "source_quote": "",
+      "context_keywords": [
+        "re-contesting",
+        "average"
+      ]
+    },
+    {
+      "text": "2014, 2019, 2024 మూడుసార్లు గెలిచిన 102 ఎంపీల సగటు ఆస్తి ₹15.83 కోట్లు, ₹24.21 కోట్లు, ₹33.13 కోట్లు; 110% పెరుగుదల.",
+      "value": "33.13",
+      "source_url": "https://www.adrindia.org/content/Analysis-of-Assets-Comparison-of-Re-Elected-MPs-Between-2014-to-2024-Lok-Sabha-Elections",
+      "source_quote": "110",
+      "context_keywords": [
+        "re-elected",
+        "2014"
+      ],
+      "backup_source_url": "https://www.deccanherald.com/amp/story/india%2Fassets-of-102-mps-elected-in-last-three-consecutive-lok-sabha-elections-surge-110-between-2014-2024-3854403",
+      "backup_source_quote": "110"
+    },
+    {
+      "text": "2024-25లో దేశ సగటు తలసరి ఆదాయం నెలకు ₹17,132.",
+      "value": "17,132",
+      "source_url": "https://www.business-standard.com/india-news/a-matter-of-paychecks-legislators-v-s-citizens-125032800917_1.html",
+      "source_quote": "17,132",
+      "context_keywords": [
+        "per capita"
+      ]
+    },
+    {
+      "text": "గెలిచినవాళ్ల ఆస్తి ఏటా 3 నుంచి 6 శాతం పాయింట్లు ఎక్కువ వేగంగా పెరిగింది; మంత్రులకు 13 నుంచి 29 శాతం పాయింట్లు (Fisman, Schulz, Vig).",
+      "value": "29",
+      "source_url": "https://www.nber.org/papers/w18095",
+      "source_quote": "",
+      "context_keywords": [
+        "winners",
+        "runners-up",
+        "ministers"
+      ]
+    },
+    {
+      "text": "2024 లోక్‌సభ విజేతల్లో 504 మంది (93%) కోటీశ్వరులు; కోటీశ్వరులకు గెలిచే ఛాన్స్ 19.6%, కోటి లోపు వాళ్లకు 0.7%.",
+      "value": "93",
+      "source_url": "https://www.adrindia.org/content/93-pc-of-lok-sabha-poll-winners-are-crorepatis-adr-analysis",
+      "source_quote": "93",
+      "context_keywords": [
+        "crorepati"
+      ],
+      "backup_source_url": "https://theprint.in/india/93-pc-of-lok-sabha-poll-winners-are-crorepatis-adr-analysis/2119690",
+      "backup_source_quote": "93"
+    },
+    {
+      "text": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి ₹65.07 కోట్లు, దేశంలో మొదటి స్థానం; 79% మంది క్రిమినల్ కేసులు ప్రకటించారు.",
+      "value": "65.07",
+      "source_url": "https://thesouthfirst.com/andhrapradesh/andhra-pradesh-has-countrys-wealthiest-mlas-ranks-second-in-criminal-cases/",
+      "source_quote": "65.07",
+      "context_keywords": [
+        "assets",
+        "criminal"
+      ]
+    },
+    {
+      "text": "ఏపీలో 27 మంది ఎమ్మెల్యేల ప్రకటిత ఆస్తి ₹100 కోట్లకు పైగా (2026 డిసెంబర్ 18 రిపోర్ట్).",
+      "value": "27",
+      "source_url": "https://www.ap7am.com/en/141751/andhra-pradesh-telangana-account-for-34-of-indias-129-billionaire-mlas",
+      "source_quote": "",
+      "context_keywords": [
+        "billionaire",
+        "andhra"
+      ]
+    },
+    {
+      "text": "2024 లోక్‌సభలో క్రిమినల్ కేసులు ప్రకటించిన అభ్యర్థులకు గెలిచే ఛాన్స్ 15.3%, కేసులు లేనివాళ్లకు 4.4%.",
+      "value": "15.3",
+      "source_url": "https://theprint.in/india/46-per-cent-of-newly-elected-mps-face-criminal-cases-adr/2119381",
+      "source_quote": "15.3",
+      "context_keywords": [
+        "winning",
+        "clean"
+      ]
+    },
+    {
+      "text": "ఎంపీలు, ఎమ్మెల్యేల (ప్రస్తుత, మాజీ) మీద 4,192 కేసులు పెండింగ్; 2025లో 1,243 తేలాయి, 1,050 కొత్తగా నమోదయ్యాయి.",
+      "value": "4,192",
+      "source_url": "https://www.deccanherald.com/india/326-mps-14-chief-ministers-have-criminal-cases-against-them-supreme-court-told-4114129",
+      "source_quote": "4,192",
+      "context_keywords": [
+        "pending",
+        "amicus"
+      ],
+      "backup_source_url": "https://m.thewire.in/article/law/4192-cases-pending-against-mps-and-mlas-across-country",
+      "backup_source_quote": "4,192"
+    },
+    {
+      "text": "ప్రతి ఎంపీ MPLADS కింద ఏడాదికి ₹5 కోట్ల పనులు సిఫార్సు చేయొచ్చు.",
+      "value": "5",
+      "source_url": "https://prsindia.org/articles-by-prs-team/explained-how-mplad-scheme-works-and-how-far-its-suspension-will-help-covid-19-fight",
+      "source_quote": "Rs 5 crore",
+      "context_keywords": [
+        "MPLADS"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ఉదాహరణ: ₹2,000 ÷ 1,826 రోజులు (ఐదేళ్లు) = రోజుకి సుమారు ₹1.10.",
+      "value": "1.10",
+      "source_url": "https://devgan.in/bns/chapter_09.php",
+      "source_quote": ""
+    },
+    {
+      "text": "ఓటుకి డబ్బు తీసుకోవడం కూడా లంచం నేరం (BNS సెక్షన్ 170); శిక్ష ఏడాది వరకు జైలు లేదా జరిమానా లేదా రెండూ (సెక్షన్ 173).",
+      "value": "173",
+      "source_url": "https://devgan.in/bns/chapter_09.php",
+      "source_quote": "accepts either for himself or for any other person any gratification",
+      "context_keywords": [
+        "bribery"
+      ],
+      "backup_source_url": "https://ipr.nagaland.gov.in/legal-provisions-relating-offences-during-elections",
+      "backup_source_quote": "1 year imprisonment or fine or both"
+    },
+    {
+      "text": "అభ్యర్థుల అఫిడవిట్లు ఎన్నికల సంఘం పోర్టల్‌లో ఉచితంగా చూడొచ్చు.",
+      "source_url": "https://affidavit.eci.gov.in/",
+      "source_quote": "",
+      "context_keywords": [
+        "affidavit"
+      ],
+      "backup_source_url": "https://righttoinformation.wiki/eci-candidate-affidavits",
+      "backup_source_quote": "affidavit.eci.gov.in"
+    }
+  ],
+  "title_en": "Salary in lakhs, spending in crores: the real math behind MLA and MP posts",
+  "search_terms": [
+    "ఎమ్మెల్యే జీతం",
+    "MP salary",
+    "election spending India",
+    "MLA assets Andhra Pradesh",
+    "ఓటుకి నోటు"
+  ],
+  "hashtags": [
+    "#AndhraPradesh",
+    "#Elections",
+    "#PublicMoney"
+  ],
+  "summary": "ఎంపీ ఐదేళ్ల జీతం కంటే ఒక్క ఎన్నిక ఖర్చు లిమిటే ఎక్కువ. మరి ఎందుకు ఇంత పోటీ? అఫిడవిట్లు, ఎన్నికల సంఘం లెక్కలతో అసలు కథ.",
+  "summary_en": "An MP's five-year salary is less than the legal spending limit for one election. So why the rush for these posts? Affidavits and Election Commission data tell the story.",
+  "closing_question": "మీ ఎమ్మెల్యే ఆస్తి 2019లో ఎంత, 2024లో ఎంత? నియోజకవర్గం పేరుతో కామెంట్‌లో రాయండి.",
+  "facts_as_of": "28 డిసెంబర్ 2026"
+}
