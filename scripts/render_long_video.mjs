@@ -108,7 +108,7 @@ function formatTimestamp(sec) {
  *    only when ALLOW_ROBOT_VOICE=true.
  *  - avva: older Telugu female voice; if unavailable across both engines, caller falls back to narrator speech bubble.
  */
-async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir = DEFAULT_VOICE_CACHE_DIR, ffmpegBin = 'ffmpeg', ffprobeBin = 'ffprobe' }) {
+async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir = DEFAULT_VOICE_CACHE_DIR, ffmpegBin = 'ffmpeg', ffprobeBin = 'ffprobe', models = ttsModelsForSpeaker(speaker) }) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const cfg = resolveSpeakerVoice(speaker, { avvaVoiceAvailable: speaker === 'avva' });
   const isAvvaVoice = speaker === 'avva' && !cfg.speechBubbleFallback;
@@ -143,7 +143,6 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
   };
 
   if (apiKey) {
-    const models = ttsModelsForSpeaker(speaker);
     const natural = await synthesizeSpeakerConsistent({
       ...shared,
       primaryName: models.primary,
@@ -165,16 +164,26 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
 /** A long video in a few voice requests: neighbouring scenes share one, then the audio is cut at the pauses. */
 async function synthesizeInBatches(speaker, lines, opts) {
   const batches = planVoiceBatches(lines);
-  const res = await synthesizeAllLinesForSpeaker(speaker, batches.map((b, i) => ({ key: `batch_${i}`, text: b.map((l) => l.text).join(BATCH_BREAK), style: '' })), opts);
-  if (!res.ok) return res;
-  const clips = [];
-  for (let i = 0; i < batches.length; i++) {
-    const parts = await splitBatchClip(res.clips[i].audioPath, batches[i], { ...opts, cacheDir: DEFAULT_VOICE_CACHE_DIR, apiKey: process.env.GEMINI_API_KEY?.trim() });
-    if (!parts) return { ok: false, speaker, engineUsed: 'none', clips: [], reason: `Voice part ${i + 1} of ${batches.length} could not be matched to its scenes.` };
-    parts.forEach((p) => console.log(`Voice ${p.key}: ${p.durationSec.toFixed(1)}s for ${p.text.length} letters`));
-    clips.push(...parts);
+  const texts = batches.map((b, i) => ({ key: `batch_${i}`, text: b.map((l) => l.text).join(BATCH_BREAK), style: '' }));
+  // A long video has one speaker, so it starts with the better model. The other is a second chance.
+  const { primary: better, backup: other } = ttsModelsForSpeaker('avva');
+  let reason = '';
+  for (const models of [{ primary: better, backup: other }, { primary: other, backup: better }]) {
+    const res = await synthesizeAllLinesForSpeaker(speaker, texts, { ...opts, models });
+    if (!res.ok) return res;
+    const clips = [];
+    for (let i = 0; i < batches.length; i++) {
+      const parts = await splitBatchClip(res.clips[i].audioPath, batches[i], { ...opts, cacheDir: DEFAULT_VOICE_CACHE_DIR, apiKey: process.env.GEMINI_API_KEY?.trim() });
+      if (!parts) {
+        reason = `Voice part ${i + 1} of ${batches.length} could not be matched to its scenes.`;
+        console.log(`${res.engineUsed}: ${reason}`);
+        break;
+      }
+      clips.push(...parts);
+    }
+    if (clips.length === lines.length) return { ...res, clips };
   }
-  return { ...res, clips };
+  return { ok: false, speaker, engineUsed: 'none', clips: [], reason };
 }
 
 /** Helper to render the legacy HTML text slide for a single chapter (used as fallback & preview). */
