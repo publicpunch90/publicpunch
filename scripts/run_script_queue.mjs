@@ -193,7 +193,7 @@ async function main() {
     const episode = buildEpisodeFromQueuedScript(script, { myView });
     if (Number.isInteger(script.__rotation_index)) episode.rotation_index = script.__rotation_index;
     episode.post_text = buildPostText(script, profile, {
-      includeSources: process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false',
+      includeSources: profile.post_sources !== false && process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false',
       credits: [selectBgmTrack(episode).credit],
       relatedLong: type === 'short' ? relatedLongFor(script, scripts) : null
     });

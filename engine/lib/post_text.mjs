@@ -30,7 +30,8 @@ export function hashtagsFor(script, profile, max) {
   const wanted = [
     ...(series ? [series] : []),
     ...(script.hashtags || []),
-    ...(script.search_terms || []),
+    // A whole search phrase of four words or more is not a hashtag anyone follows.
+    ...(script.search_terms || []).filter((t) => clean(t).split(' ').length < 4),
     String(script.topic || '').replace(/_/g, ' '),
     ...(profile.language_tags || []).slice(0, 1),
     ...(script.region_tags || profile.region_tags || [])
@@ -70,7 +71,7 @@ export function seriesTitle(script, profile, max = 50) {
   return full.length <= max ? full : title;
 }
 
-export function buildPostText(script, profile, { includeSources = true, credits = [], relatedLong = null } = {}) {
+export function buildPostText(script, profile, { includeSources = profile.post_sources !== false, credits = [], relatedLong = null } = {}) {
   const isLong = script.type === 'long';
   const words = profile.post_words || {};
   const terms = unique((script.search_terms || []).map(clean));
@@ -78,7 +79,10 @@ export function buildPostText(script, profile, { includeSources = true, credits 
   const narration = beats.filter((b) => !b.speaker || b.speaker === 'narrator').map((b) => clean(b.line || b.narration));
   // The first narrated line with a figure is the fact people came for. It never gives away the last joke.
   const fact = clean(script.summary) || narration.find((l) => /\d/.test(l)) || narration[0] || clean(script.title);
-  const lead = terms[0] && !fact.toLowerCase().includes(terms[0].toLowerCase()) ? `${terms[0]}: ${fact}` : fact;
+  // Open with a search phrase in the channel's own script when there is one.
+  const ownScript = profile.script_regex ? new RegExp(profile.script_regex) : null;
+  const opener = terms.find((t) => ownScript?.test(t)) || terms[0];
+  const lead = opener && !fact.toLowerCase().includes(opener.toLowerCase()) ? `${opener}: ${fact}` : fact;
   const last = beatsOf(script).at(-1)?.line || '';
   const question = clean(script.closing_question) || (/\?/.test(last) ? clean(last) : '');
   const sources = includeSources ? sourcesOf(script) : [];
@@ -134,11 +138,23 @@ export function buildPostText(script, profile, { includeSources = true, credits 
   };
 }
 
-/** Put real chapters in, or remove the slot. YouTube needs 3 or more, from 0:00, each 10 seconds or longer. */
+const seconds = (timestamp) => String(timestamp).split(':').reduce((s, n) => s * 60 + Number(n), 0);
+
+/**
+ * A timeline people can use: YouTube needs 3 or more chapters, from 0:00, each 10 seconds or longer.
+ * A video with a scene every few seconds keeps about 12 entries, evenly spread, instead of losing the timeline.
+ */
+export function pickChapters(chapters = [], max = 12) {
+  if (!chapters.length || seconds(chapters[0].timestamp) !== 0) return [];
+  const gap = Math.max(10, seconds(chapters.at(-1).timestamp) / max);
+  const kept = [];
+  for (const c of chapters) if (!kept.length || seconds(c.timestamp) - seconds(kept.at(-1).timestamp) >= gap) kept.push(c);
+  return kept.length >= 3 ? kept : [];
+}
+
+/** Put the timeline in, or remove the slot. */
 export function withChapters(description, chapters = []) {
-  const at = chapters.map((c) => String(c.timestamp).split(':').reduce((s, n) => s * 60 + Number(n), 0));
-  const valid = chapters.length >= 3 && at[0] === 0 && at.every((t, i) => i === 0 || t - at[i - 1] >= 10);
-  const lines = valid ? chapters.map((c) => `${c.timestamp} ${clean(c.title)}`).join('\n') : '';
+  const lines = pickChapters(chapters).map((c) => `${c.timestamp} ${clean(c.title)}`).join('\n');
   return description.replace(CHAPTERS_SLOT, lines).replace(/\n{3,}/g, '\n\n').trim();
 }
 

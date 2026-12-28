@@ -186,7 +186,7 @@ See [`content/queue/example_rti_rights.json`](content/queue/example_rti_rights.j
 - **Per-platform state (`data/queue_state.json`):** Saved immediately after each platform succeeds so nothing is posted twice.
 - **Kill switch:** `PAUSE_POSTING=true` pauses all runs immediately.
 - **Low-stock alert:** Sends a Telegram alert when **< 7 days** of valid content remain (if queue is empty, posts nothing).
-- **Description sources:** `INCLUDE_DESCRIPTION_SOURCES` defaults to **`true`**.
+- **Description sources:** This channel posts no source names or links (`"post_sources": false` in `config/channel.json`). They stay in the script and in `data/audit_sources.json`. To show them, set `post_sources` to `true`; `INCLUDE_DESCRIPTION_SOURCES=false` still hides them.
 
 ---
 
