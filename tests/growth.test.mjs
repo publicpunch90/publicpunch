@@ -78,7 +78,7 @@ test('auto-release reads content/ready only when the profile allows it', () => {
   const off = collectScripts({ review: { auto_release: true, human_must_release: true } }, { queueDir, readyDir });
   assert.deepEqual(off.scripts.map((s) => s.id), ['a']);
   fs.rmSync(root, { recursive: true });
-  assert.equal(profile.review.auto_release, true);
+  assert.equal(typeof profile.review.auto_release, 'boolean');
 });
 
 test('episode numbers count per series, and the nearest long video is linked', () => {
@@ -180,7 +180,8 @@ test('cold open and all four endings draw without errors or text overflow', asyn
 });
 
 test('a script already posted is never picked again, and dated scripts post in date order', () => {
-  const { scripts } = collectScripts(profile, { queueDir: path.resolve('content/queue'), readyDir: path.resolve('content/ready') });
+  const { scripts } = collectScripts({ review: { auto_release: true, human_must_release: false } }, { queueDir: path.resolve('content/queue'), readyDir: path.resolve('content/ready') });
+  assert.ok(scripts.length > 2);
   const state = loadQueueState(path.resolve('data/queue_state.json'));
   const picks = getEligibleCandidates(scripts, state, { type: 'short', now: new Date('2026-12-28T20:00:00Z'), requiredPlatforms: ['telegram_reel', 'instagram_reel', 'youtube_short'] });
   assert.ok(!picks.some((s) => ['avva_02_cyber', 'avva_05_unclaimed'].includes(s.id)));

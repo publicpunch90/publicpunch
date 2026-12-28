@@ -20,7 +20,7 @@
     "long_slots": [{ "day": "Sat", "time": "19:00" }],
     "calendar": "engine/rules/calendar_te_2027.json"
   },
-  "review": { "human_must_release": false, "auto_release": true },
+  "review": { "human_must_release": true, "auto_release": false },
   "series": {
     "avva_lekka": { "label": "అవ్వ లెక్క", "hashtag": "#AvvaLekka" },
     "avva_jagratta": { "label": "అవ్వ జాగ్రత్త", "hashtag": "#AvvaJagratta" },

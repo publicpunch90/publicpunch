@@ -35,7 +35,7 @@ Run each as `npm run engine -- <command>`.
 
 ## Growth defaults (v0.4)
 
-- **No release step.** With `review.auto_release: true` in `config/channel.json`, finished scripts in `content/ready` post in date order, one Short a day, once every engine "fix" check, the source check and the AI fact check pass. A script that fails waits, and Telegram says why. (Set the `TELEGRAM_OPS_CHAT_ID` secret, or these messages only reach the run log.) Add `"is_draft": true` to keep a finished script from posting.
+- **Release step or not.** This channel approves each Short (`review.auto_release: false`). To post without a review, set `auto_release: true` and `human_must_release: false`. With `review.auto_release: true` in `config/channel.json`, finished scripts in `content/ready` post in date order, one Short a day, once every engine "fix" check, the source check and the AI fact check pass. A script that fails waits, and Telegram says why. (Set the `TELEGRAM_OPS_CHAT_ID` secret, or these messages only reach the run log.) Add `"is_draft": true` to keep a finished script from posting.
 - **Story shape and ending.** Every Avva Short names an `archetype` and an `ending` from `engine/rules/archetypes.json`. The check blocks a script whose shape or ending matches either of the two Shorts before it, or whose scene order is 80% the same as one of the four before it.
 - **First phrase.** The words before the first comma or full stop must take 3 seconds or less, and every Short opens on its own cover, animated (`cold_open`), for that first phrase.
 - **Finished-file check.** After rendering, a Short over 60 seconds is skipped, and one where almost nothing moves for more than 4 seconds is held and retried (3 to 4 seconds is only a note).
