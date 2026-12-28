@@ -18,4 +18,4 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REQUIRE_AI_FACT_CHECK: 'true'
-        run: node scripts/check_next_batch.mjs
+        run: node scripts/probe_sources.mjs
