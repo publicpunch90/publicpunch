@@ -180,7 +180,7 @@ canvas{display:block}
     const CHARS = window.PP_CHARS;
     const origRole = CHARS && CHARS.roleCharacter;
     const origGranny = CHARS && CHARS.granny;
-    const avvaSpeaks = String(data?.speaker || '').toLowerCase() === 'avva';
+    const avvaSpeaks = String(data?.voiced_by || '').toLowerCase() === 'avva';
     const talkNow = avvaSpeaks && speakingAt(cues, t);
     const hop = 12 * Math.sin(Math.PI * sentenceBeat(cues, t, 0.36));
     if (CHARS && origRole && isSerious) {

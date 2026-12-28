@@ -100,6 +100,13 @@ jobs:
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
         run: node scripts/run_script_queue.mjs --type "${{ steps.resolve.outputs.type }}"
 
+      - name: Keep the voice audio even when a later step fails
+        if: failure() && steps.resolve.outputs.type != ''
+        uses: actions/cache/save@v4
+        with:
+          path: output/tts_cache
+          key: tts-cache-${{ runner.os }}-${{ github.run_id }}-kept
+
       - name: Save queue & per-platform state
         if: always() && (github.event_name == 'schedule' || github.event.inputs.dry_run != 'true')
         run: |

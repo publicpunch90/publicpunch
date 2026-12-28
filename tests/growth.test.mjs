@@ -130,7 +130,7 @@ test('a Short opens on its animated cover, knows who speaks, and hands the cover
   assert.equal(specs[0].data.next_scene, ep.chapters[0].scene);
   assert.equal(specs[0].data.switch_at, 1.6);
   assert.ok(validateSceneData('cold_open', specs[0].data).ok);
-  assert.ok(specs.every((s) => ['avva', 'narrator'].includes(s.data.speaker)));
+  assert.ok(specs.every((s) => ['avva', 'narrator'].includes(s.data.voiced_by)));
   assert.equal(specs.at(-1).data.cover.big, ep.cover.big);
   const flat = ep.chapters.map((ch, i) => ({ index: i, chapter: ch, scene: ch.scene, data: ch.scene_data, durationSec: 6, cues: {} }));
   prepareShortScenes(flat, ep, { vertical: false });
@@ -163,8 +163,8 @@ test('cold open and all four endings draw without errors or text overflow', asyn
     const cues = { sentences: [{ text: 'మా ఆయన, ఒక రహస్యం చెప్పకుండానే పోయాడు.', startSec: 0, endSec: 2.4 }, { text: 'ఏ బ్యాంకులో డబ్బు దాచాడో!', startSec: 2.6, endSec: 4.2 }] };
     const first = ep.chapters[0];
     const configs = [
-      { scene: 'cold_open', data: { cover: ep.cover, next_scene: first.scene, next_data: first.scene_data, switch_at: 2.5, speaker: 'avva' } },
-      ...['freeze', 'walk_off', 'stamp', 'loop'].map((style) => ({ scene: 'question_ending', data: { ...ep.chapters.at(-1).scene_data, ending_style: style, cover: ep.cover, speaker: 'avva' } }))
+      { scene: 'cold_open', data: { cover: ep.cover, next_scene: first.scene, next_data: first.scene_data, switch_at: 2.5, voiced_by: 'avva' } },
+      ...['freeze', 'walk_off', 'stamp', 'loop'].map((style) => ({ scene: 'question_ending', data: { ...ep.chapters.at(-1).scene_data, ending_style: style, cover: ep.cover, voiced_by: 'avva' } }))
     ];
     for (const cfg of configs) {
       const out = await page.evaluate(({ cfg, cues }) => {
@@ -199,4 +199,10 @@ test('the weekly report knows the series of a posted video by its YouTube id', (
   const of = seriesByVideo([{ id: 'a', series: 'avva_lekka' }], { posted: { a: { youtube_short: { confirmation: 'vid1' } } } });
   assert.equal(of('vid1'), 'avva_lekka');
   assert.equal(of('other'), undefined);
+});
+
+test('a quote keeps the name of the person quoted, not the voice that reads it', () => {
+  const specs = prepareShortScenes([{ scene: 'quote_card', chapter: { speaker: 'narrator' }, data: { quote: 'q', speaker: 'జీఐ గుర్తింపు' } }], {}, { vertical: false });
+  assert.equal(specs[0].data.speaker, 'జీఐ గుర్తింపు');
+  assert.equal(specs[0].data.voiced_by, 'narrator');
 });

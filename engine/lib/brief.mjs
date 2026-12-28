@@ -31,7 +31,7 @@ export function writerBrief(profile, { radar = [], series = [] } = {}) {
 1. **0 to 4 seconds:** the surprise, understood even with the sound off. 3 to 7 words on screen, about the same thing as the voice.
 2. **Next line:** a short promise of what is coming.
 3. **By 10 seconds:** the first real fact.
-4. Join beats with "but" or "so", never "and then". One subject only.
+4. Join beats with "but" or "so", never "and then". One subject only. One unit only: do not say a cost per metre and then per kilometre, or lakhs and then crores, for the same thing.
 5. Finish on the best line. If there is a question for viewers, make it that line. No thanks, no subscribe request.
 6. If a long video goes deeper, set it as the Short's Related video, and say so in the last 5 seconds.
 
