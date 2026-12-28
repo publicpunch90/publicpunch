@@ -1,0 +1,192 @@
+{
+  "id": "avva_17_chirala",
+  "type": "short",
+  "format": "avva_adigindi",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "mood": "normal",
+  "setting": "village_street",
+  "topic": "chirala_perala",
+  "publish_date": "2027-01-13",
+  "archetype": "before_after",
+  "ending": "walk_off",
+  "title": "పన్ను పెంచితే.. ఊరే ఖాళీ చేశారు!",
+  "title_en": "They raised the tax, so the town left",
+  "thumbnail_text": "13 వేల మంది\nవెళ్ళిపోయారు!",
+  "cover": {
+    "top": "పన్ను పెంచితే..",
+    "prop": "document",
+    "prop_label": "పన్ను",
+    "prop_sub": "పది రెట్లు!",
+    "expression": "angry",
+    "concept": "number",
+    "big": "13 వేల మంది\nవెళ్ళిపోయారు!",
+    "palette": "amber"
+  },
+  "claims": [
+    {
+      "text": "1921లో చీరాల-పేరాల జనం ఊరు ఖాళీ చేశారు.",
+      "value": "1921",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "April 1921",
+      "context_keywords": [
+        "chirala",
+        "taxes",
+        "town"
+      ]
+    },
+    {
+      "text": "రెండు ఊళ్ళ నుంచి ప్రభుత్వానికి ఏడాదికి వచ్చే ఆదాయం ₹4,000 (4 వేలు).",
+      "value": "4000",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "₹4000 per annum",
+      "context_keywords": [
+        "annum",
+        "revenue",
+        "villages"
+      ]
+    },
+    {
+      "text": "మున్సిపాలిటీ అయ్యాక అది ₹40,000 (40 వేలు) అవుతుందని అంచనా. అంటే పది (10) రెట్లు.",
+      "value": "40000",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "₹40,000 per annum",
+      "context_keywords": [
+        "annum",
+        "municipal"
+      ]
+    },
+    {
+      "text": "15 వేల (15,000) జనాభాలో దాదాపు 13 వేల (13,000) మంది వెళ్ళిపోయారు.",
+      "value": "13000",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "Nearly 13,000",
+      "context_keywords": [
+        "settlement",
+        "residents",
+        "15,000"
+      ]
+    },
+    {
+      "text": "ఊరి బయట రామనగర్ అనే కొత్త ఊరు కట్టుకుని పదకొండు నెలలు ఉన్నారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "a new settlement called Ramanagar period of eleven months"
+    },
+    {
+      "text": "నాయకుడిని అరెస్ట్ చేసి జైల్లో పెట్టారు. తర్వాత జనం వెనక్కి వచ్చారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Duggirala_Gopalakrishnayya",
+      "source_quote": "arrested imprisonment Chirala"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "ఇదిగో తాళం, ఇదిగో మూట! పన్ను పెంచితే, నేను ఈ ఊళ్ళోనే ఉండను!",
+      "on_screen_text": "పన్ను పెంచితే ఊళ్ళోనే ఉండను!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "నువ్వు అంటున్నావు అవ్వా. కానీ 1921లో చీరాల-పేరాల జనం, నిజంగానే ఊరు ఖాళీ చేశారు!",
+      "on_screen_text": "1921: ఊరే ఖాళీ చేశారు",
+      "scene_data": {
+        "title": "1921, చీరాల-పేరాల",
+        "lines": [
+          "పన్ను పెంపు",
+          "ఊరే ఖాళీ!"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఊరు మొత్తమా! అంతలా ఎంత పెంచారేంటి?",
+      "on_screen_text": "అంతలా ఎంత పెంచారు?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "మున్సిపాలిటీ చేశారు. ఊళ్ళ నుంచి వచ్చే పన్ను, ఏడాదికి 4 వేల నుంచి 40 వేలు అవుతుంది. పది రెట్లు!",
+      "on_screen_text": "4 వేలు నుంచి 40 వేలు",
+      "scene_data": {
+        "title": "ఊళ్ళ నుంచి ఏడాది పన్ను",
+        "bars": [
+          {
+            "label": "అంతకుముందు",
+            "value": 4000,
+            "display": "₹4,000"
+          },
+          {
+            "label": "మున్సిపాలిటీ అయ్యాక",
+            "value": 40000,
+            "display": "₹40,000"
+          }
+        ],
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అందుకే 15 వేల మందిలో, దాదాపు 13 వేల మంది వెళ్ళిపోయారు. బయట రామనగర్ అని, కొత్త ఊరే కట్టారు!",
+      "on_screen_text": "దాదాపు 13 వేల మంది",
+      "scene_data": {
+        "title": "ఊరు వదిలి వెళ్ళింది",
+        "prefix": "",
+        "value": 13000,
+        "display": "13,000",
+        "unit": "మంది"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "ఊరే లేకపోతే, పన్ను ఎవరి దగ్గర వసూలు చేస్తారు? భలే లెక్క!",
+      "on_screen_text": "ఊరే లేకపోతే పన్ను ఎవరికి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "పదకొండు నెలలు ఉన్నారు. కానీ నాయకుడు జైలుకెళ్ళారు, జనం వెనక్కి వచ్చారు. కథ మాత్రం నూరేళ్ళు దాటి మిగిలింది.",
+      "on_screen_text": "పదకొండు నెలలు బయటే",
+      "scene_data": {
+        "title": "చివరికి ఏమైంది?",
+        "lines": [
+          "నాయకుడు జైలుకి",
+          "జనం వెనక్కి"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఊరి కోసం, మీరు ఏం వదులుకుంటారు? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ ఊరి కోసం ఏం వదులుకుంటారు?"
+    }
+  ],
+  "search_terms": [
+    "చీరాల పేరాల ఉద్యమం",
+    "Chirala Perala movement"
+  ],
+  "hashtags": [
+    "#ChiralaPerala",
+    "#Chirala"
+  ],
+  "summary": "1921లో చీరాల-పేరాల జనం పన్ను కట్టకుండా ఊరే ఖాళీ చేసి కొత్త ఊరు కట్టుకున్నారు. ఎందుకు?",
+  "summary_en": "In 1921 the people of Chirala-Perala left their town rather than pay a higher tax.",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "pot",
+      "big": "ఊరే\nఖాళీ!",
+      "palette": "slate"
+    }
+  ]
+}

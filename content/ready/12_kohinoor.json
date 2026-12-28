@@ -1,0 +1,170 @@
+{
+  "id": "avva_12_kohinoor",
+  "type": "short",
+  "format": "avva_adigindi",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "mood": "normal",
+  "setting": "doorstep",
+  "topic": "kollur_mine",
+  "publish_date": "2027-01-08",
+  "archetype": "before_after",
+  "ending": "freeze",
+  "title": "కోహినూర్ పుట్టిల్లు.. ఇప్పుడు నీళ్ళ కింద!",
+  "title_en": "The Koh-i-Noor's likely birthplace is under water",
+  "thumbnail_text": "50 అడుగుల\nనీళ్ళ కింద!",
+  "cover": {
+    "top": "కోహినూర్ గని..",
+    "prop": "question",
+    "expression": "shocked",
+    "concept": "number",
+    "big": "50 అడుగుల\nనీళ్ళ కింద!",
+    "palette": "navy"
+  },
+  "claims": [
+    {
+      "text": "కోహినూర్ కొల్లూరు గనిలో పుట్టిందని భావిస్తారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "thought to have originated at Kollur Koh-i-Noor"
+    },
+    {
+      "text": "కొల్లూరు గని ప్రాంతం ఏడాదిలో ఎక్కువ కాలం 50 అడుగుల నీళ్ళ కింద ఉంటుంది.",
+      "value": "50",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "submerged by 50 feet (15 m) of water for most of the year",
+      "context_keywords": [
+        "submerged",
+        "water",
+        "year"
+      ]
+    },
+    {
+      "text": "ఒకప్పుడు ఆ గనిలో 60 వేల (60,000) మంది దాకా పనిచేశారు.",
+      "value": "60000",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "up to 60,000 men, women, and children",
+      "context_keywords": [
+        "women",
+        "children"
+      ]
+    },
+    {
+      "text": "పులిచింతల ప్రాజెక్టు వల్ల ఆ ప్రాంతం మునిగింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+      "source_quote": "Pulichinthala irrigation project"
+    },
+    {
+      "text": "కోహినూర్ ఇప్పుడు లండన్‌లో ఉంది.",
+      "source_url": "https://en.wikipedia.org/wiki/Koh-i-Noor",
+      "source_quote": "Tower of London"
+    },
+    {
+      "text": "హోప్ డైమండ్ ఇప్పుడు అమెరికాలో (వాషింగ్టన్ మ్యూజియంలో) ఉంది.",
+      "source_url": "https://en.wikipedia.org/wiki/Hope_Diamond",
+      "source_quote": "National Museum of Natural History Washington"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "నా ముక్కుపుడక పోతే, ఊరంతా వెతికాను! మరి కోహినూర్ గనిని, ఎవరు పోగొట్టారు?",
+      "on_screen_text": "కోహినూర్ గని ఎక్కడ?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "పోలేదు అవ్వా, మునిగింది! కోహినూర్ పుట్టిందని భావించే కొల్లూరు గని, దాదాపు ఏడాదంతా 50 అడుగుల నీళ్ళ కింద ఉంటుంది!",
+      "on_screen_text": "50 అడుగుల నీళ్ళ కింద",
+      "scene_data": {
+        "title": "కొల్లూరు గని మీద నీళ్ళు",
+        "prefix": "",
+        "value": 50,
+        "display": "50",
+        "unit": "అడుగులు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "proud",
+      "line": "అంటే మన కృష్ణమ్మ, వజ్రాల మీదే నడుస్తోందన్నమాట!",
+      "on_screen_text": "కృష్ణమ్మ వజ్రాల మీద నడుస్తోంది!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "ఒకప్పుడు అక్కడ, 60 వేల మంది దాకా పనిచేశారు. కానీ ఇప్పుడు, అంతా పులిచింతల ప్రాజెక్టు నీళ్ళు!",
+      "on_screen_text": "60 వేల మంది గని.. ఇప్పుడు నీళ్ళు",
+      "scene_data": {
+        "title": "కొల్లూరు: అప్పుడు, ఇప్పుడు",
+        "before_label": "అప్పుడు",
+        "before_value": "60,000 మంది",
+        "before_sub": "గనిలో పని",
+        "after_label": "ఇప్పుడు",
+        "after_value": "నీళ్ళు",
+        "after_sub": "పులిచింతల ప్రాజెక్టు",
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "అంతమంది తవ్వారా! మరి ఆ వజ్రాలన్నీ, ఎక్కడికి పోయాయి?",
+      "on_screen_text": "ఆ వజ్రాలన్నీ ఎక్కడికి పోయాయి?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "కోహినూర్ లండన్‌లో ఉంది. హోప్ డైమండ్ అమెరికాలో ఉంది. గని మాత్రం, మన నీళ్ళ కింద ఉంది!",
+      "on_screen_text": "వజ్రాలు బయట, గని నీళ్ళ కింద",
+      "scene_data": {
+        "title": "ఇప్పుడు ఎక్కడ?",
+        "lines": [
+          "కోహినూర్: లండన్",
+          "హోప్ డైమండ్: అమెరికా"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "వజ్రాలు వాళ్ళ దగ్గర, గని నీళ్ళ కింద. మనకి మిగిలింది, నా ముక్కుపుడక ఒక్కటే!",
+      "on_screen_text": "మనకి మిగిలింది నా ముక్కుపుడకే!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "కోహినూర్ తిరిగి ఇస్తే, ఎక్కడ పెట్టాలి? మీ ఊరి పేరు కామెంట్ చేయండి.",
+      "on_screen_text": "కోహినూర్ తిరిగి ఇస్తే ఎక్కడ పెట్టాలి?"
+    }
+  ],
+  "search_terms": [
+    "కోహినూర్ వజ్రం",
+    "Kohinoor Kollur mine"
+  ],
+  "hashtags": [
+    "#Kohinoor",
+    "#Kollur"
+  ],
+  "summary": "కోహినూర్ పుట్టిందని భావించే కొల్లూరు గని ఇప్పుడు ఎక్కడ ఉంది? వజ్రాలు ఎక్కడికి వెళ్ళాయి?",
+  "summary_en": "Where is the Kollur mine, believed to be the birthplace of the Koh-i-Noor, today?",
+  "cover_options": [
+    {
+      "concept": "pair",
+      "big": "గని మాయం!",
+      "left": {
+        "label": "60,000 మంది"
+      },
+      "right": {
+        "label": "నీళ్ళు"
+      },
+      "palette": "teal"
+    }
+  ]
+}

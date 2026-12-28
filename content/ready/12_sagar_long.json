@@ -1,0 +1,845 @@
+{
+  "id": "long_nagarjuna_sagar_rajadhani",
+  "type": "long",
+  "format": "explainer",
+  "mood": "normal",
+  "evergreen": false,
+  "topic": "nagarjuna_sagar",
+  "publish_date": "2027-01-02",
+  "expires_on": "2027-02-28",
+  "district_te": "పల్నాడు",
+  "series_badge": "మన ఊరి కథ",
+  "title": "ఈ రాజధానిని మనమే ముంచేశాం | నాగార్జున సాగర్ కథ",
+  "thumbnail_text": "నీళ్ల కింద\nఏముంది?",
+  "cover": {
+    "top": "నాగార్జున సాగర్..",
+    "prop": "question",
+    "expression": "shocked",
+    "concept": "object",
+    "object": "drowned_pillar",
+    "big": "నీళ్ల కింద\nఏముంది?",
+    "palette": "navy"
+  },
+  "title_en": "We drowned this capital ourselves: the Nagarjuna Sagar story",
+  "search_terms": [
+    "నాగార్జున సాగర్",
+    "Nagarjuna Sagar history",
+    "Nagarjunakonda"
+  ],
+  "hashtags": [
+    "#NagarjunaSagar",
+    "#Palnadu"
+  ],
+  "summary": "నాగార్జున సాగర్ నీళ్ల కింద ఇక్ష్వాకుల రాజధాని విజయపురి ఉంది. దానితో పాటు 54 ఊళ్లు. ఏం కాపాడాం, ఏం పోగొట్టుకున్నాం?",
+  "summary_en": "The Ikshvaku capital Vijayapuri lies under the Nagarjuna Sagar reservoir, along with 54 villages. What was saved, and what was lost?",
+  "closing_question": "మీ ఇంట్లో ఎవరైనా ఆ లోయ వదిలి వచ్చారా? వాళ్ల ఊరి పేరు కామెంట్‌లో రాయండి.",
+  "facts_as_of": "28 డిసెంబర్ 2026",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "plate",
+      "big": "మీ అన్నంలో\nఈ లోయ!",
+      "palette": "amber"
+    },
+    {
+      "concept": "number",
+      "big": "54 ఊళ్లు\nమాయం!",
+      "palette": "red",
+      "expression": "shocked"
+    }
+  ],
+  "shorts": [
+    {
+      "hook": "ఈ నీళ్ల కింద ఒక రాజధాని ఉంది!",
+      "point": "నాగార్జున సాగర్ కింద ఇక్ష్వాకుల రాజధాని విజయపురి మునిగి ఉంది."
+    },
+    {
+      "hook": "నీళ్ల కింద 54 ఊళ్లు!",
+      "point": "డ్యామ్ కోసం 54 గ్రామాలు మునిగాయి. సుమారు 24 వేల మంది."
+    }
+  ],
+  "claims": [
+    {
+      "text": "నాగార్జున సాగర్ డ్యామ్ నీళ్ల కింద పాత నగరం మునిగింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "source_quote": "submerging the original site under the waters of a reservoir"
+    },
+    {
+      "text": "వియత్నాంలో సుమారు కోటీ 55 లక్షల (1.55 కోట్ల) మంది ధాతువుల్ని చూశారు.",
+      "source_url": "https://www.indembassyhanoi.gov.in/section/press-releases/completion-of-the-exposition-of-holy-relics-of-lord-buddha-in-vietnam/",
+      "value": "15.48",
+      "source_quote": "15.48 million devotees visited the Holy Relics",
+      "context_keywords": [
+        "million",
+        "devotees"
+      ]
+    },
+    {
+      "text": "ప్రదర్శన 2025 మే 2 నుంచి జూన్ 2 వరకు.",
+      "source_url": "https://www.indembassyhanoi.gov.in/section/press-releases/completion-of-the-exposition-of-holy-relics-of-lord-buddha-in-vietnam/",
+      "value": "2025",
+      "source_quote": "2 June 2025",
+      "context_keywords": [
+        "may",
+        "june",
+        "relics"
+      ]
+    },
+    {
+      "text": "1926లో టీచర్ సూరపరాజు వెంకటరామయ్యకి అక్కడ పాత స్తంభం కనిపించింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "value": "1926",
+      "source_quote": "local schoolteacher, Suraparaju Venkataramaih, saw an ancient pillar",
+      "context_keywords": [
+        "schoolteacher",
+        "pillar"
+      ]
+    },
+    {
+      "text": "1929లో లాంగ్‌హర్స్ట్ నాగార్జునకొండలో ధాతువు కనుక్కున్నారు.",
+      "source_url": "https://www.indembassyhanoi.gov.in/docs/1749037406Sacred-Relics-Brief-English.pdf",
+      "value": "1929",
+      "source_quote": "found by Mr. A. H. Longhurst",
+      "context_keywords": [
+        "longhurst",
+        "found"
+      ]
+    },
+    {
+      "text": "1932 డిసెంబర్ 27న ధాతువుని మహాబోధి సొసైటీకి అప్పగించారు. అది సారనాథ్‌లో ఉంది.",
+      "source_url": "https://www.indembassyhanoi.gov.in/docs/1749037406Sacred-Relics-Brief-English.pdf",
+      "value": "1932",
+      "source_quote": "December 27, 1932",
+      "context_keywords": [
+        "december",
+        "society",
+        "sarnath"
+      ]
+    },
+    {
+      "text": "విజయపురి ఇక్ష్వాకుల రాజధాని. మూడో శతాబ్దం, అంటే సుమారు 1,700 ఏళ్ల క్రితం.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "source_quote": "established his capital Vijayapuri 3rd century"
+    },
+    {
+      "text": "హైదరాబాద్ 1591లో పుట్టింది, అంటే విజయపురి తర్వాత వెయ్యేళ్లకి పైగా.",
+      "source_url": "https://en.wikipedia.org/wiki/Hyderabad",
+      "value": "1591",
+      "context_keywords": [
+        "founded",
+        "established",
+        "city",
+        "qutb"
+      ]
+    },
+    {
+      "text": "అక్కడ ముప్పైకి (30) పైగా బౌద్ధ ఆరామాలు ఉండేవి.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "source_quote": "more than thirty monasteries"
+    },
+    {
+      "text": "రోమన్ బంగారు నాణేలు దొరికాయి.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "source_quote": "Roman coins were found, in particular Roman Aurei"
+    },
+    {
+      "text": "ఇండియాలో ఇలాంటి పాత యాంఫీథియేటర్ ఇంకోటి లేదని ఒక రచయిత రాశారు.",
+      "source_url": "https://bretwallach.substack.com/p/25-27-buddhist-monuments-near-the",
+      "source_quote": "no other ancient amphitheaters in India"
+    },
+    {
+      "text": "చాంతిసిరి పెద్ద స్తూపానికి వరుసగా పదేళ్లు దానం చేసింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjunakonda",
+      "source_quote": "funded the building of the main stupa for ten consecutive years"
+    },
+    {
+      "text": "డ్యామ్ కోసం పట్టుబట్టినవాళ్లలో ముక్త్యాల రాజా ఒకరు.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "source_quote": "Muktyala Raja"
+    },
+    {
+      "text": "1950లలో ప్రాజెక్టు మొదలైంది. 1955 డిసెంబర్ 10న నెహ్రూ డ్యామ్ పనులు ప్రారంభించారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "1955",
+      "source_quote": "Jawaharlal Nehru on 10 December 1955",
+      "context_keywords": [
+        "nehru",
+        "december"
+      ]
+    },
+    {
+      "text": "రక్షణ తవ్వకం ఆరేళ్లకి పైగా సాగింది. ఇండియాలో ఇలాంటిది ఇదే మొదటిది.",
+      "source_url": "https://theprint.in/opinion/the-dead-of-nagarjuna-sagar-tell-why-india-needs-greater-adoption-of-salvage-archaeology/1786242",
+      "source_quote": "lasted over six years first of its kind in India"
+    },
+    {
+      "text": "తొమ్మిది (9) కట్టడాల్ని మళ్లీ కట్టారు. పధ్నాలుగు (14) నమూనాలు చేశారు.",
+      "source_url": "https://theprint.in/opinion/the-dead-of-nagarjuna-sagar-tell-why-india-needs-greater-adoption-of-salvage-archaeology/1786242",
+      "source_quote": "nine monuments fourteen large-scale replicas"
+    },
+    {
+      "text": "54 గ్రామాలు మునిగాయి. 48 నల్లగొండలో, 6 గుంటూరులో.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "54",
+      "source_quote": "54 villages",
+      "context_keywords": [
+        "villages",
+        "nalgonda",
+        "guntur"
+      ]
+    },
+    {
+      "text": "సుమారు 24 వేల (24,000) మంది మీద ప్రభావం పడింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "24000",
+      "source_quote": "24,000 people were affected",
+      "context_keywords": [
+        "people",
+        "affected"
+      ]
+    },
+    {
+      "text": "1967 ఆగస్టు 4న కాలువల్లోకి నీళ్లు వదిలారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "1967",
+      "source_quote": "4 August 1967",
+      "context_keywords": [
+        "canals",
+        "released",
+        "august"
+      ]
+    },
+    {
+      "text": "కుడి కాలువ 203 కిలోమీటర్లు.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "203",
+      "source_quote": "203 km",
+      "context_keywords": [
+        "canal",
+        "right"
+      ]
+    },
+    {
+      "text": "ఎడమ కాలువ 179 కిలోమీటర్లు.",
+      "source_url": "https://en.wikipedia.org/wiki/Nagarjuna_Sagar_Dam",
+      "value": "179",
+      "source_quote": "179 km",
+      "context_keywords": [
+        "canal",
+        "left"
+      ]
+    },
+    {
+      "text": "డ్యామ్‌కి 26 గేట్లు. 2023 నవంబర్ 30న 13 గేట్లు, కుడి కాలువ రెగ్యులేటర్ ఏపీ అధికారుల చేతిలోకి వెళ్లాయి. సమయం రాత్రి సుమారు 2 గంటలు.",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Ftension-escalates-between-telugu-states-over-nagarjuna-sagar-project-2793929",
+      "value": "13",
+      "source_quote": "13 of the 26 crest gates",
+      "context_keywords": [
+        "gates",
+        "crest"
+      ]
+    },
+    {
+      "text": "2023 నవంబర్ 30న తెలంగాణలో పోలింగ్.",
+      "source_url": "https://thenewsminute.com/telangana/tension-at-nagarjuna-sagar-dam-on-polling-day-as-telangana-andhra-cops-clash",
+      "value": "2023",
+      "context_keywords": [
+        "november",
+        "polling",
+        "telangana"
+      ]
+    },
+    {
+      "text": "తెలంగాణ కేసు పెట్టింది, నిబంధనలకి విరుద్ధం అంది.",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Ftension-escalates-between-telugu-states-over-nagarjuna-sagar-project-2793929",
+      "source_quote": "FIR Telangana violation KRMB norms gates"
+    },
+    {
+      "text": "ఏపీ మంత్రి ఏ ఒప్పందాన్నీ మీరలేదని, తమ వాటా నీళ్లే వాడుకున్నామని చెప్పారు.",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Ftension-escalates-between-telugu-states-over-nagarjuna-sagar-project-2793929",
+      "source_quote": "has not flouted any treaty"
+    },
+    {
+      "text": "హైదరాబాద్ తాగే నీళ్లకి కూడా సాగర్ కావాలి.",
+      "source_url": "https://www.deccanherald.com/amp/story/india%2Fandhra-pradesh%2Ftension-escalates-between-telugu-states-over-nagarjuna-sagar-project-2793929",
+      "source_quote": "drinking water twin cities Hyderabad Secunderabad"
+    },
+    {
+      "text": "2026 డిసెంబర్‌లో కృష్ణా బోర్డు రెండు రాష్ట్రాలకీ నీళ్లు జాగ్రత్తగా వాడుకోమని చెప్పింది. ఏపీ జిల్లాల తాగునీటికి కూడా సాగర్ నీళ్లు వాడారు.",
+      "source_url": "https://www.thehansindia.com/news/cities/hyderabad/krmb-prods-tg-ap-to-use-krishna-water-judiciously-1149413",
+      "source_quote": "utilise the available water resources in river Krishna judiciously"
+    },
+    {
+      "text": "సాగర్ నీటి మట్టం 530 అడుగులు.",
+      "source_url": "https://www.thehansindia.com/news/cities/hyderabad/krmb-prods-tg-ap-to-use-krishna-water-judiciously-1149413",
+      "value": "530",
+      "source_quote": "530.00 feet",
+      "context_keywords": [
+        "feet",
+        "sagar",
+        "reservoir"
+      ]
+    },
+    {
+      "text": "2014లో తెలంగాణ ఏర్పడింది.",
+      "source_url": "https://en.wikipedia.org/wiki/Telangana",
+      "value": "2014",
+      "source_quote": "2 June 2014",
+      "context_keywords": [
+        "june",
+        "state",
+        "formed"
+      ]
+    },
+    {
+      "text": "2015లో నీళ్లు తగ్గినప్పుడు 200కి పైగా పాత సమాధులు బయటపడ్డాయి.",
+      "source_url": "https://theprint.in/opinion/the-dead-of-nagarjuna-sagar-tell-why-india-needs-greater-adoption-of-salvage-archaeology/1786242",
+      "value": "2015",
+      "source_quote": "2015",
+      "context_keywords": [
+        "water",
+        "megalithic",
+        "burial",
+        "graves"
+      ]
+    },
+    {
+      "text": "కొన్ని సమాధులు సుమారు క్రీస్తు పూర్వం 1000 నాటివి, అంటే మూడు వేల ఏళ్లు.",
+      "source_url": "https://theprint.in/opinion/the-dead-of-nagarjuna-sagar-tell-why-india-needs-greater-adoption-of-salvage-archaeology/1786242",
+      "value": "1000",
+      "source_quote": "from around 1000 BCE",
+      "context_keywords": [
+        "bce",
+        "stone",
+        "circles"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "title": "నీళ్ల కింద రాజధాని",
+      "narration": "ఈ నీళ్ల కింద ఒక రాజధాని ఉంది. ముంచింది వరద కాదు, యుద్ధం కాదు. మనమే. కావాలనే ముంచాం.",
+      "on_screen_text": "ఈ రాజధానిని ముంచింది ఎవరు?",
+      "visual": "ఈ రాజధానిని ముంచింది ఎవరు?",
+      "scene": "myth_vs_fact",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఈ రాజధానిని ముంచింది ఎవరు?",
+        "character": "farmer",
+        "myth_label": "అనుకునేది",
+        "fact_label": "నిజం",
+        "myth": "వరద ముంచింది",
+        "fact": "మనమే ముంచాం"
+      }
+    },
+    {
+      "title": "కోటిన్నర మంది క్యూ",
+      "narration": "అక్కడ, మన పల్నాడులో దొరికిన ఒక చిన్న అవశేషం, 2025 మేలో వియత్నాం వెళ్లింది. అది బుద్ధుడి ధాతువు అని నమ్ముతారు. నెల రోజుల్లో దాన్ని చూడ్డానికి సుమారు కోటీ 55 లక్షల మంది వచ్చారు. కానీ అది దొరికిన నగరాన్ని మాత్రం, మీరు చూడలేరు.",
+      "on_screen_text": "నెల రోజుల్లో చూసినవాళ్లు",
+      "visual": "నెల రోజుల్లో చూసినవాళ్లు",
+      "scene": "big_number",
+      "character": "student",
+      "scene_data": {
+        "title": "నెల రోజుల్లో చూసినవాళ్లు",
+        "character": "student",
+        "value": 1.55,
+        "prefix": "",
+        "unit": " కోట్ల మంది",
+        "subtitle": "వియత్నాం, 2025 మే"
+      }
+    },
+    {
+      "title": "మూడు ప్రశ్నలు",
+      "narration": "ఎందుకు ముంచాం? ముంచే ముందు ఏం కాపాడాం? ఆ నీళ్ల కోసం ఇప్పుడు రెండు రాష్ట్రాలు ఎందుకు గొడవ పడుతున్నాయి? ఈ కథ, ఒక స్కూల్ టీచర్ చూసిన రాతి స్తంభంతో మొదలవుతుంది.",
+      "on_screen_text": "ఈ కథలో మూడు ప్రశ్నలు",
+      "visual": "ఈ కథలో మూడు ప్రశ్నలు",
+      "scene": "checklist",
+      "character": "student",
+      "scene_data": {
+        "title": "ఈ కథలో మూడు ప్రశ్నలు",
+        "character": "student",
+        "items": [
+          {
+            "text": "ఎందుకు ముంచాం?"
+          },
+          {
+            "text": "ఏం కాపాడాం?"
+          },
+          {
+            "text": "ఇప్పుడు గొడవ ఎందుకు?"
+          }
+        ]
+      }
+    },
+    {
+      "title": "టీచర్ చూసిన స్తంభం",
+      "narration": "1926. కృష్ణా నది పక్కన, చుట్టూ కొండలు, మధ్యలో ఒక లోయ. అక్కడ సూరపరాజు వెంకటరామయ్య అనే టీచర్‌కి ఒక పాత రాతి స్తంభం కనిపించింది. ఇంకొకరైతే, రాయే కదా అని వదిలేసేవాళ్లేమో. కానీ ఆ స్తంభం దగ్గరే, ఒక నగరం కథ బయటపడింది.",
+      "on_screen_text": "ఒక స్తంభంతో మొదలైన కథ",
+      "visual": "ఒక స్తంభంతో మొదలైన కథ",
+      "scene": "quote_card",
+      "character": "officer",
+      "scene_data": {
+        "title": "ఒక స్తంభంతో మొదలైన కథ",
+        "character": "officer",
+        "quote": "ఒక పాత రాతి స్తంభం",
+        "speaker": "చూసింది: ఒక స్కూల్ టీచర్",
+        "role_label": "1926, పల్నాడు"
+      }
+    },
+    {
+      "title": "రాయి కింద నగరం",
+      "narration": "ఆర్కియాలజీ వాళ్లు వచ్చి తవ్వడం మొదలుపెట్టారు. ఒక స్తంభం కింద ఇంకో స్తంభం. ఒక గోడ పక్కన ఇంకో గోడ. తవ్వేకొద్దీ అర్థమైంది. అది ఒక గుడి కాదు. ఒక పూర్తి నగరం.",
+      "on_screen_text": "తవ్వేకొద్దీ ఏం దొరికింది?",
+      "visual": "తవ్వేకొద్దీ ఏం దొరికింది?",
+      "scene": "step_by_step",
+      "character": "farmer",
+      "scene_data": {
+        "title": "తవ్వేకొద్దీ ఏం దొరికింది?",
+        "character": "farmer",
+        "steps": [
+          "ఒక స్తంభం",
+          "ఒక గోడ",
+          "ఒక పూర్తి నగరం"
+        ]
+      }
+    },
+    {
+      "title": "ధాతువు ప్రయాణం",
+      "narration": "1929లో లాంగ్‌హర్స్ట్ అనే ఆఫీసర్ అక్కడ ఒక ధాతువు కనుక్కున్నారు. 1932 డిసెంబర్‌లో దాన్ని మహాబోధి సొసైటీకి అప్పగించారు. అప్పటి నుంచి అది సారనాథ్‌లో ఉంది. వియత్నాం వాళ్లు క్యూ కట్టింది, దాని కోసమే.",
+      "on_screen_text": "పల్నాడు నుంచి వియత్నాం దాకా",
+      "visual": "పల్నాడు నుంచి వియత్నాం దాకా",
+      "scene": "timeline",
+      "character": "officer",
+      "scene_data": {
+        "title": "పల్నాడు నుంచి వియత్నాం దాకా",
+        "character": "officer",
+        "events": [
+          {
+            "label": "1929",
+            "title": "పల్నాడులో దొరికింది"
+          },
+          {
+            "label": "1932",
+            "title": "సారనాథ్‌కి"
+          },
+          {
+            "label": "2025",
+            "title": "వియత్నాంలో దర్శనం"
+          }
+        ]
+      }
+    },
+    {
+      "title": "విజయపురి",
+      "narration": "ఆ నగరం పేరు విజయపురి. శాతవాహనుల తర్వాత వచ్చిన ఇక్ష్వాకుల రాజధాని. సుమారు 1,700 ఏళ్ల క్రితం. అంటే హైదరాబాద్ పుట్టడానికి వెయ్యేళ్లకి పైగా ముందు, మన పల్నాడులో ఒక రాజధాని కళకళలాడింది.",
+      "on_screen_text": "విజయపురి వయసు",
+      "visual": "విజయపురి వయసు",
+      "scene": "big_number",
+      "character": "student",
+      "scene_data": {
+        "title": "విజయపురి వయసు",
+        "character": "student",
+        "value": 1700,
+        "prefix": "",
+        "unit": " ఏళ్లు",
+        "subtitle": "ఇక్ష్వాకుల రాజధాని"
+      }
+    },
+    {
+      "title": "రోమ్ నాణేలు",
+      "narration": "అక్కడ ముప్పైకి పైగా బౌద్ధ ఆరామాలు ఉండేవి. దూర దేశాల నుంచి కూడా జనం వచ్చేవాళ్లు. తవ్వకాల్లో రోమన్ బంగారు నాణేలు కూడా దొరికాయి. అంటే సముద్రం అవతల ఉన్న రోమ్ డబ్బు, మన పల్నాడు దాకా వచ్చిందన్నమాట.",
+      "on_screen_text": "పల్నాడులో ఏ దేశం నాణేలు?",
+      "visual": "పల్నాడులో ఏ దేశం నాణేలు?",
+      "scene": "question_answer",
+      "character": "shopkeeper",
+      "scene_data": {
+        "title": "పల్నాడులో ఏ దేశం నాణేలు?",
+        "character": "shopkeeper",
+        "question": "తవ్వకాల్లో ఏ దేశం నాణేలు దొరికాయి?",
+        "answer": "రోమ్ బంగారు నాణేలు"
+      }
+    },
+    {
+      "title": "మెట్ల స్టేడియం",
+      "narration": "ఇంకా ఆశ్చర్యం ఏంటంటే, అక్కడ ఒక స్టేడియం లాంటిది ఉంది. చుట్టూ మెట్లు, మధ్యలో ఖాళీ స్థలం. ఇండియాలో ఇంత పాత కట్టడం ఇలాంటిది ఇంకోటి లేదని, చూసిన ఒక రచయిత రాశారు. అక్కడ ఆటలు జరిగాయా? నాటకాలా? సభలా? మీకేమనిపిస్తోంది?",
+      "on_screen_text": "అక్కడ ఏం జరిగేది?",
+      "visual": "అక్కడ ఏం జరిగేది?",
+      "scene": "checklist",
+      "character": "student",
+      "scene_data": {
+        "title": "అక్కడ ఏం జరిగేది?",
+        "character": "student",
+        "items": [
+          {
+            "text": "ఆటలా?"
+          },
+          {
+            "text": "నాటకాలా?"
+          },
+          {
+            "text": "సభలా?"
+          }
+        ]
+      }
+    },
+    {
+      "title": "కట్టించింది ఎవరు?",
+      "narration": "మరి పెద్ద స్తూపం కట్టించింది ఎవరు? రాజు కాదు. రాజవంశానికి చెందిన చాంతిసిరి అనే మహిళ. వరుసగా పదేళ్లు దానం చేసింది. రాజుల పేర్లు మనకి గుర్తుండవు. కానీ ఆమె పేరు రాయి మీద, పదిహేడు వందల ఏళ్లు నిలిచింది.",
+      "on_screen_text": "పెద్ద స్తూపం వెనక ఒక మహిళ",
+      "visual": "పెద్ద స్తూపం వెనక ఒక మహిళ",
+      "scene": "quote_card",
+      "character": "homemaker",
+      "scene_data": {
+        "title": "పెద్ద స్తూపం వెనక ఒక మహిళ",
+        "character": "homemaker",
+        "quote": "చాంతిసిరి",
+        "speaker": "వరుసగా పదేళ్లు దానం చేసిన మహిళ",
+        "role_label": "పెద్ద స్తూపం"
+      }
+    },
+    {
+      "title": "నీళ్లా, నగరమా?",
+      "narration": "ఇప్పుడు 1950లకి రండి. ఒక పక్క చరిత్ర. ఇంకో పక్క కరువు. కృష్ణా నది కళ్ల ముందే పారుతోంది. కానీ మెట్ట పొలాలు మాత్రం, వాన కోసం ఆకాశం వైపు చూస్తున్నాయి. ఆ నది మీద డ్యామ్ కావాలని గట్టిగా పట్టుబట్టినవాళ్లలో ఒకరు, ముక్త్యాల రాజా.",
+      "on_screen_text": "ఒక లోయ, రెండు అవసరాలు",
+      "visual": "ఒక లోయ, రెండు అవసరాలు",
+      "scene": "before_after",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఒక లోయ, రెండు అవసరాలు",
+        "character": "farmer",
+        "before_label": "ఒక పక్క",
+        "before_value": "చరిత్ర",
+        "before_sub": "1,700 ఏళ్ల నగరం",
+        "after_label": "ఇంకో పక్క",
+        "after_value": "కరువు",
+        "after_sub": "నీళ్లు లేని పొలాలు"
+      }
+    },
+    {
+      "title": "సమస్య ఇక్కడే",
+      "narration": "కానీ ఒక సమస్య. నీళ్లు ఆగే చోటే విజయపురి ఉంది. డ్యామ్ కడితే నగరం మునిగిపోతుంది. డ్యామ్ కట్టకపోతే పొలాలు ఎండిపోతాయి. మీరే ఆ కుర్చీలో ఉంటే, ఏం చేసేవాళ్లు?",
+      "on_screen_text": "మీరైతే ఏం చేసేవాళ్లు?",
+      "visual": "మీరైతే ఏం చేసేవాళ్లు?",
+      "scene": "question_answer",
+      "character": "officer",
+      "scene_data": {
+        "title": "మీరైతే ఏం చేసేవాళ్లు?",
+        "character": "officer",
+        "question": "నీళ్లు కావాలా? నగరం కావాలా?",
+        "answer": "రెండూ ఒకే లోయలో ఉన్నాయి"
+      }
+    },
+    {
+      "title": "కౌంట్‌డౌన్ మొదలు",
+      "narration": "చివరికి నీళ్లే గెలిచాయి. 1955 డిసెంబర్ 10. అప్పటి ప్రధాని నెహ్రూ డ్యామ్ పనులు ప్రారంభించారు. ఊళ్లలో పండగ. కానీ ఆ రోజు నుంచే, విజయపురికి కౌంట్‌డౌన్ మొదలైంది.",
+      "on_screen_text": "డ్యామ్ మొదలు, నగరానికి కౌంట్‌డౌన్",
+      "visual": "డ్యామ్ మొదలు, నగరానికి కౌంట్‌డౌన్",
+      "scene": "document_check",
+      "character": "officer",
+      "scene_data": {
+        "title": "డ్యామ్ మొదలు, నగరానికి కౌంట్‌డౌన్",
+        "character": "officer",
+        "doc_header": "నాగార్జున సాగర్ ప్రాజెక్టు",
+        "subtitle": "పనులు ప్రారంభం",
+        "lines": [
+          "తేదీ: 1955 డిసెంబర్ 10",
+          "చోటు: కృష్ణా నది"
+        ],
+        "stamp_text": "ప్రారంభం",
+        "stamp_ok": true
+      }
+    },
+    {
+      "title": "ఆరేళ్ల పరుగు",
+      "narration": "నీళ్లు వచ్చేలోపు తవ్వడానికి ఒక టీమ్ దిగింది. ఆరేళ్లకి పైగా పని. ఒక పూర్తి లోయ. అన్నీ తవ్వాలి, కొలవాలి, గీయాలి, మోయాలి. ఇండియాలో ఇలాంటి రక్షణ తవ్వకం, ఇదే మొదటిసారి.",
+      "on_screen_text": "నీళ్లు వచ్చేలోపు చేయాల్సిన పని",
+      "visual": "నీళ్లు వచ్చేలోపు చేయాల్సిన పని",
+      "scene": "step_by_step",
+      "character": "officer",
+      "scene_data": {
+        "title": "నీళ్లు వచ్చేలోపు చేయాల్సిన పని",
+        "character": "officer",
+        "steps": [
+          "తవ్వాలి",
+          "కొలవాలి",
+          "గీయాలి",
+          "మోయాలి"
+        ]
+      }
+    },
+    {
+      "title": "మీ ఇల్లు మునిగితే?",
+      "narration": "ఒక్కసారి మీరే ఆలోచించండి. మీ ఇల్లు ఇంకో ఆరేళ్లలో మునిగిపోతుంది. ఏం తీసుకెళ్తారు? పెళ్లి ఫోటోనా? పొలం కాగితాలా? అమ్మ వాడిన రోకలా? అన్నీ మోయలేరు. వాళ్లు ఇదే ప్రశ్నని, ఒక నగరం కోసం వేసుకున్నారు.",
+      "on_screen_text": "మీ ఇల్లు మునిగితే ఏం తీసుకెళ్తారు?",
+      "visual": "మీ ఇల్లు మునిగితే ఏం తీసుకెళ్తారు?",
+      "scene": "checklist",
+      "character": "homemaker",
+      "scene_data": {
+        "title": "మీ ఇల్లు మునిగితే ఏం తీసుకెళ్తారు?",
+        "character": "homemaker",
+        "items": [
+          {
+            "text": "పెళ్లి ఫోటో"
+          },
+          {
+            "text": "పొలం కాగితాలు"
+          },
+          {
+            "text": "అమ్మ వాడిన రోకలి"
+          }
+        ]
+      }
+    },
+    {
+      "title": "కాపాడింది ఎంత?",
+      "narration": "చివరికి తొమ్మిది పెద్ద కట్టడాల్ని, వేరే చోట మళ్లీ కట్టారు. ఇంకో పధ్నాలుగింటికి నమూనాలు చేశారు. మిగతా నగరం మాత్రం, కాగితాల మీద, ఫోటోల్లోనే మిగిలింది.",
+      "on_screen_text": "నగరంలో కాపాడింది",
+      "visual": "నగరంలో కాపాడింది",
+      "scene": "bar_race",
+      "character": "student",
+      "scene_data": {
+        "title": "నగరంలో కాపాడింది",
+        "character": "student",
+        "bars": [
+          {
+            "label": "మళ్లీ కట్టినవి",
+            "value": 9,
+            "display": "9"
+          },
+          {
+            "label": "నమూనాలు",
+            "value": 14,
+            "display": "14"
+          }
+        ]
+      }
+    },
+    {
+      "title": "దీవి కాదు, కొండ తల",
+      "narration": "తర్వాత నీళ్లు వచ్చాయి. లోయ మునిగింది. మధ్యలో ఉన్న కొండ మాత్రం, దీవిలా పైకి మిగిలింది. అదే నాగార్జునకొండ. అంటే మీరు పడవలో వెళ్లి చూసేది, దీవి కాదు. మునిగిపోయిన లోయలో, ఒక కొండ తల.",
+      "on_screen_text": "నాగార్జునకొండ దీవి కాదు",
+      "visual": "నాగార్జునకొండ దీవి కాదు",
+      "scene": "myth_vs_fact",
+      "character": "student",
+      "scene_data": {
+        "title": "నాగార్జునకొండ దీవి కాదు",
+        "character": "student",
+        "myth_label": "మనం చూసేది",
+        "fact_label": "నిజానికి",
+        "myth": "నీళ్ల మధ్య దీవి",
+        "fact": "మునిగిన లోయలో కొండ తల"
+      }
+    },
+    {
+      "title": "మునిగింది రాళ్లేనా?",
+      "narration": "చాలా కథలు ఇక్కడే ఆగిపోతాయి. కానీ నీళ్ల కింద ఉన్నది పాత రాళ్లు మాత్రమే కాదు. ఆ రోజు బతికున్న ఊళ్లు కూడా. ఒక లెక్క ప్రకారం 54 గ్రామాలు. సుమారు 24 వేల మంది. ఎక్కువ ఊళ్లు నల్లగొండ వైపు.",
+      "on_screen_text": "నీళ్ల కింద మునిగిన ఊళ్లు",
+      "visual": "నీళ్ల కింద మునిగిన ఊళ్లు",
+      "scene": "big_number",
+      "character": "farmer",
+      "scene_data": {
+        "title": "నీళ్ల కింద మునిగిన ఊళ్లు",
+        "character": "farmer",
+        "value": 54,
+        "prefix": "",
+        "unit": " గ్రామాలు",
+        "subtitle": "సుమారు 24,000 మంది"
+      }
+    },
+    {
+      "title": "వాళ్లకి మ్యూజియం లేదు",
+      "narration": "రాజుల నగరానికి ఆరేళ్ల తవ్వకం దొరికింది, మ్యూజియం దొరికింది. మరి ఆ ఊళ్ల గుడికి, బడికి, బావికి? ఆ ఇంటి గుమ్మం దగ్గర ఆడుకున్న పిల్లలు, ఇప్పుడు తాతలు, అవ్వలు అయ్యుంటారు. వాళ్ల ఊరు, వాళ్ల మాటల్లో మాత్రమే ఉంది.",
+      "on_screen_text": "ఎవరి జ్ఞాపకం మిగిలింది?",
+      "visual": "ఎవరి జ్ఞాపకం మిగిలింది?",
+      "scene": "before_after",
+      "character": "granny",
+      "scene_data": {
+        "title": "ఎవరి జ్ఞాపకం మిగిలింది?",
+        "character": "granny",
+        "before_label": "రాజుల నగరం",
+        "before_value": "మ్యూజియం",
+        "before_sub": "ఆరేళ్ల తవ్వకం",
+        "after_label": "రైతుల ఊళ్లు",
+        "after_value": "మాటలు",
+        "after_sub": "ఇంటి పెద్దల జ్ఞాపకాలు"
+      }
+    },
+    {
+      "title": "ఆ నీళ్లు ఇచ్చింది",
+      "narration": "ఇంకో పక్క నిజం కూడా చెప్పాలి. ఆ నీళ్లు లక్షల జీవితాలు మార్చాయి. 1967 ఆగస్టు 4న కాలువల్లోకి నీళ్లు వదిలారు. కుడి కాలువ 203 కిలోమీటర్లు. ఎడమ కాలువ 179 కిలోమీటర్లు. ఇవాళ మీ ప్లేట్‌లో ఉన్న అన్నంలో, ఆ లోయ వాటా ఉండొచ్చు.",
+      "on_screen_text": "రెండు కాలువల పొడవు",
+      "visual": "రెండు కాలువల పొడవు",
+      "scene": "bar_race",
+      "character": "farmer",
+      "scene_data": {
+        "title": "రెండు కాలువల పొడవు",
+        "character": "farmer",
+        "bars": [
+          {
+            "label": "కుడి కాలువ",
+            "value": 203,
+            "display": "203 కి.మీ."
+          },
+          {
+            "label": "ఎడమ కాలువ",
+            "value": 179,
+            "display": "179 కి.మీ."
+          }
+        ]
+      }
+    },
+    {
+      "title": "డ్యామ్ ఒక్కటే, రాష్ట్రాలు రెండు",
+      "narration": "ఇప్పుడు అసలు ట్విస్ట్. 2014లో రాష్ట్రం రెండైంది. కానీ డ్యామ్ మాత్రం ఒక్కటే. మొత్తం 26 గేట్లు. ఒక ఒడ్డు తెలంగాణ. ఇంకో ఒడ్డు ఆంధ్ర. మరి గేటు తిప్పే చెయ్యి ఎవరిది?",
+      "on_screen_text": "ఒక డ్యామ్, రెండు రాష్ట్రాలు",
+      "visual": "ఒక డ్యామ్, రెండు రాష్ట్రాలు",
+      "scene": "big_number",
+      "character": "officer",
+      "scene_data": {
+        "title": "ఒక డ్యామ్, రెండు రాష్ట్రాలు",
+        "character": "officer",
+        "value": 26,
+        "prefix": "",
+        "unit": " గేట్లు",
+        "subtitle": "ఒక ఒడ్డు తెలంగాణ, ఇంకో ఒడ్డు ఆంధ్ర"
+      }
+    },
+    {
+      "title": "ఆ రాత్రి ఏం జరిగింది?",
+      "narration": "2023 నవంబర్ 30. రాత్రి సుమారు రెండు గంటలు. తెల్లారితే తెలంగాణలో పోలింగ్. ఏపీ అధికారులు డ్యామ్ మీదకి వచ్చారు. 26 గేట్లలో 13 గేట్లు, కుడి కాలువ రెగ్యులేటర్, వాళ్ల చేతిలోకి వెళ్లాయని వార్తలు వచ్చాయి.",
+      "on_screen_text": "2023 నవంబర్ 30",
+      "visual": "2023 నవంబర్ 30",
+      "scene": "timeline",
+      "character": "officer",
+      "scene_data": {
+        "title": "2023 నవంబర్ 30",
+        "character": "officer",
+        "events": [
+          {
+            "label": "రాత్రి 2 గంటలు",
+            "title": "ఏపీ అధికారులు డ్యామ్ మీద"
+          },
+          {
+            "label": "13 గేట్లు",
+            "title": "వాళ్ల చేతిలోకి"
+          },
+          {
+            "label": "తెల్లారితే",
+            "title": "తెలంగాణలో పోలింగ్"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ఇద్దరి మాట",
+      "narration": "తెలంగాణ, ఇది నిబంధనలకి విరుద్ధం అంది, కేసు పెట్టింది. ఏపీ, మేము ఏ ఒప్పందాన్నీ మీరలేదు, మా వాటా నీళ్లే తీసుకున్నాం అంది. ఎవరి మాట వాళ్లది. ఇద్దరికీ కావాల్సింది మాత్రం ఒకటే. నీళ్లు.",
+      "on_screen_text": "రెండు వైపుల మాట",
+      "visual": "రెండు వైపుల మాట",
+      "scene": "before_after",
+      "character": "officer",
+      "scene_data": {
+        "title": "రెండు వైపుల మాట",
+        "character": "officer",
+        "before_label": "తెలంగాణ మాట",
+        "before_value": "నిబంధనలకి విరుద్ధం",
+        "before_sub": "కేసు పెట్టింది",
+        "after_label": "ఏపీ మాట",
+        "after_value": "మా వాటా నీళ్లే",
+        "after_sub": "ఒప్పందం మీరలేదు"
+      }
+    },
+    {
+      "title": "రెండు వైపులా బిందెలు",
+      "narration": "ఇది పొలాల గొడవ మాత్రమే కాదు. హైదరాబాద్‌లో తాగే నీళ్లకి కూడా సాగర్ కావాలి. ఇటు ఏపీ జిల్లాలు కూడా, తాగే నీళ్ల కోసం ఇదే డ్యామ్ వైపు చూస్తాయి. అంటే గేటు ఒక ఇంచు కదిలితే, రెండు వైపులా బిందెలు కదులుతాయి.",
+      "on_screen_text": "గేటు కదిలితే ఏమవుతుంది?",
+      "visual": "గేటు కదిలితే ఏమవుతుంది?",
+      "scene": "question_answer",
+      "character": "homemaker",
+      "scene_data": {
+        "title": "గేటు కదిలితే ఏమవుతుంది?",
+        "character": "homemaker",
+        "question": "గేటు ఒక ఇంచు కదిలితే?",
+        "answer": "రెండు వైపులా బిందెలు కదులుతాయి"
+      }
+    },
+    {
+      "title": "ఈ డిసెంబర్‌లో కూడా",
+      "narration": "ఇదేదో పాత గొడవ అనుకోకండి. 2026 డిసెంబర్‌లో, కృష్ణా బోర్డు రెండు రాష్ట్రాలకీ ఒకటే మాట చెప్పింది. నీళ్లు తగ్గిపోతున్నాయి, జాగ్రత్తగా వాడుకోండి. అప్పటికి సాగర్‌లో నీటి మట్టం 530 అడుగులు.",
+      "on_screen_text": "సాగర్ నీటి మట్టం",
+      "visual": "సాగర్ నీటి మట్టం",
+      "scene": "big_number",
+      "character": "officer",
+      "scene_data": {
+        "title": "సాగర్ నీటి మట్టం",
+        "character": "officer",
+        "value": 530,
+        "prefix": "",
+        "unit": " అడుగులు",
+        "subtitle": "2026 డిసెంబర్ మొదటి వారం"
+      }
+    },
+    {
+      "title": "నీళ్లు తగ్గినప్పుడు",
+      "narration": "నీళ్లు తగ్గితే ఇంకో వింత కూడా జరుగుతుంది. 2015లో డ్యామ్ బాగా ఎండింది. అప్పుడు అడుగు నుంచి రాళ్ల వలయాలు బయటపడ్డాయి. ఒకటి రెండు కాదు. 200కి పైగా పాత సమాధులు. కొన్ని మూడు వేల ఏళ్ల నాటివని అధికారుల అంచనా.",
+      "on_screen_text": "2015లో బయటపడిన సమాధులు",
+      "visual": "2015లో బయటపడిన సమాధులు",
+      "scene": "big_number",
+      "character": "student",
+      "scene_data": {
+        "title": "2015లో బయటపడిన సమాధులు",
+        "character": "student",
+        "value": 200,
+        "prefix": "",
+        "unit": "కి పైగా",
+        "subtitle": "రాళ్ల వలయాల సమాధులు"
+      }
+    },
+    {
+      "title": "పొరలు పొరలుగా",
+      "narration": "ఆలోచించండి. రాజుల కంటే ముందే అక్కడ మనుషులు ఉన్నారు. తర్వాత రాజులు వచ్చారు, సన్యాసులు వచ్చారు, రైతులు వచ్చారు. అందరి తర్వాత నీళ్లు వచ్చాయి. మనం ముంచేసి మర్చిపోయినా, నీళ్లు తగ్గిన ప్రతిసారీ, ఆ లోయ మనల్ని చూస్తూనే ఉంది.",
+      "on_screen_text": "ఒకే లోయలో ఎన్ని కథలు!",
+      "visual": "ఒకే లోయలో ఎన్ని కథలు!",
+      "scene": "step_by_step",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఒకే లోయలో ఎన్ని కథలు!",
+        "character": "farmer",
+        "steps": [
+          "పాత సమాధులు",
+          "రాజుల నగరం",
+          "రైతుల ఊళ్లు",
+          "అందరి మీద నీళ్లు"
+        ]
+      }
+    },
+    {
+      "title": "పడవ ఎక్కినప్పుడు",
+      "narration": "ఈసారి నాగార్జునకొండకి పడవ ఎక్కినప్పుడు, సెల్ఫీ తీసుకునే ముందు ఒక్కసారి కిందకి చూడండి. మీ కింద ఒక రాజధాని ఉంది. దాని పక్కనే 54 ఊళ్లు ఉన్నాయి. పంట కోసం మనం చరిత్రని ముంచాం. అది తప్పా, ఒప్పా? దానికి ఒక్క సమాధానం లేదు. కానీ ఇంత ఖరీదు పెట్టి తెచ్చుకున్న నీళ్లని, ఇద్దరు అన్నదమ్ములు పంచుకోలేరా?",
+      "on_screen_text": "మీ పడవ కింద ఒక రాజధాని",
+      "visual": "మీ పడవ కింద ఒక రాజధాని",
+      "scene": "quote_card",
+      "character": "farmer",
+      "scene_data": {
+        "title": "మీ పడవ కింద ఒక రాజధాని",
+        "character": "farmer",
+        "quote": "ఇంత ఖరీదైన నీళ్లని, ఇద్దరు అన్నదమ్ములు పంచుకోలేరా?",
+        "speaker": "సాగర్ అడిగే ప్రశ్న",
+        "role_label": ""
+      }
+    },
+    {
+      "title": "ఆ ఊరి పేరు",
+      "narration": "మీ ఇంట్లో ఎవరైనా, ఆ లోయ వదిలి వచ్చారా? వాళ్ల ఊరి పేరు కామెంట్‌లో రాయండి. కనీసం పేరైనా, నీళ్ల పైకి తేలనివ్వండి.",
+      "on_screen_text": "మీ ఇంట్లో ఎవరైనా ఆ లోయ వదిలి వచ్చారా?",
+      "visual": "మీ ఇంట్లో ఎవరైనా ఆ లోయ వదిలి వచ్చారా?",
+      "scene": "question_ending",
+      "character": "granny",
+      "scene_data": {
+        "title": "మీ ఇంట్లో ఎవరైనా ఆ లోయ వదిలి వచ్చారా?",
+        "character": "granny",
+        "question": "ఆ లోయ వదిలి వచ్చినవాళ్లు ఉన్నారా?",
+        "cta": "వాళ్ల ఊరి పేరు కామెంట్‌లో రాయండి"
+      }
+    }
+  ]
+}

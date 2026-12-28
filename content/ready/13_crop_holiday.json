@@ -1,0 +1,183 @@
+{
+  "id": "avva_13_crop_holiday",
+  "type": "short",
+  "format": "avva_adigindi",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "mood": "normal",
+  "setting": "farm",
+  "topic": "crop_holiday",
+  "publish_date": "2027-01-09",
+  "archetype": "avva_vs_officer",
+  "ending": "walk_off",
+  "title": "పొలానికే సెలవు ఇచ్చిన రైతులు!",
+  "title_en": "The farmers who gave their fields a holiday",
+  "thumbnail_text": "40 వేల మంది\nపంట వేయలేదు!",
+  "cover": {
+    "top": "పొలానికి సెలవు!",
+    "prop": "question",
+    "expression": "worried",
+    "concept": "number",
+    "big": "40 వేల మంది\nపంట వేయలేదు!",
+    "palette": "slate"
+  },
+  "claims": [
+    {
+      "text": "2011లో కోనసీమలో 40 వేల (40,000) మంది రైతులు పంట వేయలేదు.",
+      "value": "40000",
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "40,000 farmers in thirteen out of the sixteen mandals",
+      "context_keywords": [
+        "farmers",
+        "mandals"
+      ]
+    },
+    {
+      "text": "2011",
+      "value": "2011",
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "context_keywords": [
+        "MSP",
+        "paddy",
+        "crop holiday"
+      ]
+    },
+    {
+      "text": "క్వింటా వడ్లకి ఖర్చు ₹1,583 (దాదాపు 1,600) అని రైతు సంఘాల లెక్క.",
+      "value": "1583",
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "cost of production of a quintal of paddy in Konaseema works out to Rs 1,583",
+      "context_keywords": [
+        "quintal",
+        "cost"
+      ]
+    },
+    {
+      "text": "2011-12 మద్దతు ధర క్వింటాకి ₹1,110 (దాదాపు 1,100).",
+      "value": "1110",
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "MSP for paddy announced by the government for 2011-12 was Rs 1,110",
+      "context_keywords": [
+        "msp",
+        "paddy"
+      ]
+    },
+    {
+      "text": "క్వింటాకి ₹473 నష్టం (470కి పైగా).",
+      "value": "473",
+      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
+      "source_quote": "a loss of Rs 473 a quintal",
+      "context_keywords": [
+        "loss",
+        "quintal"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "సెలవా? బడికి సెలవు విన్నాను. పొలానికి సెలవు ఏంటి!",
+      "on_screen_text": "పొలానికి సెలవా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "నిజమే అవ్వా! 2011లో కోనసీమలో, 40 వేల మంది రైతులు పంటే వేయలేదు. పొలాలకే సెలవు ఇచ్చారు!",
+      "on_screen_text": "40 వేల మంది పంట వేయలేదు",
+      "scene_data": {
+        "title": "2011, కోనసీమ",
+        "lines": [
+          "40 వేల మంది రైతులు",
+          "ఆ ఏడాది పంట వేయలేదు"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "కోనసీమలోనా? కర్ర గుచ్చినా, కొబ్బరి చెట్టు మొలిచే చోటు కదా అది!",
+      "on_screen_text": "కర్ర గుచ్చినా మొలిచే చోటు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bill_breakdown",
+      "line": "కానీ లెక్క చూడు. క్వింటా వడ్లకి ఖర్చు, దాదాపు 1,600. మద్దతు ధర, దాదాపు 1,100. ప్రతి క్వింటాకి, 470కి పైగా నష్టం!",
+      "on_screen_text": "క్వింటాకి ₹473 నష్టం",
+      "scene_data": {
+        "title": "క్వింటా వడ్ల లెక్క",
+        "header": "2011, రైతు సంఘాల లెక్క",
+        "items": [
+          {
+            "label": "ఖర్చు",
+            "value": 1583,
+            "display": "₹1,583"
+          },
+          {
+            "label": "మద్దతు ధర",
+            "value": 1110,
+            "display": "₹1,110"
+          }
+        ],
+        "total_label": "నష్టం",
+        "total_display": "₹473",
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "అంటే ఎంత పండిస్తే, అంత అప్పు! ఇదెక్కడి లెక్క నాయనా?",
+      "on_screen_text": "ఎంత పండిస్తే అంత అప్పు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "question_answer",
+      "line": "అందుకే పొలం ఖాళీగా వదిలేశారు. పండించకపోతే, ఆ నష్టం సున్నా! ఈ ఖర్చు లెక్క మాత్రం, రైతు సంఘాలది.",
+      "on_screen_text": "పండించకపోతే ఆ నష్టం సున్నా",
+      "scene_data": {
+        "title": "ఎందుకు వేయలేదు?",
+        "question": "పంట వేయకపోతే?",
+        "answer": "ఆ నష్టం సున్నా",
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "sad",
+      "line": "ఊరందరికీ అన్నం పెట్టే చెయ్యి. చివరికి, సున్నా చూసి ఊపిరి పీల్చుకుంది!",
+      "on_screen_text": "అన్నం పెట్టే చెయ్యి.. సున్నా చూసి ఊపిరి!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "ఈ ఏడాది మీ ఊళ్ళో, క్వింటా వడ్లకి ఖర్చెంత? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ ఊళ్ళో క్వింటా ఖర్చెంత?"
+    }
+  ],
+  "search_terms": [
+    "కోనసీమ రైతులు",
+    "Konaseema crop holiday"
+  ],
+  "hashtags": [
+    "#Konaseema",
+    "#CropHoliday"
+  ],
+  "summary": "2011లో కోనసీమ రైతులు పొలాలకి సెలవు ఎందుకు ఇచ్చారు? క్వింటా వడ్ల లెక్క చూడండి.",
+  "summary_en": "Why 40,000 Konaseema farmers left their fields empty in 2011.",
+  "facts_as_of": "2011",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "land_plot",
+      "big": "పొలానికి\nసెలవు!",
+      "palette": "amber"
+    }
+  ]
+}

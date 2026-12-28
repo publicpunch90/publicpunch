@@ -1,0 +1,182 @@
+{
+  "id": "avva_11_nalgonda",
+  "type": "short",
+  "format": "avva_lekka",
+  "evergreen": true,
+  "series": "avva_lekka",
+  "mood": "normal",
+  "setting": "village_street",
+  "topic": "nalgonda_1996",
+  "publish_date": "2027-01-07",
+  "archetype": "guess_the_number",
+  "ending": "loop",
+  "title": "ఓటు వేయడానికి 50 పేజీల పుస్తకం!",
+  "title_en": "A 50-page book, just to cast one vote",
+  "thumbnail_text": "480 మంది\nపోటీ!",
+  "cover": {
+    "top": "ఒక్క ఎంపీ సీటుకి..",
+    "prop": "document",
+    "prop_label": "బ్యాలెట్",
+    "prop_sub": "50 పేజీలు",
+    "expression": "shocked",
+    "concept": "number",
+    "big": "480 మంది\nపోటీ!",
+    "palette": "amber"
+  },
+  "claims": [
+    {
+      "text": "1996లో నల్లగొండ ఎంపీ (లోక్‌సభ) సీటుకి 480 మంది పోటీ చేశారు.",
+      "value": "480",
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "480 candidates contested from Nalgonda",
+      "context_keywords": [
+        "nalgonda",
+        "1996"
+      ]
+    },
+    {
+      "text": "బ్యాలెట్ సుమారు 50 పేజీల పుస్తకంలా ఉంది.",
+      "value": "50",
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "a booklet of about 50 pages",
+      "context_keywords": [
+        "booklet",
+        "pages"
+      ]
+    },
+    {
+      "text": "నల్లగొండలో తాగే నీళ్ళలో ఫ్లోరైడ్ ఎక్కువ. ఆ సమస్య అందరికీ తెలియాలని చాలామంది నామినేషన్ వేశారు.",
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "Nalgonda drinking water problem excessive fluoride"
+    },
+    {
+      "text": "నల్లగొండ ఎన్నిక ఒక నెల వాయిదా పడింది.",
+      "value": "postponed one month",
+      "source_url": "https://thehansindia.com/telangana/how-1996-nalgonda-ls-polls-created-ripples-in-the-country-513271",
+      "source_quote": "put off the election for Nalgonda MP seat by one month"
+    },
+    {
+      "text": "తర్వాత లోక్‌సభ సాధారణ అభ్యర్థుల డిపాజిట్ 500 నుంచి 25,000 (25 వేలు) అయ్యింది.",
+      "value": "25000",
+      "source_url": "https://factly.in/480-candidates-contested-nalgonda",
+      "source_quote": "Rs 500 to Rs 25,000",
+      "context_keywords": [
+        "deposit",
+        "500"
+      ]
+    },
+    {
+      "text": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+      "value": 4000,
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+      "context_keywords": [
+        "pension",
+        "month"
+      ],
+      "backup_source_url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf"
+    },
+    {
+      "type": "derived",
+      "text": "₹25,000 అంటే సుమారు 6 (ఆరు) నెలల పెన్షన్.",
+      "formula": "amount/unit",
+      "inputs": {
+        "amount": 25000,
+        "unit": 4000
+      },
+      "rounding": "floor",
+      "value": 6
+    }
+  ],
+  "avva_conversion": {
+    "value": 6,
+    "formatted": "6 నెలలు",
+    "formula": "₹25,000 ÷ ₹4,000",
+    "label_te": "పెన్షన్ మొత్తం దాచుకుంటే"
+  },
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "ఇదేంటి, పుస్తకమా? ఓటు వేయమంటే, చదువుకోమని పుస్తకం ఇచ్చారేంటి!",
+      "on_screen_text": "ఓటుకి పుస్తకమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "అది పుస్తకం కాదు అవ్వా, బ్యాలెట్ పేపర్! 1996లో నల్లగొండ ఎంపీ సీటుకి, 480 మంది పోటీ చేశారు!",
+      "on_screen_text": "480 మంది పోటీ",
+      "scene_data": {
+        "title": "1996: నల్లగొండ ఎంపీ సీటు",
+        "prefix": "",
+        "value": 480,
+        "display": "480",
+        "unit": "మంది పోటీ"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "480 మందా! మా ఊరి జాతరకి కూడా, అంతమంది రారు!",
+      "on_screen_text": "మా ఊరి జాతరకి కూడా అంతమంది రారు!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "question_answer",
+      "line": "చాలామంది నిలబడింది, గెలవడానికి కాదు అవ్వా. తాగే నీళ్ళలో ఫ్లోరైడ్ ఉందని, దేశానికి తెలియాలని!",
+      "on_screen_text": "నీళ్ళలో ఫ్లోరైడ్ ఉందని చెప్పడానికి",
+      "scene_data": {
+        "title": "ఎందుకు నిలబడ్డారు?",
+        "question": "480 మంది ఎందుకు పోటీ చేశారు?",
+        "answer": "తాగే నీళ్ళలో ఫ్లోరైడ్ ఉందని చెప్పడానికి",
+        "character": "farmer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "గుక్కెడు మంచి నీళ్ళ కోసం, ఎన్నికల్లో నిలబడ్డారా! మరి ఏమైంది?",
+      "on_screen_text": "గుక్కెడు మంచి నీళ్ళ కోసమా!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "avva_slate",
+      "line": "ఎన్నికే నెల రోజులు వాయిదా పడింది. తర్వాత, ఎంపీ పోటీ డిపాజిట్ 500 నుంచి 25 వేలు అయ్యింది. నీ ఆరు నెలల పెన్షన్!",
+      "on_screen_text": "డిపాజిట్: ₹500 నుంచి ₹25,000"
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "ఆరు నెలల పెన్షనా! నాకు బిందె నీళ్ళకే రోజూ పోరాటం. ఇక ఎన్నికల్లో ఎక్కడ నిలబడతాను!",
+      "on_screen_text": "బిందె నీళ్ళకే రోజూ పోరాటం!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "worried",
+      "line": "మీ ఊళ్ళో తాగే నీళ్ళు ఎలా ఉన్నాయి? ఊరి పేరుతో కామెంట్ చేయండి.",
+      "on_screen_text": "మీ ఊళ్ళో తాగే నీళ్ళు ఎలా ఉన్నాయి?"
+    }
+  ],
+  "search_terms": [
+    "నల్లగొండ ఫ్లోరైడ్",
+    "Nalgonda 1996 election"
+  ],
+  "hashtags": [
+    "#Nalgonda",
+    "#Fluoride"
+  ],
+  "summary": "1996లో నల్లగొండ ఎంపీ సీటుకి 480 మంది ఎందుకు పోటీ చేశారు? అసలు కారణం తాగే నీళ్ళు.",
+  "summary_en": "Why 480 people stood for one seat in Nalgonda in 1996: the drinking water.",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "pot",
+      "big": "నీళ్ళ కోసం\nపోటీ!",
+      "palette": "teal"
+    }
+  ]
+}
