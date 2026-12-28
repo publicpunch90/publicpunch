@@ -4,6 +4,7 @@
   "language": "te",
   "region": "IN",
   "translate_titles": false,
+  "post_sources": false,
   "script_regex": "[\\u0C00-\\u0C7F]",
   "promise": "Your village, your money, your vote: explained by Avva, proved with a document.",
   "words_per_minute": 110,

@@ -70,7 +70,9 @@ test('the calendar has usable dates and shows up in the plan', () => {
 
 test('post text names each source once, drops empty hashtags, credits music in both languages, and adds chapters', () => {
   const p = buildPostText(script, profile, { credits: ['Music: Kevin MacLeod'] });
-  assert.equal(p.youtube.description.split('https://rbi.org.in/a').length, 2);
+  assert.ok(!/https?:/.test(p.youtube.description + p.instagram + p.telegram), 'this channel posts no source links');
+  const sourced = buildPostText(script, { ...profile, post_sources: true });
+  assert.equal(sourced.youtube.description.split('https://rbi.org.in/a').length, 2);
   assert.ok(p.youtube.description.startsWith('Gold Loan Telugu'));
   assert.ok(!/#viral|#shorts/i.test(JSON.stringify(p)));
   assert.equal(p.youtube.localizations, undefined, 'viewers with an English YouTube app must still see the Telugu title');
@@ -80,6 +82,10 @@ test('post text names each source once, drops empty hashtags, credits music in b
   const long = buildPostText({ ...script, type: 'long' }, profile).youtube.description;
   assert.ok(withChapters(long, [{ timestamp: '0:00', title: 'a' }, { timestamp: '0:20', title: 'b' }, { timestamp: '0:40', title: 'c' }]).includes('0:20 b'));
   assert.ok(!withChapters(long, [{ timestamp: '0:00', title: 'a' }]).includes('{{'));
+  // A scene of 7 seconds must not cost the whole video its timeline.
+  const many = Array.from({ length: 27 }, (_, i) => ({ timestamp: `${Math.floor((i * 16 - (i % 2 ? 9 : 0)) / 60)}:${String((i * 16 - (i % 2 ? 9 : 0)) % 60).padStart(2, '0')}`, title: `part${i}` }));
+  const timeline = withChapters(long, many).split('\n').filter((l) => /^\d+:\d\d /.test(l));
+  assert.ok(timeline.length >= 8 && timeline.length <= 13 && timeline[0].startsWith('0:00 '));
   assert.ok(failed(checkPostText({ ...script, title: 'x'.repeat(101) }, profile)).includes('title_rules'));
 });
 
