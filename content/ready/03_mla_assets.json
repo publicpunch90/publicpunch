@@ -9,6 +9,13 @@
   "topic": "mla_assets",
   "publish_date": "2027-01-01",
   "title": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే?",
+  "title_en": "How many years of pension to match an AP MLA's assets?",
+  "search_terms": [
+    "MLA Assets AP",
+    "ఎమ్మెల్యే ఆస్తులు"
+  ],
+  "archetype": "before_after",
+  "ending": "walk_off",
   "thumbnail_text": "13,500 ఏళ్ళు!",
   "cover": {
     "top": "ఎమ్మెల్యే అంత ఆస్తికి..",
@@ -88,7 +95,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "proud",
-      "line": "నేనూ ఎమ్మెల్యే అంత ధనవంతురాలిని అవుతా! ఈ నెల నుంచి పెన్షన్ మొత్తం దాచుకుంటా!",
+      "line": "నేనూ, ఎమ్మెల్యే అంత ధనవంతురాలిని అవుతా! ఈ నెల నుంచి పెన్షన్ మొత్తం దాచుకుంటా!",
       "on_screen_text": "నేనూ ఎమ్మెల్యే అంత ధనవంతురాలిని అవుతా!"
     },
     {
@@ -101,7 +108,7 @@
       "speaker": "avva",
       "scene": "avva_punchline",
       "expression": "laughing",
-      "line": "13,500 ఏళ్ళా? అయితే ఈ రోజు నుంచి టీ మానేస్తా. కాస్త తొందరగా అయిపోతుంది!",
+      "line": "13,500 ఏళ్ళా? అయితే టీ మానేస్తా. కాస్త తొందరగా అయిపోతుంది!",
       "on_screen_text": "టీ మానేస్తా. కాస్త తొందరగా అయిపోతుంది!"
     },
     {
@@ -130,7 +137,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "doubtful",
-      "line": "ఒరేయ్, ఈ లెక్క నీకెవరు చెప్పారు? పక్కింటావిడ చెప్పిందా?",
+      "line": "ఒరేయ్, ఈ లెక్క నీకెవరు చెప్పారు?",
       "on_screen_text": "ఈ లెక్క నీకెవరు చెప్పారు?"
     },
     {

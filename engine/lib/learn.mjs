@@ -76,7 +76,12 @@ export function goalReport({ subscribers, watchHours365, shortsViews90 }, rules,
   });
   const ads = rules.ad_revenue.filter((r) => r.from <= today).at(-1);
   const next = rules.ad_revenue.find((r) => r.from > today);
-  return { steps: [step('Fan funding', rules.fan_funding), step('Ad revenue', ads)], change: next || null };
+  // From 2027-02-01 only channels with 10M Shorts views in 90 days share in Shorts revenue.
+  const sr = (rules.shorts_revenue || []).filter((r) => r.from <= today).at(-1) || (rules.shorts_revenue || [])[0] || null;
+  const shortsRevenue = sr
+    ? { from: sr.from, need: sr.shorts_views_90d, have: shortsViews90, active: sr.from <= today, reached: shortsViews90 >= sr.shorts_views_90d }
+    : null;
+  return { steps: [step('Fan funding', rules.fan_funding), step('Ad revenue', ads)], change: next || null, shortsRevenue };
 }
 
 const BANDS = [[30, 'up to 30s'], [60, '31 to 60s'], [180, '1 to 3 min'], [600, '3 to 10 min'], [Infinity, 'over 10 min']];

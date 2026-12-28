@@ -9,6 +9,13 @@
   "topic": "liquor_revenue",
   "publish_date": "2027-01-03",
   "title": "మా ఆయన ప్రభుత్వానికి పెద్ద దాత!",
+  "title_en": "AP earns ₹5.5 lakh a minute from liquor",
+  "search_terms": [
+    "AP Liquor Revenue",
+    "మద్యం ఆదాయం"
+  ],
+  "archetype": "guess_the_number",
+  "ending": "loop",
   "thumbnail_text": "₹5.5 లక్షలు!",
   "cover": {
     "top": "మద్యం.. ఒక్క నిమిషానికి",

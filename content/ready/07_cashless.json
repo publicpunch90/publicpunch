@@ -9,6 +9,13 @@
   "topic": "cashless_treatment",
   "publish_date": "2027-01-04",
   "title": "వీడియో తీయకండి.. 112కి కాల్ చేయండి!",
+  "title_en": "Road accident? Call 112, don't film: free treatment up to ₹1.5 lakh",
+  "search_terms": [
+    "Road Accident Treatment",
+    "ప్రమాదం"
+  ],
+  "archetype": "mini_story",
+  "ending": "freeze",
   "thumbnail_text": "వీడియో కాదు\n112!",
   "cover": {
     "top": "ప్రమాదం చూస్తే..",
@@ -42,7 +49,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "రోడ్డు మీద ఒకాయన పడిపోయి ఉన్నాడు. అందరూ ఫోన్లు తీశారు. కాల్ చేయడానికి కాదు, వీడియో తీయడానికి!",
+      "line": "రోడ్డు మీద, ఒకాయన పడిపోయి ఉన్నాడు. అందరూ ఫోన్లు తీశారు. కాల్ చేయడానికి కాదు, వీడియో తీయడానికి!",
       "on_screen_text": "అందరూ ఫోన్లు తీశారు. వీడియో తీయడానికి!"
     },
     {

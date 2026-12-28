@@ -923,7 +923,7 @@ export function getEligibleCandidates(
 
 /**
  * Compute remaining days of valid unposted content.
- * Schedule cadence: 2 long videos/week (Tue & Sat) + 1 Short/day (daily).
+ * Schedule cadence: 1 long video/week (Sat) + 1 Short/day (daily).
  */
 export function daysOfContentRemaining(
   scripts = [],
@@ -932,7 +932,7 @@ export function daysOfContentRemaining(
 ) {
   const longLeft = getEligibleCandidates(scripts, state, { type: 'long', now }).length;
   const shortLeft = getEligibleCandidates(scripts, state, { type: 'short', now }).length;
-  const longDays = longLeft * 3.5;
+  const longDays = longLeft * 7;
   const shortDays = shortLeft * 1;
   const minDays = Math.min(longDays, shortDays);
   return {

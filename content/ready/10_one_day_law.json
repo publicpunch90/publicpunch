@@ -9,6 +9,13 @@
   "topic": "assembly",
   "publish_date": "2027-01-06",
   "title": "నా కాగితాన్ని కూడా అసెంబ్లీకే పంపండి!",
+  "title_en": "AP Assembly passed every bill in a day. Why do our files wait?",
+  "search_terms": [
+    "AP Assembly Bills",
+    "అసెంబ్లీ"
+  ],
+  "archetype": "avva_vs_officer",
+  "ending": "stamp",
   "thumbnail_text": "చట్టం ఒక్క రోజులో\nనా కాగితం?",
   "cover": {
     "top": "అసెంబ్లీ vs ఆఫీసు",

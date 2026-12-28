@@ -10,7 +10,7 @@
   const CH = root.PP_CHARS;
   const PR = root.PP_PROPS;
 
-  function rays(K, cx, cy, colA, colB) {
+  function rays(K, cx, cy, colA, colB, rot = 0) {
     const { c, W, H } = K;
     c.fillStyle = colA;
     c.fillRect(0, 0, W, H);
@@ -18,7 +18,7 @@
     const R = Math.hypot(W, H) * 1.1;
     const n = 14;
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
+      const a = (i / n) * Math.PI * 2 + rot;
       c.beginPath();
       c.moveTo(cx, cy);
       c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
@@ -86,7 +86,61 @@
     }
   }
 
+
+  function shiftCues(cues, by) {
+    const list = cues && Array.isArray(cues.sentences) ? cues.sentences : [];
+    return {
+      ...cues,
+      sentences: list
+        .map((s) => ({ ...s, startSec: Math.max(0, s.startSec - by), endSec: Math.max(0, (s.endSec ?? s.startSec + 1) - by) }))
+        .filter((s) => s.endSec > 0)
+    };
+  }
+
+  /**
+   * cold_open: the first seconds of a Short. The cover comes alive (punch-in, shake, stamped
+   * number), then the scene that was planned for this line takes over with a circle wipe.
+   * data: { cover, next_scene, next_data, switch_at }
+   */
+  function coldOpen(K, t, dur, data = {}, cues = {}) {
+    const S = root.PP_SCENES;
+    const cover = data.cover || {};
+    const coverScene = cover.concept && S.thumb_concept ? 'thumb_concept' : 'channel_cover';
+    const next = data.next_scene && S[data.next_scene] && data.next_scene !== 'cold_open' ? data.next_scene : null;
+    const sw = Math.max(1.2, Math.min(dur - 0.6, Number(data.switch_at) || 2.2));
+    const { c, W, H } = K;
+
+    const drawCover = () => {
+      const k = K.out(K.p(t, 0, 0.45));
+      const s = 1.1 - 0.1 * k + 0.012 * Math.sin(t * 3.2);
+      const shake = t < 0.45 ? Math.sin(t * 70) * 9 * (1 - t / 0.45) : 0;
+      K.at(W / 2 + shake, H / 2, () => {
+        c.translate(-W / 2, -H / 2);
+        S[coverScene](K, t, dur, { ...cover, __anim: true }, cues);
+      }, 0, s);
+    };
+
+    if (!next || t < sw) {
+      drawCover();
+      return;
+    }
+    const k = K.io(K.p(t, sw, sw + 0.35));
+    const inner = () => S[next](K, t - sw, Math.max(0.6, dur - sw), { ...(data.next_data || {}) }, shiftCues(cues, sw));
+    if (k >= 1) {
+      inner();
+      return;
+    }
+    drawCover();
+    c.save();
+    c.beginPath();
+    c.arc(W / 2, H * 0.42, Math.hypot(W, H) * k, 0, Math.PI * 2);
+    c.clip();
+    inner();
+    c.restore();
+  }
+
   root.PP_SCENES = Object.assign(root.PP_SCENES || {}, {
+    cold_open: coldOpen,
     channel_cover: (K, t, dur, data = {}) => {
       const { c, W, H, ci, isVert, PALETTE } = K;
       const serious = data.tone === 'serious';
@@ -100,17 +154,22 @@
         ? { ax: 735, ay: 2120, as: 2.05, gx: 640, gy: 1330, gr: 520, px: 285, py: 1290, ps: 1.12, tx: W / 2, tw: 940, topY: 505, topS: 84, bigY: 560, bigH: 420, bigS: 190, al: 'center' }
         : { ax: 1030, ay: 900, as: 1.36, gx: 1010, gy: 420, gr: 330, px: 735, py: 520, ps: 0.52, tx: 50, tw: 690, topY: 118, topS: 64, bigY: 150, bigH: 420, bigS: 150, al: 'left' };
 
-      rays(K, L.gx, L.gy, colA, colB);
+      const anim = Boolean(data.__anim);
+      rays(K, L.gx, L.gy, colA, colB, anim ? t * 0.12 : 0);
       ci(L.gx, L.gy, L.gr, glow);
       ci(L.gx, L.gy, L.gr * 0.82, serious ? '#74879A' : '#FFE08A');
 
-      CH.granny(K, L.ax, L.ay, L.as, 0.3, {
+      CH.granny(K, L.ax, L.ay, L.as, anim ? t : 0.3, {
         expression: expr,
         wave: expr === 'shocked' && !serious ? 1 : 0,
         sari: serious ? '#4A6572' : PALETTE.pink,
         bor: PALETTE.gold
       });
-      drawProp(K, data, L.px, L.py, L.ps);
+      if (anim) {
+        K.at(L.px, L.py, () => drawProp(K, data, 0, 0, L.ps), Math.sin(t * 3.1) * 0.05, 1 + 0.03 * Math.sin(t * 5.3));
+      } else {
+        drawProp(K, data, L.px, L.py, L.ps);
+      }
 
       const block = fitBlock(K, data.big, L.tw, L.bigH, L.bigS, 2);
       const step = block.size * 1.22;
@@ -122,7 +181,15 @@
         outlined(K, data.top, L.tx, L.topY, ts, '#FFFFFF', L.al);
       }
       block.lines.forEach((ln, i) => {
-        outlined(K, ln, L.tx, L.bigY + block.size + i * step, block.size, i === 0 ? hot : '#FFFFFF', L.al);
+        const y = L.bigY + block.size + i * step;
+        if (!anim) {
+          outlined(K, ln, L.tx, y, block.size, i === 0 ? hot : '#FFFFFF', L.al);
+          return;
+        }
+        // Stamp in line by line, never invisible on frame 0.
+        const k = K.back(K.p(t, i * 0.12, i * 0.12 + 0.3));
+        const sc = 1.22 - 0.22 * Math.max(0.6, k) + (i === 0 ? 0.025 * Math.sin(t * 6) : 0);
+        K.at(L.tx, y - block.size * 0.35, () => outlined(K, ln, 0, block.size * 0.35, block.size, i === 0 ? hot : '#FFFFFF', L.al), 0, sc);
       });
 
       if (data.badge) K.pill(data.badge, isVert ? W / 2 : 50, isVert ? 372 : H - 52, isVert ? 40 : 30, '#120806', '#FFD21F', isVert ? 'center' : 'left', 600);

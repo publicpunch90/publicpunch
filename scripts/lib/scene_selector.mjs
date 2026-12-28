@@ -448,6 +448,11 @@ export function buildSceneData(sceneName, chapter = {}, episode = {}) {
 
 /** Validate that a scene has the minimal non-empty data needed to render meaningfully. */
 export function validateSceneData(sceneName, data = {}) {
+  // cold_open is never picked for a chapter: the renderer wraps a Short's first scene in it.
+  if (sceneName === 'cold_open') {
+    const ok = Boolean(String(data?.cover?.big || '').trim()) && SCENE_SET.has(data?.next_scene);
+    return ok ? { ok: true } : { ok: false, reason: 'cold_open needs the cover text and the scene that follows it.' };
+  }
   if (!SCENE_SET.has(sceneName)) {
     return { ok: false, reason: `Unknown scene "${sceneName}".` };
   }

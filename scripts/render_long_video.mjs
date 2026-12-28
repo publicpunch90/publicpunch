@@ -8,6 +8,8 @@ import { selectBgmTrack, resolveBgmPath } from './lib/bgm.mjs';
 import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authenticity.mjs';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { assignScenesForEpisode } from './lib/scene_selector.mjs';
+import { prepareShortScenes } from './lib/short_scenes.mjs';
+import { buildSfxTrack, planSfxEvents } from './lib/sfx.mjs';
 import {
   DEFAULT_SENTENCE_PAUSE_SEC,
   estimateSentenceTimings,
@@ -480,6 +482,10 @@ if (creatorVoicePath) {
   }
 }
 
+// 1b. Shorts: who speaks in each scene (Avva's mouth moves only on her lines), a cold open
+// built from the cover, and the cover again for a "loop" ending.
+prepareShortScenes(sceneSpecs, episode, { vertical: height > width });
+
 // 2. Render each scene to a 30fps MP4 (animated by DEFAULT; legacy HTML slide fallback per scene + Telegram alert!)
 const renderFallbackSlide = async (spec, segOutPath) => {
   const pngPath = path.join(OUTPUT_DIR, `chapter_${spec.index + 1}.png`);
@@ -601,45 +607,57 @@ if (hasVoiceAudio) {
   const targetDur = Math.max(silentVideoDur, audioDur);
   const fadeStart = Math.max(0, targetDur - 2.5).toFixed(2);
 
+  // Sound effects on cuts, punchlines and money (made by FFmpeg, nothing to license).
+  const sfxPath = SILENT_MODE || episode.sfx === false
+    ? null
+    : buildSfxTrack(
+      planSfxEvents(sceneSpecs.map((sp) => ({
+        scene: sp.scene === 'cold_open' ? sp.data?.next_scene : sp.scene,
+        durationSec: sp.durationSec,
+        money: /₹|రూపాయ|కోట్లు|లక్ష/u.test(`${sp.data?.prefix || ''} ${sp.data?.unit || ''} ${sp.data?.display || ''}`)
+      })), { vertical: height > width }),
+      { durationSec: targetDur, outPath: path.join(OUTPUT_DIR, 'sfx_track.wav'), ffmpegBin }
+    );
+
   const bgmVol = typeof bgmTrack.volume === 'number' ? bgmTrack.volume : 0.15;
+  const inputs = ['-y', '-loglevel', 'error', '-i', silentVideo, '-i', voiceJoinedOut];
+  const chains = [`[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)},asplit=2[vo][key]`];
+  const mixRefs = ['[vo]'];
+  let next = 2;
   if (bgmPath) {
-    execFileSync(
-      ffmpegBin,
-      [
-        '-y', '-loglevel', 'error',
-        '-i', silentVideo,
-        '-i', voiceJoinedOut,
-        '-stream_loop', '-1', '-i', bgmPath,
-        '-filter_complex',
-        `[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}[vo];` +
-        `[2:a]volume=${bgmVol},atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5[bgm];` +
-        `[vo][bgm]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.84:level=false[aout]`,
-        '-map', '0:v', '-map', '[aout]',
-        '-c:v', 'copy',
-        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
-        '-movflags', '+faststart',
-        OUT_VIDEO
-      ],
-      { stdio: 'inherit' }
-    );
-    console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}) at 15% volume (full audio kept).`);
+    inputs.push('-stream_loop', '-1', '-i', bgmPath);
+    // Music dips under the voice and comes back up in the gaps.
+    chains.push(`[${next}:a]volume=${(bgmVol * 1.5).toFixed(3)},atrim=0:${targetDur.toFixed(3)},afade=t=out:st=${fadeStart}:d=2.5,aformat=channel_layouts=stereo[bgmraw]`);
+    chains.push('[key]aformat=channel_layouts=stereo[keyst]');
+    chains.push('[bgmraw][keyst]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[bgm]');
+    mixRefs.push('[bgm]');
+    next += 1;
   } else {
-    execFileSync(
-      ffmpegBin,
-      [
-        '-y', '-loglevel', 'error',
-        '-i', silentVideo,
-        '-i', voiceJoinedOut,
-        '-af', `loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)}`,
-        '-map', '0:v', '-map', '1:a',
-        '-c:v', 'copy',
-        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
-        '-movflags', '+faststart',
-        OUT_VIDEO
-      ],
-      { stdio: 'inherit' }
-    );
+    chains.push('[key]anullsink');
   }
+  if (sfxPath) {
+    inputs.push('-i', sfxPath);
+    chains.push(`[${next}:a]aformat=channel_layouts=stereo[sfx]`);
+    mixRefs.push('[sfx]');
+    next += 1;
+  }
+  chains.push(mixRefs.length > 1
+    ? `${mixRefs.join('')}amix=inputs=${mixRefs.length}:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.84:level=false[aout]`
+    : '[vo]anull[aout]');
+  execFileSync(
+    ffmpegBin,
+    [
+      ...inputs,
+      '-filter_complex', chains.join(';'),
+      '-map', '0:v', '-map', '[aout]',
+      '-c:v', 'copy',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
+      '-movflags', '+faststart',
+      OUT_VIDEO
+    ],
+    { stdio: 'inherit' }
+  );
+  if (bgmPath) console.log(`Mixed BGM (${bgmTrack.title}, ${bgmTrack.license}), ducked under the voice${sfxPath ? ', with sound effects' : ''} (full audio kept).`);
 } else {
   // Silent sample / no TTS: keep clean silent MP4 (no truncated/broken audio track)
   fs.copyFileSync(silentVideo, OUT_VIDEO);

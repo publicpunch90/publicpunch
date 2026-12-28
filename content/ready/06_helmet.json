@@ -16,6 +16,13 @@
   "topic": "road_safety",
   "publish_date": "2026-12-31",
   "title": "వడ్డించిన కంచం అలాగే ఉంది..",
+  "title_en": "7,529 deaths on AP roads in 2026: wear the helmet",
+  "search_terms": [
+    "Road Accidents AP",
+    "హెల్మెట్"
+  ],
+  "archetype": "mini_story",
+  "ending": "freeze",
   "thumbnail_text": "ఇంకా ఇంటికి\nరాలేదు..",
   "cover": {
     "top": "ఇప్పుడే వస్తానన్నాడు",
@@ -83,15 +90,13 @@
     },
     {
       "speaker": "narrator",
-      "scene": "character_talking",
+      "scene": "myth_vs_fact",
       "line": "ఎక్కువ మంది చనిపోయింది బైక్ ప్రమాదాల్లోనే అవ్వా. హెల్మెట్ బండికి కాదు, తలకి పెట్టుకోవాలి.",
       "on_screen_text": "హెల్మెట్ తలకి పెట్టుకోండి",
       "scene_data": {
         "title": "హెల్మెట్ పెట్టుకోండి",
-        "lines": [
-          "హెల్మెట్ బండికి కాదు, తలకి!"
-        ],
-        "character": "officer"
+        "myth": "హెల్మెట్ బండికి",
+        "fact": "హెల్మెట్ తలకి!"
       }
     },
     {

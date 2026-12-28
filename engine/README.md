@@ -33,6 +33,15 @@ Run each as `npm run engine -- <command>`.
 
 `npm run engine -- stock` shows what will post and what is finished but stuck in `content/ready`.
 
+## Growth defaults (v0.4)
+
+- **No release step.** With `review.auto_release: true` in `config/channel.json`, finished scripts in `content/ready` post in date order, one Short a day, once every engine "fix" check, the source check and the AI fact check pass. A script that fails waits, and Telegram says why.
+- **Story shape and ending.** Every Avva Short names an `archetype` and an `ending` from `engine/rules/archetypes.json`. The check blocks a script whose shape or ending matches either of the two Shorts before it, or whose scene order is 80% the same as one of the four before it.
+- **First phrase.** The words before the first comma or full stop must take 3 seconds or less, and every Short opens on its own cover, animated (`cold_open`), for that first phrase.
+- **Finished-file check.** After rendering, a Short over 60 seconds is skipped, and one where almost nothing moves for more than 4 seconds is held and retried (3 to 4 seconds is only a note).
+- **Weekly report.** `.github/workflows/engine_weekly.yml` runs `scripts/engine_weekly.mjs` every Sunday at 9 AM IST and sends one Telegram message: best and weakest Short, which series wins subscribers, stock left, and which Shorts need a "Related video" link set in YouTube Studio (the API cannot set it). Run it by hand with `npm run weekly`.
+- **Money in 2027.** From 1 February 2027 only channels with 10 million Shorts views in 90 days share in Shorts revenue. `learn` and the weekly report show this; long videos are the path to income.
+
 ## Thumbnails
 
 Add ideas to a script, then run `thumbs`:

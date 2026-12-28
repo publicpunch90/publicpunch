@@ -26,7 +26,7 @@
 
   // 12. big_number (one hero figure, any topic)
   G.big_number = (K, t, dur, data = {}, cues = {}) => {
-    const { c, PALETTE, p, out, at, ci, popWrap, txFit, isVert, safe } = K;
+    const { c, PALETTE, p, out, back, at, ci, popWrap, txFit, isVert, safe } = K;
     const rawVal = C.parseNumeric(data.value ?? data.stat_value);
     const hasVal = rawVal !== null;
     const prefix = data.prefix ?? '';
@@ -42,7 +42,10 @@
     // Requirement 7: Big numbers reach final value within 0.8 seconds
     const tEnd = Math.min(0.75, Math.max(0.45, Math.min(dur * 0.5, 0.72)));
     const k = out(p(t, 0.0, tEnd));
-    const pulse = 1 + 0.04 * Math.sin(p(t, tEnd, tEnd + 0.3) * Math.PI);
+    // After the count-up the ring beats once a second, in step with the row of icons below it.
+    const beatEvery = Math.max(0.6, (dur - tEnd - 0.6) / 12);
+    const sinceBeat = t > tEnd + 0.3 ? (t - tEnd) % beatEvery : 1;
+    const pulse = 1 + 0.04 * Math.sin(p(t, tEnd, tEnd + 0.3) * Math.PI) + (dur > 3.5 ? 0.06 * Math.max(0, 1 - sinceBeat / 0.3) : 0);
 
     const floorY = isSerious
       ? BG.bgSeriousSlate(K, t)
@@ -58,6 +61,18 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 220, 68, titleCol, p(t, 0, 0.3), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
+      // Keep the number alive after the count-up: orbiting coins (money) or sparks around the ring.
+      if (k >= 1) {
+        const n = 7;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + (t - tEnd) * 0.9;
+          const rx = Math.cos(a) * 360;
+          const ry = Math.sin(a) * 360;
+          const sc = 0.75 + 0.25 * Math.sin(t * 3 + i);
+          if (prefix === '₹' && PR.coin) PR.coin(K, safe.cx + rx, 660 + ry, 34 * sc);
+          else ci(safe.cx + rx, 660 + ry, 12 * sc, isSerious ? 'rgba(207,216,220,.7)' : PALETTE.gold);
+        }
+      }
       at(safe.cx, 660, () => {
         ci(0, 0, 290, 'rgba(255,255,255,.06)', ringTrack, 10);
         c.beginPath();
@@ -75,6 +90,27 @@
         }
       }, 0, pulse);
       if (hasText(subtitle)) popWrap(subtitle, safe.cx, 1085, 50, PALETTE.cream, p(t, sTime(cues, 1, dur, 0.38), sTime(cues, 1, dur, 0.38) + 0.45), safe.width, 'center', 'Noto', { maxLines: 3, trackKey: true });
+      else if (dur > 3.5) {
+        // A long figure scene keeps adding to a row of people or coins, one about every second,
+        // so the picture never sits still while the narrator explains the number.
+        const n = 12;
+        const span = Math.max(1, dur - tEnd - 0.6);
+        const isMoney = prefix === '₹' || /కోట్లు|లక్ష|రూపాయ/u.test(suffix);
+        const gap = Math.min(70, (safe.width - 40) / n);
+        const x0 = safe.cx - (gap * (n - 1)) / 2;
+        for (let i = 0; i < n; i++) {
+          const kk = back(p(t, tEnd + (span * i) / n, tEnd + (span * i) / n + 0.3));
+          if (kk <= 0) continue;
+          at(x0 + i * gap, 1035, () => {
+            if (isMoney && PR.coin) PR.coin(K, 0, 0, 24);
+            else {
+              const col = isSerious ? '#CFD8DC' : PALETTE.cream;
+              ci(0, -24, 13, col);
+              K.rr(-15, -8, 30, 36, 12, col);
+            }
+          }, 0, kk);
+        }
+      }
       if (data.show_character !== false) {
         if (role === 'granny') {
           CH.granny(K, safe.cx, floorY + 8, 0.88, t, { expression: expr, wave: 0 });

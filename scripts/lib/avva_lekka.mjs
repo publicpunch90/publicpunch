@@ -228,7 +228,9 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
   const setting = String(script.setting || '').trim() || pickAvvaSetting(script.id || script.title || 'avva', 0, cfg);
   const mood = String(script.mood || 'normal').trim().toLowerCase();
   const seriesLabel = cfg.series[series].label_te;
-  const badgeTag = script.is_sample ? `SAMPLE • ${seriesLabel}` : seriesLabel;
+  // Numbered episodes ("అవ్వ లెక్క #3") give viewers a series to follow.
+  const numbered = Number(script.episode_number) > 0 ? `${seriesLabel} #${Number(script.episode_number)}` : seriesLabel;
+  const badgeTag = script.is_sample ? `SAMPLE • ${seriesLabel}` : numbered;
 
   // Path A: explicit dialogue list -> convert in exact order!
   if (Array.isArray(script.dialogue) && script.dialogue.length > 0) {
@@ -262,6 +264,7 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       } else if (sceneName === 'question_ending') {
         baseData.question = baseData.question || turn.on_screen_text || turn.line;
         baseData.character = baseData.character || 'granny';
+        baseData.ending_style = baseData.ending_style || script.ending || 'freeze';
       } else if (sceneName === 'character_talking') {
         baseData.lines = baseData.lines || [turn.on_screen_text || turn.line];
         baseData.title = baseData.title || script.title || '';
@@ -320,7 +323,7 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
       setting,
       mood,
       is_sample: Boolean(script.is_sample),
-      series_badge: seriesLabel,
+      series_badge: badgeTag,
       title_te: script.title || '',
       chapters,
       sources: Array.isArray(script.claims)

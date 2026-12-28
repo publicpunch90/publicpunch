@@ -25,10 +25,14 @@ export function toHashtag(text) {
 
 /** Most specific first: the script's own tags, then its search words, topic and region. */
 export function hashtagsFor(script, profile, max) {
+  // The series tag comes first: it is how a viewer finds the next Avva episode.
+  const series = profile.series?.[script.series || script.format]?.hashtag;
   const wanted = [
+    ...(series ? [series] : []),
     ...(script.hashtags || []),
     ...(script.search_terms || []),
     String(script.topic || '').replace(/_/g, ' '),
+    ...(profile.language_tags || []).slice(0, 1),
     ...(script.region_tags || profile.region_tags || [])
   ];
   return unique(wanted.map(toHashtag)).filter((t) => !EMPTY_TAGS.test(t) && t.length <= 40).slice(0, max);
@@ -55,7 +59,17 @@ const join = (lines) => lines.filter((l, i, a) => l !== '' || (i > 0 && a[i - 1]
  * A script may set: search_terms, hashtags, summary, closing_question, facts_as_of, next_video { title, url },
  * title_en and summary_en (shown to viewers who use YouTube in English).
  */
-export function buildPostText(script, profile, { includeSources = true, credits = [] } = {}) {
+/** "Title | అవ్వ లెక్క 3" when an episode number is known and it still fits a phone (50 characters). */
+export function seriesTitle(script, profile, max = 50) {
+  const title = clean(script.title);
+  const label = profile.series?.[script.series || script.format]?.label;
+  const n = Number(script.episode_number);
+  if (!label || !(n > 0) || script.type === 'long') return title;
+  const full = `${title} | ${label} ${n}`;
+  return full.length <= max ? full : title;
+}
+
+export function buildPostText(script, profile, { includeSources = true, credits = [], relatedLong = null } = {}) {
   const isLong = script.type === 'long';
   const words = profile.post_words || {};
   const terms = unique((script.search_terms || []).map(clean));
@@ -76,6 +90,7 @@ export function buildPostText(script, profile, { includeSources = true, credits 
     '',
     ...(isLong ? [CHAPTERS_SLOT, ''] : []),
     ...(script.next_video?.url ? [`${words.next || 'Next'}: ${clean(script.next_video.title)} ${script.next_video.url}`, ''] : []),
+    ...(!isLong && !script.next_video?.url && relatedLong?.title ? [`${words.full_video || 'Full video'}: ${clean(relatedLong.title)}`, ''] : []),
     ...(sources.length ? [`${words.sources || 'Sources'}:`, ...sources.map((s) => `• ${s.label}: ${s.url}`)] : []),
     asOf,
     '',
@@ -112,7 +127,7 @@ export function buildPostText(script, profile, { includeSources = true, credits 
     if (videoTags.length < 8 && [...videoTags, t].join(',').length <= LIMITS.tagsTotal) videoTags.push(t);
   }
   return {
-    youtube: { title: clean(script.title).slice(0, LIMITS.title), description: cut(description, LIMITS.description), tags: videoTags, ...(script.title_en ? { localizations: { en: { title: clean(script.title_en).slice(0, LIMITS.title), description: join([clean(script.summary_en), '', ...sources.map((s) => s.url), '', ...credits.map(clean).filter(Boolean), profile.handle]) } } } : {}) },
+    youtube: { title: seriesTitle(script, profile).slice(0, LIMITS.title), description: cut(description, LIMITS.description), tags: videoTags, ...(script.title_en ? { localizations: { en: { title: clean(script.title_en).slice(0, LIMITS.title), description: join([clean(script.summary_en), '', ...sources.map((s) => s.url), '', ...credits.map(clean).filter(Boolean), profile.handle]) } } } : {}) },
     instagram: cut(instagram, LIMITS.instagram),
     telegram: cut(telegram, LIMITS.telegram)
   };
