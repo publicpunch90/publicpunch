@@ -14,8 +14,9 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --silent
+      - run: npm ci --ignore-scripts --silent
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REQUIRE_AI_FACT_CHECK: 'true'
-        run: node scripts/probe_sources.mjs
+        run: node scripts/check_next_batch.mjs
