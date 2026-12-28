@@ -169,7 +169,7 @@ async function synthesizeInBatches(speaker, lines, opts) {
   if (!res.ok) return res;
   const clips = [];
   for (let i = 0; i < batches.length; i++) {
-    const parts = splitBatchClip(res.clips[i].audioPath, batches[i], opts);
+    const parts = await splitBatchClip(res.clips[i].audioPath, batches[i], { ...opts, cacheDir: DEFAULT_VOICE_CACHE_DIR, apiKey: process.env.GEMINI_API_KEY?.trim() });
     if (!parts) return { ok: false, speaker, engineUsed: 'none', clips: [], reason: `Voice part ${i + 1} of ${batches.length} could not be matched to its scenes.` };
     parts.forEach((p) => console.log(`Voice ${p.key}: ${p.durationSec.toFixed(1)}s for ${p.text.length} letters`));
     clips.push(...parts);

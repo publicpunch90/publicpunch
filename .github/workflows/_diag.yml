@@ -22,3 +22,8 @@ jobs:
       - run: node scripts/_diag_voice.mjs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: output/tts_cache
+          key: tts-cache-${{ runner.os }}-${{ github.run_id }}-cuts

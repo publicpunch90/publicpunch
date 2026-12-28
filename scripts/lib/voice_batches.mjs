@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { probeDurationWithFfprobe, splitTeluguSentences } from './sentence_timing.mjs';
@@ -79,12 +81,119 @@ export function findPauses(file, { ffmpegBin = 'ffmpeg', noiseDb = -30, minSec =
   return starts.map((start, i) => ({ start: Math.max(0, start), end: ends[i] })).filter((p) => p.end > p.start);
 }
 
+const LISTEN_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+
+/** Ask Gemini to listen to audio and answer in JSON. Returns null when no model answers. */
+async function listen(parts, { apiKey, fetchFn = globalThis.fetch, models = LISTEN_MODELS } = {}) {
+  if (!apiKey) return null;
+  for (let round = 0; round < 2; round++) {
+    for (const model of models) {
+      try {
+        const res = await fetchFn(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          signal: AbortSignal.timeout(120000),
+          body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
+        });
+        if (res.ok) return JSON.parse((await res.json()).candidates[0].content.parts.map((x) => x.text || '').join(''));
+        console.log(`Voice check (${model}) HTTP ${res.status}`);
+      } catch (err) {
+        console.log(`Voice check (${model}): ${err.message}`);
+      }
+    }
+  }
+  return null;
+}
+
+function audioPart(file, { from = 0, to = null, ffmpegBin = 'ffmpeg' } = {}) {
+  const mp3 = `${file}.${from.toFixed(2)}.listen.mp3`;
+  execFileSync(ffmpegBin, ['-y', '-loglevel', 'error', '-ss', from.toFixed(3), ...(to === null ? [] : ['-to', to.toFixed(3)]), '-i', file, '-b:a', '48k', mp3]);
+  const data = fs.readFileSync(mp3).toString('base64');
+  fs.rmSync(mp3, { force: true });
+  return { inlineData: { mimeType: 'audio/mpeg', data } };
+}
+
+/** Move each heard start time to the pause just before it. Returns null if one has no pause nearby. */
+export function snapToPauses(starts = [], pauses = [], { reach = 1.5 } = {}) {
+  const cuts = [];
+  for (const t of starts) {
+    const near = pauses
+      .map((p) => ({ p, off: Math.abs(p.end - t) - 0.5 * Math.min(1, p.end - p.start) }))
+      .filter((x) => Math.abs(x.p.end - t) <= reach && x.p.start > (cuts.at(-1) ?? 0))
+      .sort((a, b) => a.off - b.off)[0];
+    if (!near) return null;
+    cuts.push((near.p.start + near.p.end) / 2);
+  }
+  return cuts;
+}
+
+const letters = (s) => String(s || '').replace(/[^\p{L}\p{M}]/gu, '');
+/** Share of letter pairs two texts have in common, 0 to 1. */
+export function likeness(a, b) {
+  const pairs = (s) => new Set([...letters(s)].map((c, i, all) => c + (all[i + 1] || '')));
+  const x = pairs(a);
+  const y = pairs(b);
+  let same = 0;
+  for (const g of x) if (y.has(g)) same += 1;
+  return (2 * same) / (x.size + y.size || 1);
+}
+
+/** Do the words just before and just after each cut belong to the right lines? Returns one result per cut. */
+async function checkCuts(file, lines, cuts, opts) {
+  const parts = [{ text: `You get ${cuts.length * 2} short Telugu audio clips, each after its number. Transcribe every clip in Telugu script, only the words you hear in it. Return a JSON object whose keys are the clip numbers ("1" to "${cuts.length * 2}") and whose values are the transcripts.` }];
+  cuts.forEach((c, k) => {
+    parts.push({ text: `Clip ${2 * k + 1}:` }, audioPart(file, { ...opts, from: Math.max(0, c - 3.5), to: c }));
+    parts.push({ text: `Clip ${2 * k + 2}:` }, audioPart(file, { ...opts, from: c, to: c + 3.5 }));
+  });
+  const heard = await listen(parts, { ...opts, models: [...LISTEN_MODELS].reverse() });
+  if (!heard) return null;
+  return cuts.map((_, k) => {
+    const before = letters(heard[2 * k + 1]).slice(-14);
+    const after = letters(heard[2 * k + 2]).slice(0, 14);
+    const endOk = likeness(before, letters(lines[k].text).slice(-14));
+    const startOk = likeness(after, letters(lines[k + 1].text).slice(0, 14));
+    console.log(`Voice cut ${cuts[k].toFixed(1)}s: end ${endOk.toFixed(2)} "${before}", start ${startOk.toFixed(2)} "${after}"`);
+    return endOk >= 0.4 && startOk >= 0.4;
+  });
+}
+
+/** Find the cuts between lines: listen for where each line starts, then check the words around every cut. */
+export async function findCuts(file, lines, opts = {}) {
+  const duration = probeDurationWithFfprobe(file, opts.ffprobeBin);
+  const pauses = findPauses(file, opts).filter((p) => p.start > 0.5 && p.end < duration - 0.5);
+  const starts = await listen([
+    { text: `This Telugu audio (${duration.toFixed(1)} seconds) reads these ${lines.length} paragraphs in order. For each paragraph give the time in seconds, with one decimal, at which its first word starts. Return only a JSON array of ${lines.length} numbers.\n\n${lines.map((l, k) => `${k + 1}. ${l.text}`).join('\n\n')}` },
+    audioPart(file, opts)
+  ], opts);
+  const heardCuts = Array.isArray(starts) && starts.length === lines.length ? snapToPauses(starts.slice(1).map(Number), pauses) : null;
+  const paceCuts = pickCuts(lines.map((l) => splitTeluguSentences(l.text)), pauses, duration);
+  for (const cuts of [heardCuts, paceCuts].filter(Boolean)) {
+    for (let round = 0; round < 3; round++) {
+      const good = await checkCuts(file, lines, cuts, opts);
+      if (!good) break;
+      if (good.every(Boolean)) return cuts;
+      // Try the next pause outwards for the cuts that failed.
+      good.forEach((ok, k) => {
+        if (ok) return;
+        const mids = pauses.map((p) => (p.start + p.end) / 2);
+        const at = mids.findIndex((m) => Math.abs(m - cuts[k]) < 0.01);
+        const next = at + [1, -2][round];
+        if (round < 2 && mids[next] !== undefined) cuts[k] = mids[next];
+      });
+    }
+  }
+  return null;
+}
+
 /** Cut one batch recording into a clip per line. Returns [{ key, text, audioPath, durationSec }] or null. */
-export function splitBatchClip(file, lines, { outDir, ffmpegBin = 'ffmpeg', ffprobeBin = 'ffprobe' } = {}) {
+export async function splitBatchClip(file, lines, opts = {}) {
+  const { outDir, cacheDir = null, ffmpegBin = 'ffmpeg', ffprobeBin = 'ffprobe' } = opts;
   const duration = probeDurationWithFfprobe(file, ffprobeBin);
-  const pauses = findPauses(file, { ffmpegBin }).filter((p) => p.start > 0.5 && p.end < duration - 0.5);
-  const cuts = pickCuts(lines.map((l) => splitTeluguSentences(l.text)), pauses, duration);
+  // Remember cuts that passed the check, so a second run of the same voice needs no more listening.
+  const memo = cacheDir && path.join(cacheDir, `cuts_${crypto.createHash('sha256').update(fs.readFileSync(file)).update(JSON.stringify(lines.map((l) => l.text))).digest('hex').slice(0, 32)}.json`);
+  const cuts = memo && fs.existsSync(memo) ? JSON.parse(fs.readFileSync(memo, 'utf-8')) : await findCuts(file, lines, opts);
   if (!cuts) return null;
+  if (memo) fs.writeFileSync(memo, JSON.stringify(cuts));
   const edges = [0, ...cuts, duration];
   return lines.map((l, i) => {
     const audioPath = path.join(outDir, `line_${l.key}.wav`);
