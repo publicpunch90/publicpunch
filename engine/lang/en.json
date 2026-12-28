@@ -9,5 +9,16 @@
   "election": "\\b(?:vote\\w*|election\\w*|ballot\\w*|polling)\\b",
   "sensitive": "\\b(?:died|deaths?|killed|suicide|rape|abuse|caste|riots?|terror\\w*|alcohol|liquor)\\b",
   "graphic": "\\b(?:gore|corpse\\w*|dead bod\\w+|mutilat\\w*)\\b",
-  "expert_claim": "\\b(?:i am|i'm|as) (?:a|an|your) (?:doctor|lawyer|advocate|financial advis\\w+|expert)\\b"
+  "expert_claim": "\\b(?:i am|i'm|as) (?:a|an|your) (?:doctor|lawyer|advocate|financial advis\\w+|expert)\\b",
+  "weak": "\\b(?:it is important to note|as we all know|let us look at|needless to say|in today's world)\\b",
+  "formal": {
+    "approximately": "about",
+    "utilis": "use",
+    "utiliz": "use",
+    "commence": "start",
+    "purchase": "buy",
+    "regarding": "about",
+    "therefore": "so",
+    "individuals": "people"
+  }
 }

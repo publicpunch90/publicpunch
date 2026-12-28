@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadLanguage } from './language.mjs';
+import { formalWords, loadLanguage } from './language.mjs';
 
 const words = (text = '') => String(text).trim().split(/\s+/).filter(Boolean);
 const ARCHETYPES_PATH = path.resolve('engine/rules/archetypes.json');
@@ -25,6 +25,16 @@ export function previousScripts(script, others = [], count = 4) {
     .sort((a, b) => String(b.publish_date).localeCompare(String(a.publish_date)))
     .slice(0, count);
 }
+
+const MAX_SENTENCE_WORDS = 12;
+/** Average words per sentence: above this a script sounds read out, not spoken. */
+const SPOKEN_AVERAGE = 7;
+
+/** Every spoken sentence of a script, in order. */
+export function sentencesOf(script) {
+  return beatsOf(script).flatMap((b) => b.line.split(/(?<=[.!?।])\s+/u)).map((s) => s.trim()).filter(Boolean);
+}
+
 const PROOF_SCENES = new Set(['source_proof', 'document_check']);
 
 /** Normalise dialogue scripts and scene scripts to one list of spoken beats. */
@@ -146,6 +156,21 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
       add('clean_ending', 'improve', !lang.farewell.test(last) && secondsOf(last) <= 9,
         `Last line takes about ${Math.ceil(secondsOf(last))} seconds. Stop within 9, with no thanks or subscribe request.`);
     }
+  }
+  const sentences = sentencesOf(script);
+  const tooLong = sentences.filter((x) => words(x).length > MAX_SENTENCE_WORDS);
+  add('short_sentences', 'fix', !tooLong.length,
+    `${tooLong.length} sentence(s) run past ${MAX_SENTENCE_WORDS} words. Say one thought per sentence: "${(tooLong[0] || '').slice(0, 60)}..."`);
+  const average = sentences.reduce((n, x) => n + words(x).length, 0) / (sentences.length || 1);
+  add('spoken_rhythm', 'improve', average <= SPOKEN_AVERAGE,
+    `Sentences average ${average.toFixed(1)} words. Friends talk in ${SPOKEN_AVERAGE} or fewer.`);
+  const crowded = sentences.filter((x) => (x.match(/\d[\d,.]*/g) || []).length > 2);
+  add('one_number', 'improve', !crowded.length, `Too many numbers in one sentence: "${(crowded[0] || '').slice(0, 60)}". Give one, then say what it means.`);
+  if (lang) {
+    const stiff = formalWords(beats.map((b) => `${b.line} ${b.text}`).join(' '), lang.formal);
+    add('spoken_words', 'improve', !stiff.length, `Written words, not spoken ones: ${stiff.map(([w, say]) => `${w} (say: ${say})`).join('; ')}.`);
+    const empty = lang.weak ? sentences.filter((x) => lang.weak.test(x)) : [];
+    add('strong_lines', 'improve', !empty.length, `This sentence says nothing yet: "${(empty[0] || '').slice(0, 60)}". Delete it, or put a fact, a turn or a joke there.`);
   }
   const exact = [...new Set(beats.flatMap((b) => hardNumbers(b.line)))];
   add('round_numbers', 'improve', !exact.length, `Hard to follow by ear: ${exact.join(', ')}. Speak a rounded figure and keep the exact one on screen.`);

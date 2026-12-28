@@ -8,8 +8,15 @@ export function loadLanguage(code) {
   const file = new URL(`../lang/${code}.json`, import.meta.url);
   if (!fs.existsSync(file)) return null;
   const raw = JSON.parse(fs.readFileSync(file, 'utf-8'));
-  return Object.fromEntries(KEYS.map((k) => {
+  const patterns = Object.fromEntries(KEYS.map((k) => {
     if (!raw[k]) throw new Error(`engine/lang/${code}.json is missing "${k}".`);
     return [k, new RegExp(raw[k], 'iu')];
   }));
+  // Optional: phrases that say nothing, and written words with what people really say.
+  return { ...patterns, weak: raw.weak ? new RegExp(raw.weak, 'iu') : null, formal: raw.formal || {} };
+}
+
+/** Written words found in a text (matched at the start of a word), as [written, spoken] pairs. */
+export function formalWords(text, formal = {}) {
+  return Object.entries(formal).filter(([word]) => new RegExp(`(?<![\\p{L}\\p{M}])${word}`, 'iu').test(text));
 }
