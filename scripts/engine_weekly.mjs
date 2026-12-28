@@ -43,6 +43,13 @@ export function weeklyLines({ goal = null, series = [], videos = [], stockDays =
   return lines.slice(0, 12);
 }
 
+/** Series of a posted video, by its YouTube id: posted titles carry an episode number, so titles do not match. */
+export function seriesByVideo(scripts, state) {
+  const seriesOf = new Map(scripts.map((s) => [s.id, s.series || s.format]));
+  const byVideo = new Map(Object.entries(state.posted || {}).map(([id, p]) => [p.youtube_short?.confirmation, seriesOf.get(id)]));
+  return (video) => byVideo.get(video);
+}
+
 async function main() {
   const profile = loadProfile();
   const { scripts } = collectScripts(profile, { queueDir: path.resolve('content/queue'), readyDir: path.resolve('content/ready') });
@@ -58,8 +65,7 @@ async function main() {
     const data = await fetchChannelData({ token: await getAccessToken() });
     goal = goalReport(data, readJson(path.resolve('engine/rules/youtube.json'), null));
     videos = rankRetention(data.videos);
-    const byTitle = new Map(scripts.map((s) => [s.title, s.series || s.format]));
-    series = compareSeries(videos, (id) => byTitle.get(videos.find((v) => v.video === id)?.title));
+    series = compareSeries(videos, seriesByVideo(scripts, state));
     fs.writeFileSync(path.join(OUT, 'learn.json'), `${JSON.stringify({ goal, series, videos }, null, 2)}\n`);
   } catch (err) {
     note = `YouTube numbers not read: ${err.message.slice(0, 120)}`;

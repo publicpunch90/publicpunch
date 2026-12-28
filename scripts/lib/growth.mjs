@@ -23,7 +23,7 @@ export function collectScripts(profile, { queueDir, readyDir }) {
 export function relatedLongFor(script, scripts) {
   const day = (d) => Date.parse(`${d}T00:00:00Z`) / 86400000;
   if (!script.publish_date) return null;
-  const longs = scripts.filter((s) => s.type === 'long' && s.publish_date && Math.abs(day(s.publish_date) - day(script.publish_date)) <= 7);
+  const longs = scripts.filter((s) => s.type === 'long' && !s.is_draft && !s.is_sample && s.publish_date && Math.abs(day(s.publish_date) - day(script.publish_date)) <= 7);
   longs.sort((a, b) => Math.abs(day(a.publish_date) - day(script.publish_date)) - Math.abs(day(b.publish_date) - day(script.publish_date)));
   return longs[0] ? { title: longs[0].title, id: longs[0].id } : null;
 }

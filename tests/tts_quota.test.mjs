@@ -7,8 +7,10 @@ import { expandUnitTimings, groupSentencesForSpeech, splitTeluguSentences } from
 test('every Short fits the free quota of 10 voice requests a day per model', () => {
   for (const d of ['queue', 'ready']) {
     for (const f of fs.readdirSync(`content/${d}`).filter((x) => x.endsWith('.json'))) {
+      const script = JSON.parse(fs.readFileSync(`content/${d}/${f}`, 'utf-8'));
+      if (script.type !== 'short') continue; // long videos need a recorded voice or several days of quota
       const perModel = {};
-      for (const t of JSON.parse(fs.readFileSync(`content/${d}/${f}`, 'utf-8')).dialogue) {
+      for (const t of script.dialogue) {
         const m = ttsModelsForSpeaker(t.speaker).primary;
         perModel[m] = (perModel[m] || 0) + groupSentencesForSpeech(splitTeluguSentences(t.line)).length;
       }

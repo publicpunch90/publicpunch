@@ -14,9 +14,9 @@ import { prepareShortScenes } from '../scripts/lib/short_scenes.mjs';
 import { planSfxEvents } from '../scripts/lib/sfx.mjs';
 import { selectBgmTrack } from '../scripts/lib/bgm.mjs';
 import { validateSceneData } from '../scripts/lib/scene_selector.mjs';
-import { buildEpisodeFromQueuedScript } from '../scripts/lib/script_queue.mjs';
+import { buildEpisodeFromQueuedScript, getEligibleCandidates, loadQueueState } from '../scripts/lib/script_queue.mjs';
 import { SCENE_HTML_PATH } from '../scripts/lib/animated_renderer.mjs';
-import { weeklyLines } from '../scripts/engine_weekly.mjs';
+import { seriesByVideo, weeklyLines } from '../scripts/engine_weekly.mjs';
 
 const profile = loadProfile(path.resolve('config/channel.json'));
 const rules = JSON.parse(fs.readFileSync('engine/rules/youtube.json', 'utf-8'));
@@ -177,4 +177,25 @@ test('cold open and all four endings draw without errors or text overflow', asyn
   } finally {
     await browser.close();
   }
+});
+
+test('a script already posted is never picked again, and dated scripts post in date order', () => {
+  const { scripts } = collectScripts(profile, { queueDir: path.resolve('content/queue'), readyDir: path.resolve('content/ready') });
+  const state = loadQueueState(path.resolve('data/queue_state.json'));
+  const picks = getEligibleCandidates(scripts, state, { type: 'short', now: new Date('2026-12-28T20:00:00Z'), requiredPlatforms: ['telegram_reel', 'instagram_reel', 'youtube_short'] });
+  assert.ok(!picks.some((s) => ['avva_02_cyber', 'avva_05_unclaimed'].includes(s.id)));
+  const dates = picks.map((s) => s.publish_date);
+  assert.deepEqual(dates, [...dates].sort());
+});
+
+test('a draft long video is not posted and no Short points to it', () => {
+  const short = { id: 'a', type: 'short', publish_date: '2027-01-01' };
+  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', is_draft: true, publish_date: '2027-01-02', title: 'T' }]), null);
+  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', publish_date: '2027-01-02', title: 'T' }]).id, 'l');
+});
+
+test('the weekly report knows the series of a posted video by its YouTube id', () => {
+  const of = seriesByVideo([{ id: 'a', series: 'avva_lekka' }], { posted: { a: { youtube_short: { confirmation: 'vid1' } } } });
+  assert.equal(of('vid1'), 'avva_lekka');
+  assert.equal(of('other'), undefined);
 });

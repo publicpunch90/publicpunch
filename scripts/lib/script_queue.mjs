@@ -908,7 +908,10 @@ export function getEligibleCandidates(
     .filter((s) => s.publish_date && String(s.publish_date).trim() <= today)
     .sort((a, b) => String(a.publish_date).localeCompare(String(b.publish_date)));
 
-  const evergreen = eligible.filter((s) => s.evergreen === true || !s.publish_date);
+  // Next date first, so the story-shape checks (which compare by date) match the real posting order.
+  const evergreen = eligible
+    .filter((s) => s.evergreen === true || !s.publish_date)
+    .sort((a, b) => String(a.publish_date || '9999').localeCompare(String(b.publish_date || '9999')));
 
   const seen = new Set();
   const ordered = [];
