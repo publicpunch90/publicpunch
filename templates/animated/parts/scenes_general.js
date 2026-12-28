@@ -235,9 +235,11 @@
       });
     } else {
       if (hasText(title)) popWrap(title, 960, 175, 82, PALETTE.gold, p(t, 0.05, 0.45), 1560, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      const leftX = 220;
-      const span = 1480;
-      const lineY = 540;
+      const gutter = 100;
+      const cardW = Math.min(520, (1920 - gutter * 2) / Math.max(1, (n + 1) / 2) - 24);
+      const leftX = gutter + cardW / 2;
+      const span = 1920 - leftX * 2;
+      const lineY = 560;
       const step = n > 1 ? span / (n - 1) : 0;
 
       rr(leftX, lineY - 10, span, 20, 10, 'rgba(255,255,255,.2)');
@@ -250,13 +252,12 @@
         if (k <= 0) return;
         const above = i % 2 === 0;
         at(ex, lineY, () => ci(0, 0, 30, PALETTE.gold, PALETTE.white, 7), 0, k);
-        const cardY = above ? lineY - 220 : lineY + 62;
-        const cardW = Math.min(340, span / n + 90);
+        const cardY = above ? lineY - 282 : lineY + 62;
         K.c.save();
         K.c.globalAlpha = K.cl(k * 2.5);
-        rr(ex - cardW / 2, cardY, cardW, 158, 22, PALETTE.paper);
-        txFit(ev.label || '', ex, cardY + 52, 32, PALETTE.crimson, cardW - 36, 'center', 'Noto', 18);
-        txFit(ev.title || '', ex, cardY + 112, 38, PALETTE.ink, cardW - 36, 'center', 'Rama', 20, true);
+        rr(ex - cardW / 2, cardY, cardW, 220, 22, PALETTE.paper);
+        txFit(ev.label || '', ex, cardY + 60, 44, PALETTE.crimson, cardW - 36, 'center', 'Noto', 18);
+        K.txBox(ev.title || '', ex, cardY + 142, 58, PALETTE.ink, cardW - 36, 130, 'center', 'Rama', { maxLines: 2, minSize: 20, trackKey: true });
         K.c.restore();
       });
     }
@@ -322,7 +323,7 @@
           rr(-cardW / 2, -cardH / 2, cardW, cardH, 28, PALETTE.white, PALETTE.teal, 5);
           ci(0, -cardH / 2 + 84, 54, PALETTE.crimson);
           txFit(String(i + 1), 0, -cardH / 2 + 105, 58, PALETTE.white, 80, 'center', 'Noto', 28);
-          K.txWrap(titleTxt, 0, -20, 40, PALETTE.ink, cardW - 44, 'center', 'Rama', { maxLines: 3, lineGap: 1.25, minSize: 22, trackKey: true });
+          K.txBox(titleTxt, 0, subTxt ? 10 : 50, 68, PALETTE.ink, cardW - 44, subTxt ? 190 : 270, 'center', 'Rama', { maxLines: 3, minSize: 22, trackKey: true });
           if (subTxt) K.txWrap(subTxt, 0, 145, 28, PALETTE.tealDark, cardW - 44, 'center', 'Noto', { maxLines: 2, lineGap: 1.2, minSize: 18 });
         }, 0, k);
         if (i < n - 1 && k > 0.5) {
@@ -354,7 +355,8 @@
         rr(-w / 2 + 10, -h / 2 + 14, w, h, 28, 'rgba(0,0,0,.25)');
         rr(-w / 2, -h / 2, w, h, 28, '#FFF0F0', PALETTE.crimsonDark, 6);
         K.pill(mythLabel, 0, -h / 2 + 56, 36, PALETTE.crimson, PALETTE.white, 'center', w - 60);
-        K.txWrap(myth, 0, -8, isVert ? 54 : 50, PALETTE.ink, w - 80, 'center', 'Rama', { maxLines: 3, lineGap: 1.25, minSize: isVert ? 40 : 24, trackKey: true });
+        if (isVert) K.txWrap(myth, 0, -8, 54, PALETTE.ink, w - 80, 'center', 'Rama', { maxLines: 3, lineGap: 1.25, minSize: 40, trackKey: true });
+        else K.txBox(myth, 0, 30, 96, PALETTE.ink, w - 100, 400, 'center', 'Rama', { trackKey: true });
         if (strike > 0) {
           // Corner X badge so myth text stays readable
           at(w / 2 - 58, -h / 2 + 56, () => {
@@ -372,7 +374,8 @@
         rr(-w / 2 + 10, -h / 2 + 14, w, h, 28, 'rgba(0,0,0,.25)');
         rr(-w / 2, -h / 2, w, h, 28, '#ECFDF5', PALETTE.green, 7);
         K.pill(factLabel, 0, -h / 2 + 56, 36, PALETTE.green, PALETTE.white, 'center', w - 60);
-        K.txWrap(fact, 0, -8, isVert ? 54 : 52, PALETTE.ink, w - 80, 'center', 'Rama', { maxLines: 4, lineGap: 1.25, minSize: isVert ? 40 : 24, trackKey: true });
+        if (isVert) K.txWrap(fact, 0, -8, 54, PALETTE.ink, w - 80, 'center', 'Rama', { maxLines: 4, lineGap: 1.25, minSize: 40, trackKey: true });
+        else K.txBox(fact, 0, 30, 96, PALETTE.ink, w - 100, 400, 'center', 'Rama', { trackKey: true });
         PR.shieldIcon(K, w / 2 - 58, -h / 2 + 54, 0.36 * back(k), PALETTE.green);
       }, 0, back(k));
     };
@@ -427,7 +430,7 @@
           K.c.globalAlpha *= K.cl(ka * 3);
           rr(-620, -210, 1240, 420, 38, PALETTE.tealDark);
           K.pill('జవాబు', -460, -145, 32, PALETTE.gold, PALETTE.brown, 'center', 260);
-          K.txWrap(answer, -540, -24, 58, PALETTE.white, 1080, 'left', 'Rama', { maxLines: 4, lineGap: 1.25, minSize: 26, trackKey: true });
+          K.txBox(answer, -540, 45, 96, PALETTE.white, 1080, 270, 'left', 'Rama', { minSize: 26, trackKey: true });
         }, 0, back(ka));
       }
       if (data.show_character !== false) {
@@ -471,7 +474,7 @@
         rr(-650, -330, 1300, 660, 40, 'rgba(0,0,0,.1)');
         rr(-660, -342, 1300, 660, 40, PALETTE.white, PALETTE.teal, 6);
         at(-560, -200, () => tx('“', 0, 0, 180, PALETTE.gold, 'center', 'Noto'), 0, pulse);
-        K.txWrap(quote, -490, -110, 60, PALETTE.ink, 1020, 'left', 'Rama', { maxLines: 5, lineGap: 1.32, minSize: 28, trackKey: true });
+        K.txBox(quote, -490, -20, 100, PALETTE.ink, 1020, 300, 'left', 'Rama', { maxLines: 5, minSize: 28, trackKey: true });
         if (hasText(speaker)) {
           K.c.globalAlpha = K.cl(p(t, tSpk, tSpk + 0.45) * 2.5);
           rr(-490, 165, 220, 8, 4, PALETTE.crimson);
