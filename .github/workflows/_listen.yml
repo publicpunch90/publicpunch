@@ -1,0 +1,23 @@
+name: Temporary listen
+on:
+  push:
+    branches: [preview/highway]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install --ignore-scripts && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: output/tts_cache
+          key: tts-cache-none
+          restore-keys: |
+            tts-cache-${{ runner.os }}-52262249056
+      - run: node scripts/_listen.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
