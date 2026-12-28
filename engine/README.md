@@ -65,7 +65,7 @@ Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins, chill
 ## Subtitles, English titles and rights
 
 - The long-video renderer writes `captions.srt` from the measured speech, and posting adds it to YouTube. This needs the new permission from `npm run yt:auth`. If it is missing, the video still posts.
-- `title_en` and `summary_en` in a script are shown to viewers who use YouTube in English.
+- `title_en` and `summary_en` in a script are kept for reference and are not sent to YouTube. Set `translate_titles: true` in `config/channel.json` to send them. They then replace the title for everyone whose YouTube app is in English, even if they watch in your language.
 - `assets/rights.json` lists who made every track and font. Add your own voice recordings and pictures there.
 
 ## Where the rules come from
