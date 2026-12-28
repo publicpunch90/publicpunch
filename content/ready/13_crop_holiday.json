@@ -12,64 +12,47 @@
   "ending": "walk_off",
   "title": "పొలానికే సెలవు ఇచ్చిన రైతులు!",
   "title_en": "The farmers who gave their fields a holiday",
-  "thumbnail_text": "40 వేల మంది\nపంట వేయలేదు!",
+  "thumbnail_text": "1.5 లక్షల\nఎకరాలకి సెలవు!",
   "cover": {
     "top": "పొలానికి సెలవు!",
     "prop": "question",
     "expression": "worried",
     "concept": "number",
-    "big": "40 వేల మంది\nపంట వేయలేదు!",
+    "big": "1.5 లక్షల\nఎకరాలకి సెలవు!",
     "palette": "slate"
   },
   "claims": [
     {
-      "text": "2011లో కోనసీమలో 40 వేల (40,000) మంది రైతులు పంట వేయలేదు.",
-      "value": "40000",
-      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
-      "source_quote": "40,000 farmers in thirteen out of the sixteen mandals",
+      "text": "2011లో గోదావరి జిల్లాల (కోనసీమతో కలిపి) రైతులు 1.5 లక్షల (లక్షన్నర) ఎకరాల్లో వరి వేయమని ప్రకటించారు.",
+      "value": "1.5",
+      "source_url": "https://www.outlookindia.com/national/stirring-paddy-news-278044",
+      "source_quote": "No paddy will be sown across 1.5 lakh acres in the two districts",
       "context_keywords": [
-        "farmers",
-        "mandals"
-      ]
-    },
-    {
-      "text": "2011",
-      "value": "2011",
-      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
-      "context_keywords": [
-        "MSP",
+        "acres",
         "paddy",
-        "crop holiday"
+        "lakh"
       ]
     },
     {
-      "text": "క్వింటా వడ్లకి ఖర్చు ₹1,583 (దాదాపు 1,600) అని రైతు సంఘాల లెక్క.",
-      "value": "1583",
-      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
-      "source_quote": "cost of production of a quintal of paddy in Konaseema works out to Rs 1,583",
+      "text": "ఆ పంట సెలవు 2011 ఖరీఫ్ సీజన్‌లో.",
+      "value": "2011",
+      "source_url": "https://www.outlookindia.com/national/stirring-paddy-news-278044",
+      "source_quote": "19 August 2011",
       "context_keywords": [
-        "quintal",
-        "cost"
-      ]
-    },
-    {
-      "text": "2011-12 మద్దతు ధర క్వింటాకి ₹1,110 (దాదాపు 1,100).",
-      "value": "1110",
-      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
-      "source_quote": "MSP for paddy announced by the government for 2011-12 was Rs 1,110",
-      "context_keywords": [
-        "msp",
+        "august",
+        "published",
         "paddy"
       ]
     },
     {
-      "text": "క్వింటాకి ₹473 నష్టం (470కి పైగా).",
-      "value": "473",
-      "source_url": "https://business-standard.com/article/economy-policy/ap-farmers-go-on-crop-holiday-111092700110_1.html",
-      "source_quote": "a loss of Rs 473 a quintal",
+      "text": "ఖర్చులు పెరిగి ఎకరానికి ₹10,000 నుంచి ₹15,000 (10 వేల నుంచి 15 వేలు) నష్టం వస్తోందని రైతులు చెప్పారు.",
+      "value": "10000",
+      "source_url": "https://www.outlookindia.com/national/stirring-paddy-news-278044",
+      "source_quote": "rising cost of inputs causes farmers to lose Rs 10,000-15,000 per acre",
       "context_keywords": [
-        "loss",
-        "quintal"
+        "lose",
+        "acre",
+        "farmers"
       ]
     }
   ],
@@ -84,13 +67,13 @@
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "నిజమే అవ్వా! 2011లో కోనసీమలో, 40 వేల మంది రైతులు పంటే వేయలేదు. పొలాలకే సెలవు ఇచ్చారు!",
-      "on_screen_text": "40 వేల మంది పంట వేయలేదు",
+      "line": "నిజమే అవ్వా! 2011లో గోదావరి జిల్లాల రైతులు, లక్షన్నర ఎకరాల్లో వరి వేయం అని ప్రకటించారు. పొలాలకే సెలవు!",
+      "on_screen_text": "1.5 లక్షల ఎకరాల్లో వరి వేయం",
       "scene_data": {
-        "title": "2011, కోనసీమ",
+        "title": "2011, గోదావరి జిల్లాలు",
         "lines": [
-          "40 వేల మంది రైతులు",
-          "ఆ ఏడాది పంట వేయలేదు"
+          "1.5 లక్షల ఎకరాలు",
+          "ఈసారి వరి వేయం అన్నారు"
         ],
         "character": "officer"
       }
@@ -99,32 +82,20 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "shocked",
-      "line": "కోనసీమలోనా? కర్ర గుచ్చినా, కొబ్బరి చెట్టు మొలిచే చోటు కదా అది!",
+      "line": "కోనసీమ వైపా? కర్ర గుచ్చినా, కొబ్బరి చెట్టు మొలిచే చోటు కదా అది!",
       "on_screen_text": "కర్ర గుచ్చినా మొలిచే చోటు!"
     },
     {
       "speaker": "narrator",
-      "scene": "bill_breakdown",
-      "line": "కానీ లెక్క చూడు. క్వింటా వడ్లకి ఖర్చు, దాదాపు 1,600. మద్దతు ధర, దాదాపు 1,100. ప్రతి క్వింటాకి, 470కి పైగా నష్టం!",
-      "on_screen_text": "క్వింటాకి ₹473 నష్టం",
+      "scene": "big_number",
+      "line": "కానీ వాళ్ళ లెక్క విను. పెట్టుబడి ఖర్చులు పెరిగాయి. ఎకరానికి 10 వేల నుంచి 15 వేల దాకా, నష్టం వస్తోందన్నారు!",
+      "on_screen_text": "ఎకరానికి 10 వేల నుంచి 15 వేల నష్టం",
       "scene_data": {
-        "title": "క్వింటా వడ్ల లెక్క",
-        "header": "2011, రైతు సంఘాల లెక్క",
-        "items": [
-          {
-            "label": "ఖర్చు",
-            "value": 1583,
-            "display": "₹1,583"
-          },
-          {
-            "label": "మద్దతు ధర",
-            "value": 1110,
-            "display": "₹1,110"
-          }
-        ],
-        "total_label": "నష్టం",
-        "total_display": "₹473",
-        "character": "farmer"
+        "title": "ఎకరానికి నష్టం (రైతుల మాట)",
+        "prefix": "₹",
+        "value": 10000,
+        "display": "10,000",
+        "unit": "నుంచి 15,000"
       }
     },
     {
@@ -137,10 +108,10 @@
     {
       "speaker": "narrator",
       "scene": "question_answer",
-      "line": "అందుకే పొలం ఖాళీగా వదిలేశారు. పండించకపోతే, ఆ నష్టం సున్నా! ఈ ఖర్చు లెక్క మాత్రం, రైతు సంఘాలది.",
+      "line": "అందుకే మద్దతు ధర పెంచమని, పొలం ఖాళీగా వదిలేస్తామన్నారు. పండించకపోతే, ఆ నష్టం సున్నా!",
       "on_screen_text": "పండించకపోతే ఆ నష్టం సున్నా",
       "scene_data": {
-        "title": "ఎందుకు వేయలేదు?",
+        "title": "ఎందుకు వేయమన్నారు?",
         "question": "పంట వేయకపోతే?",
         "answer": "ఆ నష్టం సున్నా",
         "character": "farmer"
@@ -157,8 +128,8 @@
       "speaker": "avva",
       "scene": "question_ending",
       "expression": "doubtful",
-      "line": "ఈ ఏడాది మీ ఊళ్ళో, క్వింటా వడ్లకి ఖర్చెంత? కామెంట్‌లో రాయండి.",
-      "on_screen_text": "మీ ఊళ్ళో క్వింటా ఖర్చెంత?"
+      "line": "ఈ ఏడాది మీ ఊళ్ళో, ఎకరం వరికి ఖర్చెంత? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ ఊళ్ళో ఎకరం ఖర్చెంత?"
     }
   ],
   "search_terms": [
@@ -169,8 +140,8 @@
     "#Konaseema",
     "#CropHoliday"
   ],
-  "summary": "2011లో కోనసీమ రైతులు పొలాలకి సెలవు ఎందుకు ఇచ్చారు? క్వింటా వడ్ల లెక్క చూడండి.",
-  "summary_en": "Why 40,000 Konaseema farmers left their fields empty in 2011.",
+  "summary": "2011లో గోదావరి జిల్లాల రైతులు పొలాలకి సెలవు ఎందుకు ఇచ్చారు? ఎకరం వరి లెక్క చూడండి.",
+  "summary_en": "Why farmers in the Godavari districts left 1.5 lakh acres without paddy in 2011.",
   "facts_as_of": "2011",
   "cover_options": [
     {

@@ -411,7 +411,7 @@
         at(safe.cx, 880, () => {
           K.c.globalAlpha *= K.cl(ka * 3);
           rr(-safe.width / 2, -180, safe.width, 360, 32, PALETTE.tealDark);
-          K.pill('జవాబు', 0, -132, 28, PALETTE.gold, PALETTE.brown, 'center', 240);
+          K.pill('జవాబు', 0, -132, 30, PALETTE.gold, PALETTE.brown, 'center', 240);
           K.txWrap(answer, 0, -32, 48, PALETTE.white, safe.width - 72, 'center', 'Rama', { maxLines: 4, lineGap: 1.25, minSize: 24, trackKey: true });
         }, 0, back(ka));
       }
