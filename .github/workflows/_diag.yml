@@ -1,0 +1,22 @@
+name: Temporary voice check
+on:
+  push:
+    branches: [content/post-chilli]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install --ignore-scripts && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache/restore@v4
+        with:
+          path: output/tts_cache
+          key: tts-cache-none
+          restore-keys: |
+            tts-cache-${{ runner.os }}-52263323030
+            tts-cache-${{ runner.os }}-
+      - run: node scripts/_diag_voice.mjs
