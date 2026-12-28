@@ -20,3 +20,5 @@ jobs:
             tts-cache-${{ runner.os }}-52263323030
             tts-cache-${{ runner.os }}-
       - run: node scripts/_diag_voice.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
