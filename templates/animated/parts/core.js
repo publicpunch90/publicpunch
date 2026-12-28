@@ -315,6 +315,20 @@
       return lines.slice(0, Math.max(1, maxLines));
     };
 
+    /** Draw a text block as large as its box allows (never above size z), centred on cy. */
+    const txBox = (s, x, cy, z, f, maxW, maxH, al = 'left', fam = 'Rama', opts = {}) => {
+      const { maxLines = 4, lineGap = 1.25, minSize = 24 } = opts;
+      let sz = z;
+      let lines = [];
+      for (; sz >= minSize; sz -= 2) {
+        lines = wrapLines(s, sz, maxW, fam, maxLines + 1);
+        if (lines.length <= maxLines && lines.length * sz * lineGap <= maxH && lines.every((ln) => c.measureText(ln).width <= maxW)) break;
+      }
+      sz = Math.max(minSize, sz);
+      const y = cy - ((lines.length - 1) * sz * lineGap) / 2 + sz * 0.32;
+      return txWrap(s, x, y, sz, f, maxW, al, fam, { ...opts, maxLines, lineGap, minSize });
+    };
+
     /** Draw wrapped text block, wrapping cleanly on word boundaries without squeezing letters. */
     const txWrap = (s, x, y, z, f, maxW, al = 'left', fam = 'Rama', opts = {}) => {
       const maxLines = opts.maxLines ?? 4;
@@ -424,6 +438,7 @@
       tx,
       txFit,
       txWrap,
+      txBox,
       wrapLines,
       pop,
       popWrap,

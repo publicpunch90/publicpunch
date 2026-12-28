@@ -19,11 +19,15 @@ export function collectScripts(profile, { queueDir, readyDir }) {
   return { scripts: [...queued, ...ready], autoRelease };
 }
 
-/** The long video closest to a Short's date (within a week), so its description can point to it. */
-export function relatedLongFor(script, scripts) {
+/**
+ * The full video a Short's description points to: same topic (or named in "related_long"), within a week, and
+ * already posted when the posting record is given. Any other long video would mislead the viewer.
+ */
+export function relatedLongFor(script, scripts, posted = null) {
+  const sameStory = (l) => script.related_long === l.id || Boolean(script.topic && script.topic === l.topic);
   const day = (d) => Date.parse(`${d}T00:00:00Z`) / 86400000;
   if (!script.publish_date) return null;
-  const longs = scripts.filter((s) => s.type === 'long' && !s.is_draft && !s.is_sample && s.publish_date && Math.abs(day(s.publish_date) - day(script.publish_date)) <= 7);
+  const longs = scripts.filter((s) => s.type === 'long' && sameStory(s) && (!posted || posted[s.id]?.youtube_long) && !s.is_draft && !s.is_sample && s.publish_date && Math.abs(day(s.publish_date) - day(script.publish_date)) <= 7);
   longs.sort((a, b) => Math.abs(day(a.publish_date) - day(script.publish_date)) - Math.abs(day(b.publish_date) - day(script.publish_date)));
   return longs[0] ? { title: longs[0].title, id: longs[0].id } : null;
 }

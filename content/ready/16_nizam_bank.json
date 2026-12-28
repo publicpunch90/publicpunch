@@ -1,0 +1,174 @@
+{
+  "id": "avva_16_nizam_bank",
+  "type": "short",
+  "format": "avva_jagratta",
+  "evergreen": true,
+  "series": "avva_jagratta",
+  "mood": "normal",
+  "setting": "bank",
+  "topic": "hyderabad_funds",
+  "publish_date": "2027-01-12",
+  "archetype": "guess_the_number",
+  "ending": "freeze",
+  "title": "ఒక్క ట్రాన్స్‌ఫర్.. 71 ఏళ్ళ గొడవ!",
+  "title_en": "One bank transfer, a 71-year fight",
+  "thumbnail_text": "71 ఏళ్ళు\nఇరుక్కుంది!",
+  "cover": {
+    "top": "నిజాం డబ్బు..",
+    "prop": "coins",
+    "expression": "shocked",
+    "concept": "number",
+    "big": "71 ఏళ్ళు\nఇరుక్కుంది!",
+    "palette": "teal"
+  },
+  "claims": [
+    {
+      "text": "1948లో హైదరాబాద్ నిజాం ప్రభుత్వ డబ్బు లండన్ బ్యాంకులో పాకిస్తాన్ హైకమిషనర్ ఖాతాకి వెళ్ళింది.",
+      "value": "1948",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "High Commissioner Rahimtoola",
+      "context_keywords": [
+        "nizam",
+        "hyderabad",
+        "transferred",
+        "account"
+      ]
+    },
+    {
+      "text": "ఆ డబ్బు సుమారు 10 లక్షల పౌండ్లు (£1,007,940).",
+      "value": "1007940",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "context_keywords": [
+        "transferred",
+        "shillings",
+        "pounds",
+        "account"
+      ]
+    },
+    {
+      "text": "ఇప్పుడు ఆ డబ్బు సుమారు 35 మిలియన్ పౌండ్లు, అంటే దాదాపు 35 రెట్లు.",
+      "value": "35",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "£35 million",
+      "context_keywords": [
+        "million",
+        "fund",
+        "nizam"
+      ]
+    },
+    {
+      "text": "2019లో లండన్ కోర్టు ఆ డబ్బు ఇండియాకి, నిజాం వారసులకి చెందుతుందని తీర్పు ఇచ్చింది.",
+      "source_url": "https://www.thenewsminute.com/amp/story/telangana/uk-court-refutes-paks-claim-over-hyd-nizams-35-million-fund-rules-indias-favour-109874",
+      "source_quote": "The Princes and India are entitled to have the sum paid out to their order"
+    },
+    {
+      "type": "derived",
+      "text": "1948 నుంచి 2019 వరకు 71 ఏళ్ళు.",
+      "formula": "end-start",
+      "inputs": {
+        "end": 2019,
+        "start": 1948
+      },
+      "rounding": "round",
+      "value": 71
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "angry",
+      "line": "తప్పు నంబర్‌కి, ఐదొందలు పంపాను! వెనక్కి రావడానికి, మూడు రోజులు పట్టింది!",
+      "on_screen_text": "తప్పు నంబర్‌కి డబ్బు పంపాను!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "మూడు రోజులేనా? నిజాం ప్రభుత్వ డబ్బు, లండన్ బ్యాంకులో ఇరుక్కుంది. ఎన్నేళ్ళో చెప్పు చూద్దాం!",
+      "on_screen_text": "ఎన్నేళ్ళు ఇరుక్కుందో చెప్పు!",
+      "scene_data": {
+        "title": "లండన్ బ్యాంకు",
+        "lines": [
+          "నిజాం ప్రభుత్వ డబ్బు",
+          "ఎన్నేళ్ళు ఇరుక్కుంది?"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "ఏడాదా? మా బ్యాంకు వాళ్ళు కూడా, అంతకంటే ఎక్కువ తిప్పరు!",
+      "on_screen_text": "ఏడాదా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "big_number",
+      "line": "71 ఏళ్ళు అవ్వా! 1948లో 10 లక్షల పౌండ్లు, పాకిస్తాన్ హైకమిషనర్ ఖాతాకి వెళ్ళాయి. నిజాం అడిగినా, వెనక్కి రాలేదు!",
+      "on_screen_text": "71 ఏళ్ళు!",
+      "scene_data": {
+        "title": "డబ్బు ఇరుక్కున్న కాలం",
+        "prefix": "",
+        "value": 71,
+        "display": "71",
+        "unit": "ఏళ్ళు"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "worried",
+      "line": "అయ్యో! మరి అన్నేళ్ళలో, ఆ డబ్బు ఏమైపోయింది?",
+      "on_screen_text": "ఆ డబ్బు ఏమైపోయింది?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "before_after",
+      "line": "పోలేదు, దాదాపు 35 రెట్లు పెరిగింది! చివరికి 2019లో, అది ఇండియాకి, నిజాం వారసులకే అని లండన్ కోర్టు తేల్చింది.",
+      "on_screen_text": "దాదాపు 35 రెట్లు!",
+      "scene_data": {
+        "title": "ఖాతాలో డబ్బు",
+        "before_label": "1948",
+        "before_value": "10 లక్షలు",
+        "before_sub": "పౌండ్లు",
+        "after_label": "2019",
+        "after_value": "35 రెట్లు",
+        "after_sub": "దాదాపు",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "35 రెట్లా! అయితే నా ఐదొందలు కూడా, అక్కడే ఉండనివ్వాల్సింది!",
+      "on_screen_text": "నా ఐదొందలు కూడా అక్కడే ఉంటే!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "తప్పు నంబర్‌కి డబ్బు పంపారా? వెనక్కి వచ్చిందా? కామెంట్ చేయండి.",
+      "on_screen_text": "తప్పు నంబర్‌కి డబ్బు పంపారా?"
+    }
+  ],
+  "search_terms": [
+    "నిజాం డబ్బు",
+    "Hyderabad Funds case"
+  ],
+  "hashtags": [
+    "#Nizam",
+    "#HyderabadFunds"
+  ],
+  "summary": "నిజాం ప్రభుత్వ డబ్బు లండన్ బ్యాంకులో 71 ఏళ్ళు ఎందుకు ఇరుక్కుంది? చివరికి ఎవరికి దక్కింది?",
+  "summary_en": "Why the Nizam's money sat in a London bank for 71 years, and who won it.",
+  "cover_options": [
+    {
+      "concept": "object",
+      "object": "passbook",
+      "big": "35 రెట్లు\nపెరిగింది!",
+      "palette": "navy"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "avva_15_dubagunta",
+  "type": "short",
+  "format": "avva_adigindi",
+  "evergreen": true,
+  "series": "avva_adigindi",
+  "mood": "normal",
+  "setting": "school",
+  "topic": "dubagunta",
+  "publish_date": "2027-01-11",
+  "archetype": "mini_story",
+  "ending": "loop",
+  "title": "రాత్రి బడికి వెళ్ళారు.. సారా షాపు మూయించారు!",
+  "title_en": "They went to night school, then shut the arrack shop",
+  "thumbnail_text": "ఆయుధం?\nకారప్పొడి!",
+  "cover": {
+    "top": "864 షాపుల జిల్లాలో..",
+    "prop": "none",
+    "expression": "proud",
+    "concept": "object",
+    "object": "chilli",
+    "big": "ఆయుధం?\nకారప్పొడి!",
+    "palette": "red"
+  },
+  "claims": [
+    {
+      "text": "నెల్లూరు జిల్లా దూబగుంట ఊరి ఆడవాళ్ళు రాత్రి బడిలో చదువుకునేవాళ్ళు.",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "adult literacy night school"
+    },
+    {
+      "text": "చీపుళ్ళు, కర్రలు, కారప్పొడితో వెళ్ళి ఊరి సారా షాపు మూయించారు.",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "broomsticks, sticks and chilli powder, and forced it to shut"
+    },
+    {
+      "text": "నెల్లూరు జిల్లాలోనే 864 సారా షాపులు ఉండేవి.",
+      "value": "864",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "Nellore alone had 864 arrack shops",
+      "context_keywords": [
+        "nellore",
+        "arrack"
+      ]
+    },
+    {
+      "text": "1993లో రాష్ట్రంలో సారా నిషేధం.",
+      "value": "1993",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "banned arrack from 1 October 1993",
+      "context_keywords": [
+        "banned",
+        "arrack"
+      ]
+    },
+    {
+      "text": "1995లో మొత్తం మద్య నిషేధం.",
+      "value": "1995",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "imposed it on 16 January 1995",
+      "context_keywords": [
+        "prohibition",
+        "january"
+      ]
+    },
+    {
+      "text": "1997లో ఆ నిషేధం ఎత్తేశారు.",
+      "value": "1997",
+      "source_url": "https://thebetterindia.com/governance/dubagunta-women-anti-arrack-movement-andhra-pradesh-ban-12650260",
+      "source_quote": "On 1 April, 1997",
+      "context_keywords": [
+        "prohibition",
+        "lifted",
+        "april"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "రాత్రి బడికెళ్ళా. అ ఆ నేర్చుకున్నా. పొద్దున్నే, నేరుగా సారా షాపుకే వెళ్ళా!",
+      "on_screen_text": "బడి నుంచి సారా షాపుకి!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "తాగడానికి కాదు, మూయించడానికి! నెల్లూరు జిల్లా దూబగుంటలో, రాత్రి బడి ఆడవాళ్ళు నిజంగానే ఆ పని చేశారు!",
+      "on_screen_text": "దూబగుంట ఆడవాళ్ళు మూయించారు",
+      "scene_data": {
+        "title": "దూబగుంట, నెల్లూరు జిల్లా",
+        "lines": [
+          "రాత్రి బడిలో చదువు",
+          "ఊరి సారా షాపు మూత"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "పలకా బలపంతో వెళితే, షాపు వాడు భయపడతాడా నాయనా?",
+      "on_screen_text": "పలకా బలపానికి భయపడతాడా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "checklist",
+      "line": "పలక కాదు అవ్వా! చీపుళ్ళు, కర్రలు, కారప్పొడి! అప్పుడు ఆ ఒక్క జిల్లాలోనే, 864 సారా షాపులు ఉండేవి!",
+      "on_screen_text": "చీపుళ్ళు, కర్రలు, కారప్పొడి",
+      "scene_data": {
+        "title": "వాళ్ళ ఆయుధాలు",
+        "items": [
+          {
+            "text": "చీపుళ్ళు"
+          },
+          {
+            "text": "కర్రలు"
+          },
+          {
+            "text": "కారప్పొడి"
+          }
+        ],
+        "character": "homemaker"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "కారప్పొడి! ఆవకాయ పెట్టే చేతికి, అంత పవర్ ఉందని మా ఆయనకి ఎప్పుడో తెలుసు!",
+      "on_screen_text": "ఆవకాయ పెట్టే చేతికి అంత పవర్!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "timeline",
+      "line": "అందుకే కథ, రాష్ట్రమంతా పాకింది. 1993లో సారా నిషేధం, 1995లో మొత్తం మద్య నిషేధం. కానీ 1997లో, ఎత్తేశారు.",
+      "on_screen_text": "1993 నిషేధం.. 1997 ఎత్తివేత",
+      "scene_data": {
+        "title": "ఒక ఊరి నుంచి రాష్ట్రానికి",
+        "events": [
+          {
+            "label": "1993",
+            "title": "సారా నిషేధం"
+          },
+          {
+            "label": "1995",
+            "title": "మొత్తం మద్య నిషేధం"
+          },
+          {
+            "label": "1997",
+            "title": "నిషేధం ఎత్తేశారు"
+          }
+        ],
+        "character": "homemaker"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "ఒక్కసారి చదివితే పాఠం గుర్తుండదు. మళ్ళీ మళ్ళీ చదవాలి!",
+      "on_screen_text": "పాఠం మళ్ళీ మళ్ళీ చదవాలి!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "proud",
+      "line": "మీ ఊళ్ళో, ఆడవాళ్ళు కలిసి సాధించింది ఏంటి? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ ఊరి ఆడవాళ్ళు సాధించింది ఏంటి?"
+    }
+  ],
+  "search_terms": [
+    "దూబగుంట రోసమ్మ",
+    "Dubagunta Rosamma"
+  ],
+  "hashtags": [
+    "#Dubagunta",
+    "#Nellore"
+  ],
+  "summary": "నెల్లూరు జిల్లా దూబగుంటలో రాత్రి బడి ఆడవాళ్ళు సారా షాపుని ఎలా మూయించారు?",
+  "summary_en": "How women from a village night school in Nellore shut the arrack shop.",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "864 షాపుల\nజిల్లాలో..",
+      "palette": "amber",
+      "expression": "shocked"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "avva_14_nizam_gold",
+  "type": "short",
+  "format": "avva_jagratta",
+  "evergreen": true,
+  "series": "avva_jagratta",
+  "mood": "normal",
+  "setting": "home",
+  "topic": "nizam_gold",
+  "publish_date": "2027-01-10",
+  "archetype": "myth_buster",
+  "ending": "stamp",
+  "title": "5,000 కిలోల బంగారం దానం.. అసలు నిజం!",
+  "title_en": "The 5,000 kg WhatsApp gold",
+  "thumbnail_text": "అసలు లెక్క\n425 కిలోలే!",
+  "cover": {
+    "top": "మీకూ వచ్చిందా?",
+    "prop": "phone",
+    "prop_label": "ఫార్వర్డ్",
+    "prop_sub": "5,000 కిలోలు?",
+    "expression": "doubtful",
+    "concept": "number",
+    "big": "అసలు లెక్క\n425 కిలోలే!",
+    "palette": "red"
+  },
+  "claims": [
+    {
+      "text": "నిజాం 5,000 (5 వేల) కిలోల బంగారం దానం చేశాడని వాట్సాప్‌లో తిరిగే మాట నిజం కాదు.",
+      "value": "5000",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "donated over 5000 kilos of gold to fund the war against China",
+      "context_keywords": [
+        "donated",
+        "gold",
+        "kilos"
+      ]
+    },
+    {
+      "text": "సమాచార హక్కు (ఆర్టీఐ) కింద అడిగితే, ప్రధాని కార్యాలయం అలాంటి దానం రికార్డు లేదని చెప్పింది.",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "they had no record of such donation being made"
+    },
+    {
+      "text": "నిజాం గోల్డ్ స్కీమ్‌లో 425 కిలోల బంగారం పెట్టుబడి పెట్టాడు.",
+      "value": "425",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "425 kg",
+      "context_keywords": [
+        "invested",
+        "gold"
+      ]
+    },
+    {
+      "text": "ఆ గోల్డ్ స్కీమ్ 1965లో మొదలైంది.",
+      "value": "1965",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "floated in October 1965",
+      "context_keywords": [
+        "scheme",
+        "october"
+      ]
+    },
+    {
+      "text": "దాని మీద ఆరున్నర (6.5) శాతం వడ్డీ.",
+      "value": "6.5",
+      "source_url": "https://dfrac.org/en/2021/11/29/fact-check-did-nizam-mir-osman-ali-really-donate-5000-kgs-of-gold-to-fund-the-war-against-china",
+      "source_quote": "6.5% interest rate",
+      "context_keywords": [
+        "interest",
+        "rate"
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "proud",
+      "line": "చూశావా, వాట్సాప్‌లో వచ్చింది! నిజాం దేశానికి, 5 వేల కిలోల బంగారం దానం చేశాడట!",
+      "on_screen_text": "5,000 కిలోల బంగారం దానమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "myth_vs_fact",
+      "line": "ఆగు అవ్వా, ఫార్వర్డ్ చేయకు! సమాచార హక్కు కింద అడిగితే, ప్రధాని కార్యాలయం చెప్పింది. అలాంటి దానం రికార్డే లేదు!",
+      "on_screen_text": "దానం రికార్డు లేదు",
+      "scene_data": {
+        "title": "నిజాం బంగారం",
+        "myth_label": "వాట్సాప్",
+        "fact_label": "రికార్డు",
+        "myth": "5,000 కిలోల దానం",
+        "fact": "అలాంటి రికార్డు లేదు",
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "shocked",
+      "line": "రికార్డే లేదా! మరి మా గ్రూపులో, అందరూ దండాలు పెట్టారే!",
+      "on_screen_text": "గ్రూపులో అందరూ దండాలు పెట్టారే!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "bar_race",
+      "line": "కానీ కొంత నిజం ఉంది. 1965లో ప్రభుత్వం గోల్డ్ స్కీమ్ పెట్టింది. నిజాం అందులో పెట్టింది, 425 కిలోలు!",
+      "on_screen_text": "అసలు లెక్క: 425 కిలోలు",
+      "scene_data": {
+        "title": "బంగారం లెక్క",
+        "bars": [
+          {
+            "label": "వాట్సాప్‌లో",
+            "value": 5000,
+            "display": "5,000 కిలోలు"
+          },
+          {
+            "label": "అసలు",
+            "value": 425,
+            "display": "425 కిలోలు"
+          }
+        ],
+        "character": "granny"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "doubtful",
+      "line": "425 కిలోలు కూడా, తక్కువేం కాదుగా! మరి అదైనా దానమేనా?",
+      "on_screen_text": "అదైనా దానమేనా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "character_talking",
+      "line": "కాదు అవ్వా, పెట్టుబడి. దాని మీద, ఏడాదికి ఆరున్నర శాతం వడ్డీ కూడా ఉంది!",
+      "on_screen_text": "దానం కాదు, పెట్టుబడి",
+      "scene_data": {
+        "title": "దానం కాదు",
+        "lines": [
+          "పెట్టుబడి",
+          "వడ్డీ: 6.5 శాతం"
+        ],
+        "character": "officer"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "laughing",
+      "line": "బంగారం 425 దగ్గరే ఆగింది. మా వాట్సాప్ మాత్రం, దాన్ని 5 వేల దాకా పెంచేసింది!",
+      "on_screen_text": "వాట్సాప్ బంగారాన్ని కూడా పెంచేసింది!"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీకు వచ్చిన వింత ఫార్వర్డ్ ఏంటి? కామెంట్‌లో చెప్పండి.",
+      "on_screen_text": "మీకు వచ్చిన వింత ఫార్వర్డ్ ఏంటి?"
+    }
+  ],
+  "search_terms": [
+    "నిజాం బంగారం",
+    "Nizam gold fact check"
+  ],
+  "hashtags": [
+    "#FactCheck",
+    "#NizamGold"
+  ],
+  "summary": "నిజాం 5,000 కిలోల బంగారం దానం చేశాడా? వాట్సాప్ మెసేజ్ వెనక అసలు లెక్క 425 కిలోలు.",
+  "summary_en": "Did the Nizam donate 5,000 kg of gold? The record shows a 425 kg investment.",
+  "cover_options": [
+    {
+      "concept": "pair",
+      "big": "ఏది నిజం?",
+      "left": {
+        "label": "5,000 కిలోలు",
+        "value": 5000
+      },
+      "right": {
+        "label": "425 కిలోలు",
+        "value": 425
+      },
+      "palette": "navy"
+    }
+  ]
+}
