@@ -71,6 +71,8 @@ test('the calendar has usable dates and shows up in the plan', () => {
 test('post text names each source once, drops empty hashtags, credits music in both languages, and adds chapters', () => {
   const p = buildPostText(script, profile, { credits: ['Music: Kevin MacLeod'] });
   assert.ok(!/https?:/.test(p.youtube.description + p.instagram + p.telegram), 'this channel posts no source links');
+  const dated = buildPostText({ ...script, facts_as_of: '2026-12-26' }, profile);
+  assert.ok(!/ఆధారాలు|లెక్క తేదీ/.test(dated.youtube.description + dated.instagram + dated.telegram));
   const sourced = buildPostText(script, { ...profile, post_sources: true });
   assert.equal(sourced.youtube.description.split('https://rbi.org.in/a').length, 2);
   assert.ok(p.youtube.description.startsWith('Gold Loan Telugu'));

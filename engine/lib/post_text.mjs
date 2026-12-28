@@ -86,7 +86,8 @@ export function buildPostText(script, profile, { includeSources = profile.post_s
   const last = beatsOf(script).at(-1)?.line || '';
   const question = clean(script.closing_question) || (/\?/.test(last) ? clean(last) : '');
   const sources = includeSources ? sourcesOf(script) : [];
-  const asOf = script.facts_as_of ? `${words.as_of || 'As of'}: ${script.facts_as_of}` : '';
+  // The date belongs to the sources block, so it goes when the sources go.
+  const asOf = includeSources && script.facts_as_of ? `${words.as_of || 'As of'}: ${script.facts_as_of}` : '';
   const tags = hashtagsFor(script, profile, 3);
 
   const description = join([
