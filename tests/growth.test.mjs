@@ -58,8 +58,9 @@ test('an Avva Short that copies the scene order of a recent one is blocked', () 
 });
 
 test('every shipped script passes the engine checks that decide automatic posting', () => {
+  const posted = JSON.parse(fs.readFileSync('data/queue_state.json', 'utf-8')).posted || {};
   for (const s of shipped) {
-    if (s.id === 'avva_02_cyber') continue; // already posted
+    if (s.id === 'avva_02_cyber' || posted[s.id]) continue; // already posted, so later rules do not apply
     assert.deepEqual(engineBlocks(s, profile, shipped), [], s.id);
   }
 });

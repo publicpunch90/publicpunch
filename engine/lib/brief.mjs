@@ -1,6 +1,9 @@
+import { loadLanguage } from './language.mjs';
+
 /** Instructions for whoever writes the next script, human or AI. */
 export function writerBrief(profile, { radar = [], series = [] } = {}) {
   const best = series.filter((s) => s.enough);
+  const swaps = Object.entries(loadLanguage(profile.language)?.formal || {}).slice(0, 12);
   const { min, max } = profile.short_seconds;
   const perWord = (profile.short_words_per_minute || profile.words_per_minute) / 60;
   return `# Writer brief: ${profile.name}
@@ -26,6 +29,17 @@ export function writerBrief(profile, { radar = [], series = [] } = {}) {
 - \`summary\`: two plain sentences saying what the viewer will know. \`title_en\` and \`summary_en\`: the same in English.
 - Two or three hashtags about the subject. Never #viral or #trending.
 - See the finished text with \`npm run engine -- post <script id>\`.
+
+## How it must sound: a friend talking, never a news reader
+1. Talk to one person you know. Open on a situation they can picture, not on a fact or a report.
+2. One thought per sentence. Aim for 4 to 6 words; never more than 12.
+3. Use the words people say at home, including the English ones they really use. If you would not say it to a neighbour, change it.${swaps.length ? `\n   Written word → spoken word: ${swaps.map(([w, say]) => `${w} → ${say}`).join('; ')}.` : ''}
+4. One number at a time, then what it means in daily life.
+5. Ask the question the viewer is thinking, out loud. Then answer it.
+6. **Every sentence must hit.** It gives a new fact, a turn, a picture, a joke or a punch. If you can delete it and lose nothing, delete it.
+7. Put the strongest word last. End every part on its hardest line, then stop.
+8. Casual never means careless. Keep the doubt, in spoken words: "the paper said so", "this is only an allegation".
+9. Read it aloud once. Rewrite every line where you stumble or run out of breath.
 
 ## Shorts: ${Math.round(min * perWord)} to ${Math.round(max * perWord)} spoken words (${min} to ${max} seconds)
 1. **0 to 4 seconds:** the surprise, understood even with the sound off. 3 to 7 words on screen, about the same thing as the voice.

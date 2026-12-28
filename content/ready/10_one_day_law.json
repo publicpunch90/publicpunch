@@ -22,16 +22,20 @@
   },
   "claims": [
     {
-      "text": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది.",
+      "text": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే పాస్ చేసింది.",
       "value": "Seven Assemblies, namely Andhra Pradesh",
       "source_url": "https://prsindia.org/legislatures/states/annual-review-of-state-laws/annual-review-of-state-laws-2025",
-      "source_quote": "Seven Assemblies, namely Andhra Pradesh, Bihar, Gujarat, Jharkhand, Mizoram, Puducherry and Punjab"
+      "source_quote": "Seven Assemblies, namely Andhra Pradesh, Bihar, Gujarat, Jharkhand, Mizoram, Puducherry and Punjab",
+      "backup_source_url": "https://currentaffairs.khanglobalstudies.com/prs-annual-review-of-state-laws-2025/",
+      "backup_source_quote": "Andhra Pradesh, Bihar, Gujarat, Jharkhand, Mizoram, Puducherry and Punjab"
     },
     {
       "text": "2025లో ఇలా చేసినవి మొత్తం 7 (ఏడు) అసెంబ్లీలు.",
       "value": "Seven Assemblies",
       "source_url": "https://prsindia.org/legislatures/states/annual-review-of-state-laws/annual-review-of-state-laws-2025",
-      "source_quote": "passed all Bills either on the day of introduction or the very next day"
+      "source_quote": "passed all Bills either on the day of introduction or the very next day",
+      "backup_source_url": "https://currentaffairs.khanglobalstudies.com/prs-annual-review-of-state-laws-2025/",
+      "backup_source_quote": "passed all Bills"
     }
   ],
   "dialogue": [
@@ -45,7 +49,7 @@
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "ఒక వింత చెప్పనా? 2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ, పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది!",
+      "line": "ఒక వింత చెప్పనా? 2025లో ఏపీ అసెంబ్లీ, ప్రతి బిల్లునీ పెట్టిన రోజే, లేదా మర్నాడే పాస్ చేసింది!",
       "on_screen_text": "పెట్టిన రోజే లేదా మర్నాడే!",
       "scene_data": {
         "title": "2025లో ఏపీ అసెంబ్లీ",
@@ -85,7 +89,7 @@
     {
       "speaker": "narrator",
       "scene": "character_talking",
-      "line": "అదే అసలు ప్రశ్న అవ్వా! చట్టం మన అందరికీ వర్తిస్తుంది. దాని మీద చర్చకి, ఆ సమయం సరిపోతుందా?",
+      "line": "అదే అసలు ప్రశ్న అవ్వా! చట్టం మనందరి మీదా పడుతుంది. మరి అంత తక్కువ చర్చ, సరిపోతుందా?",
       "on_screen_text": "చర్చకి ఆ సమయం సరిపోతుందా?",
       "scene_data": {
         "title": "ఒక ప్రశ్న",
@@ -121,7 +125,7 @@
   "hashtags": [
     "#APAssembly"
   ],
-  "summary": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే ఆమోదించింది. మరి అవ్వ దరఖాస్తు?",
+  "summary": "2025లో ఏపీ అసెంబ్లీ ప్రతి బిల్లునీ పెట్టిన రోజే లేదా మర్నాడే పాస్ చేసింది. మరి అవ్వ దరఖాస్తు?",
   "summary_en": "In 2025 the Andhra Pradesh Assembly, like six others, passed every bill on the day it was introduced or the next day.",
   "facts_as_of": "2025",
   "cover_options": [

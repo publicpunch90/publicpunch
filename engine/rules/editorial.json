@@ -282,6 +282,31 @@
       "tier": "official",
       "why": "YouTube's policy names 'characters put in the same situation over and over again with the same outcome' as not monetizable.",
       "source": "https://support.google.com/youtube/answer/1311392"
+    },
+    "short_sentences": {
+      "tier": "house",
+      "why": "The channel owner's rule, 28 December 2026: casual, easy to say, easy to understand, every sentence powerful. The 12-word limit is our judgement.",
+      "source": ""
+    },
+    "spoken_rhythm": {
+      "tier": "house",
+      "why": "Our casual scripts average 4 to 6 words a sentence. Not tested against views.",
+      "source": ""
+    },
+    "one_number": {
+      "tier": "house",
+      "why": "One number at a time is easier to follow by ear. Our judgement, not tested against views.",
+      "source": ""
+    },
+    "spoken_words": {
+      "tier": "house",
+      "why": "The channel owner's rule, 28 December 2026: casual, easy to say, easy to understand, every sentence powerful. A list of written words with what people say instead. A warning only, because some are fine in a quote.",
+      "source": ""
+    },
+    "strong_lines": {
+      "tier": "house",
+      "why": "The channel owner's rule, 28 December 2026: casual, easy to say, easy to understand, every sentence powerful. Finds only stock filler phrases; a person must judge the rest.",
+      "source": ""
     }
   },
   "do_not_use": [
