@@ -123,13 +123,6 @@ jobs:
             git push
           fi
 
-      - name: TEMPORARY check of the cut voice
-        if: always() && github.ref == 'refs/heads/content/post-chilli' && github.event.inputs.dry_run == 'true'
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/_verify_voice.mjs
-
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4

@@ -86,17 +86,18 @@ const LISTEN_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-
 /** Ask Gemini to listen to audio and answer in JSON. Returns null when no model answers. */
 async function listen(parts, { apiKey, fetchFn = globalThis.fetch, models = LISTEN_MODELS } = {}) {
   if (!apiKey) return null;
-  for (let round = 0; round < 2; round++) {
+  for (let round = 0; round < 4; round++) {
     for (const model of models) {
       try {
         const res = await fetchFn(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          signal: AbortSignal.timeout(120000),
+          signal: AbortSignal.timeout(45000),
           body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
         });
         if (res.ok) return JSON.parse((await res.json()).candidates[0].content.parts.map((x) => x.text || '').join(''));
         console.log(`Voice check (${model}) HTTP ${res.status}`);
+        if (res.status === 429 || res.status >= 500) await new Promise((r) => setTimeout(r, 4000));
       } catch (err) {
         console.log(`Voice check (${model}): ${err.message}`);
       }
@@ -138,23 +139,21 @@ export function likeness(a, b) {
   return (2 * same) / (x.size + y.size || 1);
 }
 
-/** Do the words just before and just after each cut belong to the right lines? Returns one result per cut. */
-async function checkCuts(file, lines, cuts, opts) {
-  const parts = [{ text: `You get ${cuts.length * 2} short Telugu audio clips, each after its number. Transcribe every clip in Telugu script, only the words you hear in it. Return a JSON object whose keys are the clip numbers ("1" to "${cuts.length * 2}") and whose values are the transcripts.` }];
-  cuts.forEach((c, k) => {
-    parts.push({ text: `Clip ${2 * k + 1}:` }, audioPart(file, { ...opts, from: Math.max(0, c - 3.5), to: c }));
-    parts.push({ text: `Clip ${2 * k + 2}:` }, audioPart(file, { ...opts, from: c, to: c + 3.5 }));
-  });
-  const heard = await listen(parts, { ...opts, models: [...LISTEN_MODELS].reverse() });
+/** Do the words just before and just after this cut belong to these two lines? null when nobody could listen. */
+async function checkCut(file, cut, before, after, opts) {
+  // Two clips per request only: with more, the transcripts slip onto the wrong clip.
+  const heard = await listen([
+    { text: 'You get two short Telugu audio clips. Transcribe each in Telugu script, only the words you hear in it. Return a JSON object with the keys "first" and "second".' },
+    { text: 'First clip:' }, audioPart(file, { ...opts, from: Math.max(0, cut - 3.5), to: cut }),
+    { text: 'Second clip:' }, audioPart(file, { ...opts, from: cut, to: cut + 3.5 })
+  ], { ...opts, models: [...LISTEN_MODELS].reverse() });
   if (!heard) return null;
-  return cuts.map((_, k) => {
-    const before = letters(heard[2 * k + 1]).slice(-14);
-    const after = letters(heard[2 * k + 2]).slice(0, 14);
-    const endOk = likeness(before, letters(lines[k].text).slice(-14));
-    const startOk = likeness(after, letters(lines[k + 1].text).slice(0, 14));
-    console.log(`Voice cut ${cuts[k].toFixed(1)}s: end ${endOk.toFixed(2)} "${before}", start ${startOk.toFixed(2)} "${after}"`);
-    return endOk >= 0.4 && startOk >= 0.4;
-  });
+  const end = letters(heard.first).slice(-14);
+  const start = letters(heard.second).slice(0, 14);
+  const endOk = likeness(end, letters(before).slice(-14));
+  const startOk = likeness(start, letters(after).slice(0, 14));
+  console.log(`Voice cut ${cut.toFixed(1)}s: end ${endOk.toFixed(2)} "${end}", start ${startOk.toFixed(2)} "${start}"`);
+  return endOk >= 0.4 && startOk >= 0.4;
 }
 
 /** Find the cuts between lines: listen for where each line starts, then check the words around every cut. */
@@ -165,24 +164,25 @@ export async function findCuts(file, lines, opts = {}) {
     { text: `This Telugu audio (${duration.toFixed(1)} seconds) reads these ${lines.length} paragraphs in order. For each paragraph give the time in seconds, with one decimal, at which its first word starts. Return only a JSON array of ${lines.length} numbers.\n\n${lines.map((l, k) => `${k + 1}. ${l.text}`).join('\n\n')}` },
     audioPart(file, opts)
   ], opts);
-  const heardCuts = Array.isArray(starts) && starts.length === lines.length ? snapToPauses(starts.slice(1).map(Number), pauses) : null;
-  const paceCuts = pickCuts(lines.map((l) => splitTeluguSentences(l.text)), pauses, duration);
-  for (const cuts of [heardCuts, paceCuts].filter(Boolean)) {
-    for (let round = 0; round < 3; round++) {
-      const good = await checkCuts(file, lines, cuts, opts);
-      if (!good) break;
-      if (good.every(Boolean)) return cuts;
-      // Try the next pause outwards for the cuts that failed.
-      good.forEach((ok, k) => {
-        if (ok) return;
-        const mids = pauses.map((p) => (p.start + p.end) / 2);
-        const at = mids.findIndex((m) => Math.abs(m - cuts[k]) < 0.01);
-        const next = at + [1, -2][round];
-        if (round < 2 && mids[next] !== undefined) cuts[k] = mids[next];
-      });
+  const heard = Array.isArray(starts) && starts.length === lines.length ? snapToPauses(starts.slice(1).map(Number), pauses) : null;
+  const pace = pickCuts(lines.map((l) => splitTeluguSentences(l.text)), pauses, duration);
+  if (!heard && !pace) return null;
+  const mids = pauses.map((p) => (p.start + p.end) / 2);
+  const cuts = [];
+  for (let k = 0; k < lines.length - 1; k++) {
+    const guess = (heard || pace)[k];
+    const nearby = mids.filter((m) => Math.abs(m - guess) <= 6).sort((a, b) => Math.abs(a - guess) - Math.abs(b - guess));
+    const options = [...new Set([guess, ...(pace ? [pace[k]] : []), ...nearby])].filter((m) => m > (cuts.at(-1) ?? 0)).slice(0, 7);
+    let found = null;
+    for (const m of options) {
+      const ok = await checkCut(file, m, lines[k].text, lines[k + 1].text, opts);
+      if (ok === null) return null;
+      if (ok) { found = m; break; }
     }
+    if (found === null) return null;
+    cuts.push(found);
   }
-  return null;
+  return cuts;
 }
 
 /** Cut one batch recording into a clip per line. Returns [{ key, text, audioPath, durationSec }] or null. */

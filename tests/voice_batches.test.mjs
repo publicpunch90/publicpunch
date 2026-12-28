@@ -43,10 +43,10 @@ test('a joined recording is cut only where the words around each cut match', asy
       let n = 0;
       return async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(answers[Math.min(n++, answers.length - 1)]) }] } }] }) });
     };
-    const right = { 1: lines[0].text, 2: lines[1].text, 3: lines[1].text, 4: lines[2].text };
-    const clips = await splitBatchClip(file, lines, { outDir: dir, apiKey: 'test', fetchFn: reply([[0, 4.8, 11.6], right]) });
+    const right = [{ first: lines[0].text, second: lines[1].text }, { first: lines[1].text, second: lines[2].text }];
+    const clips = await splitBatchClip(file, lines, { outDir: dir, apiKey: 'test', fetchFn: reply([[0, 4.8, 11.6], ...right]) });
     assert.deepEqual(clips.map((c) => Math.round(c.durationSec)), [4, 6, 5]);
-    const wrong = { 1: 'xyz', 2: 'xyz', 3: 'xyz', 4: 'xyz' };
+    const wrong = { first: 'xyz', second: 'xyz' };
     assert.equal(await splitBatchClip(file, lines, { outDir: dir, apiKey: 'test', fetchFn: reply([[0, 4.8, 11.6], wrong]) }), null);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
