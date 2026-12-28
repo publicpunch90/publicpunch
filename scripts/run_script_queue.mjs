@@ -195,7 +195,7 @@ async function main() {
     episode.post_text = buildPostText(script, profile, {
       includeSources: profile.post_sources !== false && process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false',
       credits: [selectBgmTrack(episode).credit],
-      relatedLong: type === 'short' ? relatedLongFor(script, scripts) : null
+      relatedLong: type === 'short' ? relatedLongFor(script, scripts, state.posted || {}) : null
     });
     const outDir = path.resolve('output/queue', script.id.replace(/[^a-zA-Z0-9._-]/g, '_'));
     fs.mkdirSync(outDir, { recursive: true });

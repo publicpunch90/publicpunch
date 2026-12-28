@@ -51,6 +51,19 @@ test('numbers and title words are read the way a listener meets them', () => {
   assert.ok(!failed(s, { ...profile, language: 'xx' }).includes('turns'), 'a language without word patterns skips those checks');
 });
 
+test('stiff writing is caught: long sentences, written words, filler and crowded numbers', () => {
+  const s = (line) => ({ id: 'v', type: 'short', title: 't', dialogue: [{ scene: 'a', line }] });
+  const failed = (line) => checkScript(s(line), profile).items.filter((i) => !i.ok).map((i) => i.id);
+  const voice = ['short_sentences', 'spoken_rhythm', 'one_number', 'spoken_words', 'strong_lines'];
+  assert.deepEqual(failed('జెండా మారింది. కంప్లైంట్ మారలేదు.').filter((id) => voice.includes(id)), []);
+  assert.ok(checkScript(s('పదం '.repeat(13)), profile).blocking.some((i) => i.id === 'short_sentences'));
+  assert.ok(failed('ఒక అధ్యయనం చెప్పింది.').includes('spoken_words'));
+  assert.ok(!failed('కపలు వచ్చాయి.').includes('spoken_words'), 'a written word inside another word does not count');
+  assert.ok(failed('ఇప్పుడు వివరంగా చూద్దాం.').includes('strong_lines'));
+  assert.ok(failed('10 మంది, 20 ఊళ్ళు, 30 రోజులు.').includes('one_number'));
+  assert.match(writerBrief(profile), /సుమారు → దాదాపు/);
+});
+
 test('a long video with no new question near minute 3 is flagged', () => {
   const beats = (hook) => Array.from({ length: 50 }, (_, i) => ({ scene: 'a', line: `${'పదం '.repeat(19)}${hook && i % 5 === 0 ? 'ఎందుకు?' : 'పదం'}` }));
   const has = (hook) => checkScript({ id: 'l', type: 'long', title: 't', dialogue: beats(hook) }, profile).improvements.some((i) => i.id === 're_hook');

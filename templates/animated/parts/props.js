@@ -442,7 +442,7 @@
         txFit(label, txX, h * 0.44, K.isVert ? Math.min(46, h * 0.34) : Math.min(38, h * 0.34), PALETTE.ink, availW, 'left', 'Rama', K.isVert ? 34 : 22, true);
         txFit(sub, txX, h * 0.78, K.isVert ? Math.min(34, h * 0.24) : Math.min(26, h * 0.23), PALETTE.tealDark, availW, 'left', 'Noto', K.isVert ? 30 : 18);
       } else {
-        txFit(label, txX, h * 0.62, K.isVert ? Math.min(48, h * 0.36) : Math.min(40, h * 0.36), PALETTE.ink, availW, 'left', 'Rama', K.isVert ? 34 : 22, true);
+        txFit(label, txX, h * 0.62, K.isVert ? Math.min(48, h * 0.36) : Math.min(62, h * 0.52), PALETTE.ink, availW, 'left', 'Rama', K.isVert ? 34 : 22, true);
       }
     });
   }

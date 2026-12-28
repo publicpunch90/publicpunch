@@ -58,8 +58,9 @@ test('an Avva Short that copies the scene order of a recent one is blocked', () 
 });
 
 test('every shipped script passes the engine checks that decide automatic posting', () => {
+  const posted = JSON.parse(fs.readFileSync('data/queue_state.json', 'utf-8')).posted || {};
   for (const s of shipped) {
-    if (s.id === 'avva_02_cyber') continue; // already posted
+    if (s.id === 'avva_02_cyber' || posted[s.id]) continue; // already posted, so later rules do not apply
     assert.deepEqual(engineBlocks(s, profile, shipped), [], s.id);
   }
 });
@@ -81,13 +82,16 @@ test('auto-release reads content/ready only when the profile allows it', () => {
   assert.equal(typeof profile.review.auto_release, 'boolean');
 });
 
-test('episode numbers count per series, and the nearest long video is linked', () => {
+test('episode numbers count per series, and only a posted long video on the same topic is linked', () => {
   const scripts = [{ id: 'x', series: 'avva_lekka' }, { id: 'y', series: 'avva_jagratta' }, { id: 'z', series: 'avva_lekka' }];
   const state = { posted: { x: { youtube_short: {} }, y: { youtube_short: {} } } };
   assert.deepEqual(postingCounters(scripts[2], state, scripts), { episodeNumber: 2, rotationIndex: 2 });
-  const longs = [{ id: 'L1', type: 'long', title: 'far', publish_date: '2027-02-20' }, { id: 'L2', type: 'long', title: 'near', publish_date: '2027-01-12' }];
-  assert.equal(relatedLongFor({ publish_date: '2027-01-10' }, longs).title, 'near');
-  assert.equal(relatedLongFor({ publish_date: '2027-03-30' }, longs), null);
+  const longs = [{ id: 'L1', type: 'long', title: 'far', topic: 't', publish_date: '2027-02-20' }, { id: 'L2', type: 'long', title: 'near', topic: 't', publish_date: '2027-01-12' }];
+  assert.equal(relatedLongFor({ topic: 't', publish_date: '2027-01-10' }, longs).title, 'near');
+  assert.equal(relatedLongFor({ topic: 'helmets', publish_date: '2027-01-10' }, longs), null, 'an unrelated long video is never called the full video');
+  assert.equal(relatedLongFor({ topic: 't', publish_date: '2027-01-10' }, longs, {}), null, 'not posted yet');
+  assert.equal(relatedLongFor({ related_long: 'L2', publish_date: '2027-01-10' }, longs, { L2: { youtube_long: {} } }).id, 'L2');
+  assert.equal(relatedLongFor({ topic: 't', publish_date: '2027-03-30' }, longs), null);
 });
 
 test('posts lead with the series hashtag, number the episode and name the long video', () => {
@@ -190,9 +194,9 @@ test('a script already posted is never picked again, and dated scripts post in d
 });
 
 test('a draft long video is not posted and no Short points to it', () => {
-  const short = { id: 'a', type: 'short', publish_date: '2027-01-01' };
-  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', is_draft: true, publish_date: '2027-01-02', title: 'T' }]), null);
-  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', publish_date: '2027-01-02', title: 'T' }]).id, 'l');
+  const short = { id: 'a', type: 'short', topic: 't', publish_date: '2027-01-01' };
+  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', topic: 't', is_draft: true, publish_date: '2027-01-02', title: 'T' }]), null);
+  assert.equal(relatedLongFor(short, [{ id: 'l', type: 'long', topic: 't', publish_date: '2027-01-02', title: 'T' }]).id, 'l');
 });
 
 test('the weekly report knows the series of a posted video by its YouTube id', () => {
