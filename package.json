@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "engine": "node engine/cli.mjs",
+    "weekly": "node scripts/engine_weekly.mjs",
     "select": "node scripts/select_series.mjs",
     "collect": "node scripts/collect_district.mjs",
     "validate": "node scripts/validate_payload.mjs",

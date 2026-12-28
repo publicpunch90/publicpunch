@@ -908,7 +908,10 @@ export function getEligibleCandidates(
     .filter((s) => s.publish_date && String(s.publish_date).trim() <= today)
     .sort((a, b) => String(a.publish_date).localeCompare(String(b.publish_date)));
 
-  const evergreen = eligible.filter((s) => s.evergreen === true || !s.publish_date);
+  // Next date first, so the story-shape checks (which compare by date) match the real posting order.
+  const evergreen = eligible
+    .filter((s) => s.evergreen === true || !s.publish_date)
+    .sort((a, b) => String(a.publish_date || '9999').localeCompare(String(b.publish_date || '9999')));
 
   const seen = new Set();
   const ordered = [];
@@ -923,7 +926,7 @@ export function getEligibleCandidates(
 
 /**
  * Compute remaining days of valid unposted content.
- * Schedule cadence: 2 long videos/week (Tue & Sat) + 1 Short/day (daily).
+ * Schedule cadence: 1 long video/week (Sat) + 1 Short/day (daily).
  */
 export function daysOfContentRemaining(
   scripts = [],
@@ -932,7 +935,7 @@ export function daysOfContentRemaining(
 ) {
   const longLeft = getEligibleCandidates(scripts, state, { type: 'long', now }).length;
   const shortLeft = getEligibleCandidates(scripts, state, { type: 'short', now }).length;
-  const longDays = longLeft * 3.5;
+  const longDays = longLeft * 7;
   const shortDays = shortLeft * 1;
   const minDays = Math.min(longDays, shortDays);
   return {

@@ -325,15 +325,17 @@ test('queue selection supports evergreen fallback, per-platform state, and <7 da
     const stock = daysOfContentRemaining(scripts, state, { now, thresholdDays: 7 });
     assert.equal(stock.lowStock, true);
     assert.ok(stock.shortDays < 7);
-    assert.ok(stock.longDays < 7);
+    // One long video a week: a single long script is exactly 7 days of stock.
+    assert.equal(stock.longDays, 7);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
-test('GitHub Actions publish.yml uses ONLY Tue/Sat 7 PM IST long and Daily 8 PM IST short schedules', () => {
+test('GitHub Actions publish.yml uses ONLY Saturday 7 PM IST long and daily Short schedules', () => {
   const yml = fs.readFileSync('.github/workflows/publish.yml', 'utf-8');
-  assert.ok(yml.includes("cron: '30 13 * * 2,6'"));
+  assert.ok(yml.includes("cron: '30 13 * * 6'"));
+  assert.equal(yml.includes("cron: '30 13 * * 2,6'"), false);
   assert.ok(yml.includes("cron: '30 14 * * *'"));
   assert.equal(yml.includes("cron: '30 7 * * *'"), false);
   assert.equal(yml.includes("cron: '30 12 * * *'"), false);

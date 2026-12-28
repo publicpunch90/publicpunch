@@ -1,4 +1,10 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+
+/** Average change between frames (0 to 255 grey levels) below which a viewer sees nothing move. */
+export const STILL_LEVEL = 0.5;
 
 function run(bin, args) {
   const r = spawnSync(bin, args, { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
@@ -23,8 +29,35 @@ export function measureVideo(file) {
     width: v.width, height: v.height, codec: v.codec_name, pixels: v.pix_fmt, fps: d ? Math.round((n / d) * 100) / 100 : 0,
     seconds: Number(info.format.duration), audio: Boolean(a), sampleRate: a ? Number(a.sample_rate) : 0,
     loudness: a ? num(/I:\s+(-?[\d.]+) LUFS/) : null, peak: a ? num(/Peak:\s+(-?[\d.]+) dBFS/) : null,
-    silences: all(/silence_duration: ([\d.]+)/g), freezes: all(/freeze_duration: ([\d.]+)/g)
+    silences: all(/silence_duration: ([\d.]+)/g), freezes: all(/freeze_duration: ([\d.]+)/g),
+    stillest: measureMotion(file).longestStill
   };
+}
+
+/**
+ * Longest stretch, in seconds, where the picture barely changes. A frozen-frame test misses
+ * a scene that only breathes, so this averages the change between frames over each half second.
+ */
+export function longestStill(changes, fps, level = STILL_LEVEL) {
+  const win = Math.max(1, Math.round(fps / 2));
+  let run = 0;
+  let best = 0;
+  for (let i = 0; i < changes.length; i++) {
+    const from = Math.max(0, i - win + 1);
+    const slice = changes.slice(from, i + 1);
+    const avg = slice.reduce((a, b) => a + b, 0) / slice.length;
+    run = avg < level ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return Math.round((best / fps) * 10) / 10;
+}
+
+export function measureMotion(file, { fps = 15 } = {}) {
+  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'motion-')), 'yavg.txt');
+  run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vf', `fps=${fps},scale=270:480,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=${tmp}`, '-an', '-f', 'null', '-']);
+  const changes = [...fs.readFileSync(tmp, 'utf-8').matchAll(/YAVG=([\d.]+)/g)].map((m) => Number(m[1]));
+  fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
+  return { changes, fps, longestStill: longestStill(changes, fps) };
 }
 
 /** Measure a voice recording: length, level and how noisy the quiet parts are. */
@@ -61,8 +94,9 @@ export function checkVideo(m) {
     const gap = Math.max(0, ...m.silences);
     add('video_silence', 'improve', gap <= (short ? 1.2 : 2.5), `There is a silent gap of ${gap.toFixed(1)} seconds.`);
   }
-  const still = Math.max(0, ...m.freezes);
-  add('video_still', 'improve', still <= (short ? 3 : 6), `The picture does not move for ${still.toFixed(1)} seconds.`);
-  if (tall) add('video_minute', 'improve', m.seconds <= 60, 'Over 60 seconds: YouTube blocks a Short this long if its music gets a copyright claim. Use only licensed music.');
+  const still = Math.max(0, m.stillest ?? 0, ...(m.freezes || []));
+  // A quiet, serious moment may rest for 3 to 4 seconds; longer than 4 holds a Short back.
+  add('video_still', short && still > 4 ? 'fix' : 'improve', still <= (short ? 3 : 6), `Almost nothing moves for ${still.toFixed(1)} seconds.`);
+  if (tall) add('video_minute', short ? 'fix' : 'improve', m.seconds <= 60, 'Over 60 seconds. Avva Shorts are written for under a minute, and YouTube blocks a Short this long if its music gets a copyright claim.');
   return items;
 }

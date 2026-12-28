@@ -536,11 +536,11 @@
         const st = 0.08 + i * 0.16;
         const k = p(t, st, st + 0.32);
         if (k <= 0) return;
-        const y = 925 + i * 126;
+        const y = 905 + i * 140;
         K.c.save();
         K.c.globalAlpha = K.cl(k * 3);
-        rr(safe.left, y, safe.width, 108, 24, PALETTE.crimsonDark, PALETTE.gold, 4);
-        txFit(String(tip), safe.left + 36, y + 68, 44, PALETTE.white, safe.width - 72, 'left', 'Rama', 34, true);
+        rr(safe.left, y, safe.width, 124, 26, PALETTE.crimsonDark, PALETTE.gold, 4);
+        txFit(String(tip), safe.left + 36, y + 80, 54, PALETTE.white, safe.width - 72, 'left', 'Rama', 44, true);
         K.c.restore();
       });
       if (data.show_character !== false) {
@@ -659,7 +659,7 @@
 
   // 11. question_ending
   SCENES.question_ending = (K, t, dur, data = {}, cues = {}) => {
-    const { PALETTE, p, back, rr, popWrap, txFit, isVert, safe } = K;
+    const { PALETTE, p, io, back, rr, popWrap, txFit, isVert, safe, W } = K;
     const question = data.question || data.title || '';
     const cta = data.cta || '';
     const isAvva = Boolean(data.is_avva || String(data.series || '').startsWith('avva_'));
@@ -701,17 +701,64 @@
     };
 
     if (isVert) {
-      drawTopBadge(safe.cx, 400, 1.15);
-      if (hasText(question)) popWrap(question, safe.cx, 735, 74, textCol, p(t, 0, 0.35), safe.width, 'center', 'Rama', { maxLines: 4, trackKey: true });
+      // Four endings, so a run of Shorts never ends the same way (see engine/rules/archetypes.json).
+      const style = ['freeze', 'walk_off', 'stamp', 'loop'].includes(data.ending_style) ? data.ending_style : 'freeze';
+      const ST = root.PP_SETTINGS;
+      const S = root.PP_SCENES;
+      let floor = floorY;
+      if (style === 'loop' && data.cover && S.channel_cover) {
+        // Ends on the same close-up the Short opened with, so the replay feels continuous.
+        S.channel_cover(K, t, dur, { ...data.cover, top: '', big: '', badge: '', __anim: true }, cues);
+      } else if (!isSerious && data.setting && ST && ST.SETTINGS && ST.SETTINGS[data.setting]) {
+        floor = ST.drawSetting(K, data.setting, t);
+        drawTag(K, data, PALETTE.crimson);
+      }
+
+      const qSize = 70;
+      const qLines = hasText(question) ? K.wrapLines(question, qSize, safe.width - 70, 'Rama', 4) : [];
+      const cardY = style === 'loop' ? 230 : 300;
+      const cardH = Math.max(1, qLines.length) * qSize * 1.24 + 96;
+      const kCard = back(p(t, 0, 0.35));
+      if (qLines.length) {
+        K.at(safe.cx, cardY + cardH / 2, () => {
+          rr(-safe.width / 2, -cardH / 2, safe.width, cardH, 36, isSerious ? '#ECEFF1' : PALETTE.paper, PALETTE.gold, 6);
+        }, 0, Math.max(0.9, kCard));
+        popWrap(question, safe.cx, cardY + 48 + qSize * 0.95, qSize, isSerious ? '#263238' : PALETTE.crimsonDark, p(t, 0, 0.35), safe.width - 70, 'center', 'Rama', { maxLines: 4, trackKey: true });
+        drawTopBadge(safe.right - 40, cardY - 10, 0.55);
+      }
       const kc = p(t, tCta, tCta + 0.4);
       if (kc > 0 && hasText(cta)) {
-        K.at(safe.cx, 1140, () => {
+        K.at(safe.cx, cardY + cardH + 110, () => {
           rr(-safe.width / 2, -62, safe.width, 124, 62, ctaBg);
           txFit(cta, 0, 18, 46, PALETTE.white, safe.width - 72, 'center', 'Rama', 34, true);
         }, 0, back(kc));
       }
-      if (data.show_character !== false) {
-        drawEndingChar(safe.cx, floorY + 8, 1.06);
+
+      if (style === 'stamp') {
+        const tStamp = Math.max(0.6, Math.min(dur - 0.8, dur * 0.4));
+        const ks = p(t, tStamp, tStamp + 0.22);
+        if (ks > 0) {
+          const jolt = t < tStamp + 0.3 ? Math.sin(t * 80) * 8 * (1 - p(t, tStamp, tStamp + 0.3)) : 0;
+          K.at(safe.cx + jolt, cardY + cardH + 200, () => PR.stampMark(K, 0, 0, data.stamp_text || 'మీ జవాబు?', PALETTE.crimson, ks, -0.14), 0, 1.3);
+        }
+      }
+
+      if (data.show_character !== false && style !== 'loop') {
+        let ax = safe.cx;
+        let ay = floor + 8;
+        if (style === 'walk_off') {
+          const kw = io(p(t, dur * 0.45, dur));
+          ax = safe.cx + kw * (W - safe.cx + 260);
+          ay = floor + 8 - Math.abs(Math.sin(t * 9)) * 10 * (kw > 0 && kw < 1 ? 1 : 0);
+        }
+        drawEndingChar(ax, ay, 1.06);
+      }
+      if (style === 'freeze') {
+        const kf = p(t, dur - 0.5, dur - 0.35);
+        if (kf > 0 && kf < 1) {
+          K.c.fillStyle = `rgba(255,255,255,${(0.55 * (1 - Math.abs(kf * 2 - 1))).toFixed(3)})`;
+          K.c.fillRect(0, 0, W, K.H);
+        }
       }
     } else {
       drawTopBadge(380, 480, 1.28);

@@ -2,8 +2,8 @@ name: Public Punch — Automatic Script Queue
 
 on:
   schedule:
-    # Long videos: Tue & Sat 7:00 PM IST (13:30 UTC)
-    - cron: '30 13 * * 2,6'
+    # Long video: Saturday 7:00 PM IST (13:30 UTC), one a week built from that week's Shorts
+    - cron: '30 13 * * 6'
     # One Short a day, at 8:00 PM IST (14:30 UTC) or 7:30 AM IST (02:00 UTC).
     # config/channel.json decides which of the two posts on a given day.
     - cron: '30 14 * * *'
@@ -48,7 +48,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              '30 13 * * 2,6') echo "type=long" >> "$GITHUB_OUTPUT" ;;
+              '30 13 * * 6') echo "type=long" >> "$GITHUB_OUTPUT" ;;
               '30 14 * * *') echo "type=short" >> "$GITHUB_OUTPUT"; echo "time=20:00" >> "$GITHUB_OUTPUT" ;;
               '0 2 * * *') echo "type=short" >> "$GITHUB_OUTPUT"; echo "time=07:30" >> "$GITHUB_OUTPUT" ;;
               *) echo "type=short" >> "$GITHUB_OUTPUT" ;;

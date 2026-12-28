@@ -210,7 +210,7 @@
     },
     "video_still": {
       "tier": "craft",
-      "why": "No study gives a proven number. This catches frozen renders.",
+      "why": "No study gives a proven number. This catches stretches where almost nothing on screen changes, not only frozen frames.",
       "source": ""
     },
     "video_minute": {
@@ -262,6 +262,26 @@
       "tier": "house",
       "why": "Catches missing or repeated lines before rendering.",
       "source": ""
+    },
+    "first_sentence": {
+      "tier": "observed",
+      "why": "YouTube first shows a Short to a small group and widens reach only if they keep watching; that choice is made in the first seconds. 3 seconds to the first pause is this project's limit.",
+      "source": "https://outlierkit.com/resources/youtube-shorts-algorithm/"
+    },
+    "hook_number": {
+      "tier": "craft",
+      "why": "The cover's figure is the reason to stay. The video should show it from the first frame, not only the thumbnail.",
+      "source": "https://creatorscience.com/podcast/jenny-hoyos/"
+    },
+    "archetype": {
+      "tier": "official",
+      "why": "Every Short names its story shape and ending, so variety can be checked. YouTube does not pay for templated storylines.",
+      "source": "https://support.google.com/youtube/answer/1311392"
+    },
+    "variety": {
+      "tier": "official",
+      "why": "YouTube's policy names 'characters put in the same situation over and over again with the same outcome' as not monetizable.",
+      "source": "https://support.google.com/youtube/answer/1311392"
     }
   },
   "do_not_use": [

@@ -53,6 +53,12 @@ export function selectBgmTrack(payload = {}) {
     return { ...BGM_TRACKS.unanswered_questions, volume: 0.09, mood: 'serious' };
   }
 
+  // Avva Shorts rotate the tracks by posting order, so two Shorts in a row never share one.
+  if (Number.isInteger(payload.rotation_index) && payload.rotation_index >= 0) {
+    const order = [BGM_TRACKS.unanswered_questions, BGM_TRACKS.the_complex, BGM_TRACKS.division];
+    return order[payload.rotation_index % order.length];
+  }
+
   if (
     /^acc_(14|15|16|17|18|19|20)/.test(id) ||
     /(అప్పు|బడ్జెట్|లోటు|జరిమానా|ఖర్చు కాలేదు|CAG|పోలవరం|RTI|సమాచార హక్కు)/iu.test(text)

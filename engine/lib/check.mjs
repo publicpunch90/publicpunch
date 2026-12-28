@@ -3,6 +3,28 @@ import path from 'node:path';
 import { loadLanguage } from './language.mjs';
 
 const words = (text = '') => String(text).trim().split(/\s+/).filter(Boolean);
+const ARCHETYPES_PATH = path.resolve('engine/rules/archetypes.json');
+const isAvvaSeries = (script) => /^avva_/.test(String(script.series || script.format || ''));
+
+/** Story shapes and endings, and how many earlier Shorts each must differ from. */
+export function loadArchetypes(file = ARCHETYPES_PATH) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : { archetypes: {}, endings: {}, window: 2, structure_window: 4 };
+}
+
+/** The first spoken phrase, up to the first pause (comma or full stop): what a viewer hears before deciding to stay. */
+export function firstSentence(text = '') {
+  const m = String(text).trim().match(/^[^,.?!।]*[,.?!।]?/u);
+  return (m ? m[0] : '').trim();
+}
+
+/** Shorts posted or queued just before this one, nearest first (by publish_date). */
+export function previousScripts(script, others = [], count = 4) {
+  if (!script.publish_date) return [];
+  return others
+    .filter((o) => o.id !== script.id && o.publish_date && String(o.publish_date) < String(script.publish_date) && (o.type || 'short') === (script.type || 'short'))
+    .sort((a, b) => String(b.publish_date).localeCompare(String(a.publish_date)))
+    .slice(0, count);
+}
 const PROOF_SCENES = new Set(['source_proof', 'document_check']);
 
 /** Normalise dialogue scripts and scene scripts to one list of spoken beats. */
@@ -45,8 +67,8 @@ export function wordStems(text, size = 4) {
 
 /** Figures too exact to follow by ear: four or more significant digits. Plain years are left alone. */
 export function hardNumbers(text) {
-  return (String(text).match(/\d[\d,]*(?:\.\d+)?/g) || []).filter((raw) => {
-    if (/^(?:19|20)\d\d$/.test(raw)) return false;
+  return (String(text).match(/\d(?:[\d,]*\d)?(?:\.\d+)?/g) || []).filter((raw) => {
+    if (/^(?:1\d|20)\d\d$/.test(raw)) return false;
     const digits = raw.replace(/[,.]/g, '').replace(/^0+/, '');
     return (raw.includes('.') ? digits : digits.replace(/0+$/, '')).length >= 4;
   });
@@ -85,6 +107,15 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
 
   if (lang) add('cold_open', 'fix', !lang.greeting.test(first), 'Opens with a greeting or "in this video". Start on the surprise.');
   const hookSeconds = secondsOf(first);
+  if (!isLong) {
+    // Avva Shorts post with no review, so a slow first sentence blocks them.
+    const firstSecs = secondsOf(firstSentence(first));
+    add('first_sentence', isAvvaSeries(script) ? 'fix' : 'improve', words(first).length > 0 && firstSecs <= 3,
+      `The first phrase takes about ${firstSecs.toFixed(1)} seconds before any pause. Put a comma or a full stop within the first 3 seconds.`);
+    const coverText = `${script.thumbnail_text || ''} ${script.cover?.big || ''}`;
+    add('hook_number', 'improve', /\d/.test(`${firstSentence(first)} ${coverText}`),
+      'Neither the first sentence nor the cover shows a number. Put the figure on screen from the first frame.');
+  }
   add('hook_length', 'improve', words(first).length > 0 && hookSeconds <= (isLong ? 15 : 8),
     `First line takes about ${Math.ceil(hookSeconds)} seconds. Reach the surprise within ${isLong ? 15 : 8}.`);
 
@@ -141,14 +172,30 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
 
   add('ending_question', 'improve', /\?|కామెంట్|comment/iu.test(last), 'End on one question viewers can answer from their own life.');
 
+  // Compare with the Shorts just before it when dates are known, otherwise with everything.
+  const shapes = loadArchetypes();
+  const neighbours = previousScripts(script, others, shapes.structure_window || 4);
+  const pool = neighbours.length ? neighbours : others;
   let closest = { id: '', overlap: 0 };
-  for (const other of others) {
+  for (const other of pool) {
     if (other.id === script.id) continue;
     const overlap = sceneOrderOverlap(script, other);
     if (overlap > closest.overlap) closest = { id: other.id, overlap };
   }
-  add('fresh_structure', 'improve', closest.overlap < 0.8,
+  add('fresh_structure', neighbours.length && isAvvaSeries(script) ? 'fix' : 'improve', closest.overlap < 0.8,
     `Scene order is ${Math.round(closest.overlap * 100)}% the same as "${closest.id}". Change the order so videos do not look like one template.`);
+
+  if (!isLong && isAvvaSeries(script)) {
+    const known = (v, list) => Boolean(v) && Object.hasOwn(list || {}, v);
+    add('archetype', 'fix', known(script.archetype, shapes.archetypes) && known(script.ending, shapes.endings),
+      `Set "archetype" (${Object.keys(shapes.archetypes || {}).join(', ')}) and "ending" (${Object.keys(shapes.endings || {}).join(', ')}).`);
+    const recent = previousScripts(script, others, shapes.window || 2);
+    const sameShape = recent.find((o) => o.archetype && o.archetype === script.archetype);
+    const sameEnd = recent.find((o) => o.ending && o.ending === script.ending);
+    add('variety', 'fix', !sameShape && !sameEnd,
+      sameShape ? `"${sameShape.id}" just before this one is also a ${script.archetype}. Pick another story shape.`
+        : `"${sameEnd?.id}" just before this one also ends with ${script.ending}. Pick another ending.`);
+  }
 
   const failed = items.filter((i) => !i.ok);
   return { id: script.id, title, seconds, items, blocking: failed.filter((i) => i.level === 'fix'), improvements: failed.filter((i) => i.level === 'improve') };

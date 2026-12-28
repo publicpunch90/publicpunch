@@ -33,6 +33,15 @@ Run each as `npm run engine -- <command>`.
 
 `npm run engine -- stock` shows what will post and what is finished but stuck in `content/ready`.
 
+## Growth defaults (v0.4)
+
+- **Release step or not.** This channel approves each Short (`review.auto_release: false`). To post without a review, set `auto_release: true` and `human_must_release: false`. With `review.auto_release: true` in `config/channel.json`, finished scripts in `content/ready` post in date order, one Short a day, once every engine "fix" check, the source check and the AI fact check pass. A script that fails waits, and Telegram says why. (Set the `TELEGRAM_OPS_CHAT_ID` secret, or these messages only reach the run log.) Add `"is_draft": true` to keep a finished script from posting.
+- **Story shape and ending.** Every Avva Short names an `archetype` and an `ending` from `engine/rules/archetypes.json`. The check blocks a script whose shape or ending matches either of the two Shorts before it, or whose scene order is 80% the same as one of the four before it.
+- **First phrase.** The words before the first comma or full stop must take 3 seconds or less, and every Short opens on its own cover, animated (`cold_open`), for that first phrase.
+- **Finished-file check.** After rendering, a Short over 60 seconds is skipped, and one where almost nothing moves for more than 4 seconds is held and retried (3 to 4 seconds is only a note).
+- **Weekly report.** `.github/workflows/engine_weekly.yml` runs `scripts/engine_weekly.mjs` every Sunday at 9 AM IST and sends one Telegram message: best and weakest Short, which series wins subscribers, stock left, and which Shorts need a "Related video" link set in YouTube Studio (the API cannot set it). Run it by hand with `npm run weekly`.
+- **Money in 2027.** From 1 February 2027 only channels with 10 million Shorts views in 90 days share in Shorts revenue. `learn` and the weekly report show this; long videos are the path to income.
+
 ## Thumbnails
 
 Add ideas to a script, then run `thumbs`:
@@ -47,7 +56,7 @@ Add ideas to a script, then run `thumbs`:
 
 `thumbs <id> 2` saves idea 2 as the cover. For long videos, upload all the ideas to Test & Compare in YouTube Studio: viewers choose better than any rule. YouTube does not offer that test for Shorts.
 
-Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins. They are drawn, so no picture licence is needed.
+Objects: passbook, helmet, bottle, road, pot, plate, school, phone, coins, chilli, drowned_pillar, land_plot, job_form, clapper. They are drawn, so no picture licence is needed.
 
 ## Posting time
 

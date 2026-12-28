@@ -13,10 +13,13 @@
     const { c, PI, at, rr, ci, el, pa, PALETTE } = K;
     const expr = String(o.expression || '').toLowerCase();
     const m = o.mood ?? (expr === 'angry' || expr === 'doubtful' || expr === 'sad' || expr === 'worried' ? -1 : 1);
-    const bob = expr === 'laughing' ? Math.sin(t * 14) * 5 : (expr === 'shocked' ? Math.sin(t * 18) * 2 : 0);
+    // Breathing keeps her alive even when she is not speaking.
+    const breath = Math.sin(t * 2.6) * 3;
+    const bob = breath + (expr === 'laughing' ? Math.sin(t * 14) * 5 : (expr === 'shocked' ? Math.sin(t * 18) * 2 : 0));
     const sway = Math.sin(t * 2.2) * (expr === 'sad' ? 0.008 : 0.02) + (expr === 'proud' ? -0.025 : 0);
     const wave = o.wave && expr !== 'sad' ? Math.sin(t * 9) * 0.28 : (expr === 'angry' ? Math.sin(t * 7) * 0.08 : 0);
-    const blink = expr === 'shocked' ? 1 : (expr === 'laughing' ? 0.35 : (expr === 'proud' ? 0.95 : ((t % 2.7) < 0.12 ? 0.1 : 1)));
+    const blinking = (t % 2.9) < 0.11;
+    const blink = expr === 'laughing' ? 0.35 : (blinking ? 0.12 : (expr === 'proud' ? 0.95 : 1));
     const talkOpen = o.talk ? Math.abs(Math.sin(t * 14)) * 10 : 0;
     const sari = o.sari || PALETTE.pink;
     const bor = o.bor || PALETTE.gold;

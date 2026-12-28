@@ -228,6 +228,7 @@ async function main() {
       console.log(`  Watch hours ${n(s.watchHours.have)} of ${n(s.watchHours.need)}, or Shorts views ${n(s.shortsViews.have)} of ${n(s.shortsViews.need)}`);
     }
     if (goal.change) console.log(`\nFrom ${goal.change.from}, ads need ${n(goal.change.watch_hours_365d)} hours or ${n(goal.change.shorts_views_90d)} Shorts views.`);
+    if (goal.shortsRevenue) console.log(`${goal.shortsRevenue.active ? 'Now' : `From ${goal.shortsRevenue.from}`}, Shorts earn only with ${n(goal.shortsRevenue.need)} Shorts views in 90 days (you have ${n(goal.shortsRevenue.have)}). Long videos are the path to income; use Shorts to bring viewers to them.`);
     console.log('Close to the official count, but YouTube Studio decides.');
     series.forEach((s) => console.log(`${s.series}: ${s.videos} videos, ${s.medianWatchedPercent}% watched, ${s.subsPer1000} subscribers per 1,000 views${s.enough ? '' : ' (too few to judge)'}`));
     const ranked = videos.filter((v) => v.rank !== null).sort((a, b) => b.rank - a.rank);

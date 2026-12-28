@@ -9,6 +9,13 @@
   "topic": "unclaimed_deposits",
   "publish_date": "2026-12-29",
   "title": "మా ఆయన చెప్పకుండా పోయిన రహస్యం!",
+  "title_en": "₹98,073 crore unclaimed in banks: is your family's money there?",
+  "search_terms": [
+    "Unclaimed Bank Deposits",
+    "బ్యాంకు డబ్బు"
+  ],
+  "archetype": "avva_vs_officer",
+  "ending": "stamp",
   "thumbnail_text": "₹98,073 కోట్లు\nఎవరివి?",
   "cover": {
     "top": "బ్యాంకుల్లో మర్చిపోయిన డబ్బు",
@@ -46,7 +53,7 @@
       "speaker": "avva",
       "scene": "avva_reaction",
       "expression": "worried",
-      "line": "మా ఆయన ఒక రహస్యం చెప్పకుండానే పోయాడు. ఏ బ్యాంకులో డబ్బు దాచాడో!",
+      "line": "మా ఆయన, ఒక రహస్యం చెప్పకుండానే పోయాడు. ఏ బ్యాంకులో డబ్బు దాచాడో!",
       "on_screen_text": "ఏ బ్యాంకులో డబ్బు దాచాడో!"
     },
     {

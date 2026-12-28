@@ -1,0 +1,20 @@
+{
+  "note": "Story shapes and endings for Shorts. A Short names one of each, and the check stops the same shape or ending from running twice in a row (window below), so the channel never looks like one template. Source: YouTube's inauthentic content policy names 'characters put in the same situation over and over again with the same outcome' and 'templated storylines' as not monetizable.",
+  "source": "https://support.google.com/youtube/answer/1311392",
+  "window": 2,
+  "structure_window": 4,
+  "archetypes": {
+    "mini_story": "Avva is in the middle of something that happens to real families; the number explains it.",
+    "guess_the_number": "Someone asks Avva to guess a figure; her guess and the real number are far apart.",
+    "myth_buster": "Avva repeats something many people believe; the record shows what is true and what to do.",
+    "countdown": "A ticking figure (per day, per minute) runs while Avva reacts.",
+    "before_after": "Two numbers side by side: then and now, here and elsewhere, promised and spent.",
+    "avva_vs_officer": "Avva questions an officer, clerk or teacher; the answer is the fact."
+  },
+  "endings": {
+    "freeze": "The question on a card, a short flash, and the picture holds.",
+    "walk_off": "Avva says her last line and walks out of the frame.",
+    "stamp": "A stamp lands on the question: మీ జవాబు?",
+    "loop": "Ends on the same close-up the Short opened with, so the replay feels like one piece."
+  }
+}

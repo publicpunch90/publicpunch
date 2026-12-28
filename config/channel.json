@@ -11,16 +11,22 @@
   "long_minutes_min": 8,
   "region_tags": ["Andhra Pradesh", "Telangana"],
   "tags": ["Telugu", "Andhra Pradesh", "Telangana"],
-  "post_words": { "sources": "ఆధారాలు", "as_of": "లెక్క తేదీ", "next": "తర్వాత చూడండి" },
+  "post_words": { "sources": "ఆధారాలు", "as_of": "లెక్క తేదీ", "next": "తర్వాత చూడండి", "full_video": "పూర్తి వీడియో" },
   "schedule": {
     "time_zone": "Asia/Kolkata",
     "short_times": ["20:00", "07:30"],
     "test_short_times": true,
     "seed": "public-punch-2027",
-    "long_slots": [{ "day": "Sat", "time": "19:00" }, { "day": "Tue", "time": "19:00" }],
+    "long_slots": [{ "day": "Sat", "time": "19:00" }],
     "calendar": "engine/rules/calendar_te_2027.json"
   },
-  "review": { "human_must_release": true },
+  "review": { "human_must_release": true, "auto_release": false },
+  "series": {
+    "avva_lekka": { "label": "అవ్వ లెక్క", "hashtag": "#AvvaLekka" },
+    "avva_jagratta": { "label": "అవ్వ జాగ్రత్త", "hashtag": "#AvvaJagratta" },
+    "avva_adigindi": { "label": "అవ్వ అడిగింది", "hashtag": "#AvvaAdigindi" }
+  },
+  "language_tags": ["తెలుగు", "Telugu"],
   "radar": {
     "days": 90,
     "min_views": 20000,

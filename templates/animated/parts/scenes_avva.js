@@ -103,6 +103,8 @@
     const resProg = out(p(t, tResult, 0.78));
     const chalkPulse = 1 + 0.03 * Math.sin(t * 4.5);
 
+    // The board hangs and swings a little, so a long sum never looks like a frozen picture.
+    const swing = isVert && dur > 5 ? Math.sin(t * 2.4) * 0.012 : 0;
     const drawSlateBoard = (cx, cy, w, h) => {
       at(cx, cy, () => {
         rr(-w / 2 + 12, -h / 2 + 16, w, h, 32, 'rgba(0,0,0,.28)');
@@ -143,7 +145,7 @@
           const stickX = -w * 0.36 + w * 0.72 * resProg;
           at(stickX, -h * 0.02, () => rr(0, -18, 44, 16, 6, '#FFFFFF'), -0.5);
         }
-      });
+      }, swing);
     };
 
     const titleCol = titleColorForSetting(K, data.setting, data.mood);

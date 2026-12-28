@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { loadScriptHistory, recordScriptHistory, getEpisodeFullScript } from './lib/creator_authenticity.mjs';
@@ -25,6 +26,8 @@ import {
 } from './lib/script_queue.mjs';
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { buildPostText } from '../engine/lib/post_text.mjs';
+import { checkVideo, measureVideo } from '../engine/lib/video.mjs';
+import { collectScripts, engineBlocks, postingCounters, relatedLongFor } from './lib/growth.mjs';
 import { loadProfile } from '../engine/lib/profile.mjs';
 import { localDate, shortSlot } from '../engine/lib/schedule.mjs';
 
@@ -128,8 +131,13 @@ async function main() {
     ? ['youtube_long']
     : ['telegram_reel', 'instagram_reel', 'youtube_short'];
 
-  const scripts = loadQueuedScripts(queueDir);
+  const readyDir = path.resolve(getFlag('ready-dir', 'content/ready'));
+  const { scripts, autoRelease } = collectScripts(profile, { queueDir, readyDir });
   const state = loadQueueState(statePath);
+  if (autoRelease) console.log('auto_release is on: finished scripts in content/ready post in date order once every check passes.');
+  if (type === 'short' && !dryRun && (process.env.YOUTUBE_PRIVACY_STATUS || 'private').trim() === 'private') {
+    await sendOpsAlert('⚠️ YouTube Shorts are uploading as PRIVATE, so nobody can see them. Set the GitHub variable YOUTUBE_PRIVACY_STATUS to public.');
+  }
   const history = loadScriptHistory();
 
   // Check remaining days of valid content (< 7 days -> Telegram alert)
@@ -150,6 +158,18 @@ async function main() {
 
   for (const script of candidates) {
     console.log(`Checking candidate script: ${script.id} (${script.format})`);
+    if (type === 'short') {
+      const blocks = engineBlocks(script, profile, scripts);
+      if (blocks.length) {
+        const msg = `⏸️ "${script.id}" waits: the engine check found ${blocks.length} thing(s) to fix: ${blocks.join(' | ')}`;
+        console.log(msg);
+        if (!dryRun) await sendOpsAlert(msg);
+        continue;
+      }
+      const counters = postingCounters(script, state, scripts);
+      script.episode_number = script.episode_number || counters.episodeNumber;
+      script.__rotation_index = counters.rotationIndex;
+    }
     const check = await runChecksForScript(script, history, { skipSourceFetch, skipAiFactCheck });
     if (!check.ok) {
       const permanent = !check.retryable && isPermanentFailure(check.step);
@@ -171,9 +191,11 @@ async function main() {
     console.log(`MY VIEW resolution for ${script.id}: ${myView.mode}`);
 
     const episode = buildEpisodeFromQueuedScript(script, { myView });
+    if (Number.isInteger(script.__rotation_index)) episode.rotation_index = script.__rotation_index;
     episode.post_text = buildPostText(script, profile, {
       includeSources: process.env.INCLUDE_DESCRIPTION_SOURCES !== 'false',
-      credits: [selectBgmTrack(episode).credit]
+      credits: [selectBgmTrack(episode).credit],
+      relatedLong: type === 'short' ? relatedLongFor(script, scripts) : null
     });
     const outDir = path.resolve('output/queue', script.id.replace(/[^a-zA-Z0-9._-]/g, '_'));
     fs.mkdirSync(outDir, { recursive: true });
@@ -231,6 +253,27 @@ async function main() {
           await sendOpsAlert(msg);
         }
         continue;
+      }
+
+      if (type === 'short' && fs.existsSync(outVideo)) {
+        // Measured on the finished file, not estimated from word counts.
+        const failedVideo = checkVideo(measureVideo(outVideo)).filter((i) => !i.ok && i.level === 'fix');
+        const tooLong = failedVideo.find((i) => i.id === 'video_minute');
+        if (tooLong) {
+          const msg = `⏭️ Skipped "${script.id}": the finished Short is over 60 seconds. Shorten the script and give it a new id.`;
+          console.log(msg);
+          if (!dryRun) {
+            markScriptSkipped(state, script.id, 'video_minute: over 60 seconds', statePath);
+            await sendOpsAlert(msg);
+          }
+          continue;
+        }
+        if (failedVideo.length) {
+          const msg = `🔄 Will retry "${script.id}" next run (finished video check): ${failedVideo.map((i) => i.message).join(' | ')}`;
+          console.log(msg);
+          if (!dryRun) await sendOpsAlert(msg);
+          continue;
+        }
       }
     }
 
@@ -358,7 +401,8 @@ async function main() {
   if (!dryRun) await sendOpsAlert(noneMsg);
 }
 
-main().catch(async (err) => {
+const isMain = process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+if (isMain) main().catch(async (err) => {
   console.error(err.message);
   await sendOpsAlert(`❌ Public Punch automatic script queue failed: ${err.message}`);
   process.exit(1);

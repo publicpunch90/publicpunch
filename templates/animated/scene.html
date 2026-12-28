@@ -91,41 +91,134 @@ canvas{display:block}
     return out;
   };
 
+  // Off-screen layer: every scene is drawn here first, then copied onto the visible canvas
+  // through a slow "camera" (push-in plus a small punch on each new sentence).
+  const layer = document.createElement('canvas');
+  const lctx = layer.getContext('2d');
+  const AVVA_SARI = '#E8336D';
+  const AVVA_SARI_SERIOUS = '#8E2F52';
+
+  function sentencesOf(cues) {
+    return cues && Array.isArray(cues.sentences) ? cues.sentences.filter((s) => s && typeof s.startSec === 'number') : [];
+  }
+
+  /** True while a sentence is being spoken at time t. */
+  function speakingAt(cues, t) {
+    return sentencesOf(cues).some((s) => t >= s.startSec && t <= (typeof s.endSec === 'number' ? s.endSec : s.startSec + 1));
+  }
+
+  /** 0..1 pulse right after each new sentence starts (not the first). */
+  function sentenceBeat(cues, t, len = 0.32) {
+    let k = 0;
+    for (const s of sentencesOf(cues)) {
+      if (s.startSec <= 0.05) continue;
+      const d = t - s.startSec;
+      if (d >= 0 && d < len) k = Math.max(k, 1 - d / len);
+    }
+    return k;
+  }
+
+  /** Slow push-in over the scene, plus a small punch at each new sentence. */
+  window.cameraScale = function (t, dur, cues) {
+    const k = CORE.io(CORE.p(t, 0, Math.max(0.5, dur)));
+    return 1 + 0.05 * k + 0.022 * sentenceBeat(cues, t);
+  };
+
+  const normText = (s) => String(s || '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+
+  /** Captions of the sentence being spoken, two lines at a time, in the lower safe area of a Short. */
+  function drawCaptions(K, t, data, cues) {
+    if (!K.isVert || data.captions === false) return;
+    // The cold open shows the cover's own words: captions start once the scene behind it takes over.
+    if (data.next_scene && typeof data.switch_at === 'number' && t < data.switch_at + 0.2) return;
+    const active = sentencesOf(cues).find((s) => t >= s.startSec && t <= (s.endSec ?? s.startSec + 1));
+    if (!active || !String(active.text || '').trim()) return;
+    const sentence = normText(active.text);
+    const shown = [data.line, data.title, data.question, data.display, ...(Array.isArray(data.lines) ? data.lines : [])]
+      .map(normText).filter(Boolean);
+    // The bubble already carries these words: do not print them twice.
+    if (shown.some((x) => x === sentence || (x.length > 8 && sentence.includes(x) && x.length >= sentence.length * 0.7))) return;
+
+    const size = 56;
+    const maxW = K.safe.width - 40;
+    const lines = K.wrapLines(String(active.text).trim(), size, maxW, 'Rama', 12);
+    const pages = [];
+    for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
+    const span = Math.max(0.2, (active.endSec ?? active.startSec + 1) - active.startSec);
+    const idx = Math.min(pages.length - 1, Math.floor(((t - active.startSec) / span) * pages.length));
+    const page = pages[Math.max(0, idx)];
+    const pageStart = active.startSec + (span * Math.max(0, idx)) / pages.length;
+    const k = CORE.back(CORE.p(t, pageStart, pageStart + 0.18));
+    const lineH = size * 1.28;
+    const boxH = page.length * lineH + 34;
+    const y0 = K.safe.bottom - 40 - boxH;
+    K.at(K.safe.cx, y0 + boxH / 2, () => {
+      K.setFont(size, 'Rama');
+      const w = Math.min(K.safe.width, Math.max(...page.map((l) => K.c.measureText(l).width)) + 64);
+      K.rr(-w / 2, -boxH / 2, w, boxH, 28, 'rgba(16,8,4,.72)');
+      page.forEach((ln, i) => {
+        K.tx(ln, 0, -boxH / 2 + 17 + size * 0.98 + i * lineH, size, i === page.length - 1 ? '#FFD21F' : '#FFFFFF', 'center', 'Rama');
+      });
+    }, 0, 0.9 + 0.1 * Math.max(0.88, k));
+  }
+
   function drawOne(name, t, dur, data, cues, trackOverflows) {
     const fn = SCENES[name];
     if (!fn) {
       throw new Error(`Unknown animated scene: "${name}"`);
     }
-    const K = CORE.createDrawKit(ctx, state.width, state.height, trackOverflows ? state.overflows : null);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = 1;
-    const isSerious = String(data?.mood || '').toLowerCase() === 'serious';
+    if (layer.width !== state.width || layer.height !== state.height) {
+      layer.width = state.width;
+      layer.height = state.height;
+    }
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.globalAlpha = 1;
+    lctx.filter = 'none';
+    lctx.clearRect(0, 0, state.width, state.height);
+    const K = CORE.createDrawKit(lctx, state.width, state.height, trackOverflows ? state.overflows : null);
+    const isSerious = String(data?.mood || '').toLowerCase() === 'serious' || data?.tone === 'serious';
     const CHARS = window.PP_CHARS;
     const origRole = CHARS && CHARS.roleCharacter;
     const origGranny = CHARS && CHARS.granny;
-    if (isSerious) {
-      ctx.filter = 'saturate(0.38) brightness(0.92)';
-      if (CHARS && origRole) {
-        CHARS.roleCharacter = (k2, role, x, y, s, tt, opts = {}) => origRole(k2, role, x, y, s, tt, { ...opts, mood: -1, wave: 0 });
-      }
-      if (CHARS && origGranny) {
-        CHARS.granny = (k2, x, y, s, tt, opts = {}) => {
-          const ex = opts.expression === 'sad' ? 'sad' : 'worried';
-          return origGranny(k2, x, y, s, tt, { ...opts, expression: ex, wave: 0 });
-        };
-      }
+    const avvaSpeaks = String(data?.speaker || '').toLowerCase() === 'avva';
+    const talkNow = avvaSpeaks && speakingAt(cues, t);
+    const hop = 12 * Math.sin(Math.PI * sentenceBeat(cues, t, 0.36));
+    if (CHARS && origRole && isSerious) {
+      CHARS.roleCharacter = (k2, role, x, y, s, tt, opts = {}) => origRole(k2, role, x, y, s, tt, { ...opts, mood: -1, wave: 0 });
+    }
+    if (CHARS && origGranny) {
+      // One Avva everywhere: the same sari in every scene; she talks when she speaks.
+      CHARS.granny = (k2, x, y, s, tt, opts = {}) => {
+        const o = { ...opts, sari: isSerious ? AVVA_SARI_SERIOUS : AVVA_SARI, bor: '#FFC22E' };
+        if (isSerious) {
+          o.expression = opts.expression === 'sad' ? 'sad' : 'worried';
+          o.wave = 0;
+        }
+        if (talkNow) o.talk = 1;
+        return origGranny(k2, x, y - (avvaSpeaks ? hop * s : 0), s, tt, o);
+      };
     }
     try {
       fn(K, t, dur, data, cues);
-      if (state.showProgress) {
-        K.drawProgressBar(dur > 0 ? t / dur : 0, isSerious ? '#90A4AE' : undefined);
-      }
     } finally {
-      if (isSerious) {
-        ctx.filter = 'none';
-        if (CHARS && origRole) CHARS.roleCharacter = origRole;
-        if (CHARS && origGranny) CHARS.granny = origGranny;
-      }
+      lctx.filter = 'none';
+      if (CHARS && origRole) CHARS.roleCharacter = origRole;
+      if (CHARS && origGranny) CHARS.granny = origGranny;
+    }
+
+    const still = (data && data.camera === false) || name === 'channel_cover' || name === 'thumb_concept';
+    const z = still ? 1 : window.cameraScale(t, dur, cues);
+    const sw = state.width / z;
+    const sh = state.height / z;
+    // Serious mood is muted once per frame, on the copy, instead of on every drawing call.
+    if (isSerious) ctx.filter = 'saturate(0.38) brightness(0.92)';
+    ctx.drawImage(layer, (state.width - sw) / 2, (state.height - sh) * 0.42, sw, sh, 0, 0, state.width, state.height);
+    ctx.filter = 'none';
+
+    const top = CORE.createDrawKit(ctx, state.width, state.height, null);
+    if (!still) drawCaptions(top, t, data || {}, cues || {});
+    if (state.showProgress) {
+      top.drawProgressBar(dur > 0 ? t / dur : 0, isSerious ? '#90A4AE' : undefined);
     }
   }
 
