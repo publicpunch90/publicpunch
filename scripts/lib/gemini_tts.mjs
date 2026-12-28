@@ -118,7 +118,7 @@ export async function synthesizeGeminiLine(
       const res = await fetchFn(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        signal: AbortSignal.timeout(90000),
+        signal: AbortSignal.timeout(text.length > 600 ? 300000 : 90000),
         body: JSON.stringify({
           contents: [{ parts: [part] }],
           generationConfig: {

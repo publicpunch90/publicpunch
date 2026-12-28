@@ -4,7 +4,7 @@
  */
 export function prepareShortScenes(specs, ep, { vertical = true } = {}) {
   for (const spec of specs) {
-    spec.data = { ...(spec.data || {}), speaker: String(spec.chapter?.speaker || 'narrator').toLowerCase() };
+    spec.data = { ...(spec.data || {}), voiced_by: String(spec.chapter?.speaker || 'narrator').toLowerCase() };
   }
   const coverBig = String(ep?.cover?.big || '').trim();
   if (vertical && coverBig && ep.cold_open !== false && specs.length > 1 && specs[0].scene !== 'cold_open') {
@@ -17,7 +17,7 @@ export function prepareShortScenes(specs, ep, { vertical = true } = {}) {
       next_scene: first.scene,
       next_data: d,
       switch_at: Number(switchAt.toFixed(3)),
-      speaker: d.speaker,
+      voiced_by: d.voiced_by,
       mood: d.mood,
       line: d.line,
       title: d.title,

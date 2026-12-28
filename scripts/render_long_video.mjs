@@ -9,6 +9,7 @@ import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authent
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { assignScenesForEpisode } from './lib/scene_selector.mjs';
 import { prepareShortScenes } from './lib/short_scenes.mjs';
+import { BATCH_BREAK, planVoiceBatches, splitBatchClip } from './lib/voice_batches.mjs';
 import { buildSfxTrack, planSfxEvents } from './lib/sfx.mjs';
 import {
   DEFAULT_SENTENCE_PAUSE_SEC,
@@ -159,6 +160,21 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
     return synthesizeSpeakerConsistent({ ...shared, backupName: 'edge-tts', backupEngine: robotEngine });
   }
   return { ok: false, speaker, engineUsed: 'none', clips: [], reason: `Natural voice unavailable for "${speaker}"; not using the robotic voice.` };
+}
+
+/** A long video in a few voice requests: neighbouring scenes share one, then the audio is cut at the pauses. */
+async function synthesizeInBatches(speaker, lines, opts) {
+  const batches = planVoiceBatches(lines);
+  const res = await synthesizeAllLinesForSpeaker(speaker, batches.map((b, i) => ({ key: `batch_${i}`, text: b.map((l) => l.text).join(BATCH_BREAK), style: '' })), opts);
+  if (!res.ok) return res;
+  const clips = [];
+  for (let i = 0; i < batches.length; i++) {
+    const parts = await splitBatchClip(res.clips[i].audioPath, batches[i], { ...opts, cacheDir: DEFAULT_VOICE_CACHE_DIR, apiKey: process.env.GEMINI_API_KEY?.trim() });
+    if (!parts) return { ok: false, speaker, engineUsed: 'none', clips: [], reason: `Voice part ${i + 1} of ${batches.length} could not be matched to its scenes.` };
+    parts.forEach((p) => console.log(`Voice ${p.key}: ${p.durationSec.toFixed(1)}s for ${p.text.length} letters`));
+    clips.push(...parts);
+  }
+  return { ...res, clips };
 }
 
 /** Helper to render the legacy HTML text slide for a single chapter (used as fallback & preview). */
@@ -413,7 +429,9 @@ if (creatorVoicePath) {
     }
 
     if (bySpeaker.narrator.length > 0) {
-      const narrRes = await synthesizeAllLinesForSpeaker('narrator', bySpeaker.narrator, { outDir: ttsOutDir, ffmpegBin, ffprobeBin });
+      // More scenes than the free daily voice limit allows one request each for.
+      const speak = width > height && bySpeaker.narrator.length > 8 ? synthesizeInBatches : synthesizeAllLinesForSpeaker;
+      const narrRes = await speak('narrator', bySpeaker.narrator, { outDir: ttsOutDir, ffmpegBin, ffprobeBin });
       if (narrRes.ok) {
         narrRes.clips.forEach((c) => clipByKey.set(c.key, c));
         voiceMeta.push(`narrator:${narrRes.engineUsed}`);

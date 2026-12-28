@@ -1,13 +1,13 @@
 {
-  "content_id": "avva_05_unclaimed",
+  "content_id": "avva_01_highway",
   "platforms": {
     "telegram_reel": true,
     "instagram_reel": true,
     "youtube_short": true
   },
   "confirmations": {
-    "telegram_reel": "52",
-    "instagram_reel": "18201597937398525",
-    "youtube_short": "5TDA2hafICk"
+    "telegram_reel": "53",
+    "instagram_reel": "17898173250619422",
+    "youtube_short": "VOksZq7PKT0"
   }
 }
