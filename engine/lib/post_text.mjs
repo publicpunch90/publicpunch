@@ -57,7 +57,8 @@ const join = (lines) => lines.filter((l, i, a) => l !== '' || (i > 0 && a[i - 1]
 /**
  * Title, description, hashtags and tags for every place a video is posted.
  * A script may set: search_terms, hashtags, summary, closing_question, facts_as_of, next_video { title, url },
- * title_en and summary_en (shown to viewers who use YouTube in English).
+ * title_en and summary_en (sent to YouTube only when the channel sets translate_titles: true, because they replace
+ * the title for everyone whose YouTube app is in English, which includes many viewers of an Indian language channel).
  */
 /** "Title | అవ్వ లెక్క 3" when an episode number is known and it still fits a phone (50 characters). */
 export function seriesTitle(script, profile, max = 50) {
@@ -127,7 +128,7 @@ export function buildPostText(script, profile, { includeSources = true, credits 
     if (videoTags.length < 8 && [...videoTags, t].join(',').length <= LIMITS.tagsTotal) videoTags.push(t);
   }
   return {
-    youtube: { title: seriesTitle(script, profile).slice(0, LIMITS.title), description: cut(description, LIMITS.description), tags: videoTags, ...(script.title_en ? { localizations: { en: { title: clean(script.title_en).slice(0, LIMITS.title), description: join([clean(script.summary_en), '', ...sources.map((s) => s.url), '', ...credits.map(clean).filter(Boolean), profile.handle]) } } } : {}) },
+    youtube: { title: seriesTitle(script, profile).slice(0, LIMITS.title), description: cut(description, LIMITS.description), tags: videoTags, ...(profile.translate_titles && script.title_en ? { localizations: { en: { title: clean(script.title_en).slice(0, LIMITS.title), description: join([clean(script.summary_en), '', ...sources.map((s) => s.url), '', ...credits.map(clean).filter(Boolean), profile.handle]) } } } : {}) },
     instagram: cut(instagram, LIMITS.instagram),
     telegram: cut(telegram, LIMITS.telegram)
   };
@@ -159,7 +160,7 @@ export function checkPostText(script, profile) {
   const related = !terms.length || terms.some(heard) || (script.hashtags || []).some((t) => spoken.includes(clean(t).replace(/^#/, '').toLowerCase()));
   add('terms_match', 'improve', related, 'None of the search_terms is heard or shown in the video. Say or show one, so the words match the content.');
 
-  add('title_en', 'improve', Boolean(script.title_en), 'No title_en. An English title lets viewers who use YouTube in English find it.');
+  if (profile.translate_titles) add('title_en', 'improve', Boolean(script.title_en), 'No title_en. An English title lets viewers who use YouTube in English find it.');
 
   const own = (script.hashtags || []).map((t) => (String(t).startsWith('#') ? t : `#${t}`));
   add('hashtags', 'fix', own.length <= 5 && !own.some((t) => EMPTY_TAGS.test(t)), 'Use at most 5 hashtags, all about this topic. Leave out #viral, #trending, #shorts and similar.');

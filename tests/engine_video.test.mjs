@@ -73,7 +73,9 @@ test('post text names each source once, drops empty hashtags, credits music in b
   assert.equal(p.youtube.description.split('https://rbi.org.in/a').length, 2);
   assert.ok(p.youtube.description.startsWith('Gold Loan Telugu'));
   assert.ok(!/#viral|#shorts/i.test(JSON.stringify(p)));
-  assert.ok(p.youtube.localizations.en.description.includes('Kevin MacLeod'));
+  assert.equal(p.youtube.localizations, undefined, 'viewers with an English YouTube app must still see the Telugu title');
+  const translated = buildPostText(script, { ...profile, translate_titles: true }, { credits: ['Music: Kevin MacLeod'] });
+  assert.ok(translated.youtube.localizations.en.description.includes('Kevin MacLeod'));
   assert.ok((p.instagram.match(/#/g) || []).length <= 5);
   const long = buildPostText({ ...script, type: 'long' }, profile).youtube.description;
   assert.ok(withChapters(long, [{ timestamp: '0:00', title: 'a' }, { timestamp: '0:20', title: 'b' }, { timestamp: '0:40', title: 'c' }]).includes('0:20 b'));
@@ -171,7 +173,7 @@ test('a posted Short carries the prepared text, and refused subtitles do not und
   assert.deepEqual([...res.postedPlatforms].sort(), ['instagram_reel', 'telegram_reel', 'youtube_short']);
   const sent = JSON.parse(calls.find((c) => c.url.includes('upload/youtube/v3/videos')).body);
   assert.equal(sent.snippet.title, script.title);
-  assert.equal(sent.localizations.en.title, script.title_en);
+  assert.equal(sent.localizations, undefined);
   assert.ok(calls.some((c) => c.url.includes('/captions')));
   assert.equal(calls.find((c) => c.url.includes('imgbb')).body.get('image'), Buffer.from('jpg').toString('base64'));
   assert.equal(calls.find((c) => c.url.includes('sendVideo')).body.get('caption'), post.telegram);

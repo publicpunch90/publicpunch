@@ -220,7 +220,7 @@
     },
     "title_en": {
       "tier": "official",
-      "why": "YouTube says translated titles and descriptions may increase reach. It gives no size.",
+      "why": "YouTube says translated titles and descriptions may increase reach. It gives no size. Off by default: viewers with an English YouTube app would see the English title on a video in another language.",
       "source": "https://support.google.com/youtube/answer/4792576"
     },
     "safe_persona": {
