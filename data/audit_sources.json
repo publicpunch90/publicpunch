@@ -1,5 +1,34 @@
 [
   {
+    "content_id": "avva_06_helmet",
+    "format": "short_reel_9x16",
+    "title_te": "వడ్డించిన కంచం అలాగే ఉంది..",
+    "verified_date": "2026-12-29",
+    "published_at": "2026-12-29T15:16:32.252Z",
+    "audit_sources": [
+      {
+        "label": "2026లో ఏపీ రోడ్డు ప్రమాదాల్లో 7,529 మంది చనిపోయారు (7,500 మందికి పైగా).",
+        "url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
+        "claims": "7,529 lives this year"
+      },
+      {
+        "label": "రోజుకు 20 మందికి పైగా.",
+        "url": "",
+        "claims": "21"
+      },
+      {
+        "label": "ఎక్కువ మంది చనిపోయింది బైక్ (ద్విచక్ర వాహన) ప్రమాదాల్లోనే.",
+        "url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
+        "claims": "Two-wheeler accidents contributed to the highest number of fatalities"
+      },
+      {
+        "label": "2026లో ఏపీలో 16,724 రోడ్డు ప్రమాదాలు.",
+        "url": "https://newsmeter.in/regional/andhra-pradesh/andhra-pradesh-crime-rate-drops-118-but-road-accidents-claim-7529-lives-this-year-781413",
+        "claims": "The State reported 16,724 road accidents during the year"
+      }
+    ]
+  },
+  {
     "content_id": "avva_02_cyber",
     "format": "short_reel_9x16",
     "title_te": "ఒక్క బటన్.. లక్షా 70 వేలు మాయం!",
