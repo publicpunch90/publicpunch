@@ -26,8 +26,10 @@
   "series": {
     "avva_lekka": { "label": "అవ్వ లెక్క", "hashtag": "#AvvaLekka" },
     "avva_jagratta": { "label": "అవ్వ జాగ్రత్త", "hashtag": "#AvvaJagratta" },
-    "avva_adigindi": { "label": "అవ్వ అడిగింది", "hashtag": "#AvvaAdigindi" }
+    "avva_adigindi": { "label": "అవ్వ అడిగింది", "hashtag": "#AvvaAdigindi" },
+    "avva_punch": { "label": "అవ్వ పంచ్", "hashtag": "#AvvaPunch", "title_template": "🚨 {day}{title} | {label} ✊", "first_sentence_seconds": 2 }
   },
+  "news": { "fresh_days": 2, "stale_days": 3 },
   "language_tags": ["తెలుగు", "Telugu"],
   "radar": {
     "days": 90,

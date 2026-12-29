@@ -12,6 +12,10 @@
     "avva_adigindi": {
       "label_te": "అవ్వ అడిగింది",
       "description": "Respectful, non-partisan civic questions that apply equally to every party."
+    },
+    "avva_punch": {
+      "label_te": "అవ్వ పంచ్",
+      "description": "That week's news in one minute: the claim first, three to five numbered points with one figure each, the source on screen, Avva's verdict and one question."
     }
   },
   "unit": {

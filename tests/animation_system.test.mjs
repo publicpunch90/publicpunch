@@ -24,7 +24,7 @@ import {
 import { verifyRenderedMedia } from '../scripts/lib/script_queue.mjs';
 
 test('all 23 animated scenes exist, have no CSS animations, no Math.random(), and zero pension wording/numbers', () => {
-  assert.equal(ALL_SCENES.length, 23);
+  assert.equal(ALL_SCENES.length, 24);
   const expected = [
     'coin_counter', 'bar_race', 'split_card', 'people_grid',
     'court_case', 'checklist', 'document_check', 'phone_scam',

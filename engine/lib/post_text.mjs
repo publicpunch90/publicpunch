@@ -64,7 +64,15 @@ const join = (lines) => lines.filter((l, i, a) => l !== '' || (i > 0 && a[i - 1]
 /** "Title | అవ్వ లెక్క 3" when an episode number is known and it still fits a phone (50 characters). */
 export function seriesTitle(script, profile, max = 50) {
   const title = clean(script.title);
-  const label = profile.series?.[script.series || script.format]?.label;
+  const series = profile.series?.[script.series || script.format];
+  const label = series?.label;
+  // A news punch Short reads like a news alert: "🚨 రోజు 3 | title | అవ్వ పంచ్ ✊". Phones show about 60 characters.
+  if (series?.title_template && script.type !== 'long') {
+    const day = Number(script.story_day) > 0 ? `రోజు ${Number(script.story_day)} | ` : '';
+    const fill = (d) => clean(series.title_template.replace('{day}', d).replace('{title}', title).replace('{label}', label || ''));
+    for (const full of [fill(day), fill('')]) if (full.length <= 60) return full;
+    return title;
+  }
   const n = Number(script.episode_number);
   if (!label || !(n > 0) || script.type === 'long') return title;
   const full = `${title} | ${label} ${n}`;

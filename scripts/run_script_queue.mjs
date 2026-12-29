@@ -151,7 +151,7 @@ async function main() {
     if (!dryRun) await sendOpsAlert(alertMsg);
   }
 
-  const candidates = getEligibleCandidates(scripts, state, { type, requiredPlatforms });
+  const candidates = getEligibleCandidates(scripts, state, { type, requiredPlatforms, news: profile.news });
   if (candidates.length === 0) {
     const msg = `ℹ️ Public Punch queue empty for type="${type}". Posting nothing.`;
     console.log(msg);
@@ -333,7 +333,8 @@ async function main() {
       const SERIES_LABELS = {
         avva_lekka: 'అవ్వ లెక్క',
         avva_jagratta: 'అవ్వ జాగ్రత్త',
-        avva_adigindi: 'అవ్వ అడిగింది'
+        avva_adigindi: 'అవ్వ అడిగింది',
+        avva_punch: 'అవ్వ పంచ్'
       };
       const seriesKey = String(script.series || script.format || '').trim();
       const latestOut = path.resolve('data/latest_go.json');

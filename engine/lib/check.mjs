@@ -120,8 +120,10 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
   if (!isLong) {
     // Avva Shorts post with no review, so a slow first sentence blocks them.
     const firstSecs = secondsOf(firstSentence(first));
-    add('first_sentence', isAvvaSeries(script) ? 'fix' : 'improve', words(first).length > 0 && firstSecs <= 3,
-      `The first phrase takes about ${firstSecs.toFixed(1)} seconds before any pause. Put a comma or a full stop within the first 3 seconds.`);
+    // A news punch lands its claim faster: the series sets its own limit.
+    const firstLimit = Number(profile.series?.[script.series]?.first_sentence_seconds) || 3;
+    add('first_sentence', isAvvaSeries(script) ? 'fix' : 'improve', words(first).length > 0 && firstSecs <= firstLimit,
+      `The first phrase takes about ${firstSecs.toFixed(1)} seconds before any pause. Put a comma or a full stop within the first ${firstLimit} seconds.`);
     const coverText = `${script.thumbnail_text || ''} ${script.cover?.big || ''}`;
     add('hook_number', 'improve', /\d/.test(`${firstSentence(first)} ${coverText}`),
       'Neither the first sentence nor the cover shows a number. Put the figure on screen from the first frame.');
@@ -197,8 +199,25 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
 
   add('ending_question', 'improve', /\?|కామెంట్|comment/iu.test(last), 'End on one question viewers can answer from their own life.');
 
+  if (!isLong && script.series === 'avva_punch') {
+    const points = beats.filter((b) => b.scene === 'punch_point').length;
+    add('punch_points', 'fix', points >= 3 && points <= 5, `${points} numbered point(s). A punch Short makes 3 to 5, one sentence each.`);
+    add('punch_proof', 'fix', beats.some((b) => b.scene === 'source_proof'), 'No source_proof scene. A news punch shows the paper or the GO it quotes.');
+    add('punch_verdict', 'improve', beats.some((b) => b.scene === 'avva_punchline'), "No avva_punchline. Give Avva's verdict before the question.");
+    if (script.evergreen !== true) {
+      const news = profile.news || {};
+      const fresh = Number(news.fresh_days) || 2;
+      const gap = script.news_date && script.publish_date ? (Date.parse(script.publish_date) - Date.parse(script.news_date)) / 86400000 : NaN;
+      add('news_date', 'fix', gap >= 0 && gap <= fresh,
+        script.news_date ? `Posts ${gap} day(s) after the news on ${script.news_date}. News Shorts post within ${fresh} days.` : 'Set "news_date": the day the news broke. A news punch posts within two days of it, or set "evergreen": true.');
+    }
+  }
+
   // Compare with the Shorts just before it when dates are known, otherwise with everything.
   const shapes = loadArchetypes();
+  // A daily news format repeats its shape on purpose; the topic, source and verdict change every day.
+  const repeatable = new Set(shapes.repeatable || []);
+  const repeats = repeatable.has(script.archetype);
   const neighbours = previousScripts(script, others, shapes.structure_window || 4);
   const pool = neighbours.length ? neighbours : others;
   let closest = { id: '', overlap: 0 };
@@ -207,7 +226,7 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
     const overlap = sceneOrderOverlap(script, other);
     if (overlap > closest.overlap) closest = { id: other.id, overlap };
   }
-  add('fresh_structure', neighbours.length && isAvvaSeries(script) ? 'fix' : 'improve', closest.overlap < 0.8,
+  add('fresh_structure', neighbours.length && isAvvaSeries(script) && !repeats ? 'fix' : 'improve', closest.overlap < 0.8,
     `Scene order is ${Math.round(closest.overlap * 100)}% the same as "${closest.id}". Change the order so videos do not look like one template.`);
 
   if (!isLong && isAvvaSeries(script)) {
@@ -215,7 +234,7 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
     add('archetype', 'fix', known(script.archetype, shapes.archetypes) && known(script.ending, shapes.endings),
       `Set "archetype" (${Object.keys(shapes.archetypes || {}).join(', ')}) and "ending" (${Object.keys(shapes.endings || {}).join(', ')}).`);
     const recent = previousScripts(script, others, shapes.window || 2);
-    const sameShape = recent.find((o) => o.archetype && o.archetype === script.archetype);
+    const sameShape = repeats ? null : recent.find((o) => o.archetype && o.archetype === script.archetype);
     const sameEnd = recent.find((o) => o.ending && o.ending === script.ending);
     add('variety', 'fix', !sameShape && !sameEnd,
       sameShape ? `"${sameShape.id}" just before this one is also a ${script.archetype}. Pick another story shape.`

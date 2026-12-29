@@ -45,6 +45,21 @@ Run each as `npm run engine -- <command>`.
 - **Weekly report.** `.github/workflows/engine_weekly.yml` runs `scripts/engine_weekly.mjs` every Sunday at 9 AM IST and sends one Telegram message: best and weakest Short, which series wins subscribers, stock left, and which Shorts need a "Related video" link set in YouTube Studio (the API cannot set it). Run it by hand with `npm run weekly`.
 - **Money in 2027.** From 1 February 2027 only channels with 10 million Shorts views in 90 days share in Shorts revenue. `learn` and the weekly report show this; long videos are the path to income.
 
+## News punch Shorts (avva_punch)
+
+A news punch explains one story from the last two days in under a minute, point by point. Set `"series": "avva_punch"`, `"archetype": "news_punch"`, and write the dialogue in this order:
+
+1. The claim, in Avva's words. The first phrase ends within 2 seconds.
+2. Three to five `punch_point` turns. Each is one sentence that starts with its number (ఒకటి, రెండు...). `scene_data.point` is the short line on the card, `figure` the one number, and `figure_label` what it counts. The engine numbers the cards and shows the progress dots.
+3. One `source_proof` with the paper or GO and its exact words.
+4. Avva's verdict (`avva_punchline`), then one question (`question_ending`).
+
+- **News lane.** Give a news script `"evergreen": false` and `"news_date"` (the day the news broke). It posts ahead of everything else for 2 days after that date, newest first. After 3 days it is no longer posted (`news` in `config/channel.json`). A punch about older facts sets `"evergreen": true` instead.
+- **Daily shape.** `news_punch` may repeat every day (`repeatable` in `engine/rules/archetypes.json`), because the topic, source and verdict change. The ending must still differ from the Short before.
+- **Title.** YouTube shows "🚨 title | అవ్వ పంచ్ ✊". Add `"story_day": 3` to a follow-up and it shows "🚨 రోజు 3 | title | అవ్వ పంచ్ ✊".
+- **Cover.** Add `"style": "boxed"` to `cover` for black words on yellow boxes, the news-alert look.
+- **Keep the anger on money and services.** Name no victims and take no side on religion or caste. The claims and neutrality checks reject those scripts.
+
 ## Thumbnails
 
 Add ideas to a script, then run `thumbs`:
