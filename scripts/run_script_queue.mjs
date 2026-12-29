@@ -27,7 +27,7 @@ import {
 import { selectBgmTrack } from './lib/bgm.mjs';
 import { buildPostText } from '../engine/lib/post_text.mjs';
 import { checkVideo, measureVideo } from '../engine/lib/video.mjs';
-import { collectScripts, engineBlocks, postingCounters, relatedLongFor } from './lib/growth.mjs';
+import { collectScripts, engineBlocks, missedShortToday, postingCounters, relatedLongFor } from './lib/growth.mjs';
 import { loadProfile } from '../engine/lib/profile.mjs';
 import { localDate, shortSlot } from '../engine/lib/schedule.mjs';
 
@@ -121,7 +121,10 @@ async function main() {
   const plannedTime = (process.env.PLANNED_TIME || '').trim();
   if (type === 'short' && plannedTime) {
     const slot = shortSlot(localDate(new Date(), profile.schedule.time_zone), profile.schedule);
-    if (slot.time !== plannedTime) {
+    const missed = missedShortToday(plannedTime, slot.time, loadQueueState(statePath), profile.schedule.time_zone);
+    if (missed) {
+      console.log(`Today's Short was due at ${slot.time} and did not go out. Posting it now.`);
+    } else if (slot.time !== plannedTime) {
       console.log(`Today's Short goes out at ${slot.time}, not ${plannedTime}. Posting nothing now.`);
       return;
     }
@@ -399,6 +402,7 @@ async function main() {
   const noneMsg = `❌ No valid script passed automatic checks for type="${type}". Nothing published.`;
   console.log(noneMsg);
   if (!dryRun) await sendOpsAlert(noneMsg);
+  process.exitCode = 1; // A missed post must show as a failed run, so GitHub tells the owner.
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
