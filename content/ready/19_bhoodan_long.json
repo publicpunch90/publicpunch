@@ -10,15 +10,15 @@
   "district_te": "యాదాద్రి భువనగిరి",
   "series_badge": "మన భూమి కథ",
   "title": "పేదలకి ఇచ్చిన భూమి.. 72 వేల ఎకరాలు మాయం! | భూదాన్ కథ",
-  "thumbnail_text": "72 వేల\nఎకరాలు మాయం!",
+  "thumbnail_text": "ఇది ఎవరి\nభూమి?",
   "cover": {
     "top": "పేదల భూమి..",
     "prop": "question",
     "expression": "shocked",
     "concept": "object",
     "object": "land_plot",
-    "big": "72 వేల\nఎకరాలు మాయం!",
-    "palette": "red"
+    "big": "ఇది ఎవరి\nభూమి?",
+    "palette": "green"
   },
   "title_en": "Land given to the poor: 72,000 acres gone. The Bhoodan story",
   "search_terms": [
@@ -42,8 +42,9 @@
       "expression": "proud"
     },
     {
-      "concept": "document",
-      "big": "కొనే ముందు\n5 చెక్స్!",
+      "concept": "object",
+      "object": "job_form",
+      "big": "కొనే ముందు\nఆగండి!",
       "palette": "navy"
     }
   ],
@@ -158,14 +159,7 @@
       ]
     },
     {
-      "text": "భూదాన్ భూమి పిల్లలకి వెళ్తుంది, కానీ అమ్మకూడదు. 1965 రూల్స్.",
-      "source_url": "https://www.casemine.com/judgement/in/5608f80de4b014971114162d",
-      "source_quote": "declares that the land assigned shall be heritable, but not alienable",
-      "backup_source_url": "https://indiankanoon.org/doc/92809424/",
-      "backup_source_quote": "Rule 9 of the Bhoodan Rules makes it clear that such allotments are heritable but not alienable"
-    },
-    {
-      "text": "ఆ భూమిని అమ్మే హక్కు లేదు.",
+      "text": "భూదాన్ భూమిని పండించుకోవచ్చు, కానీ అమ్మే హక్కు లేదు. అమ్మకూడదు.",
       "source_url": "https://en.wikipedia.org/wiki/Bhoodan_movement",
       "source_quote": "had no right to sell the land"
     },
@@ -438,7 +432,7 @@
     },
     {
       "title": "అమ్మకూడదు",
-      "narration": "1965లో రూల్స్ వచ్చాయి. ఆ భూమి పిల్లలకి వెళ్తుంది. కానీ అమ్మకూడదు! మళ్లీ చెప్తున్నా. పిల్లలకి ఇవ్వొచ్చు. బయటివాళ్లకి అమ్మకూడదు!",
+      "narration": "ఈ భూమికి ఒక పెద్ద రూల్ ఉంది. దున్నుకోవచ్చు. పండించుకోవచ్చు. కానీ అమ్మకూడదు! ఇది బాగా గుర్తు పెట్టుకోండి. ఎవరు చెప్పినా సరే, అమ్మకూడదు!",
       "on_screen_text": "భూదాన్ భూమి రూల్",
       "visual": "భూదాన్ భూమి రూల్",
       "scene": "document_check",
@@ -446,10 +440,10 @@
       "scene_data": {
         "title": "భూదాన్ భూమి రూల్",
         "character": "officer",
-        "doc_header": "భూదాన్ రూల్స్",
-        "subtitle": "1965",
+        "doc_header": "భూదాన్ రూల్",
+        "subtitle": "ఒక్క షరతు",
         "lines": [
-          "పిల్లలకి వెళ్తుంది",
+          "పండించుకోవచ్చు",
           "అమ్మకూడదు"
         ],
         "stamp_text": "అమ్మకూడదు",
@@ -681,7 +675,7 @@
     },
     {
       "title": "చిన్న క్విజ్",
-      "narration": "ఒక చిన్న క్విజ్. భూదాన్ భూమి వచ్చిన కుటుంబం, దాన్ని అమ్మొచ్చా? ఆలోచించండి. జవాబు, అమ్మకూడదు! పిల్లలకి వెళ్తుంది. మార్కెట్‌కి వెళ్లకూడదు!",
+      "narration": "ఒక చిన్న క్విజ్. భూదాన్ భూమి వచ్చిన కుటుంబం, దాన్ని అమ్మొచ్చా? ఆలోచించండి. జవాబు, అమ్మకూడదు! పంట అమ్ముకోవచ్చు. పొలం అమ్మకూడదు!",
       "on_screen_text": "భూదాన్ భూమిని అమ్మొచ్చా?",
       "visual": "భూదాన్ భూమిని అమ్మొచ్చా?",
       "scene": "question_answer",
