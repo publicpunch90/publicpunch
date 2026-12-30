@@ -891,9 +891,13 @@ export function verifyRenderedMedia({
 export function getEligibleCandidates(
   scripts = [],
   state = { posted: {}, skipped: {} },
-  { type = 'long', now = new Date(), requiredPlatforms = [] } = {}
+  { type = 'long', now = new Date(), requiredPlatforms = [], news = {} } = {}
 ) {
   const today = getTodayIST(now);
+  const freshDays = Number(news.fresh_days) || 2;
+  const staleDays = Number(news.stale_days) || 3;
+  const daysSince = (d) => (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${String(d).trim()}T00:00:00Z`)) / 86400000;
+  const isNews = (s) => s.evergreen !== true && Boolean(s.news_date);
   const eligible = scripts.filter((s) => {
     if (!s || s.__parseError) return false;
     if (s.is_sample === true || s.is_draft === true) return false;
@@ -901,8 +905,15 @@ export function getEligibleCandidates(
     if (state.skipped?.[s.id]) return false;
     if (isScriptFullyPosted(state, s.id, requiredPlatforms)) return false;
     if (s.expires_on && String(s.expires_on).trim() < today) return false;
+    // News goes stale: a news Short that missed its days is not posted late.
+    if (isNews(s) && daysSince(s.news_date) > staleDays) return false;
     return true;
   });
+
+  // News lane: a news Short from the last two days goes ahead of everything else, newest news first.
+  const newsFirst = eligible
+    .filter((s) => isNews(s) && daysSince(s.news_date) >= 0 && daysSince(s.news_date) <= freshDays && (!s.publish_date || String(s.publish_date).trim() <= today))
+    .sort((a, b) => String(b.news_date).localeCompare(String(a.news_date)));
 
   const due = eligible
     .filter((s) => s.publish_date && String(s.publish_date).trim() <= today)
@@ -915,7 +926,7 @@ export function getEligibleCandidates(
 
   const seen = new Set();
   const ordered = [];
-  for (const s of [...due, ...evergreen]) {
+  for (const s of [...newsFirst, ...due, ...evergreen]) {
     if (!seen.has(s.id)) {
       seen.add(s.id);
       ordered.push(s);

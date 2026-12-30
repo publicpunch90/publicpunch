@@ -238,6 +238,8 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
     if (!check.ok) {
       throw new Error(`Invalid Avva dialogue script "${script.id}": ${check.errors.join('; ')}`);
     }
+    // A punch Short numbers its points in order, so the viewer always knows how many are left.
+    const pointTurns = script.dialogue.filter((d) => d.scene === 'punch_point');
     const chapters = script.dialogue.map((turn, idx) => {
       const speaker = String(turn.speaker).toLowerCase();
       const expr = turn.expression || (mood === 'serious' ? 'sad' : (speaker === 'avva' ? 'doubtful' : undefined));
@@ -269,6 +271,10 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         baseData.lines = baseData.lines || [turn.on_screen_text || turn.line];
         baseData.title = baseData.title || script.title || '';
         baseData.character = baseData.character || (speaker === 'avva' ? 'granny' : 'officer');
+      } else if (sceneName === 'punch_point') {
+        baseData.point = baseData.point || turn.on_screen_text || turn.line;
+        baseData.number = Number(baseData.number) > 0 ? Number(baseData.number) : pointTurns.indexOf(turn) + 1;
+        baseData.total = Number(baseData.total) > 0 ? Number(baseData.total) : pointTurns.length;
       } else if (sceneName === 'big_number') {
         baseData.display = baseData.display || turn.on_screen_text || '';
         baseData.character = baseData.character || 'granny';

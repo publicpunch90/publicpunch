@@ -1,0 +1,174 @@
+{
+  "id": "avva_19_discom_losses",
+  "type": "short",
+  "format": "avva_punch",
+  "series": "avva_punch",
+  "mood": "normal",
+  "setting": "home",
+  "evergreen": true,
+  "publish_date": "2027-01-14",
+  "topic": "discom_losses",
+  "archetype": "news_punch",
+  "ending": "loop",
+  "title": "కరెంటు కంపెనీల నష్టం.. 5 వేల కోట్లు!",
+  "title_en": "Power companies' losses: 5,000 crore",
+  "thumbnail_text": "₹5,095\nకోట్ల నష్టం!",
+  "cover": {
+    "top": "కరెంటు నష్టం..",
+    "prop": "coins",
+    "expression": "shocked",
+    "concept": "number",
+    "big": "₹5,095\nకోట్ల నష్టం!",
+    "palette": "navy",
+    "style": "boxed"
+  },
+  "claims": [
+    {
+      "text": "కరెంటు పంపిణీ కంపెనీల నష్టం భరించడానికి, ప్రభుత్వం 5,095.01 కోట్లు (దాదాపు 5,095 కోట్లు, అంటే 5 వేల కోట్లకి పైగా) మంజూరు చేసింది.",
+      "value": "5,095.01",
+      "source_url": "https://www.thehansindia.com/news/cities/vijayawada/state-govt-sanctions-rs-5095-cr-to-take-over-discom-losses-1155516",
+      "source_quote": "The state government has sanctioned Rs.5,095.01 crore to take over the losses",
+      "context_keywords": [
+        "losses",
+        "discoms",
+        "sanctioned"
+      ]
+    },
+    {
+      "text": "ఆ జీవో నంబర్ G.O.Rt.No.88, 2026-27 ఆర్థిక సంవత్సరానికి.",
+      "value": "88",
+      "source_url": "https://www.thehansindia.com/news/cities/vijayawada/state-govt-sanctions-rs-5095-cr-to-take-over-discom-losses-1155516",
+      "source_quote": "Andhra Pradesh sanctioned Rs.5,095.01 crore under G.O.Rt.No.88 to cover power discom losses for FY 2026-27",
+      "context_keywords": [
+        "G.O.Rt.No.88",
+        "FY",
+        "losses"
+      ]
+    },
+    {
+      "text": "విజయవాడ కంపెనీ APCPDCLకి 2,636 కోట్లు (దాదాపు 2,600 కోట్లు).",
+      "value": "2,636",
+      "source_url": "https://www.thehansindia.com/news/cities/vijayawada/state-govt-sanctions-rs-5095-cr-to-take-over-discom-losses-1155516",
+      "source_quote": "allocating Rs.2,636 crore to APCPDCL and Rs.2,459.01 crore to APSPDCL",
+      "context_keywords": [
+        "APCPDCL",
+        "crore",
+        "Vijayawada"
+      ]
+    },
+    {
+      "text": "తిరుపతి కంపెనీ APSPDCLకి 2,459.01 కోట్లు (దాదాపు 2,500 కోట్లు).",
+      "value": "2,459.01",
+      "source_url": "https://www.thehansindia.com/news/cities/vijayawada/state-govt-sanctions-rs-5095-cr-to-take-over-discom-losses-1155516",
+      "source_quote": "allocating Rs.2,636 crore to APCPDCL and Rs.2,459.01 crore to APSPDCL",
+      "context_keywords": [
+        "APSPDCL",
+        "crore",
+        "Tirupati"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ఈ డబ్బు, 1.27 కోట్ల (కోటి పాతిక లక్షలకి పైగా) నెలవారీ పెన్షన్లతో సమానం.",
+      "formula": "amount/pension",
+      "inputs": {
+        "amount": "5,095.01 crore",
+        "pension": 4000
+      },
+      "rounding": "floor",
+      "value": 12737525
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "బిల్లు కట్టాం కదా, మళ్ళీ నష్టమా? ఎంత నాయనా?",
+      "on_screen_text": "మళ్ళీ నష్టమా?"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "ఒకటి. కరెంటు కంపెనీల నష్టానికి, ప్రభుత్వం 5 వేల కోట్లు ఇచ్చింది.",
+      "on_screen_text": "నష్టం భరించేది ప్రభుత్వం",
+      "scene_data": {
+        "point": "నష్టం భరించేది ప్రభుత్వం",
+        "figure": "₹5,095 కోట్లు",
+        "figure_label": "2026-27, జీవో 88",
+        "expression": "shocked"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "source_proof",
+      "line": "జీవో నంబర్ 88. హన్స్ ఇండియా రాసింది.",
+      "on_screen_text": "జీవో 88",
+      "scene_data": {
+        "publisher": "The Hans India",
+        "date": "25 డిసెంబర్ 2026",
+        "quote": "The state government has sanctioned Rs.5,095.01 crore to take over the losses",
+        "domain": "thehansindia.com"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "రెండు. విజయవాడ కంపెనీకి, దాదాపు 2,600 కోట్లు.",
+      "on_screen_text": "విజయవాడ కంపెనీకి",
+      "scene_data": {
+        "point": "విజయవాడ కంపెనీ (APCPDCL)",
+        "figure": "₹2,636 కోట్లు",
+        "expression": "doubtful"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "మూడు. తిరుపతి కంపెనీకి, దాదాపు 2,500 కోట్లు.",
+      "on_screen_text": "తిరుపతి కంపెనీకి",
+      "scene_data": {
+        "point": "తిరుపతి కంపెనీ (APSPDCL)",
+        "figure": "₹2,459 కోట్లు",
+        "expression": "doubtful"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "నాలుగు. అంటే ఈ డబ్బు, కోటి పాతిక లక్షల నెల పెన్షన్లు.",
+      "on_screen_text": "1.27 కోట్ల పెన్షన్లు",
+      "scene_data": {
+        "point": "ఈ డబ్బు = ఎన్ని పెన్షన్లు?",
+        "figure": "1.27 కోట్లు",
+        "figure_label": "₹4,000 నెల పెన్షన్లు",
+        "expression": "worried"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "doubtful",
+      "line": "డబ్బు ఇచ్చారు సరే. కానీ నష్టం ఎందుకొచ్చిందో, మాకూ చెప్పాలి కదా?",
+      "on_screen_text": "నష్టం ఎందుకొచ్చింది?"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఇంట్లో, నెలకి కరెంటు బిల్లు ఎంత? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ కరెంటు బిల్లు ఎంత?"
+    }
+  ],
+  "search_terms": [
+    "కరెంటు కంపెనీల నష్టం",
+    "AP discom losses"
+  ],
+  "hashtags": [
+    "#APDiscoms",
+    "#PowerBill"
+  ],
+  "summary": "కరెంటు కంపెనీల నష్టానికి ప్రభుత్వం 5,095 కోట్లు ఇచ్చింది. 1 నిమిషంలో లెక్క.",
+  "summary_en": "Andhra Pradesh sanctioned Rs 5,095 crore to take over the losses of two power distribution companies for 2026-27.",
+  "facts_as_of": "25 డిసెంబర్ 2026"
+}

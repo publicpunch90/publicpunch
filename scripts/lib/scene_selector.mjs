@@ -28,7 +28,9 @@ export const ALL_SCENES = Object.freeze([
   'avva_slate',
   'avva_punchline',
   // Evidence 1 (opt-in)
-  'source_proof'
+  'source_proof',
+  // News punch 1 (opt-in): one numbered point
+  'punch_point'
 ]);
 
 export const TRANSITIONS = Object.freeze([
@@ -40,6 +42,8 @@ export const TRANSITIONS = Object.freeze([
 ]);
 
 const SCENE_SET = new Set(ALL_SCENES);
+/** Scenes that may run twice in a row when the script asks for them (each carries different data). */
+export const REPEATABLE_SCENES = new Set(['punch_point']);
 
 /** Deterministic seeded integer hash from a string (no Math.random()). */
 export function hashSeed(str = '') {
@@ -188,6 +192,7 @@ export function rankScenesForChapter(chapter = {}, { isFirst = false, isLast = f
     .filter((name) => {
       if (name === 'coin_counter' && (!isMoneyText || isSerious)) return false;
       if (name === 'source_proof') return false; // opt-in only: never auto-picked without a real quote
+      if (name === 'punch_point') return false; // opt-in only: needs a numbered point
       return true;
     })
     .map((name, idx) => {
@@ -556,6 +561,14 @@ export function validateSceneData(sceneName, data = {}) {
         return { ok: false, reason: `${sceneName} requires "line" or "title".` };
       }
       return { ok: true };
+    case 'punch_point':
+      if (!nonEmpty(data.point)) {
+        return { ok: false, reason: 'punch_point requires the "point" text.' };
+      }
+      if (!(Number(data.number) >= 1)) {
+        return { ok: false, reason: 'punch_point requires a "number" from 1.' };
+      }
+      return { ok: true };
     case 'source_proof':
       if (!nonEmpty(data.publisher) || !nonEmpty(data.quote)) {
         return { ok: false, reason: 'source_proof requires "publisher" and the source\'s exact "quote".' };
@@ -598,7 +611,8 @@ export function assignScenesForEpisode(episode = {}) {
     });
 
     let chosen = null;
-    if (requested && SCENE_SET.has(requested) && requested !== prevScene) {
+    // Numbered points follow each other on purpose: each card carries a new number.
+    if (requested && SCENE_SET.has(requested) && (requested !== prevScene || REPEATABLE_SCENES.has(requested))) {
       const candidateData = buildSceneData(requested, ch, episode);
       if (validateSceneData(requested, candidateData).ok) {
         chosen = requested;

@@ -1,0 +1,209 @@
+{
+  "id": "avva_18_hnss_canal",
+  "type": "short",
+  "format": "avva_punch",
+  "series": "avva_punch",
+  "mood": "normal",
+  "setting": "farm",
+  "evergreen": false,
+  "news_date": "2026-12-29",
+  "publish_date": "2026-12-30",
+  "expires_on": "2027-01-01",
+  "topic": "hnss_canal_cost",
+  "archetype": "news_punch",
+  "ending": "walk_off",
+  "title": "అదే కాలువ, 85 కోట్లు ఎక్కువ!",
+  "title_en": "Same canal, 85 crore more",
+  "thumbnail_text": "+₹85\nకోట్లు!",
+  "cover": {
+    "top": "అదే కాలువ..",
+    "prop": "question",
+    "expression": "angry",
+    "concept": "number",
+    "big": "+₹85\nకోట్లు!",
+    "palette": "red",
+    "style": "boxed"
+  },
+  "claims": [
+    {
+      "text": "హంద్రీ-నీవా (HNSS) కాలువ లైనింగ్ పనికి 2024 డిసెంబర్‌లో 198.20 కోట్లు (దాదాపు 198 కోట్లు) మంజూరు చేశారు.",
+      "value": "198.20",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-raises-estimate-for-hnss-canal-works-to-rs-283-crore-2018488",
+      "source_quote": "The original sanction of Rs 198.20 crore was approved in December 2024",
+      "context_keywords": [
+        "original",
+        "sanction",
+        "crore"
+      ]
+    },
+    {
+      "text": "అదే పనికి ఇప్పుడు 283.10 కోట్లు (దాదాపు 283 కోట్లు); పెరుగుదల 84.90 కోట్లు (దాదాపు 85 కోట్లు).",
+      "value": "283.10",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-raises-estimate-for-hnss-canal-works-to-rs-283-crore-2018488",
+      "source_quote": "from Rs 198.20 crore to Rs 283.10 crore, an increase of Rs 84.90 crore",
+      "context_keywords": [
+        "crore",
+        "increase",
+        "enhanced"
+      ]
+    },
+    {
+      "text": "జలవనరుల శాఖ డిసెంబర్ 28న జీవో (G.O.Rt.No.701) ఇచ్చింది.",
+      "value": "701",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-raises-estimate-for-hnss-canal-works-to-rs-283-crore-2018488",
+      "source_quote": "The water resources department issued orders (G.O.Rt.No.701) on December 28",
+      "context_keywords": [
+        "water",
+        "orders",
+        "december"
+      ]
+    },
+    {
+      "text": "ఈ పని అనంతపురం జిల్లాలోని HNSS ప్రధాన కాలువది.",
+      "value": "283.10",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-raises-estimate-for-hnss-canal-works-to-rs-283-crore-2018488",
+      "source_quote": "lining works of the Handri-Neeva Sujala Sravanthi (HNSS) main canal in Anantapur district",
+      "context_keywords": [
+        "Anantapur",
+        "canal",
+        "lining"
+      ]
+    },
+    {
+      "text": "జీవోలో ధరల సర్దుబాటు (price adjustments) అని ఉంది.",
+      "value": "283.10",
+      "source_url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-raises-estimate-for-hnss-canal-works-to-rs-283-crore-2018488",
+      "source_quote": "including price adjustments and other applicable payments",
+      "context_keywords": [
+        "price",
+        "adjustments",
+        "estimate"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "రెండేళ్ళలో ఖర్చు 43 శాతం పెరిగింది.",
+      "formula": "increase/original*100",
+      "inputs": {
+        "increase": "84.90 crore",
+        "original": "198.20 crore"
+      },
+      "rounding": "round",
+      "value": 43
+    },
+    {
+      "type": "derived",
+      "text": "పెరిగిన 85 కోట్లు, 2 లక్షల మందికి ఒక నెల పెన్షన్‌తో సమానం.",
+      "formula": "increase/pension",
+      "inputs": {
+        "increase": "84.90 crore",
+        "pension": 4000
+      },
+      "rounding": "floor",
+      "value": 212250
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "avva",
+      "scene": "avva_reaction",
+      "expression": "shocked",
+      "line": "అదే కాలువ, అదే పని. ఖర్చు మాత్రం 85 కోట్లు ఎక్కువ!",
+      "on_screen_text": "అదే కాలువ.. 85 కోట్లు ఎక్కువ!"
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "ఒకటి. 2024 డిసెంబర్‌లో, హంద్రీ-నీవా కాలువ పనికి, 198 కోట్లు ఇచ్చారు.",
+      "on_screen_text": "2024: పని మంజూరు",
+      "scene_data": {
+        "point": "2024 డిసెంబర్: పని మంజూరు",
+        "figure": "₹198 కోట్లు",
+        "figure_label": "HNSS కాలువ, అనంతపురం",
+        "expression": "doubtful"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "రెండు. కానీ ఈ నెల 28న, కొత్త జీవో వచ్చింది. అదే పనికి, 283 కోట్లు!",
+      "on_screen_text": "డిసెంబర్ 28: కొత్త జీవో",
+      "scene_data": {
+        "point": "డిసెంబర్ 28: కొత్త జీవో",
+        "figure": "₹283 కోట్లు",
+        "figure_label": "G.O.Rt.No.701",
+        "expression": "shocked"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "source_proof",
+      "line": "జీవో నంబర్ 701. డెక్కన్ క్రానికల్ రాసింది.",
+      "on_screen_text": "జీవో 701",
+      "scene_data": {
+        "publisher": "Deccan Chronicle",
+        "date": "29 డిసెంబర్ 2026",
+        "quote": "from Rs 198.20 crore to Rs 283.10 crore, an increase of Rs 84.90 crore",
+        "domain": "deccanchronicle.com"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "మూడు. రెండేళ్ళలో, ఖర్చు 43 శాతం పెరిగింది.",
+      "on_screen_text": "రెండేళ్ళలో +43%",
+      "scene_data": {
+        "point": "రెండేళ్ళలో పెరుగుదల",
+        "figure": "+43%",
+        "expression": "angry"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "నాలుగు. పెరిగిన 85 కోట్లు, 2 లక్షల మందికి, ఒక నెల పెన్షన్.",
+      "on_screen_text": "2 లక్షల మందికి పెన్షన్",
+      "scene_data": {
+        "point": "పెరిగిన డబ్బు = ఎన్ని పెన్షన్లు?",
+        "figure": "2 లక్షలు",
+        "figure_label": "₹4,000 చొప్పున, ఒక నెల",
+        "expression": "worried"
+      }
+    },
+    {
+      "speaker": "narrator",
+      "scene": "punch_point",
+      "line": "ఐదు. కారణం? జీవోలో, ధరల సర్దుబాటు అని మాత్రమే ఉంది.",
+      "on_screen_text": "కారణం: ధరల సర్దుబాటు",
+      "scene_data": {
+        "point": "కారణం: 'ధరల సర్దుబాటు'",
+        "expression": "doubtful"
+      }
+    },
+    {
+      "speaker": "avva",
+      "scene": "avva_punchline",
+      "expression": "angry",
+      "line": "మాకు పది రూపాయలు పెరిగితే, లెక్క అడుగుతారు. మరి 85 కోట్లకి?",
+      "on_screen_text": "85 కోట్లకి లెక్క ఎవరు చెప్తారు?"
+    },
+    {
+      "speaker": "avva",
+      "scene": "question_ending",
+      "expression": "doubtful",
+      "line": "మీ ఊరి కాలువ పని, ఎన్నేళ్ళుగా జరుగుతోంది? కామెంట్‌లో రాయండి.",
+      "on_screen_text": "మీ ఊరి కాలువ ఎన్నేళ్ళుగా?"
+    }
+  ],
+  "search_terms": [
+    "హంద్రీ నీవా కాలువ",
+    "HNSS canal Anantapur"
+  ],
+  "hashtags": [
+    "#HNSS",
+    "#Anantapur"
+  ],
+  "summary": "హంద్రీ-నీవా కాలువ పనికి 2024లో 198 కోట్లు. ఇప్పుడు అదే పనికి 283 కోట్లు. 1 నిమిషంలో లెక్క.",
+  "summary_en": "The HNSS canal lining work in Anantapur was sanctioned at Rs 198 crore in 2024; a new order on Dec 28 raised it to Rs 283 crore.",
+  "facts_as_of": "29 డిసెంబర్ 2026"
+}

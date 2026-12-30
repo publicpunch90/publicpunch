@@ -236,5 +236,114 @@
     drawSeriesTag(K, data);
   };
 
+  // 24. punch_point: one numbered point of a news "punch" Short. One sentence and, when it has one, one figure.
+  // data: { number, total, point, figure, figure_label, expression }
+  A.punch_point = (K, t, dur, data = {}, cues = {}) => {
+    const { c, PALETTE, p, back, out, rr, tx, at, isVert, safe, W, H } = K;
+    const INK = '#120806';
+    const HOT = '#FFD21F';
+    const serious = String(data.mood || '').toLowerCase() === 'serious';
+    const n = Math.max(1, Number(data.number) || 1);
+    const total = Math.max(n, Number(data.total) || n);
+    const point = String(data.point || data.title || '');
+    const figure = hasText(data.figure) ? String(data.figure) : '';
+    const expr = serious && data.expression === 'laughing' ? 'worried' : (data.expression || 'angry');
+
+    // Backdrop: near-black with slow red stripes, and a short red flash as the point lands.
+    c.fillStyle = serious ? '#1B2430' : '#141010';
+    c.fillRect(0, 0, W, H);
+    c.save();
+    c.globalAlpha = serious ? 0.18 : 0.32;
+    c.fillStyle = serious ? '#455A64' : '#B3122B';
+    const shift = (t * 40) % 180;
+    for (let x = -H; x < W + H; x += 180) {
+      c.beginPath();
+      c.moveTo(x + shift, 0);
+      c.lineTo(x + shift + 70, 0);
+      c.lineTo(x + shift + 70 - H * 0.6, H);
+      c.lineTo(x + shift - H * 0.6, H);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+    const flash = 1 - out(p(t, 0, 0.22));
+    if (flash > 0 && !serious) {
+      c.fillStyle = `rgba(207,28,54,${0.55 * flash})`;
+      c.fillRect(0, 0, W, H);
+    }
+    drawSeriesTag(K, data);
+
+    const cx = isVert ? safe.cx : W * 0.38;
+    const top = isVert ? 200 : 120;
+    // Progress: which point of how many.
+    const gap = isVert ? 46 : 38;
+    const r = isVert ? 13 : 11;
+    for (let i = 1; i <= total; i++) {
+      const x = cx + (i - (total + 1) / 2) * gap;
+      K.ci(x, top, r, i <= n ? HOT : 'rgba(255,255,255,.18)', i === n ? '#FFFFFF' : null, i === n ? 4 : 0);
+    }
+
+    // The number stamps in.
+    const kNum = back(p(t, 0.04, 0.42));
+    const box = isVert ? 220 : 170;
+    at(cx, top + (isVert ? 200 : 150), () => {
+      rr(-box / 2 + 12, -box / 2 + 12, box, box, 26, 'rgba(0,0,0,.45)');
+      rr(-box / 2, -box / 2, box, box, 26, HOT, INK, 10);
+      tx(String(n), 0, box * 0.3, box * 0.78, INK, 'center', 'Rama');
+    }, -0.04 * (1 - kNum), 0.6 + 0.4 * kNum);
+
+    // The point, in big white words, with a yellow bar that wipes under it.
+    const textTop = top + (isVert ? 360 : 270);
+    const textW = isVert ? safe.width - 20 : W * 0.6;
+    const size = isVert ? 84 : 66;
+    const lines = K.wrapLines(point, size, textW, 'Rama', 3);
+    const lineH = size * 1.3;
+    const kText = out(p(t, 0.18, 0.55));
+    lines.forEach((ln, i) => {
+      const y = textTop + size + i * lineH;
+      c.save();
+      c.globalAlpha = kText;
+      K.setFont(size, 'Rama');
+      const w = c.measureText(ln).width;
+      const x0 = cx - w / 2;
+      rr(x0 - 14, y + 14, (w + 28) * out(p(t, 0.3 + i * 0.12, 0.75 + i * 0.12)), 18, 9, serious ? '#90A4AE' : HOT);
+      c.lineJoin = 'round';
+      c.strokeStyle = INK;
+      c.lineWidth = 12;
+      c.textAlign = 'left';
+      c.strokeText(ln, x0, y + (1 - kText) * 30);
+      c.fillStyle = '#FFFFFF';
+      c.fillText(ln, x0, y + (1 - kText) * 30);
+      c.restore();
+    });
+
+    // The figure, when the point has one.
+    if (figure) {
+      const fy = textTop + lines.length * lineH + (isVert ? 170 : 120);
+      const kFig = back(p(t, 0.45, 0.85));
+      const fsize = isVert ? 132 : 100;
+      at(cx, fy, () => {
+        K.setFont(fsize, 'Rama');
+        c.lineJoin = 'round';
+        c.strokeStyle = INK;
+        c.lineWidth = 18;
+        c.textAlign = 'center';
+        c.strokeText(figure, 0, 0);
+        c.fillStyle = serious ? '#ECEFF1' : HOT;
+        c.fillText(figure, 0, 0);
+        if (hasText(data.figure_label)) K.txFit(String(data.figure_label), 0, fsize * 0.62, isVert ? 44 : 36, '#FFFFFF', textW, 'center', 'Noto', 28);
+      }, 0, Math.max(0.01, kFig));
+    }
+
+    // Avva watches from the corner and reacts.
+    const floorY = isVert ? H - 350 : H - 135;
+    CH.granny(K, isVert ? safe.right - 40 : W - 250, floorY + 12, isVert ? 0.74 : 0.8, t, {
+      expression: expr,
+      talk: data.talk ? 1 : 0,
+      sari: data.sari || PALETTE.crimson,
+      bor: PALETTE.gold
+    });
+  };
+
   root.PP_SCENES = Object.assign(root.PP_SCENES || {}, A);
 })(window);
