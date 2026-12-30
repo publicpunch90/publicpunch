@@ -62,6 +62,8 @@ const OUT_VIDEO = path.resolve(getFlag('out-video', process.env.LONG_OUT_VIDEO |
 const OUT_THUMB = path.resolve(getFlag('out-thumb', process.env.LONG_OUT_THUMB || 'output/thumbnail.png'));
 const SIZE_FLAG = getFlag('size', '');
 const SILENT_MODE = hasFlag('silent');
+/** Make and keep the voice clips only, with each speaker's best model; no video. Exits 3 when some are missing. */
+const VOICES_ONLY = hasFlag('voices-only');
 const USE_ANIMATED = !hasFlag('no-animate') && process.env.USE_ANIMATED_SCENES !== 'false';
 const WORKERS = Math.max(1, Number(getFlag('workers', process.env.ANIM_WORKERS || '3')) || 3);
 const FPS = 30;
@@ -148,7 +150,7 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
       primaryName: models.primary,
       primaryEngine: geminiEngine(models.primary),
       backupName: models.backup,
-      backupEngine: geminiEngine(models.backup)
+      backupEngine: VOICES_ONLY ? null : geminiEngine(models.backup)
     });
     if (natural.ok) return natural;
   } else {
@@ -182,6 +184,7 @@ async function synthesizeInBatches(speaker, lines, opts) {
       clips.push(...parts);
     }
     if (clips.length === lines.length) return { ...res, clips };
+    if (VOICES_ONLY) break;
   }
   return { ok: false, speaker, engineUsed: 'none', clips: [], reason };
 }
@@ -431,7 +434,7 @@ if (creatorVoicePath) {
       if (avvaRes.ok) {
         avvaRes.clips.forEach((c) => clipByKey.set(c.key, c));
         voiceMeta.push(`avva:${avvaRes.engineUsed}`);
-      } else {
+      } else if (!VOICES_ONLY) {
         console.log('Avva voice unavailable — falling back to narrator voice with on-screen speech bubble.');
         bySpeaker.narrator.push(...bySpeaker.avva);
       }
@@ -504,9 +507,18 @@ if (creatorVoicePath) {
   if (!SILENT_MODE) {
     const audioGate = assertAllScenesHaveAudio(chapterAudioFiles, { silentMode: false });
     if (!audioGate.ok) {
+      if (VOICES_ONLY) {
+        console.log(`Voices not complete yet: ${audioGate.reason}`);
+        process.exit(3);
+      }
       throw new Error(audioGate.reason);
     }
   }
+}
+
+if (VOICES_ONLY) {
+  console.log('Voices are ready.');
+  process.exit(0);
 }
 
 // 1b. Shorts: who speaks in each scene (Avva's mouth moves only on her lines), a cold open

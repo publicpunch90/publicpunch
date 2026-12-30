@@ -9,7 +9,7 @@ import { checkScript, firstSentence, previousScripts } from '../engine/lib/check
 import { buildPostText, hashtagsFor, seriesTitle } from '../engine/lib/post_text.mjs';
 import { goalReport } from '../engine/lib/learn.mjs';
 import { checkVideo, longestStill } from '../engine/lib/video.mjs';
-import { collectScripts, engineBlocks, postingCounters, relatedLongFor } from '../scripts/lib/growth.mjs';
+import { collectScripts, engineBlocks, postingCounters, relatedLongFor, missedShortToday, voiceOrder } from '../scripts/lib/growth.mjs';
 import { prepareShortScenes } from '../scripts/lib/short_scenes.mjs';
 import { planSfxEvents } from '../scripts/lib/sfx.mjs';
 import { selectBgmTrack } from '../scripts/lib/bgm.mjs';
@@ -63,6 +63,22 @@ test('every shipped script passes the engine checks that decide automatic postin
     if (s.id === 'avva_02_cyber' || posted[s.id]) continue; // already posted, so later rules do not apply
     assert.deepEqual(engineBlocks(s, profile, shipped), [], s.id);
   }
+});
+
+test('a missed morning Short goes out that evening, and only then', () => {
+  const now = new Date('2026-12-29T15:00:00Z');
+  const tz = 'Asia/Kolkata';
+  const posted = (at) => ({ posted: { a: { youtube_short: { posted_at: at } } } });
+  assert.equal(missedShortToday('20:00', '07:30', posted('2026-12-28T15:00:00Z'), tz, now), true);
+  assert.equal(missedShortToday('20:00', '07:30', posted('2026-12-29T03:55:00Z'), tz, now), false);
+  assert.equal(missedShortToday('07:30', '20:00', posted('2026-12-28T15:00:00Z'), tz, now), false, 'the morning run never posts an evening Short');
+  assert.equal(missedShortToday('20:00', '20:00', { posted: {} }, tz, now), false);
+});
+
+test('voices are made in posting order, a long video two days early', () => {
+  const ids = (now) => voiceOrder([{ id: 's0' }, { id: 's1' }, { id: 's2' }, { id: 's3' }], [{ id: 'l0' }, { id: 'l1' }], { now: new Date(now) }).map((s) => s.id);
+  assert.deepEqual(ids('2026-12-29T08:20:00Z'), ['s0', 's1', 's2', 'l0', 's3', 'l1']);
+  assert.equal(ids('2027-01-02T08:20:00Z')[0], 'l0');
 });
 
 test('auto-release reads content/ready only when the profile allows it', () => {
