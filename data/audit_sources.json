@@ -1,5 +1,49 @@
 [
   {
+    "content_id": "avva_03_mla_assets",
+    "format": "short_reel_9x16",
+    "title_te": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే..",
+    "verified_date": "2026-12-30",
+    "published_at": "2026-12-30T15:18:06.096Z",
+    "audit_sources": [
+      {
+        "label": "ఏపీ ఎమ్మెల్యేల సగటు ప్రకటిత ఆస్తి 65.07 కోట్లు (సుమారు 65 కోట్లు).",
+        "url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+        "claims": "65.07"
+      },
+      {
+        "label": "దేశ సగటు 20.65 కోట్లు (సుమారు 20 కోట్లు).",
+        "url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+        "claims": "20.65"
+      },
+      {
+        "label": "ఏపీలో 27 మంది ఎమ్మెల్యేల ప్రకటిత ఆస్తి 100 కోట్లకు పైగా.",
+        "url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+        "claims": "27 MLAs in Andhra Pradesh have assets exceeding Rs 100 crore"
+      },
+      {
+        "label": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+        "claims": "4000"
+      },
+      {
+        "label": "సుమారు 13,500 ఏళ్ళు (÷ 12 నెలలు).",
+        "url": "",
+        "claims": "13556"
+      },
+      {
+        "label": "ఏపీ ఎమ్మెల్యేల సగటు ఆస్తి దేశ సగటుకి 3 రెట్లకి పైగా (మూడు రెట్లు).",
+        "url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+        "claims": "more than three times the national average"
+      },
+      {
+        "label": "ఎన్నికల అఫిడవిట్లలో ప్రకటించిన లెక్క.",
+        "url": "https://www.greatandhra.com/politics/gossip/andhra-mlas-richest-in-the-country-report/",
+        "claims": "analysing the election affidavits"
+      }
+    ]
+  },
+  {
     "content_id": "avva_06_helmet",
     "format": "short_reel_9x16",
     "title_te": "వడ్డించిన కంచం అలాగే ఉంది..",
