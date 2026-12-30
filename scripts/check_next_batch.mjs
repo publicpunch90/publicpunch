@@ -1,7 +1,7 @@
 // Temporary: reads the sources and runs the AI fact check for new scripts. Publishes nothing.
 import fs from 'node:fs';
 import { verifyClaimSources, runAiFactCheck } from './lib/script_queue.mjs';
-const only = ['04_','07_','08_','10_','11_','12_k','13_','14_','15_','16_','17_'];
+const only = ['18_hnss','19_discom'];
 const files = fs.readdirSync('content/ready').filter((f) => !only.length || only.some((o) => f.includes(o)));
 await Promise.all(files.map(async (f) => {
   const s = JSON.parse(fs.readFileSync(`content/ready/${f}`, 'utf-8'));
