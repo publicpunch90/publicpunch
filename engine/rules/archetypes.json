@@ -9,12 +9,16 @@
     "myth_buster": "Avva repeats something many people believe; the record shows what is true and what to do.",
     "countdown": "A ticking figure (per day, per minute) runs while Avva reacts.",
     "before_after": "Two numbers side by side: then and now, here and elsewhere, promised and spent.",
-    "avva_vs_officer": "Avva questions an officer, clerk or teacher; the answer is the fact."
+    "avva_vs_officer": "Avva questions an officer, clerk or teacher; the answer is the fact.",
+    "news_punch": "That week's news in one minute: the claim, 3 to 5 numbered points, the source on screen, Avva's verdict and a question. Only the ending must change from the Short before."
   },
   "endings": {
     "freeze": "The question on a card, a short flash, and the picture holds.",
     "walk_off": "Avva says her last line and walks out of the frame.",
     "stamp": "A stamp lands on the question: మీ జవాబు?",
     "loop": "Ends on the same close-up the Short opened with, so the replay feels like one piece."
-  }
+  },
+  "repeatable": [
+    "news_punch"
+  ]
 }

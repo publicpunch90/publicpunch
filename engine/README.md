@@ -45,6 +45,21 @@ Run each as `npm run engine -- <command>`.
 - **Weekly report.** `.github/workflows/engine_weekly.yml` runs `scripts/engine_weekly.mjs` every Sunday at 9 AM IST and sends one Telegram message: best and weakest Short, which series wins subscribers, stock left, and which Shorts need a "Related video" link set in YouTube Studio (the API cannot set it). Run it by hand with `npm run weekly`.
 - **Money in 2027.** From 1 February 2027 only channels with 10 million Shorts views in 90 days share in Shorts revenue. `learn` and the weekly report show this; long videos are the path to income.
 
+## News punch Shorts (avva_punch)
+
+A news punch explains one story from the last two days in under a minute, point by point. Set `"series": "avva_punch"`, `"archetype": "news_punch"`, and write the dialogue in this order:
+
+1. The claim, in Avva's words. The first phrase ends within 2 seconds.
+2. Three to five `punch_point` turns. Each is one sentence that starts with its number (ఒకటి, రెండు...). `scene_data.point` is the short line on the card, `figure` the one number, and `figure_label` what it counts. The engine numbers the cards and shows the progress dots.
+3. One `source_proof` with the paper or GO and its exact words.
+4. Avva's verdict (`avva_punchline`), then one question (`question_ending`).
+
+- **News lane.** Give a news script `"evergreen": false` and `"news_date"` (the day the news broke). It posts ahead of everything else for 2 days after that date, newest first. After 3 days it is no longer posted (`news` in `config/channel.json`). A punch about older facts sets `"evergreen": true` instead.
+- **Daily shape.** `news_punch` may repeat every day (`repeatable` in `engine/rules/archetypes.json`), because the topic, source and verdict change. The ending must still differ from the Short before.
+- **Title.** YouTube shows "🚨 title | అవ్వ పంచ్ ✊". Add `"story_day": 3` to a follow-up and it shows "🚨 రోజు 3 | title | అవ్వ పంచ్ ✊".
+- **Cover.** Add `"style": "boxed"` to `cover` for black words on yellow boxes, the news-alert look.
+- **Keep the anger on money and services.** Name no victims and take no side on religion or caste. The claims and neutrality checks reject those scripts.
+
 ## Thumbnails
 
 Add ideas to a script, then run `thumbs`:
@@ -81,7 +96,25 @@ Most published data is English-language. Treat every rule as something to test o
 
 Copy `engine/lang/en.json` to `engine/lang/<code>.json` and replace the word patterns. Without that file, the checks that need words (greetings, turns, comparisons, endings) are skipped.
 
-Set `words_per_minute` from a real recording: spoken words divided by finished minutes. Shorts with several speakers have more gaps, so they can have their own `short_words_per_minute`. Public Punch's 94 comes from one finished Short (87 words in 55.4 seconds).
+Set `words_per_minute` from a real recording: spoken words divided by finished minutes. Shorts with several speakers have more gaps, so they can have their own `short_words_per_minute`. Public Punch's 120 comes from one finished Short (94 words a minute) and the faster voice below.
+
+## Pace
+
+`voice_pace` in your profile sets how fast the video moves, for `short` and `long`:
+
+```json
+"voice_pace": { "short": { "speed": 1.25, "scene_gap": 0.2 }, "long": { "speed": 1.12, "scene_gap": 0.35 } }
+```
+
+`speed` plays the voice faster at the same pitch (0.8 to 1.5). Stored voices are kept as they were made, so changing it uses no voice quota. `scene_gap` is the silence after each scene, in seconds. Without the setting, speed is 1. Your own recording is never sped up.
+
+The picture changes every 2 to 3 seconds in a Short: a wide view, a close view, or a card with 1 to 3 big words at the moment they are spoken. Choose those words with `punch` on a line, copied exactly from it:
+
+```json
+{ "line": "...", "punch": ["972 కోట్లు"] }
+```
+
+Without `punch`, the engine uses the figures in the line. `"punch": []` turns the cards off for that line.
 
 Reports are saved in `output/engine`, which Git ignores.
 

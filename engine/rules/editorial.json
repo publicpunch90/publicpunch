@@ -307,6 +307,31 @@
       "tier": "house",
       "why": "The channel owner's rule, 28 December 2026: casual, easy to say, easy to understand, every sentence powerful. Finds only stock filler phrases; a person must judge the rest.",
       "source": ""
+    },
+    "punch_words": {
+      "tier": "observed",
+      "why": "In 16 videos of a large Telugu news channel, the screen showed 1 to 3 words at a time, in step with the voice.",
+      "source": "https://www.youtube.com/@ayejude/shorts"
+    },
+    "punch_points": {
+      "tier": "observed",
+      "why": "On a large Telugu news channel (Aye Jude, 4.2M subscribers), the most watched Shorts in December 2026 explain one story in short numbered points within a minute. Three to five points fit 58 seconds.",
+      "source": "https://www.youtube.com/@ayejude/shorts"
+    },
+    "punch_proof": {
+      "tier": "house",
+      "why": "A strong opinion needs the record on screen: the GO or the paper the figure comes from, so viewers can check it.",
+      "source": "https://support.google.com/youtube/answer/1311392"
+    },
+    "punch_verdict": {
+      "tier": "craft",
+      "why": "News explainers that take a side end on a one-line verdict before the question; it is what viewers quote in comments.",
+      "source": "https://www.youtube.com/@ayejude/shorts"
+    },
+    "news_date": {
+      "tier": "observed",
+      "why": "On the same channel, Shorts about that week's news (1.9M to 4.8M views) far outran timeless facts (about 300K). News goes stale within days, so a news Short posts within two days or not at all.",
+      "source": "https://www.youtube.com/@ayejude/shorts"
     }
   },
   "do_not_use": [

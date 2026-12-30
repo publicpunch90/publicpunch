@@ -9,7 +9,7 @@ import { loadProfile } from '../engine/lib/profile.mjs';
 const profile = loadProfile();
 const { scripts } = collectScripts(profile, { queueDir: path.resolve(QUEUE_DIR), readyDir: path.resolve('content/ready') });
 const state = loadQueueState(path.resolve(QUEUE_STATE_PATH));
-const next = (type, requiredPlatforms) => getEligibleCandidates(scripts, state, { type, requiredPlatforms }).filter((s) => !engineBlocks(s, profile, scripts).length);
+const next = (type, requiredPlatforms) => getEligibleCandidates(scripts, state, { type, requiredPlatforms, news: profile.news }).filter((s) => !engineBlocks(s, profile, scripts).length);
 const order = voiceOrder(next('short', ['telegram_reel', 'instagram_reel', 'youtube_short']), next('long', ['youtube_long']));
 
 let missing = 0;

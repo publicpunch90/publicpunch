@@ -134,6 +134,14 @@ export function pcmToWavBuffer(pcmBuffer, sampleRate = 24000) {
   return Buffer.concat([header, pcmBuffer]);
 }
 
+/** Say a clip faster without changing the pitch. The stored voice stays as it was made. */
+export function speedUpClip(audioPath, speed, { outDir, ffmpegBin = 'ffmpeg' } = {}) {
+  if (!(speed > 0) || Math.abs(speed - 1) < 0.01) return audioPath;
+  const out = path.join(outDir, `${path.basename(audioPath, path.extname(audioPath))}_x${speed}.wav`);
+  execFileSync(ffmpegBin, ['-y', '-loglevel', 'error', '-i', audioPath, '-af', `atempo=${speed}`, '-c:a', 'pcm_s16le', out], { stdio: 'inherit' });
+  return out;
+}
+
 /**
  * Join already-synthesized, already-normalized sentence clips with natural silence pauses,
  * measuring each clip and final joined WAV with ffprobe.

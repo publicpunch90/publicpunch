@@ -125,7 +125,8 @@ function commitPendingState(pendingStatePath = DEFAULT_PATHS.pendingStatePath) {
 const SERIES_LABELS_TE = {
   avva_lekka: 'అవ్వ లెక్క',
   avva_jagratta: 'అవ్వ జాగ్రత్త',
-  avva_adigindi: 'అవ్వ అడిగింది'
+  avva_adigindi: 'అవ్వ అడిగింది',
+  avva_punch: 'అవ్వ పంచ్'
 };
 
 /**

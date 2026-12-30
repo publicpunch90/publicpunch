@@ -15,6 +15,8 @@
   const CH = root.PP_CHARS;
   const PR = root.PP_PROPS;
   const INK = '#120806';
+  // How the main words are drawn: outlined (default) or "boxed" (yellow box per line, for news punch covers).
+  const STYLE = { boxed: false };
   const PALETTES = {
     red: { a: '#B3122B', b: '#CF1C36', hot: '#FFD21F', pop: '#FFC22E' },
     teal: { a: '#064E57', b: '#0B6672', hot: '#FFD21F', pop: '#FFE08A' },
@@ -64,13 +66,21 @@
       c.textAlign = box.al || 'left';
       c.textBaseline = 'alphabetic';
       c.lineJoin = 'round';
-      c.strokeStyle = INK;
-      c.lineWidth = Math.max(14, size * 0.17);
-      c.strokeText(ln, box.x, y + size * 0.04);
-      c.fillStyle = i === 0 ? colours[0] : colours[1];
-      c.fillText(ln, box.x, y);
       const w = c.measureText(ln).width;
       const x0 = box.al === 'center' ? box.x - w / 2 : box.x;
+      if (STYLE.boxed) {
+        // News-alert look: black words on a yellow box with a thick black edge, one box per line.
+        const padX = size * 0.22;
+        K.rr(x0 - padX, y - size * 0.92, w + padX * 2, size * 1.14, size * 0.08, i === 0 ? '#FFD21F' : '#FFFFFF', INK, Math.max(8, size * 0.07));
+        c.fillStyle = INK;
+        c.fillText(ln, box.x, y);
+      } else {
+        c.strokeStyle = INK;
+        c.lineWidth = Math.max(14, size * 0.17);
+        c.strokeText(ln, box.x, y + size * 0.04);
+        c.fillStyle = i === 0 ? colours[0] : colours[1];
+        c.fillText(ln, box.x, y);
+      }
       report.texts.push({ text: ln, size, x0, x1: x0 + w, y0: y - size * 0.85, y1: y + size * 0.3 });
     });
   }
@@ -330,6 +340,7 @@
       const draw = CONCEPTS[data.concept];
       if (!draw) throw new Error(`Unknown thumbnail concept "${data.concept}".`);
       const report = { texts: [], elements: 0, W: K.W, H: K.H };
+      STYLE.boxed = data.style === 'boxed';
       draw(K, data, PALETTES[data.palette] || PALETTES.red, report);
       root.PP_THUMB_REPORT = report;
     }
