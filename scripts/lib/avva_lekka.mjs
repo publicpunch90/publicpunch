@@ -290,6 +290,7 @@ export function buildAvvaEpisode(script = {}, { config = null } = {}) {
         mood,
         expression: expr || '',
         narration: String(turn.line).trim(),
+        ...(Array.isArray(turn.punch) ? { punch: turn.punch } : {}),
         duration_sec: Number(turn.duration_sec) > 0 ? Number(turn.duration_sec) : undefined,
         scene_data: baseData
       };

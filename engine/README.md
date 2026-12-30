@@ -96,7 +96,25 @@ Most published data is English-language. Treat every rule as something to test o
 
 Copy `engine/lang/en.json` to `engine/lang/<code>.json` and replace the word patterns. Without that file, the checks that need words (greetings, turns, comparisons, endings) are skipped.
 
-Set `words_per_minute` from a real recording: spoken words divided by finished minutes. Shorts with several speakers have more gaps, so they can have their own `short_words_per_minute`. Public Punch's 94 comes from one finished Short (87 words in 55.4 seconds).
+Set `words_per_minute` from a real recording: spoken words divided by finished minutes. Shorts with several speakers have more gaps, so they can have their own `short_words_per_minute`. Public Punch's 120 comes from one finished Short (94 words a minute) and the faster voice below.
+
+## Pace
+
+`voice_pace` in your profile sets how fast the video moves, for `short` and `long`:
+
+```json
+"voice_pace": { "short": { "speed": 1.25, "scene_gap": 0.2 }, "long": { "speed": 1.12, "scene_gap": 0.35 } }
+```
+
+`speed` plays the voice faster at the same pitch (0.8 to 1.5). Stored voices are kept as they were made, so changing it uses no voice quota. `scene_gap` is the silence after each scene, in seconds. Without the setting, speed is 1. Your own recording is never sped up.
+
+The picture changes every 2 to 3 seconds in a Short: a wide view, a close view, or a card with 1 to 3 big words at the moment they are spoken. Choose those words with `punch` on a line, copied exactly from it:
+
+```json
+{ "line": "...", "punch": ["972 కోట్లు"] }
+```
+
+Without `punch`, the engine uses the figures in the line. `"punch": []` turns the cards off for that line.
 
 Reports are saved in `output/engine`, which Git ignores.
 

@@ -28,6 +28,8 @@ export function planSfxEvents(scenes = [], { vertical = true } = {}) {
     } else {
       events.push({ sound: 'whoosh', at: Math.max(0, at - 0.12) });
     }
+    // A pop as punch words land, unless the scene's own sound is still playing.
+    for (const p of s.punches || []) if (p > 0.4) events.push({ sound: 'pop', at: at + p });
     at += Number(s.durationSec) || 0;
   });
   return events;

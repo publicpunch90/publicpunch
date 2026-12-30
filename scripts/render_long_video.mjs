@@ -9,6 +9,8 @@ import { findCreatorVoicePath, sanitizeProofScreen } from './lib/creator_authent
 import { sendOpsAlert } from './lib/ops_alert.mjs';
 import { assignScenesForEpisode } from './lib/scene_selector.mjs';
 import { prepareShortScenes } from './lib/short_scenes.mjs';
+import { addShots, longestShot } from './lib/shots.mjs';
+import { voicePace } from '../engine/lib/profile.mjs';
 import { BATCH_BREAK, planVoiceBatches, splitBatchClip } from './lib/voice_batches.mjs';
 import { buildSfxTrack, planSfxEvents } from './lib/sfx.mjs';
 import {
@@ -17,6 +19,7 @@ import {
   expandUnitTimings,
   groupSentencesForSpeech,
   joinMeasuredClips,
+  speedUpClip,
   probeDurationWithFfprobe,
   splitTeluguSentences
 } from './lib/sentence_timing.mjs';
@@ -305,6 +308,8 @@ if (!width || !height) {
   throw new Error(`Invalid --size "${resolvedSize}". Expected WxH (e.g. 1920x1080 or 1080x1920).`);
 }
 
+const PACE = voicePace(height > width ? 'short' : 'long');
+
 const bgDataUri =
   episode.bg_path && fs.existsSync(episode.bg_path)
     ? `data:image/jpeg;base64,${fs.readFileSync(episode.bg_path).toString('base64')}`
@@ -467,16 +472,16 @@ if (creatorVoicePath) {
       }).filter(Boolean);
 
       if (chClips.length === chapterUnits[i].length) {
-        const joined = joinMeasuredClips(chClips, {
+        const joined = joinMeasuredClips(chClips.map((c) => ({ ...c, audioPath: speedUpClip(c.audioPath, PACE.speed, { outDir: ttsOutDir, ffmpegBin }) })), {
           outPath: path.join(ttsOutDir, `ch_${i + 1}_joined.wav`),
-          pauseSec: DEFAULT_SENTENCE_PAUSE_SEC,
+          pauseSec: DEFAULT_SENTENCE_PAUSE_SEC / PACE.speed,
           ffmpegBin,
           ffprobeBin
         });
         if (joined.audioPath && joined.totalDurationSec > 0) {
           audioFile = joined.audioPath;
           sentenceTimings = expandUnitTimings(joined.sentenceTimings);
-          segSec = Math.max(3.0, joined.totalDurationSec + 0.45);
+          segSec = Math.max(PACE.speed > 1 ? 2.2 : 3.0, joined.totalDurationSec + PACE.scene_gap);
         }
       }
     }
@@ -524,6 +529,9 @@ if (VOICES_ONLY) {
 // 1b. Shorts: who speaks in each scene (Avva's mouth moves only on her lines), a cold open
 // built from the cover, and the cover again for a "loop" ending.
 prepareShortScenes(sceneSpecs, episode, { vertical: height > width });
+// 1c. A new picture every 2 to 3 seconds, with the punch words as they are spoken.
+addShots(sceneSpecs, { vertical: height > width });
+console.log(`Pictures: ${sceneSpecs.reduce((n, s) => n + Math.max(1, s.cues.shots.length), 0)} shots, longest ${longestShot(sceneSpecs).toFixed(1)}s, voice speed ${PACE.speed}.`);
 
 // 2. Render each scene to a 30fps MP4 (animated by DEFAULT; legacy HTML slide fallback per scene + Telegram alert!)
 const renderFallbackSlide = async (spec, segOutPath) => {
@@ -653,7 +661,8 @@ if (hasVoiceAudio) {
       planSfxEvents(sceneSpecs.map((sp) => ({
         scene: sp.scene === 'cold_open' ? sp.data?.next_scene : sp.scene,
         durationSec: sp.durationSec,
-        money: /₹|రూపాయ|కోట్లు|లక్ష/u.test(`${sp.data?.prefix || ''} ${sp.data?.unit || ''} ${sp.data?.display || ''}`)
+        money: /₹|రూపాయ|కోట్లు|లక్ష/u.test(`${sp.data?.prefix || ''} ${sp.data?.unit || ''} ${sp.data?.display || ''}`),
+        punches: (sp.cues.shots || []).filter((x) => x.kind === 'punch').map((x) => x.at)
       })), { vertical: height > width }),
       { durationSec: targetDur, outPath: path.join(OUTPUT_DIR, 'sfx_track.wav'), ffmpegBin }
     );

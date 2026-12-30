@@ -31,7 +31,7 @@
     const hasVal = rawVal !== null;
     const prefix = data.prefix ?? '';
     const suffix = data.unit || data.suffix || '';
-    const decimals = Number.isInteger(data.decimals) ? data.decimals : (rawVal !== null && !Number.isInteger(rawVal) ? 2 : 0);
+    const decimals = Number.isInteger(data.decimals) ? data.decimals : (rawVal !== null && !Number.isInteger(rawVal) ? Math.min(2, String(rawVal).split('.')[1]?.length || 0) : 0);
     const title = data.title || data.label || '';
     const subtitle = data.subtitle || data.stat_sub || '';
     const isAvva = Boolean(data.is_avva || String(data.series || '').startsWith('avva_'));
@@ -173,16 +173,16 @@
 
     if (isVert) {
       if (hasText(title)) popWrap(title, safe.cx, 195, 68, PALETTE.gold, p(t, 0.05, 0.45), safe.width, 'center', 'Rama', { maxLines: 2, trackKey: true });
-      drawSideCard(safe.left, 350, safe.width, 410, beforeLabel, beforeVal, beforeSub, PALETTE.road, PALETTE.roadDark, p(t, 0.1, 0.5));
+      drawSideCard(safe.left, 335, safe.width, 350, beforeLabel, beforeVal, beforeSub, PALETTE.road, PALETTE.roadDark, p(t, 0.1, 0.5));
       // Animated downward arrow
       const ak = back(p(t, tAfter - 0.15, tAfter + 0.25));
       if (ak > 0) {
-        at(safe.cx, 835 + Math.sin(t * 5) * 6, () => {
+        at(safe.cx, 745 + Math.sin(t * 5) * 6, () => {
           K.ci(0, 0, 48, PALETTE.gold);
           pa('M0 -22 L0 20 M-18 2 L0 22 L18 2', null, PALETTE.brown, 9);
         }, 0, ak);
       }
-      drawSideCard(safe.left, 910, safe.width, 420, afterLabel, afterVal, afterSub, PALETTE.crimson, PALETTE.crimsonDark, p(t, tAfter, tAfter + 0.45));
+      drawSideCard(safe.left, 805, safe.width, 350, afterLabel, afterVal, afterSub, PALETTE.crimson, PALETTE.crimsonDark, p(t, tAfter, tAfter + 0.45));
     } else {
       if (hasText(title)) popWrap(title, 960, 175, 82, PALETTE.gold, p(t, 0.05, 0.45), 1560, 'center', 'Rama', { maxLines: 2, trackKey: true });
       drawSideCard(120, 290, 740, 620, beforeLabel, beforeVal, beforeSub, PALETTE.road, PALETTE.roadDark, p(t, 0.1, 0.5));
@@ -213,7 +213,8 @@
       if (hasText(title)) popWrap(title, safe.left, 195, 68, PALETTE.gold, p(t, 0.05, 0.45), safe.width, 'left', 'Rama', { maxLines: 2, trackKey: true });
       const trackX = safe.left + 58;
       const topY = 390;
-      const span = Math.max(500, safe.bottom - topY - 140);
+      // The last card stays above the captions.
+      const span = Math.max(500, safe.bottom - topY - 480);
       const step = n > 1 ? span / (n - 1) : 0;
 
       // Vertical rail

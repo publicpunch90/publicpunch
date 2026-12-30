@@ -308,6 +308,11 @@
       "why": "The channel owner's rule, 28 December 2026: casual, easy to say, easy to understand, every sentence powerful. Finds only stock filler phrases; a person must judge the rest.",
       "source": ""
     },
+    "punch_words": {
+      "tier": "observed",
+      "why": "In 16 videos of a large Telugu news channel, the screen showed 1 to 3 words at a time, in step with the voice.",
+      "source": "https://www.youtube.com/@ayejude/shorts"
+    },
     "punch_points": {
       "tier": "observed",
       "why": "On a large Telugu news channel (Aye Jude, 4.2M subscribers), the most watched Shorts in December 2026 explain one story in short numbered points within a minute. Three to five points fit 58 seconds.",

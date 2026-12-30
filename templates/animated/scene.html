@@ -124,6 +124,69 @@ canvas{display:block}
     return 1 + 0.05 * k + 0.022 * sentenceBeat(cues, t);
   };
 
+  /** The shot on screen at time t, from cues.shots. Null when the scene has no shot plan. */
+  function shotAt(cues, t) {
+    let hit = null;
+    for (const s of (cues && Array.isArray(cues.shots) ? cues.shots : [])) if (s.at <= t + 0.001) hit = s;
+    return hit;
+  }
+
+  const TINTS = [['#7A0C1E', '#CF1C36'], ['#0B2A4A', '#17558C'], ['#0C3B3E', '#137C80']];
+
+  /** One to three big words over a darkened scene, stamped in as they are spoken. */
+  function drawPunch(K, shot, t, serious) {
+    const { c, W, H, isVert } = K;
+    const d = t - shot.at;
+    const [dark, light] = serious ? ['#1B2430', '#37474F'] : TINTS[(Number(shot.tint) || 0) % TINTS.length];
+    c.save();
+    c.globalAlpha = 0.93;
+    c.fillStyle = dark;
+    c.fillRect(0, 0, W, H);
+    const cx = isVert ? K.safe.cx : W / 2;
+    const cy = isVert ? H * 0.42 : H * 0.48;
+    c.globalAlpha = 0.5;
+    c.fillStyle = light;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + d * 0.12;
+      c.beginPath();
+      c.moveTo(cx, cy);
+      c.arc(cx, cy, H * 1.2, a, a + Math.PI / 12);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+    // Two rows at most: a figure on top, its unit under it.
+    const words = String(shot.text).trim().split(/\s+/);
+    const rows = words.length === 1 ? words : words.length === 2 ? words : [words[0], words.slice(1).join(' ')];
+    const maxW = isVert ? K.safe.width : W * 0.8;
+    const sizes = rows.map((r) => {
+      let size = r.length <= 3 ? 340 : isVert ? 250 : 260;
+      K.setFont(size, 'Rama');
+      while (size > 80 && c.measureText(r).width > maxW - 40) {
+        size -= 6;
+        K.setFont(size, 'Rama');
+      }
+      return size;
+    });
+    const gaps = sizes.map((s) => s * 1.22);
+    const total = gaps.reduce((a, b) => a + b, 0);
+    const pop = 0.7 + 0.3 * CORE.back(CORE.p(d, 0, 0.2)) + 0.03 * CORE.p(d, 0.2, 2);
+    K.at(cx, cy, () => {
+      let y = -total / 2;
+      rows.forEach((r, i) => {
+        y += gaps[i];
+        K.setFont(sizes[i], 'Rama');
+        c.textAlign = 'center';
+        c.lineJoin = 'round';
+        c.lineWidth = sizes[i] * 0.14;
+        c.strokeStyle = '#120806';
+        c.strokeText(r, 0, y - sizes[i] * 0.24);
+        c.fillStyle = i === 0 ? '#FFD21F' : '#FFFFFF';
+        c.fillText(r, 0, y - sizes[i] * 0.24);
+      });
+    }, -0.035, pop);
+  }
+
   const normText = (s) => String(s || '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
   /** Captions of the sentence being spoken, two lines at a time, in the lower safe area of a Short. */
@@ -207,15 +270,20 @@ canvas{display:block}
     }
 
     const still = (data && data.camera === false) || name === 'channel_cover' || name === 'thumb_concept';
-    const z = still ? 1 : window.cameraScale(t, dur, cues);
+    const shot = still ? null : shotAt(cues, t);
+    // A close shot crops only the margins: every word inside the safe area stays in the picture.
+    const near = shot && shot.kind === 'close' ? (state.height > state.width ? 1.18 : 1.05) : 1;
+    const z = still ? 1 : shot ? near * (1 + 0.012 * Math.min(3, t - shot.at)) : window.cameraScale(t, dur, cues);
     const sw = state.width / z;
     const sh = state.height / z;
+    const pull = near > 1 && state.height > state.width ? 0.24 : 0.5;
     // Serious mood is muted once per frame, on the copy, instead of on every drawing call.
     if (isSerious) ctx.filter = 'saturate(0.38) brightness(0.92)';
-    ctx.drawImage(layer, (state.width - sw) / 2, (state.height - sh) * 0.42, sw, sh, 0, 0, state.width, state.height);
+    ctx.drawImage(layer, (state.width - sw) * pull, (state.height - sh) * (near > 1 ? 0.12 : 0.42), sw, sh, 0, 0, state.width, state.height);
     ctx.filter = 'none';
 
     const top = CORE.createDrawKit(ctx, state.width, state.height, null);
+    if (shot && shot.kind === 'punch') drawPunch(top, shot, t, isSerious);
     if (!still) drawCaptions(top, t, data || {}, cues || {});
     if (state.showProgress) {
       top.drawProgressBar(dur > 0 ? t / dur : 0, isSerious ? '#90A4AE' : undefined);
