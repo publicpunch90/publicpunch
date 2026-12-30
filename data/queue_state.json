@@ -93,11 +93,6 @@
       }
     }
   },
-  "skipped": {
-    "avva_18_hnss_canal": {
-      "reason": "source_mismatch: Source verification failed for 1 claim(s): #5 (source page fetched but number+context proximity did not support claim)",
-      "skipped_at": "2026-12-30T15:13:51.557Z"
-    }
-  },
+  "skipped": {},
   "lastUpdated": "2026-12-30T15:18:06.108Z"
 }
