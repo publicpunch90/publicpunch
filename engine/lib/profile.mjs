@@ -44,3 +44,19 @@ export function loadProfile(profilePath = PROFILE_PATH) {
   if (errors.length) throw new Error(`Channel profile has problems:\n- ${errors.join('\n- ')}`);
   return profile;
 }
+
+/** How fast the finished voice runs, and the gap after each scene. A missing or unreadable profile changes nothing. */
+export function voicePace(type = 'short', profile = null) {
+  const plain = { speed: 1, scene_gap: 0.45 };
+  try {
+    const set = (profile || JSON.parse(fs.readFileSync(PROFILE_PATH, 'utf-8'))).voice_pace?.[type] || {};
+    const speed = Number(set.speed);
+    const gap = Number(set.scene_gap);
+    return {
+      speed: speed >= 0.8 && speed <= 1.5 ? speed : plain.speed,
+      scene_gap: gap >= 0.1 && gap <= 1 ? gap : plain.scene_gap
+    };
+  } catch {
+    return plain;
+  }
+}

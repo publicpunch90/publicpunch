@@ -6,6 +6,7 @@
   "script_regex": "[\\u0B80-\\u0BFF]",
   "promise": "One sentence: what a viewer gets here that they get nowhere else.",
   "words_per_minute": 120,
+  "voice_pace": { "short": { "speed": 1, "scene_gap": 0.45 }, "long": { "speed": 1, "scene_gap": 0.45 } },
   "short_seconds": { "min": 25, "max": 58 },
   "long_minutes_min": 8,
   "region_tags": ["Tamil Nadu"],

@@ -1,3 +1,4 @@
+import { punchWordCount } from '../../scripts/lib/shots.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { formalWords, loadLanguage } from './language.mjs';
@@ -44,6 +45,7 @@ export function beatsOf(script = {}) {
     line: String(b.line || b.narration || '').trim(),
     text: String(b.on_screen_text || '').trim(),
     scene: String(b.scene || b.visual || ''),
+    punch: Array.isArray(b.punch) ? b.punch.map(String) : [],
     proof: PROOF_SCENES.has(b.scene) || Boolean(b.proof_screen)
   }));
 }
@@ -198,6 +200,9 @@ export function checkScript(script, profile, { others = [], voiceDir = path.reso
   add('own_voice', 'improve', voice, `No human recording at assets/voice/${script.id}.mp3. The renderer reads mp3 only.`);
 
   add('ending_question', 'improve', /\?|కామెంట్|comment/iu.test(last), 'End on one question viewers can answer from their own life.');
+
+  const badPunch = beats.flatMap((b) => b.punch.filter((p) => !p.trim() || punchWordCount(p) > 3 || !b.line.includes(p.trim())));
+  add('punch_words', 'fix', !badPunch.length, `Punch words must be 1 to 3 words, copied exactly from the spoken line: ${badPunch.map((p) => `"${p}"`).join(', ')}.`);
 
   if (!isLong && script.series === 'avva_punch') {
     const points = beats.filter((b) => b.scene === 'punch_point').length;

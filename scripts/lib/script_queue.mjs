@@ -999,6 +999,7 @@ export function buildEpisodeFromQueuedScript(script, { myView = { mode: 'none' }
     chart_bars: Array.isArray(scene.chart_bars) ? scene.chart_bars : [],
     proof_screen: scene.proof_screen ? sanitizeProofScreen(scene.proof_screen) : undefined,
     visual: scene.visual || '',
+    ...(Array.isArray(scene.punch) ? { punch: scene.punch } : {}),
     narration: String(scene.narration || '') // NEVER rewritten!
   }));
 

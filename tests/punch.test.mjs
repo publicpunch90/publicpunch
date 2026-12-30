@@ -23,7 +23,7 @@ test('a news punch Short passes its checks, and each punch rule stops a broken o
 });
 
 test('a news punch opens within 2 seconds, other Avva Shorts within 3', () => {
-  const slow = { ...canal, dialogue: [{ ...canal.dialogue[0], line: 'అదే కాలువ అదే పని, ఖర్చు మాత్రం ఎక్కువ!' }, ...canal.dialogue.slice(1)] };
+  const slow = { ...canal, dialogue: [{ ...canal.dialogue[0], line: 'అదే కాలువ అదే పాత పని, ఖర్చు మాత్రం ఎక్కువ!' }, ...canal.dialogue.slice(1)] };
   assert.ok(failed(slow).includes('fix:first_sentence'));
   assert.ok(!failed({ ...slow, series: 'avva_lekka' }).includes('fix:first_sentence'));
 });
