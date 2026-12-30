@@ -1,0 +1,750 @@
+{
+  "id": "long_bhoodan_evari_bhoomi",
+  "type": "long",
+  "format": "explainer",
+  "mood": "normal",
+  "evergreen": true,
+  "topic": "bhoodan",
+  "publish_date": "2027-01-09",
+  "expires_on": "2027-02-28",
+  "district_te": "యాదాద్రి భువనగిరి",
+  "series_badge": "మన భూమి కథ",
+  "title": "పేదలకి ఇచ్చిన భూమి.. 72 వేల ఎకరాలు మాయం! | భూదాన్ కథ",
+  "thumbnail_text": "72 వేల\nఎకరాలు మాయం!",
+  "cover": {
+    "top": "పేదల భూమి..",
+    "prop": "question",
+    "expression": "shocked",
+    "concept": "object",
+    "object": "land_plot",
+    "big": "72 వేల\nఎకరాలు మాయం!",
+    "palette": "red"
+  },
+  "title_en": "Land given to the poor: 72,000 acres gone. The Bhoodan story",
+  "search_terms": [
+    "భూదాన్ భూములు",
+    "Bhoodan land Telangana",
+    "plot buying tips Telugu"
+  ],
+  "hashtags": [
+    "#Bhoodan",
+    "#Pochampally"
+  ],
+  "summary": "1951లో పోచంపల్లిలో మొదలైన భూదానం ఇవాళ ఎక్కడ ఉంది? ప్లాట్ కొనే ముందు చూడాల్సిన ఐదు విషయాలు కూడా ఉన్నాయి.",
+  "summary_en": "Where is the land given to the poor since Pochampally in 1951? Plus five checks before you buy a plot.",
+  "closing_question": "మీ ఊళ్లో భూదాన్ భూమి ఉందా? ఊరి పేరు కామెంట్‌లో రాయండి.",
+  "facts_as_of": "30 డిసెంబర్ 2026",
+  "cover_options": [
+    {
+      "concept": "number",
+      "big": "80 అడిగితే\n100 ఇచ్చాడు!",
+      "palette": "amber",
+      "expression": "proud"
+    },
+    {
+      "concept": "document",
+      "big": "కొనే ముందు\n5 చెక్స్!",
+      "palette": "navy"
+    }
+  ],
+  "shorts": [
+    {
+      "hook": "80 ఎకరాలు అడిగితే వంద ఇచ్చాడు!",
+      "point": "1951లో పోచంపల్లిలో భూదానం అలా మొదలైంది."
+    },
+    {
+      "hook": "ప్లాట్ కొనే ముందు ఆగండి!",
+      "point": "సర్వే నంబర్, నిషేధిత లిస్ట్, పాత పహాణీ, లింక్ డాక్యుమెంట్లు, మీ లాయర్."
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "each",
+      "value": 2,
+      "label": "40 కుటుంబాలకి 80 ఎకరాలు: ఇంటికి రెండు ఎకరాలు"
+    }
+  ],
+  "claims": [
+    {
+      "text": "40 కుటుంబాల కోసం 80 ఎకరాలు అడిగారు. సగం నీళ్లున్నది, సగం నీళ్లు లేనిది. ఇంటికి రెండు ఎకరాలు.",
+      "source_url": "https://www.mkgandhi.org/vinoba/bhoodan.htm",
+      "source_quote": "eighty acres of land, forty wet, forty dry",
+      "value": "eighty",
+      "context_keywords": [
+        "acres",
+        "families"
+      ]
+    },
+    {
+      "text": "వెదిరె రామచంద్రారెడ్డి 100 ఎకరాలు ఇస్తానన్నారు.",
+      "source_url": "https://www.mkgandhi.org/vinoba/bhoodan.htm",
+      "source_quote": "I will give you 100 acres for these people.",
+      "value": "100",
+      "context_keywords": [
+        "acres"
+      ]
+    },
+    {
+      "text": "1951 ఏప్రిల్ 18న వినోబా భావే పోచంపల్లి వచ్చారు.",
+      "source_url": "https://www.mkgandhi.org/vinoba/bhoodan.htm",
+      "source_quote": "On April 18th 1951",
+      "value": "1951",
+      "context_keywords": [
+        "april"
+      ]
+    },
+    {
+      "text": "వినోబా నడుచుకుంటూ వెళ్లారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Bhoodan_movement",
+      "source_quote": "crossed India on foot"
+    },
+    {
+      "text": "దేశమంతా కలిపి 40 లక్షల ఎకరాలు దానంగా వచ్చాయి.",
+      "source_url": "https://www.mkgandhi.org/vinoba/bhoodan.htm",
+      "source_quote": "a total of four million acres of land",
+      "value": "four million",
+      "context_keywords": [
+        "acres",
+        "land"
+      ]
+    },
+    {
+      "text": "నిజాం 14 వేల ఎకరాలు ఇచ్చారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Bhoodan_movement",
+      "source_quote": "donated 14,000 acres",
+      "value": "14,000",
+      "context_keywords": [
+        "acres"
+      ]
+    },
+    {
+      "text": "పోచంపల్లిని భూదాన్ పోచంపల్లి అంటారు.",
+      "source_url": "https://en.wikipedia.org/wiki/Bhoodan_Pochampally",
+      "source_quote": "Bhoodan Pochampally"
+    },
+    {
+      "text": "దానపత్రం రామచంద్రారెడ్డి తన చేతితో రాశారని కథనం. అర్హులైన పేదలకి ఇవ్వమని అందులో ఉంది.",
+      "source_url": "https://www.sakshipost.com/news/telangana/bhoodan-75-dream-fulfilled-or-shattered-478871",
+      "source_quote": "written in English in his own hand"
+    },
+    {
+      "text": "మొదటి 40 కుటుంబాలకి ఇచ్చిన భూమిలో ఎక్కువ భాగం ఇంకా వాళ్ల దగ్గరే ఉంది. 75 ఏళ్లు.",
+      "source_url": "https://www.sakshipost.com/news/telangana/bhoodan-75-dream-fulfilled-or-shattered-478871",
+      "source_quote": "most of the land given to the original 40 Dalit families",
+      "value": "40",
+      "context_keywords": [
+        "families",
+        "land"
+      ]
+    },
+    {
+      "text": "తెలంగాణలో దానంగా వచ్చింది 1,66,529 ఎకరాలు (లక్షా 66 వేలు, 1.66 లక్షలు).",
+      "source_url": "https://www.sakshipost.com/news/telangana/bhoodan-75-dream-fulfilled-or-shattered-478871",
+      "source_quote": "1,66,529 acres were donated across Telangana for the poor",
+      "value": "1,66,529",
+      "context_keywords": [
+        "acres",
+        "donated"
+      ]
+    },
+    {
+      "text": "తెలంగాణలో పంచకుండా మిగిలింది 75,182 ఎకరాలు (75 వేలు).",
+      "source_url": "https://www.sakshipost.com/news/telangana/bhoodan-75-dream-fulfilled-or-shattered-478871",
+      "source_quote": "75,182 acres had not been distributed for various reasons",
+      "value": "75,182",
+      "context_keywords": [
+        "acres",
+        "distributed"
+      ]
+    },
+    {
+      "text": "భూదాన్ భూమి పిల్లలకి వెళ్తుంది, కానీ అమ్మకూడదు. 1965 రూల్స్.",
+      "source_url": "https://www.courtkutchehry.com/bare-acts/andhra-pradesh-bhoodan-and-gramdan-rules-1965",
+      "source_quote": "Land assigned shall be heritable but not alienable"
+    },
+    {
+      "text": "ఆ భూమిని అమ్మే హక్కు లేదు.",
+      "source_url": "https://en.wikipedia.org/wiki/Bhoodan_movement",
+      "source_quote": "had no right to sell the land"
+    },
+    {
+      "text": "ఉమ్మడి రాష్ట్రంలో కమిటీ అంచనా ప్రకారం 72 వేల ఎకరాలు మాయమయ్యాయి, ఆక్రమణలో ఉన్నాయి.",
+      "source_url": "https://deccanchronicle.com/nation/current-affairs/010617/andhra-pradesh-telangana-clueless-on-rs-7200-crore-lands.html",
+      "source_quote": "estimated that about 72,000 acres of land had",
+      "value": "72,000",
+      "context_keywords": [
+        "acres",
+        "land"
+      ]
+    },
+    {
+      "type": "derived",
+      "text": "ఇంటికి 2 ఎకరాల చొప్పున 72 వేల ఎకరాలు 36 వేల కుటుంబాల భూమి.",
+      "formula": "land/each",
+      "inputs": {
+        "land": 72000,
+        "each": 2
+      },
+      "rounding": "round",
+      "value": 36000
+    },
+    {
+      "text": "2017లో ఒక అధికారి ప్రకారం 10,081 ఎకరాలు (10 వేలు) ఇంకా గుర్తించలేదు.",
+      "source_url": "https://deccanchronicle.com/nation/current-affairs/010617/andhra-pradesh-telangana-clueless-on-rs-7200-crore-lands.html",
+      "source_quote": "About 10,081 acres of Bhoodan land is yet to be identified",
+      "value": "10,081",
+      "context_keywords": [
+        "acres",
+        "identified"
+      ]
+    },
+    {
+      "text": "2026 ఫిబ్రవరి 24న వెలుగుమట్లలో కూల్చివేతలు. కలెక్టర్ పూర్తిగా చట్టప్రకారమే అన్నారు, అర్హులకి న్యాయం చేస్తామన్నారు.",
+      "source_url": "https://telanganatoday.com/demolitions-in-velugumatla-bhoodan-lands-completely-legal-district-collector",
+      "source_quote": "would take appropriate steps to provide justice to the deserving families"
+    },
+    {
+      "text": "వెలుగుమట్లలో వినోబా కాలనీ. వందల (దాదాపు 700) ఇళ్లు కూల్చారు.",
+      "source_url": "https://www.thenewsminute.com/telangana/velugumatla-demolition-victims-demand-telangana-govt-rebuild-their-homes-revoke-cases",
+      "source_quote": "Vinoba colony",
+      "value": "700",
+      "context_keywords": [
+        "houses",
+        "february"
+      ]
+    },
+    {
+      "text": "2014లో భూదాన్ బోర్డు ఇళ్ల స్థలాలు ఇచ్చిందని కథనం.",
+      "source_url": "https://thesouthfirst.com/topstory/velugumatla-demolition-darkness-in-a-village-named-light/",
+      "source_quote": "100 square yards each as house sites",
+      "value": "2014",
+      "context_keywords": [
+        "board",
+        "bhoodan"
+      ]
+    },
+    {
+      "text": "2025 డిసెంబర్‌లో సుప్రీంకోర్టు నాగారం పిటిషన్ కొట్టేసింది.",
+      "source_url": "https://www.deccanchronicle.com/nation/nagaram-land-dispute-ends-supreme-court-upholds-telangana-high-court-verdict-on-bhoodan-plots-1924208",
+      "source_quote": "dismissing a petition concerning a land dispute over alleged Bhoodan lands"
+    },
+    {
+      "text": "2015లో తెలంగాణ భూదాన్ బోర్డుని రద్దు చేశారు.",
+      "source_url": "https://telanganatoday.com/telangana-hc-hears-pil-seeking-reconstitution-of-bhoodan-board",
+      "source_quote": "May 13, 2015",
+      "value": "2015",
+      "context_keywords": [
+        "board",
+        "dissolved"
+      ]
+    },
+    {
+      "text": "2026 నవంబర్‌లో హైకోర్టులో పిటిషన్: బోర్డు మళ్లీ పెట్టాలి, జిల్లాల వారీగా భూముల లెక్క తీయాలి.",
+      "source_url": "https://telanganatoday.com/telangana-hc-hears-pil-seeking-reconstitution-of-bhoodan-board",
+      "source_quote": "district-wise inventory of Bhoodan lands"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "80 అడిగితే 100",
+      "narration": "ఒకాయన 80 ఎకరాలు అడిగాడు. ఇంకొకాయన లేచాడు. వంద తీసుకోండి అన్నాడు! గొడవ లేదు. కోర్టు లేదు. ఇది మన పోచంపల్లిలో జరిగింది.",
+      "on_screen_text": "80 అడిగితే ఎంత ఇచ్చాడు?",
+      "visual": "80 అడిగితే ఎంత ఇచ్చాడు?",
+      "scene": "before_after",
+      "character": "farmer",
+      "scene_data": {
+        "title": "80 అడిగితే ఎంత ఇచ్చాడు?",
+        "character": "farmer",
+        "before_label": "అడిగింది",
+        "before_value": "80 ఎకరాలు",
+        "before_sub": "40 కుటుంబాల కోసం",
+        "after_label": "ఇచ్చింది",
+        "after_value": "100 ఎకరాలు",
+        "after_sub": "అక్కడికక్కడే"
+      }
+    },
+    {
+      "title": "పంచని భూమి",
+      "narration": "అలా మొదలైంది, పేదల కోసం భూదానం. మరి ఇవాళ? ఒక లెక్క చూస్తే, తెలంగాణలో 75 వేల ఎకరాలు పంచనే లేదు! భూమి పేదల పేరు మీద వచ్చింది. పేదల దగ్గరికి మాత్రం రాలేదు.",
+      "on_screen_text": "పేదలకి పంచని భూమి",
+      "visual": "పేదలకి పంచని భూమి",
+      "scene": "big_number",
+      "character": "officer",
+      "scene_data": {
+        "title": "పేదలకి పంచని భూమి",
+        "character": "officer",
+        "value": 75,
+        "prefix": "",
+        "unit": " వేల ఎకరాలు",
+        "subtitle": "తెలంగాణ లెక్క"
+      }
+    },
+    {
+      "title": "మూడు ప్రశ్నలు",
+      "narration": "మూడు ప్రశ్నలు. ఆ భూమి ఎవరు ఇచ్చారు? ఎక్కడికి పోయింది? మీరు కొనే ప్లాట్ కింద, అదే ఉంటే? చివర్లో ఐదు చెక్స్ చెప్తాను. డబ్బు కట్టే ముందు, అవి చూడండి.",
+      "on_screen_text": "ఈ వీడియోలో మూడు ప్రశ్నలు",
+      "visual": "ఈ వీడియోలో మూడు ప్రశ్నలు",
+      "scene": "checklist",
+      "character": "student",
+      "scene_data": {
+        "title": "ఈ వీడియోలో మూడు ప్రశ్నలు",
+        "character": "student",
+        "items": [
+          {
+            "text": "ఎవరు ఇచ్చారు?"
+          },
+          {
+            "text": "ఎక్కడికి పోయింది?"
+          },
+          {
+            "text": "మీ ప్లాట్ కింద ఉంటే?"
+          }
+        ]
+      }
+    },
+    {
+      "title": "నడిచి వచ్చిన మనిషి",
+      "narration": "పాయింట్ వన్. ఆ రోజు ఏం జరిగింది? 1951 ఏప్రిల్ 18. నల్లగొండ జిల్లా, పోచంపల్లి. వినోబా భావే వచ్చారు. గాంధీ గారి శిష్యుడు. కారులో కాదు. నడుచుకుంటూ!",
+      "on_screen_text": "1951 ఏప్రిల్ 18, పోచంపల్లి",
+      "visual": "1951 ఏప్రిల్ 18, పోచంపల్లి",
+      "scene": "quote_card",
+      "character": "officer",
+      "scene_data": {
+        "title": "1951 ఏప్రిల్ 18, పోచంపల్లి",
+        "character": "officer",
+        "quote": "కారులో కాదు, నడుచుకుంటూ!",
+        "speaker": "వినోబా భావే",
+        "role_label": "1951 ఏప్రిల్ 18"
+      }
+    },
+    {
+      "title": "మీకేం కావాలి?",
+      "narration": "ఊళ్లో పేదవాళ్లని కలిశారు. మీకేం కావాలి అని అడిగారు. వాళ్లు డబ్బు అడగలేదు. భూమి అడిగారు! ఎంత? 40 కుటుంబాలకి, 80 ఎకరాలు.",
+      "on_screen_text": "పేదవాళ్లు ఏం అడిగారు?",
+      "visual": "పేదవాళ్లు ఏం అడిగారు?",
+      "scene": "question_answer",
+      "character": "homemaker",
+      "scene_data": {
+        "title": "పేదవాళ్లు ఏం అడిగారు?",
+        "character": "homemaker",
+        "question": "మీకేం కావాలి?",
+        "answer": "40 కుటుంబాలకి 80 ఎకరాలు"
+      }
+    },
+    {
+      "title": "ఇంటికి రెండు ఎకరాలు",
+      "narration": "లెక్క చూడండి. ఇంటికి రెండు ఎకరాలు. ఒకటి నీళ్లున్నది. ఒకటి నీళ్లు లేనిది. అత్యాశ లేదు. సొంత పొలంలో తల ఎత్తుకుని బతకాలి. అంతే!",
+      "on_screen_text": "ఇంటికి రెండు ఎకరాలు చాలు",
+      "visual": "ఇంటికి రెండు ఎకరాలు చాలు",
+      "scene": "before_after",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఇంటికి రెండు ఎకరాలు చాలు",
+        "character": "farmer",
+        "before_label": "ఒక ఎకరం",
+        "before_value": "నీళ్లున్నది",
+        "before_sub": "వరి కోసం",
+        "after_label": "ఇంకో ఎకరం",
+        "after_value": "నీళ్లు లేనిది",
+        "after_sub": "మెట్ట పంట కోసం"
+      }
+    },
+    {
+      "title": "లేచిన భూస్వామి",
+      "narration": "వినోబా చేతిలో భూమి లేదు. అక్కడున్న జనాన్నే అడిగారు. మీలో ఎవరైనా ఇస్తారా? ఒక భూస్వామి లేచాడు. వెదిరె రామచంద్రారెడ్డి. వంద ఎకరాలు ఇస్తాను అన్నాడు!",
+      "on_screen_text": "ఆ రోజు లేచింది ఎవరు?",
+      "visual": "ఆ రోజు లేచింది ఎవరు?",
+      "scene": "quote_card",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఆ రోజు లేచింది ఎవరు?",
+        "character": "farmer",
+        "quote": "వంద ఎకరాలు ఇస్తాను!",
+        "speaker": "వెదిరె రామచంద్రారెడ్డి",
+        "role_label": "పోచంపల్లి, 1951"
+      }
+    },
+    {
+      "title": "ఆ ఒక్క కాగితం",
+      "narration": "ఎవరూ బెదిరించలేదు. అడిగారు, ఇచ్చారు! దానపత్రం కూడా, ఆయనే చేతితో రాశారని ఒక కథనం. ఈ కాగితం గుర్తు పెట్టుకోండి. మిగతా కథంతా, దాని చుట్టూనే!",
+      "on_screen_text": "మొదటి దానానికి కాగితం ఉంది",
+      "visual": "మొదటి దానానికి కాగితం ఉంది",
+      "scene": "document_check",
+      "character": "officer",
+      "scene_data": {
+        "title": "మొదటి దానానికి కాగితం ఉంది",
+        "character": "officer",
+        "doc_header": "దానపత్రం",
+        "subtitle": "సొంత చేతిరాత",
+        "lines": [
+          "ఇచ్చింది: 100 ఎకరాలు",
+          "ఎవరికి: అర్హులైన పేదలకి"
+        ],
+        "stamp_text": "కాగితం ఉంది",
+        "stamp_ok": true
+      }
+    },
+    {
+      "title": "దేశమంతా పాకింది",
+      "narration": "ఒక ఊరి దానం, దేశమంతా పాకింది. మొత్తం 40 లక్షల ఎకరాలు వచ్చాయని లెక్క! నిజాం కూడా 14 వేల ఎకరాలు ఇచ్చారు. ఊరి పేరే మారిపోయింది. భూదాన్ పోచంపల్లి!",
+      "on_screen_text": "దేశమంతా వచ్చిన దానం",
+      "visual": "దేశమంతా వచ్చిన దానం",
+      "scene": "big_number",
+      "character": "student",
+      "scene_data": {
+        "title": "దేశమంతా వచ్చిన దానం",
+        "character": "student",
+        "value": 40,
+        "prefix": "",
+        "unit": " లక్షల ఎకరాలు",
+        "subtitle": "ఒక ఊరితో మొదలై"
+      }
+    },
+    {
+      "title": "ఆ 40 కుటుంబాలు",
+      "narration": "మరి ఆ మొదటి 40 కుటుంబాలు? వాళ్లకి ఇచ్చిన భూమిలో ఎక్కువ భాగం, ఇంకా వాళ్ల దగ్గరే ఉందట. 75 ఏళ్ల తర్వాత కూడా! అంటే ఐడియా ఫెయిల్ కాలేదు. మరి ఎక్కడ తప్పింది?",
+      "on_screen_text": "ఐడియా ఫెయిల్ అయ్యిందా?",
+      "visual": "ఐడియా ఫెయిల్ అయ్యిందా?",
+      "scene": "myth_vs_fact",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఐడియా ఫెయిల్ అయ్యిందా?",
+        "character": "farmer",
+        "myth_label": "అనుకునేది",
+        "fact_label": "నిజం",
+        "myth": "ఐడియా ఫెయిల్",
+        "fact": "మొదటి ఊళ్లో నిలబడింది"
+      }
+    },
+    {
+      "title": "మాట చాలు, కాగితం చాలదు",
+      "narration": "పాయింట్ టూ. భూమి ఎక్కడికి పోయింది? ఇవ్వడానికి ఒక్క మాట చాలు. కాపాడాలంటే? కొలవాలి. హద్దు వెయ్యాలి. పేరు రాయాలి. ఆ కాగితం దాచాలి. మనం అక్కడే ఓడిపోయాం!",
+      "on_screen_text": "భూమిని కాపాడాలంటే?",
+      "visual": "భూమిని కాపాడాలంటే?",
+      "scene": "step_by_step",
+      "character": "officer",
+      "scene_data": {
+        "title": "భూమిని కాపాడాలంటే?",
+        "character": "officer",
+        "steps": [
+          "కొలవాలి",
+          "హద్దు వెయ్యాలి",
+          "పేరు రాయాలి",
+          "కాగితం దాచాలి"
+        ]
+      }
+    },
+    {
+      "title": "అమ్మకూడదు",
+      "narration": "1965లో రూల్స్ వచ్చాయి. ఆ భూమి పిల్లలకి వెళ్తుంది. కానీ అమ్మకూడదు! మళ్లీ చెప్తున్నా. పిల్లలకి ఇవ్వొచ్చు. బయటివాళ్లకి అమ్మకూడదు!",
+      "on_screen_text": "భూదాన్ భూమి రూల్",
+      "visual": "భూదాన్ భూమి రూల్",
+      "scene": "document_check",
+      "character": "officer",
+      "scene_data": {
+        "title": "భూదాన్ భూమి రూల్",
+        "character": "officer",
+        "doc_header": "భూదాన్ రూల్స్",
+        "subtitle": "1965",
+        "lines": [
+          "పిల్లలకి వెళ్తుంది",
+          "అమ్మకూడదు"
+        ],
+        "stamp_text": "అమ్మకూడదు",
+        "stamp_ok": false
+      }
+    },
+    {
+      "title": "వచ్చింది ఎంత, మిగిలింది ఎంత",
+      "narration": "తెలంగాణలో దానంగా వచ్చింది, లక్షా 66 వేల ఎకరాలు. పంచకుండా మిగిలింది, 75 వేలు. అంటే దాదాపు సగం! పేదల కోసం ఇచ్చిన భూమి, ఫైల్ దాటి బయటికి రాలేదు.",
+      "on_screen_text": "తెలంగాణ భూదాన్ లెక్క",
+      "visual": "తెలంగాణ భూదాన్ లెక్క",
+      "scene": "bar_race",
+      "character": "student",
+      "scene_data": {
+        "title": "తెలంగాణ భూదాన్ లెక్క",
+        "character": "student",
+        "bars": [
+          {
+            "label": "దానంగా వచ్చింది",
+            "value": 166529,
+            "display": "1.66 లక్షల ఎకరాలు"
+          },
+          {
+            "label": "పంచకుండా మిగిలింది",
+            "value": 75182,
+            "display": "75 వేల ఎకరాలు"
+          }
+        ]
+      }
+    },
+    {
+      "title": "72 వేల ఎకరాలు మాయం",
+      "narration": "ఇంకా పెద్ద షాక్ వినండి. ఉమ్మడి రాష్ట్రంలో ఒక కమిటీ వేశారు. వాళ్ల అంచనా, 72 వేల ఎకరాలు మాయం! ఇంటికి రెండు ఎకరాలు ఇస్తే, 36 వేల కుటుంబాల భూమి! భూమికి కాళ్లు లేవు. మరి ఎలా నడిచింది?",
+      "on_screen_text": "మాయమైన భూమి, కమిటీ అంచనా",
+      "visual": "మాయమైన భూమి, కమిటీ అంచనా",
+      "scene": "big_number",
+      "character": "farmer",
+      "scene_data": {
+        "title": "మాయమైన భూమి, కమిటీ అంచనా",
+        "character": "farmer",
+        "value": 72,
+        "prefix": "",
+        "unit": " వేల ఎకరాలు",
+        "subtitle": "ఉమ్మడి రాష్ట్రం లెక్క"
+      }
+    },
+    {
+      "title": "ఎక్కడ ఉందో తెలీదు",
+      "narration": "2017లో, ఒక అధికారి ఇంకో మాట చెప్పారు. 10 వేల ఎకరాలు, ఎక్కడ ఉన్నాయో ఇంకా గుర్తించలేదట! ఇంటి తాళం పోతేనే, ఇల్లంతా వెతుకుతాం. ఇక్కడ పోయింది, ఊళ్లంత భూమి!",
+      "on_screen_text": "ఎక్కడ ఉందో తెలియని భూమి",
+      "visual": "ఎక్కడ ఉందో తెలియని భూమి",
+      "scene": "question_answer",
+      "character": "homemaker",
+      "scene_data": {
+        "title": "ఎక్కడ ఉందో తెలియని భూమి",
+        "character": "homemaker",
+        "question": "10 వేల ఎకరాలు ఎక్కడ?",
+        "answer": "ఇంకా గుర్తించలేదు (2017)"
+      }
+    },
+    {
+      "title": "ఎకరం నుంచి గజం",
+      "narration": "ఎందుకింత గొడవ? అప్పుడు అది ఊరి బయట నేల. తర్వాత ఊళ్లు పెరిగాయి. రోడ్లు వచ్చాయి. ఎకరాల్లో ఇచ్చిన భూమిని, ఇప్పుడు గజాల్లో అమ్ముతున్నారు. రేటు పెరిగింది. ఆశ కూడా పెరిగింది!",
+      "on_screen_text": "భూమి అదే, కొలత మారింది",
+      "visual": "భూమి అదే, కొలత మారింది",
+      "scene": "before_after",
+      "character": "shopkeeper",
+      "scene_data": {
+        "title": "భూమి అదే, కొలత మారింది",
+        "character": "shopkeeper",
+        "before_label": "అప్పుడు",
+        "before_value": "ఎకరాలు",
+        "before_sub": "దానం ఇచ్చారు",
+        "after_label": "ఇప్పుడు",
+        "after_value": "గజాలు",
+        "after_sub": "ప్లాట్లు అమ్ముతున్నారు"
+      }
+    },
+    {
+      "title": "వినోబా కాలనీ",
+      "narration": "పాయింట్ త్రీ. ఈ దెబ్బ ఎవరికి తగులుతోంది? 2026 ఫిబ్రవరి 24. ఖమ్మం పక్కన, వెలుగుమట్ల. వందల ఇళ్లు కూల్చేశారు. ఆ కాలనీ పేరు తెలుసా? వినోబా కాలనీ!",
+      "on_screen_text": "2026 ఫిబ్రవరి 24, వెలుగుమట్ల",
+      "visual": "2026 ఫిబ్రవరి 24, వెలుగుమట్ల",
+      "scene": "timeline",
+      "character": "officer",
+      "scene_data": {
+        "title": "2026 ఫిబ్రవరి 24, వెలుగుమట్ల",
+        "character": "officer",
+        "events": [
+          {
+            "label": "1951",
+            "title": "వినోబా భూదానం మొదలు"
+          },
+          {
+            "label": "2014",
+            "title": "ఇళ్ల స్థలాలు ఇచ్చారని కథనం"
+          },
+          {
+            "label": "2026",
+            "title": "వినోబా కాలనీ కూల్చివేత"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ఇద్దరి మాట",
+      "narration": "2014లో భూదాన్ బోర్డే, అక్కడ స్థలాలు ఇచ్చిందని ఒక కథనం. కలెక్టర్ మాట వేరు. కూల్చివేత పూర్తిగా చట్టప్రకారమే అన్నారు. అర్హులకి న్యాయం చేస్తామని కూడా చెప్పారు. ఎవరిది కరెక్ట్? అది కోర్టులు తేల్చాలి.",
+      "on_screen_text": "రెండు వైపుల మాట",
+      "visual": "రెండు వైపుల మాట",
+      "scene": "before_after",
+      "character": "officer",
+      "scene_data": {
+        "title": "రెండు వైపుల మాట",
+        "character": "officer",
+        "before_label": "ఒక కథనం",
+        "before_value": "బోర్డే ఇచ్చింది",
+        "before_sub": "2014లో స్థలాలు",
+        "after_label": "కలెక్టర్ మాట",
+        "after_value": "చట్టప్రకారమే",
+        "after_sub": "అర్హులకి న్యాయం చేస్తాం"
+      }
+    },
+    {
+      "title": "ఏ కాగితాన్ని నమ్మాలి?",
+      "narration": "కానీ ఒక ప్రశ్న మిగిలింది. బోర్డు కాగితం ఇచ్చిందంటారు. ఇల్లు మాత్రం నిలవలేదు. మరి పేదవాడు, ఏ కాగితాన్ని నమ్మాలి?",
+      "on_screen_text": "ఏ కాగితాన్ని నమ్మాలి?",
+      "visual": "ఏ కాగితాన్ని నమ్మాలి?",
+      "scene": "quote_card",
+      "character": "granny",
+      "scene_data": {
+        "title": "ఏ కాగితాన్ని నమ్మాలి?",
+        "character": "granny",
+        "quote": "ఏ కాగితాన్ని నమ్మాలి?",
+        "speaker": "ఇల్లు పోయినవాళ్ల ప్రశ్న",
+        "role_label": ""
+      }
+    },
+    {
+      "title": "ప్రతి ఆరోపణ నిజం కాదు",
+      "narration": "ఆగండి. ఇంకో వైపు కూడా చూడాలి. ప్రతి ఆరోపణ నిజం కాదు! నాగారంలో కొన్ని ప్లాట్లు, భూదాన్ భూమే అని కేసు వేశారు. 2025 డిసెంబర్‌లో, సుప్రీంకోర్టు ఆ పిటిషన్ కొట్టేసింది.",
+      "on_screen_text": "నాగారం కేసులో ఏమైంది?",
+      "visual": "నాగారం కేసులో ఏమైంది?",
+      "scene": "myth_vs_fact",
+      "character": "officer",
+      "scene_data": {
+        "title": "నాగారం కేసులో ఏమైంది?",
+        "character": "officer",
+        "myth_label": "ఆరోపణ",
+        "fact_label": "సుప్రీంకోర్టు",
+        "myth": "అది భూదాన్ భూమే",
+        "fact": "పిటిషన్ కొట్టేసింది"
+      }
+    },
+    {
+      "title": "ఇద్దరికీ నష్టమే",
+      "narration": "అంటే రికార్డు పక్కాగా లేకపోతే, ఇద్దరికీ నష్టమే. పేదవాడికి భూమి ఉండదు. నిజాయితీగా కొన్నవాడికి, నిద్ర ఉండదు!",
+      "on_screen_text": "రికార్డు లేకపోతే ఎవరికి నష్టం?",
+      "visual": "రికార్డు లేకపోతే ఎవరికి నష్టం?",
+      "scene": "before_after",
+      "character": "shopkeeper",
+      "scene_data": {
+        "title": "రికార్డు లేకపోతే ఎవరికి నష్టం?",
+        "character": "shopkeeper",
+        "before_label": "పేదవాడికి",
+        "before_value": "భూమి ఉండదు",
+        "before_sub": "",
+        "after_label": "కొన్నవాడికి",
+        "after_value": "నిద్ర ఉండదు",
+        "after_sub": ""
+      }
+    },
+    {
+      "title": "ప్లాట్ కొనే ముందు: 1, 2, 3",
+      "narration": "ఇప్పుడు మీ డబ్బు సంగతి. ప్లాట్ కొనే ముందు, ఐదు చెక్స్. వన్. సర్వే నంబర్ అడగండి. వెంచర్ పేరు కాదు, నంబర్! టూ. ఆ నంబర్, ప్రభుత్వం నిషేధించిన లిస్ట్‌లో ఉందా? త్రీ. పాత పహాణీలో, భూదాన్ అనే మాట ఉందా?",
+      "on_screen_text": "ప్లాట్ కొనే ముందు చూడండి",
+      "visual": "ప్లాట్ కొనే ముందు చూడండి",
+      "scene": "checklist",
+      "character": "student",
+      "scene_data": {
+        "title": "ప్లాట్ కొనే ముందు చూడండి",
+        "character": "student",
+        "items": [
+          {
+            "text": "సర్వే నంబర్"
+          },
+          {
+            "text": "నిషేధిత లిస్ట్"
+          },
+          {
+            "text": "పాత పహాణీ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ప్లాట్ కొనే ముందు: 4, 5",
+      "narration": "ఫోర్. లింక్ డాక్యుమెంట్లు చూడండి. ఎవరు ఎవరికి అమ్మారు? ఎక్కడైనా గొలుసు తెగిందా? ఫైవ్. లాయర్‌కి చూపించండి. అమ్మేవాళ్ల లాయర్ కాదు. మీ లాయర్!",
+      "on_screen_text": "ఇంకో రెండు చెక్స్",
+      "visual": "ఇంకో రెండు చెక్స్",
+      "scene": "checklist",
+      "character": "officer",
+      "scene_data": {
+        "title": "ఇంకో రెండు చెక్స్",
+        "character": "officer",
+        "items": [
+          {
+            "text": "లింక్ డాక్యుమెంట్లు"
+          },
+          {
+            "text": "మీ సొంత లాయర్"
+          }
+        ]
+      }
+    },
+    {
+      "title": "అందరూ కొంటున్నారు",
+      "narration": "ఎవరైనా ఇలా అంటే, అక్కడే ఆగిపోండి. ఇది భూదాన్ భూమే, కానీ అందరూ కొంటున్నారు! అందరూ కొన్నారు అనేది, కాగితం కాదు. రేటు మరీ తక్కువా? ఎందుకు అని అడగండి. ఇది లీగల్ సలహా కాదు. ముందు జాగ్రత్త!",
+      "on_screen_text": "ఈ మాట వింటే ఆగిపోండి",
+      "visual": "ఈ మాట వింటే ఆగిపోండి",
+      "scene": "quote_card",
+      "character": "shopkeeper",
+      "scene_data": {
+        "title": "ఈ మాట వింటే ఆగిపోండి",
+        "character": "shopkeeper",
+        "quote": "అందరూ కొంటున్నారు!",
+        "speaker": "ఇది వింటే, డబ్బు కట్టకండి",
+        "role_label": "జాగ్రత్త"
+      }
+    },
+    {
+      "title": "చిన్న క్విజ్",
+      "narration": "ఒక చిన్న క్విజ్. భూదాన్ భూమి వచ్చిన కుటుంబం, దాన్ని అమ్మొచ్చా? ఆలోచించండి. జవాబు, అమ్మకూడదు! పిల్లలకి వెళ్తుంది. మార్కెట్‌కి వెళ్లకూడదు!",
+      "on_screen_text": "భూదాన్ భూమిని అమ్మొచ్చా?",
+      "visual": "భూదాన్ భూమిని అమ్మొచ్చా?",
+      "scene": "question_answer",
+      "character": "student",
+      "scene_data": {
+        "title": "భూదాన్ భూమిని అమ్మొచ్చా?",
+        "character": "student",
+        "question": "భూదాన్ భూమిని అమ్మొచ్చా?",
+        "answer": "అమ్మకూడదు!"
+      }
+    },
+    {
+      "title": "ఒక్క లిస్ట్ కోసం",
+      "narration": "2015లో తెలంగాణ, భూదాన్ బోర్డునే రద్దు చేసింది. 2026 నవంబర్‌లో, హైకోర్టులో ఒక పిటిషన్. బోర్డు మళ్లీ పెట్టండి. జిల్లాల వారీగా లెక్క తీయండి. 75 ఏళ్ల తర్వాత, ఇంకా అడుగుతున్నది ఒక లిస్ట్!",
+      "on_screen_text": "ఇంకా అడుగుతున్నది ఒక లిస్ట్",
+      "visual": "ఇంకా అడుగుతున్నది ఒక లిస్ట్",
+      "scene": "timeline",
+      "character": "officer",
+      "scene_data": {
+        "title": "ఇంకా అడుగుతున్నది ఒక లిస్ట్",
+        "character": "officer",
+        "events": [
+          {
+            "label": "1951",
+            "title": "మొదటి దానం"
+          },
+          {
+            "label": "2015",
+            "title": "బోర్డు రద్దు"
+          },
+          {
+            "label": "2026",
+            "title": "లిస్ట్ కోసం పిటిషన్"
+          }
+        ]
+      }
+    },
+    {
+      "title": "అసలు మాట",
+      "narration": "అసలు మాట ఇది. భూమి ఇవ్వడానికి, ఒక్క మంచి మనిషి చాలు. దాన్ని కాపాడ్డానికి, ఒక పక్కా కాగితం కావాలి. దానం చేసినవాళ్లు ఓడిపోలేదు. లెక్క రాయాల్సినవాళ్లు ఓడిపోయారు!",
+      "on_screen_text": "ఓడిపోయింది ఎవరు?",
+      "visual": "ఓడిపోయింది ఎవరు?",
+      "scene": "quote_card",
+      "character": "farmer",
+      "scene_data": {
+        "title": "ఓడిపోయింది ఎవరు?",
+        "character": "farmer",
+        "quote": "దానం ఓడిపోలేదు. లెక్క ఓడిపోయింది!",
+        "speaker": "75 ఏళ్ల కథ, ఒక్క మాటలో",
+        "role_label": ""
+      }
+    },
+    {
+      "title": "మన లిస్ట్",
+      "narration": "మీ ఊళ్లో భూదాన్ భూమి ఉందా? ఇప్పుడు అక్కడ ఏముంది? ఊరి పేరు మాత్రం రాయండి. మనుషుల పేర్లు వద్దు. ఆ లిస్ట్, మన కామెంట్లలో మొదలవ్వాలి!",
+      "on_screen_text": "మీ ఊళ్లో భూదాన్ భూమి ఉందా?",
+      "visual": "మీ ఊళ్లో భూదాన్ భూమి ఉందా?",
+      "scene": "question_ending",
+      "character": "granny",
+      "scene_data": {
+        "title": "మీ ఊళ్లో భూదాన్ భూమి ఉందా?",
+        "character": "granny",
+        "question": "మీ ఊళ్లో భూదాన్ భూమి ఉందా?",
+        "cta": "ఊరి పేరు కామెంట్‌లో రాయండి"
+      }
+    }
+  ]
+}
