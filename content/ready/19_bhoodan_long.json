@@ -159,8 +159,10 @@
     },
     {
       "text": "భూదాన్ భూమి పిల్లలకి వెళ్తుంది, కానీ అమ్మకూడదు. 1965 రూల్స్.",
-      "source_url": "https://www.courtkutchehry.com/bare-acts/andhra-pradesh-bhoodan-and-gramdan-rules-1965",
-      "source_quote": "Land assigned shall be heritable but not alienable"
+      "source_url": "https://www.casemine.com/judgement/in/5608f80de4b014971114162d",
+      "source_quote": "declares that the land assigned shall be heritable, but not alienable",
+      "backup_source_url": "https://indiankanoon.org/doc/92809424/",
+      "backup_source_quote": "Rule 9 of the Bhoodan Rules makes it clear that such allotments are heritable but not alienable"
     },
     {
       "text": "ఆ భూమిని అమ్మే హక్కు లేదు.",
@@ -206,11 +208,11 @@
     {
       "text": "వెలుగుమట్లలో వినోబా కాలనీ. వందల (దాదాపు 700) ఇళ్లు కూల్చారు.",
       "source_url": "https://www.thenewsminute.com/telangana/velugumatla-demolition-victims-demand-telangana-govt-rebuild-their-homes-revoke-cases",
-      "source_quote": "Vinoba colony",
+      "source_quote": "razed around 700 houses in Velugumatla",
       "value": "700",
       "context_keywords": [
         "houses",
-        "february"
+        "razed"
       ]
     },
     {
