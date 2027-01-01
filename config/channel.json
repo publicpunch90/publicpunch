@@ -7,11 +7,11 @@
   "post_sources": false,
   "script_regex": "[\\u0C00-\\u0C7F]",
   "promise": "Your village, your money, your vote: explained by Avva, proved with a document.",
-  "words_per_minute": 125,
-  "short_words_per_minute": 120,
+  "words_per_minute": 110,
+  "short_words_per_minute": 94,
   "voice_pace": {
-    "short": { "speed": 1.25, "scene_gap": 0.2 },
-    "long": { "speed": 1.12, "scene_gap": 0.35 }
+    "short": { "speed": 1, "scene_gap": 0.35 },
+    "long": { "speed": 1, "scene_gap": 0.45 }
   },
   "short_seconds": { "min": 25, "max": 58 },
   "long_minutes_min": 8,
