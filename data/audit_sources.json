@@ -1,5 +1,39 @@
 [
   {
+    "content_id": "avva_09_dog_bite",
+    "format": "short_reel_9x16",
+    "title_te": "కుక్క కాటుకి అమ్మమ్మ వైద్యం.. పెద్ద తప్పు!",
+    "verified_date": "2026-12-31",
+    "published_at": "2026-12-31T02:46:03.757Z",
+    "audit_sources": [
+      {
+        "label": "ఏపీలో ఏడాదిలో 2.16 లక్షల మందిని కుక్కలు కరిచాయి (2 లక్షల మందికి పైగా).",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-sees-alarming-surge-in-dog-bite-cases-216-lakh-victims-in-one-year-1950429",
+        "claims": "more than 2.16 lakh people bitten during the past year"
+      },
+      {
+        "label": "సుమారు ప్రతి 2.4 నిమిషాలకి ఒకటి.",
+        "url": "",
+        "claims": "2.4"
+      },
+      {
+        "label": "గాయాన్ని సబ్బు, నీళ్ళతో 15 నిమిషాలు కడగాలి.",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+        "claims": "15"
+      },
+      {
+        "label": "ఇప్పటి టీకాలు చేతికి వేసే మామూలు ఇంజెక్షన్లే. బొడ్డు చుట్టూ వేసేది పాత పద్ధతి.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10752235/",
+        "claims": "Modern vaccines only require a few doses and a normal injection in the arm"
+      },
+      {
+        "label": "టీకా 4 (నాలుగు) డోసులూ తప్పకుండా వేయించుకోవాలి.",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/andhra-pradesh-sees-alarming-surge-in-dog-bite-cases-216-lakh-victims-in-one-year-1950429",
+        "claims": "Victims must take all four doses without fail"
+      }
+    ]
+  },
+  {
     "content_id": "avva_03_mla_assets",
     "format": "short_reel_9x16",
     "title_te": "అవ్వ ఎమ్మెల్యే అంత ధనవంతురాలు అవ్వాలంటే..",

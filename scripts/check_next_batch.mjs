@@ -1,22 +1,19 @@
-// Temporary: reads the sources and runs the AI fact check for new scripts. Publishes nothing.
+// Temporary: lists the voice models this key can use and makes short test samples. Publishes nothing.
 import fs from 'node:fs';
-import { verifyClaimSources, runAiFactCheck } from './lib/script_queue.mjs';
-const only = ['18_hnss','19_discom'];
-const files = fs.readdirSync('content/ready').filter((f) => !only.length || only.some((o) => f.includes(o)));
-await Promise.all(files.map(async (f) => {
-  const s = JSON.parse(fs.readFileSync(`content/ready/${f}`, 'utf-8'));
-  const out = [`\n### ${s.id}`];
-  const bad = [];
-  for (const c of s.claims) {
-    const r = await verifyClaimSources(c.type === 'derived' ? s.claims.filter((x) => x === c || x.type !== 'derived') : [c], { assumptions: s.assumptions || [] });
-    if (!r.ok && c.type !== 'derived') { bad.push(c); out.push(`FAIL ${c.text} || ${r.reason}`); }
-  }
-  const all = await verifyClaimSources(s.claims, { assumptions: s.assumptions || [] });
-  out.push(`sources ok=${all.ok}`);
-  if (all.ok || bad.length < 4) {
-    let a;
-    for (let i = 0; i < 3; i++) { a = await runAiFactCheck(s, all.fetchedSources || []); if (!a.retryable) break; await new Promise((r) => setTimeout(r, 8000)); }
-    out.push(`AI ok=${a.ok} ${a.verdict || ''} ${a.reason || ''} ${JSON.stringify(a.issues || [])}`);
-  }
-  console.log(out.join('\n'));
+import { execFileSync } from 'node:child_process';
+const key = process.env.GEMINI_API_KEY;
+const base = 'https://generativelanguage.googleapis.com/v1beta';
+const r = await fetch(`${base}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key } }).then((x) => x.json());
+const tts = (r.models || []).map((m) => m.name.replace('models/', '')).filter((n) => /tts/.test(n));
+console.log('### models', tts.join(', '));
+const text = 'ఒకటి. ఏడాదికి ఎంత? దాదాపు 29 వేల కోట్లు! తాగేది ఒక్కడు. కట్టేది, ఇల్లంతా!';
+const style = 'powerful, intense, punchy';
+await Promise.all(tts.map(async (model) => {
+  const old = !/3\.8/.test(model);
+  const part = old ? { text: `Say in a powerful, intense, punchy voice, hitting the key words hard:\n${text}` } : { text, speech_metadata: { style } };
+  const res = await fetch(`${base}/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ parts: [part] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Orus' } } } } }) });
+  const body = await res.json().catch(() => ({}));
+  const d = body?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+  console.log('### try', model, res.status, d ? `${d.inlineData.mimeType} ${d.inlineData.data.length}` : String(body?.error?.message || '').slice(0, 250).replace(/\n/g, ' '));
 }));
