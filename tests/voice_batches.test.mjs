@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { pickCuts, planVoiceBatches, snapToPauses, splitBatchClip } from '../scripts/lib/voice_batches.mjs';
+import { pickCuts, planVoiceBatches, snapToPauses, splitBatchClip, shortBreaths } from '../scripts/lib/voice_batches.mjs';
 
 test('a long script fits the free daily voice limit, in order and complete', () => {
   const file = ['queue', 'ready'].map((d) => `content/${d}/11_mirchi_long.json`).find((f) => fs.existsSync(f));
@@ -51,4 +51,8 @@ test('a joined recording is cut only where the words around each cut match', asy
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('short breaths near the guess are tried after the clear pauses, nearest first', () => {
+  assert.deepEqual(shortBreaths([10, 57.2, 58.6, 60.1, 61, 70], [58.6, 57.2], 58.6, 44), [60.1, 61]);
 });
