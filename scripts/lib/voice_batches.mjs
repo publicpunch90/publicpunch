@@ -74,6 +74,21 @@ export function pickCuts(lines = [], pauses = [], durationSec = 0, { maxError = 
   return fits ? ends.map((k) => (pauses[k].start + pauses[k].end) / 2) : null;
 }
 
+/** Real start and end of each sentence in a recorded line, from its pauses. Null when they do not line up. */
+export function measureSentences(file, sentences = [], durationSec = 0, opts = {}) {
+  if (sentences.length < 2) return null;
+  const pauses = findPauses(file, { minSec: 0.12, ...opts }).filter((p) => p.start > 0.1 && p.end < durationSec - 0.1);
+  const cuts = pickCuts(sentences.map((s) => [s]), pauses, durationSec, { maxError: 0.6 });
+  if (!cuts) return null;
+  const gap = (c) => pauses.find((p) => p.start <= c && p.end >= c);
+  return sentences.map((text, i) => ({
+    index: i,
+    text,
+    startSec: Number((i ? gap(cuts[i - 1]).end : 0).toFixed(3)),
+    endSec: Number((i < cuts.length ? gap(cuts[i]).start : durationSec).toFixed(3))
+  }));
+}
+
 export function findPauses(file, { ffmpegBin = 'ffmpeg', noiseDb = -30, minSec = 0.3 } = {}) {
   const log = spawnSync(ffmpegBin, ['-hide_banner', '-nostats', '-i', file, '-af', `silencedetect=noise=${noiseDb}dB:d=${minSec}`, '-f', 'null', '-'], { encoding: 'utf-8' }).stderr || '';
   const starts = [...log.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
