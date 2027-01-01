@@ -204,6 +204,7 @@ export function resolveSpeakerVoice(speaker = 'narrator', { avvaVoiceAvailable =
     speaker: speaker === 'avva' ? 'avva' : 'narrator',
     voiceMode: 'narrator',
     geminiVoice: process.env.GEMINI_TTS_VOICE || cfg.voices.narrator.gemini_default,
+    style: cfg.voices.narrator.style || '',
     edgeVoice: process.env.REEL_VOICE || cfg.voices.narrator.edge_default,
     speechBubbleFallback: speaker === 'avva'
   };

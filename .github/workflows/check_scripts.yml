@@ -16,6 +16,12 @@ jobs:
       - run: npm ci --ignore-scripts --silent
       - run: npm ci --ignore-scripts --silent
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true
+      - uses: actions/cache/restore@v4
+        with:
+          path: output/tts_cache
+          key: tts-cache-Linux-none
+          restore-keys: tts-cache-Linux-
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REQUIRE_AI_FACT_CHECK: 'true'

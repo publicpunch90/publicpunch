@@ -74,6 +74,21 @@ export function pickCuts(lines = [], pauses = [], durationSec = 0, { maxError = 
   return fits ? ends.map((k) => (pauses[k].start + pauses[k].end) / 2) : null;
 }
 
+/** Real start and end of each sentence in a recorded line, from its pauses. Null when they do not line up. */
+export function measureSentences(file, sentences = [], durationSec = 0, opts = {}) {
+  if (sentences.length < 2) return null;
+  const pauses = findPauses(file, { minSec: 0.12, ...opts }).filter((p) => p.start > 0.1 && p.end < durationSec - 0.1);
+  const cuts = pickCuts(sentences.map((s) => [s]), pauses, durationSec, { maxError: 0.6 });
+  if (!cuts) return null;
+  const gap = (c) => pauses.find((p) => p.start <= c && p.end >= c);
+  return sentences.map((text, i) => ({
+    index: i,
+    text,
+    startSec: Number((i ? gap(cuts[i - 1]).end : 0).toFixed(3)),
+    endSec: Number((i < cuts.length ? gap(cuts[i]).start : durationSec).toFixed(3))
+  }));
+}
+
 export function findPauses(file, { ffmpegBin = 'ffmpeg', noiseDb = -30, minSec = 0.3 } = {}) {
   const log = spawnSync(ffmpegBin, ['-hide_banner', '-nostats', '-i', file, '-af', `silencedetect=noise=${noiseDb}dB:d=${minSec}`, '-f', 'null', '-'], { encoding: 'utf-8' }).stderr || '';
   const starts = [...log.matchAll(/silence_start: (-?[\d.]+)/g)].map((m) => Number(m[1]));
@@ -156,6 +171,14 @@ async function checkCut(file, cut, before, after, opts) {
   return endOk >= 0.4 && startOk >= 0.4;
 }
 
+/** Short breaths near the guess that were not tried yet, nearest first. */
+export function shortBreaths(breaths = [], tried = [], guess = 0, after = 0) {
+  return breaths
+    .filter((m) => m > after && Math.abs(m - guess) <= 5 && tried.every((t) => Math.abs(t - m) > 0.15))
+    .sort((a, b) => Math.abs(a - guess) - Math.abs(b - guess))
+    .slice(0, 10);
+}
+
 /** Find the cuts between lines: listen for where each line starts, then check the words around every cut. */
 export async function findCuts(file, lines, opts = {}) {
   const duration = probeDurationWithFfprobe(file, opts.ffprobeBin);
@@ -168,11 +191,14 @@ export async function findCuts(file, lines, opts = {}) {
   const pace = pickCuts(lines.map((l) => splitTeluguSentences(l.text)), pauses, duration);
   if (!heard && !pace) return null;
   const mids = pauses.map((p) => (p.start + p.end) / 2);
+  const breaths = findPauses(file, { ...opts, minSec: 0.08 }).map((p) => (p.start + p.end) / 2);
   const cuts = [];
   for (let k = 0; k < lines.length - 1; k++) {
     const guess = (heard || pace)[k];
     const nearby = mids.filter((m) => Math.abs(m - guess) <= 6).sort((a, b) => Math.abs(a - guess) - Math.abs(b - guess));
     const options = [...new Set([guess, ...(pace ? [pace[k]] : []), ...nearby])].filter((m) => m > (cuts.at(-1) ?? 0)).slice(0, 7);
+    // Now and then the voice runs straight into the next line: then look at the short breaths too.
+    options.push(...shortBreaths(breaths, options, guess, cuts.at(-1) ?? 0));
     let found = null;
     for (const m of options) {
       const ok = await checkCut(file, m, lines[k].text, lines[k + 1].text, opts);
