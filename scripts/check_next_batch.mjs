@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 const key = process.env.GEMINI_API_KEY, base = 'https://generativelanguage.googleapis.com/v1beta', H = { 'Content-Type': 'application/json', 'x-goog-api-key': key };
 spawnSync('sudo', ['apt-get', 'install', '-y', '-qq', 'ffmpeg'], { stdio: 'ignore' });
-await Promise.all(['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'].map(async (model) => {
+await Promise.all(['gemini-3.8-flash-lite-tts'].map(async (model) => {
   const id = /lite/.test(model) ? 'lite_Alnilam' : 'flash_Alnilam';
   const res = await fetch(`${base}/models/${model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify({ contents: [{ parts: [{ text: 'మూడు. పేరున్న బ్రాండ్ల ధర తగ్గించారు. 972 కోట్లు తగ్గాయి. <short pause> అయినా, ఇంత వచ్చింది!', speech_metadata: { style: 'powerful, intense, punchy' } }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Alnilam' } } } } }) });
   const body = await res.json().catch(() => ({}));
