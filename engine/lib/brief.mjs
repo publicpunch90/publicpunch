@@ -44,10 +44,11 @@ export function writerBrief(profile, { radar = [], series = [] } = {}) {
 ## Point to point: strong and catchy
 1. Shock first, then what happened, then the points, then the verdict, then one question for the viewer.
 2. One strong narrator leads. The character speaks 2 or 3 times: a shock, a joke, the verdict.
-3. Number the points aloud ("one", "two", "three"). Three to five, one or two short sentences each, one number each.
-4. End on a verdict, not on "let us see". The verdict judges the act, never a named person.
-5. \`punch\`: for each line, pick the 1 to 3 words that hit hardest, copied exactly from the line. The engine puts them on the full screen as they are spoken, and changes the picture every 2 to 3 seconds. Leave \`punch\` out to use the spoken figures, or write \`[]\` for none.
-6. Do not give two scripts in a row the same order of scenes.
+3. Power comes from strong words, stress and pauses, never from speed. Put the punch in its own short last sentence: the voice holds its breath just before it.
+4. Number the points aloud ("one", "two", "three"). Three to five, one or two short sentences each, one number each.
+5. End on a verdict, not on "let us see". The verdict judges the act, never a named person.
+6. \`punch\`: for each line, pick the 1 to 3 words that hit hardest, copied exactly from the line. The engine puts them on the full screen as they are spoken, and changes the picture every 2 to 3 seconds. Leave \`punch\` out to use the spoken figures, or write \`[]\` for none.
+7. Do not give two scripts in a row the same order of scenes.
 
 ## Shorts: ${Math.round(min * perWord)} to ${Math.round(max * perWord)} spoken words (${min} to ${max} seconds)
 1. **0 to 4 seconds:** the surprise, understood even with the sound off. 3 to 7 words on screen, about the same thing as the voice.

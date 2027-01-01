@@ -6,6 +6,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { figuresIn, planShots, punchWordCount } from '../scripts/lib/shots.mjs';
 import { speedUpClip } from '../scripts/lib/sentence_timing.mjs';
+import { pauseBeforePunch } from '../scripts/lib/gemini_tts.mjs';
+import { measureLoudness, normalizeClipLoudness } from '../scripts/lib/voice_engine.mjs';
+import { measureSentences } from '../scripts/lib/voice_batches.mjs';
 import { loadProfile, voicePace } from '../engine/lib/profile.mjs';
 import { checkScript } from '../engine/lib/check.mjs';
 
@@ -54,5 +57,37 @@ test('voice pace has safe defaults, and a faster clip is shorter', () => {
   assert.equal(speedUpClip(clip, 1, { outDir: dir }), clip);
   const fast = speedUpClip(clip, 1.25, { outDir: dir });
   assert.ok(Math.abs(fs.statSync(fast).size / fs.statSync(clip).size - 0.8) < 0.02);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('a line holds a breath before its last sentence, and captions never see the mark', () => {
+  assert.equal(pauseBeforePunch('ఒకటి. ఏడాదికి ఎంత? 29 వేల కోట్లు!'), 'ఒకటి. ఏడాదికి ఎంత? <short pause> 29 వేల కోట్లు!');
+  assert.equal(pauseBeforePunch('ఒకే మాట!'), 'ఒకే మాట!');
+});
+
+test('loudness moves as one steady gain, so strong words stay stronger than quiet ones', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loud-'));
+  const clip = path.join(dir, 'a.wav');
+  // A quiet half, then a strong half 12 dB louder.
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', "aevalsrc='0.05*(1+3*gte(t,3))*sin(2*PI*300*t)':d=6:s=24000", clip]);
+  const out = normalizeClipLoudness(clip, path.join(dir, 'b.wav'));
+  const level = (from) => {
+    const part = path.join(dir, `p${from}.wav`);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(from), '-t', '2', '-i', out, part]);
+    return measureLoudness(part);
+  };
+  assert.ok(Math.abs(level(3.5) - level(0.5) - 12) < 1.5, 'the difference is kept');
+  assert.ok(Math.abs(measureLoudness(out) + 16) < 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('sentence times come from the real pauses in the voice', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'real-'));
+  const clip = path.join(dir, 'a.wav');
+  // Speech for 1.5 s, a held breath of 0.8 s, then 1.5 s more.
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', "aevalsrc='0.4*sin(2*PI*200*t)*(1-between(t,1.5,2.3))':d=3.8:s=24000", clip]);
+  const [a, b] = measureSentences(clip, ['ఏడాదికి ఎంత వచ్చింది?', 'దాదాపు ఇంత వచ్చింది!'], 3.8);
+  assert.ok(Math.abs(a.endSec - 1.5) < 0.1 && Math.abs(b.startSec - 2.3) < 0.1, JSON.stringify([a, b]));
+  assert.equal(measureSentences(clip, ['ఒకే మాట!'], 3.8), null);
   fs.rmSync(dir, { recursive: true, force: true });
 });

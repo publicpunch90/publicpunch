@@ -11,7 +11,7 @@ import { assignScenesForEpisode } from './lib/scene_selector.mjs';
 import { prepareShortScenes } from './lib/short_scenes.mjs';
 import { addShots, longestShot } from './lib/shots.mjs';
 import { voicePace } from '../engine/lib/profile.mjs';
-import { BATCH_BREAK, planVoiceBatches, splitBatchClip } from './lib/voice_batches.mjs';
+import { BATCH_BREAK, measureSentences, planVoiceBatches, splitBatchClip } from './lib/voice_batches.mjs';
 import { buildSfxTrack, planSfxEvents } from './lib/sfx.mjs';
 import {
   DEFAULT_SENTENCE_PAUSE_SEC,
@@ -30,6 +30,7 @@ import {
 import { resolveSpeakerVoice } from './lib/avva_lekka.mjs';
 import {
   createRateLimiter,
+  pauseBeforePunch,
   styleForExpression,
   synthesizeGeminiLine,
   ttsModelsForSpeaker
@@ -37,6 +38,7 @@ import {
 import {
   DEFAULT_VOICE_CACHE_DIR,
   assertAllScenesHaveAudio,
+  loudnessFilter,
   synthesizeSpeakerConsistent
 } from './lib/voice_engine.mjs';
 
@@ -131,7 +133,7 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
     const args = ['--voice', cfg.edgeVoice];
     if (isAvvaVoice && cfg.edgeRate) args.push('--rate', cfg.edgeRate);
     if (isAvvaVoice && cfg.edgePitch) args.push('--pitch', cfg.edgePitch);
-    args.push('--text', text, '--write-media', rawOut);
+    args.push('--text', text.replace(/<[^>]*>/g, ''), '--write-media', rawOut);
     const r = spawnSync('edge-tts', args, { stdio: 'inherit' });
     return r.status === 0 && fs.existsSync(rawOut) ? rawOut : null;
   };
@@ -169,7 +171,7 @@ async function synthesizeAllLinesForSpeaker(speaker, lines, { outDir, cacheDir =
 /** A long video in a few voice requests: neighbouring scenes share one, then the audio is cut at the pauses. */
 async function synthesizeInBatches(speaker, lines, opts) {
   const batches = planVoiceBatches(lines);
-  const texts = batches.map((b, i) => ({ key: `batch_${i}`, text: b.map((l) => l.text).join(BATCH_BREAK), style: '' }));
+  const texts = batches.map((b, i) => ({ key: `batch_${i}`, text: b.map((l) => l.text).join(BATCH_BREAK), style: NARRATOR_STYLE }));
   // A long video has one speaker, so it starts with the better model. The other is a second chance.
   const { primary: better, backup: other } = ttsModelsForSpeaker('avva');
   let reason = '';
@@ -308,6 +310,8 @@ if (!width || !height) {
   throw new Error(`Invalid --size "${resolvedSize}". Expected WxH (e.g. 1920x1080 or 1080x1920).`);
 }
 
+// How the narrator delivers every line: power from stress and pauses, never from speed.
+const NARRATOR_STYLE = resolveSpeakerVoice('narrator').style;
 const PACE = voicePace(height > width ? 'short' : 'long');
 
 const bgDataUri =
@@ -429,7 +433,8 @@ if (creatorVoicePath) {
         bySpeaker[spk].push({
           key: `ch_${i}_s_${sIdx}`,
           text,
-          style: spk === 'avva' ? styleForExpression(chapters[i].expression) : ''
+          spoken: pauseBeforePunch(text),
+          style: spk === 'avva' ? styleForExpression(chapters[i].expression) : NARRATOR_STYLE
         });
       });
     }
@@ -480,7 +485,7 @@ if (creatorVoicePath) {
         });
         if (joined.audioPath && joined.totalDurationSec > 0) {
           audioFile = joined.audioPath;
-          sentenceTimings = expandUnitTimings(joined.sentenceTimings);
+          sentenceTimings = expandUnitTimings(joined.sentenceTimings, (u) => measureSentences(u.audioPath, splitTeluguSentences(u.text), u.durationSec, { ffmpegBin }));
           segSec = Math.max(PACE.speed > 1 ? 2.2 : 3.0, joined.totalDurationSec + PACE.scene_gap);
         }
       }
@@ -669,7 +674,7 @@ if (hasVoiceAudio) {
 
   const bgmVol = typeof bgmTrack.volume === 'number' ? bgmTrack.volume : 0.15;
   const inputs = ['-y', '-loglevel', 'error', '-i', silentVideo, '-i', voiceJoinedOut];
-  const chains = [`[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=${targetDur.toFixed(3)},asplit=2[vo][key]`];
+  const chains = [`[1:a]${loudnessFilter(voiceJoinedOut, { ffmpegBin })},apad=whole_dur=${targetDur.toFixed(3)},asplit=2[vo][key]`];
   const mixRefs = ['[vo]'];
   let next = 2;
   if (bgmPath) {

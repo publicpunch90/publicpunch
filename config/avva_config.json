@@ -59,6 +59,7 @@
     "narrator": {
       "note": "Friendly, conversational male voice (owner approved the change on 2026-12-26).",
       "gemini_env": "GEMINI_TTS_VOICE",
+      "style": "powerful, intense, punchy",
       "gemini_default": "Achird",
       "edge_env": "REEL_VOICE",
       "edge_default": "te-IN-MohanNeural"

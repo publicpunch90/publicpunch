@@ -51,11 +51,11 @@ export function groupSentencesForSpeech(sentences = [], maxChars = 350) {
   return units;
 }
 
-/** Turn measured per-request timings back into per-sentence timings for the scene animations. */
-export function expandUnitTimings(unitTimings = []) {
+/** Turn measured per-request timings back into per-sentence timings for the scene animations. `measure(unit)` may return the real ones. */
+export function expandUnitTimings(unitTimings = [], measure = () => null) {
   return unitTimings
     .flatMap((u) =>
-      estimateSentenceTimings(u.text, u.durationSec).map((t) => ({
+      (measure(u) || estimateSentenceTimings(u.text, u.durationSec)).map((t) => ({
         ...t,
         startSec: Number((u.startSec + t.startSec).toFixed(3)),
         endSec: Number(Math.min(u.endSec, u.startSec + t.endSec).toFixed(3))

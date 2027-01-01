@@ -106,6 +106,8 @@ Set `words_per_minute` from a real recording: spoken words divided by finished m
 "voice_pace": { "short": { "speed": 1, "scene_gap": 0.35 }, "long": { "speed": 1, "scene_gap": 0.45 } }
 ```
 
+**Delivery.** `voices.narrator.style` in `config/avva_config.json` tells the voice how to speak, in a few words ("powerful, intense, punchy"). Google advises short styles: long ones make the voice drift. The engine also holds a short pause before the last sentence of every line in a Short, so put the punch there. Loudness is set with one steady gain, so stressed words stay louder than quiet ones. Changing the style, the voice or a line makes new voice requests.
+
 `speed` plays the voice faster at the same pitch (0.8 to 1.5). Stored voices are kept as they were made, so changing it uses no voice quota. `scene_gap` is the silence after each scene, in seconds. Keep speed at 1 unless your viewers ask for faster: Public Punch tried 1.25, and its owner found it rushed. Power comes from strong words, stress and pauses. Your own recording is never sped up.
 
 The picture changes every 2 to 3 seconds in a Short: a wide view, a close view, or a card with 1 to 3 big words at the moment they are spoken. Choose those words with `punch` on a line, copied exactly from it:

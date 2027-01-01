@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { probeDurationWithFfprobe } from './sentence_timing.mjs';
 
 export const DEFAULT_VOICE_CACHE_DIR = path.resolve('output/tts_cache');
@@ -12,13 +12,30 @@ export function getVoiceCacheKey({ engine = 'gemini', voice = '', text = '', rat
   return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 32);
 }
 
+/** Loudness of a file in LUFS, or null when it cannot be measured (silence, a very short clip). */
+export function measureLoudness(file, { ffmpegBin = 'ffmpeg' } = {}) {
+  const log = spawnSync(ffmpegBin, ['-hide_banner', '-nostats', '-i', file, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], { encoding: 'utf-8' }).stderr || '';
+  const lufs = Number(log.match(/"input_i"\s*:\s*"(-?[\d.]+)"/)?.[1]);
+  return Number.isFinite(lufs) && lufs > -60 ? lufs : null;
+}
+
+/**
+ * One steady gain up to the target, with a limiter for the peaks. FFmpeg's one-pass loudnorm keeps moving the
+ * volume, which lifts the quiet words and holds back the strong ones: the punch goes flat.
+ */
+export function loudnessFilter(file, { targetI = -16, ffmpegBin = 'ffmpeg' } = {}) {
+  const lufs = measureLoudness(file, { ffmpegBin });
+  if (lufs === null) return `loudnorm=I=${targetI}:TP=-1.5:LRA=11`;
+  return `volume=${(targetI - lufs).toFixed(2)}dB,alimiter=limit=0.84:attack=3:release=60:level=false`;
+}
+
 /** Normalize any audio clip to target broadcast loudness (-16 LUFS) so narrator and Avva match.
  *  Writes to a temp file first and atomically renames so inPath === outPath is always safe.
  */
 export function normalizeClipLoudness(
   inPath,
   outPath,
-  { targetI = -16, targetTP = -1.5, targetLRA = 11, ffmpegBin = 'ffmpeg' } = {}
+  { targetI = -16, ffmpegBin = 'ffmpeg' } = {}
 ) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   const tmpOut = `${outPath}.norm.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.wav`;
@@ -28,7 +45,7 @@ export function normalizeClipLoudness(
       [
         '-y', '-loglevel', 'error',
         '-i', inPath,
-        '-af', `loudnorm=I=${targetI}:TP=${targetTP}:LRA=${targetLRA}`,
+        '-af', loudnessFilter(inPath, { targetI, ffmpegBin }),
         '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le',
         tmpOut
       ],
@@ -55,7 +72,7 @@ export function normalizeClipLoudness(
 export async function synthesizeSpeakerConsistent({
   speaker = 'narrator',
   voiceLabel = '',
-  lines = [], // [{ key, text, style? }]
+  lines = [], // [{ key, text, style?, spoken? }]: spoken is the text with pause marks, text is what captions show
   outDir,
   cacheDir = DEFAULT_VOICE_CACHE_DIR,
   ffmpegBin = 'ffmpeg',
@@ -76,7 +93,7 @@ export async function synthesizeSpeakerConsistent({
       const item = lines[i];
       const text = String(item.text || '').trim();
       if (!text) continue;
-      const cacheKey = getVoiceCacheKey({ engine: engineName, voice: `${speaker}:${voiceLabel}`, rate: item.style || '', text });
+      const cacheKey = getVoiceCacheKey({ engine: engineName, voice: `${speaker}:${voiceLabel}`, rate: item.style || '', text: item.spoken || text });
       const cachedPath = path.join(cacheDir, `${cacheKey}.wav`);
       const targetPath = path.join(outDir, `${speaker}_${i}_${cacheKey.slice(0, 8)}.wav`);
       let fromCache = false;
@@ -86,7 +103,7 @@ export async function synthesizeSpeakerConsistent({
         fromCache = true;
       } else {
         const rawOut = path.join(outDir, `${speaker}_${i}_raw.wav`);
-        const produced = await engineFn(text, rawOut, item);
+        const produced = await engineFn(item.spoken || text, rawOut, item);
         if (!produced || !fs.existsSync(produced) || fs.statSync(produced).size < 100) {
           return null; // Fail this entire engine pass so ALL lines switch cleanly to backup!
         }

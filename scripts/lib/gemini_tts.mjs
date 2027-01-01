@@ -46,6 +46,16 @@ export function styleForExpression(expression = '') {
   return EXPRESSION_STYLES[String(expression || '').trim().toLowerCase()] || '';
 }
 
+/**
+ * Hold a breath before the last sentence of a line: that is where the punch is.
+ * The voice reads <short pause> as silence. Captions never see it.
+ */
+export function pauseBeforePunch(text = '') {
+  const parts = String(text).trim().split(/(?<=[.!?])\s+/u);
+  if (parts.length < 2 || parts.some((p) => p.includes('<'))) return String(text).trim();
+  return `${parts.slice(0, -1).join(' ')} <short pause> ${parts.at(-1)}`;
+}
+
 export function pcmToWav(pcmBuffer, sampleRate = 24000) {
   const header = Buffer.alloc(44);
   header.write('RIFF', 0);

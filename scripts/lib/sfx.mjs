@@ -4,11 +4,12 @@ import { execFileSync } from 'node:child_process';
 
 /**
  * Sound effects made by FFmpeg itself (no files to license): a hit for the opening,
- * a whoosh at each cut, a pop when a punchline lands and coins when money appears.
+ * a whoosh at each cut, a pop when a punchline lands, a deep thud under punch words and coins when money appears.
  */
 export const SFX_SOURCES = Object.freeze({
   hit: "aevalsrc='0.9*sin(2*PI*(55+90*exp(-12*t))*t)*exp(-7*t)':s=44100:d=0.5",
   whoosh: 'anoisesrc=d=0.42:c=pink:a=0.4:r=44100,highpass=f=700,lowpass=f=5200,afade=t=in:d=0.16,afade=t=out:st=0.2:d=0.22',
+  thud: "aevalsrc='0.75*sin(2*PI*(48+70*exp(-18*t))*t)*exp(-9*t)':s=44100:d=0.4",
   pop: "aevalsrc='0.6*sin(2*PI*(520+900*exp(-30*t))*t)*exp(-24*t)':s=44100:d=0.2",
   coin: "aevalsrc='0.32*(sin(2*PI*1568*t)+sin(2*PI*2093*t))*exp(-9*t)':s=44100:d=0.45"
 });
@@ -28,8 +29,8 @@ export function planSfxEvents(scenes = [], { vertical = true } = {}) {
     } else {
       events.push({ sound: 'whoosh', at: Math.max(0, at - 0.12) });
     }
-    // A pop as punch words land, unless the scene's own sound is still playing.
-    for (const p of s.punches || []) if (p > 0.4) events.push({ sound: 'pop', at: at + p });
+    // A deep thud as punch words land, unless the scene's own sound is still playing.
+    for (const p of s.punches || []) if (p > 0.4) events.push({ sound: 'thud', at: at + p });
     at += Number(s.durationSec) || 0;
   });
   return events;
