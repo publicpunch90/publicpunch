@@ -1,19 +1,41 @@
-// Temporary: lists the voice models this key can use and makes short test samples. Publishes nothing.
+// Temporary: makes short voice samples to compare deliveries. Publishes nothing.
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 const key = process.env.GEMINI_API_KEY;
 const base = 'https://generativelanguage.googleapis.com/v1beta';
-const r = await fetch(`${base}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key } }).then((x) => x.json());
-const tts = (r.models || []).map((m) => m.name.replace('models/', '')).filter((n) => /tts/.test(n));
-console.log('### models', tts.join(', '));
-const text = 'ఒకటి. ఏడాదికి ఎంత? దాదాపు 29 వేల కోట్లు! తాగేది ఒక్కడు. కట్టేది, ఇల్లంతా!';
-const style = 'powerful, intense, punchy';
-await Promise.all(tts.map(async (model) => {
-  const old = !/3\.8/.test(model);
-  const part = old ? { text: `Say in a powerful, intense, punchy voice, hitting the key words hard:\n${text}` } : { text, speech_metadata: { style } };
-  const res = await fetch(`${base}/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ contents: [{ parts: [part] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Orus' } } } } }) });
-  const body = await res.json().catch(() => ({}));
-  const d = body?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-  console.log('### try', model, res.status, d ? `${d.inlineData.mimeType} ${d.inlineData.data.length}` : String(body?.error?.message || '').slice(0, 250).replace(/\n/g, ' '));
+const H = { 'Content-Type': 'application/json', 'x-goog-api-key': key };
+spawnSync('sudo', ['apt-get', 'install', '-y', '-qq', 'ffmpeg'], { stdio: 'ignore' });
+const plain = 'నిమిషానికి ఐదున్నర లక్షలు! ఏపీలో మందు నుంచి, ప్రభుత్వానికి వచ్చే డబ్బు ఇది. ఒకటి. ఏడాదికి ఎంత? దాదాపు 29 వేల కోట్లు! మూడు. పేరున్న బ్రాండ్ల ధర తగ్గించారు. 972 కోట్లు తగ్గాయి. అయినా, ఇంత వచ్చింది!';
+const text = 'నిమిషానికి.. ఐదున్నర లక్షలు! ఏపీలో మందు నుంచి, ప్రభుత్వానికి వచ్చే డబ్బు ఇది. ఒకటి. ఏడాదికి ఎంత? <short pause> దాదాపు 29 వేల కోట్లు! మూడు. పేరున్న బ్రాండ్ల ధర తగ్గించారు. 972 కోట్లు తగ్గాయి. <short pause> అయినా.. ఇంత వచ్చింది!';
+const A = 'powerful, intense, punchy', B = 'commanding and dramatic, stressing key words hard';
+const F = 'gemini-3.8-flash-tts', L = 'gemini-3.8-flash-lite-tts';
+const jobs = [[F,'Achird',plain,''],[F,'Orus',text,A],[F,'Alnilam',text,A],[F,'Fenrir',text,A],[F,'Algenib',text,A],[F,'Achird',text,B],[F,'Orus',text,B],
+  [L,'Orus',text,A],[L,'Alnilam',text,A],[L,'Fenrir',text,A],[L,'Achird',text,A],[L,'Orus',text,B],[L,'Algenib',text,B]];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const done = [];
+await Promise.all([F, L].map(async (m) => {
+  let n = 0;
+  for (const [model, voiceName, t, style] of jobs.filter((j) => j[0] === m)) {
+    if (n && n % 3 === 0) await wait(61000);
+    n++;
+    const id = `${m === F ? 'F' : 'L'}_${voiceName}_${style === A ? 'A' : style === B ? 'B' : 'now'}`;
+    const res = await fetch(`${base}/models/${model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify({ contents: [{ parts: [style ? { text: t, speech_metadata: { style } } : { text: t }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } } }) });
+    const body = await res.json().catch(() => ({}));
+    const d = body?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (!d) { console.log(`### ${id} HTTP ${res.status} ${String(body?.error?.message || '').slice(0, 120).replace(/\n/g, ' ')}`); if (res.status === 429) break; continue; }
+    fs.writeFileSync(`${id}.wav`, Buffer.from(d.inlineData.data, 'base64'));
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${id}.wav`, '-b:a', '64k', `${id}.mp3`]);
+    done.push(id);
+  }
 }));
+await Promise.all(done.map(async (id) => {
+  const data = fs.readFileSync(`${id}.mp3`).toString('base64');
+  let out = '';
+  for (const model of ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash']) {
+    const r = await fetch(`${base}/models/${model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify({ contents: [{ parts: [{ text: 'You direct voice-overs for a punchy Telugu news channel whose host speaks with power, stress and dramatic pauses. Listen. Return JSON: {"transcript": Telugu words you hear exactly, including any English words read aloud, "power_1_10": n, "stress_on_key_words_1_10": n, "dramatic_pauses_1_10": n, "natural_1_10": n, "note": one short sentence}. Be strict.' }, { inlineData: { mimeType: 'audio/mpeg', data } }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } }) });
+    if (r.ok) { out = (await r.json()).candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').replace(/\s+/g, ' '); out = `${model} ${out}`; break; }
+    await wait(3000);
+  }
+  console.log(`### ${id} ${out}`);
+}));
+for (const id of done) { const b = fs.readFileSync(`${id}.mp3`).toString('base64'); for (let i = 0; i < b.length; i += 8000) console.log(`@@${id}|${b.slice(i, i + 8000)}`); }
