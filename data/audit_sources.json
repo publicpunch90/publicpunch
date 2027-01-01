@@ -1,5 +1,44 @@
 [
   {
+    "content_id": "avva_04_liquor",
+    "format": "short_reel_9x16",
+    "title_te": "మా ఆయన ప్రభుత్వానికి పెద్ద దాత!",
+    "verified_date": "2027-01-01",
+    "published_at": "2027-01-01T15:14:21.999Z",
+    "audit_sources": [
+      {
+        "label": "2025-26లో ఎక్సైజ్ ఆదాయం 29,042 కోట్లు (సుమారు 29 వేల కోట్లు).",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/excise-wing-earns-revenue-of-rs-29042-crore-in-202526-in-andhra-pradesh-1951155",
+        "claims": "The Andhra Pradesh excise department earned a revenue of Rs 29,042 crore in 2025-26"
+      },
+      {
+        "label": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+        "claims": "4000"
+      },
+      {
+        "label": "రోజుకు సుమారు ₹80 కోట్లు (÷ 365 రోజులు).",
+        "url": "",
+        "claims": "80"
+      },
+      {
+        "label": "ఒక రోజు ఆదాయం సుమారు 2 లక్షల మంది ఒక నెల పెన్షన్.",
+        "url": "",
+        "claims": "198918"
+      },
+      {
+        "label": "నిమిషానికి సుమారు ₹5.5 లక్షలు (ఐదున్నర లక్షలు).",
+        "url": "",
+        "claims": "552549"
+      },
+      {
+        "label": "పేరున్న బ్రాండ్ల ధరలు తగ్గించడం వల్ల ఆదాయం 972 కోట్లు తగ్గింది.",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/excise-wing-earns-revenue-of-rs-29042-crore-in-202526-in-andhra-pradesh-1951155",
+        "claims": "Rs 972 crore in reduction of prices of popular brands"
+      }
+    ]
+  },
+  {
     "content_id": "avva_09_dog_bite",
     "format": "short_reel_9x16",
     "title_te": "కుక్క కాటుకి అమ్మమ్మ వైద్యం.. పెద్ద తప్పు!",
