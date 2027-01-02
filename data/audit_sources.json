@@ -1,5 +1,39 @@
 [
   {
+    "content_id": "avva_07_cashless",
+    "format": "short_reel_9x16",
+    "title_te": "వీడియో తీయకండి.. 112కి కాల్ చేయండి!",
+    "verified_date": "2027-01-02",
+    "published_at": "2027-01-02T15:01:22.733Z",
+    "audit_sources": [
+      {
+        "label": "అర్హులైన ప్రమాద బాధితులకి 7 రోజుల వరకు ₹1.5 లక్షల దాకా నగదు లేని వైద్యం.",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
+        "claims": "cashless treatment up to ₹1.5 lakh per victim"
+      },
+      {
+        "label": "112కి కాల్ చేస్తే దగ్గర్లోని ఆసుపత్రి, అంబులెన్స్ వివరాలు.",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
+        "claims": "dial 112 to obtain details of the nearest designated hospital"
+      },
+      {
+        "label": "గంటలోపు ఆసుపత్రికి చేర్చితే దాదాపు 50% రోడ్డు ప్రమాద మరణాలు ఆపొచ్చని అధ్యయనాలు చెప్తున్నాయి.",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2228172",
+        "claims": "nearly 50% of road accident deaths can be averted if victims are admitted to hospital within the first hour"
+      },
+      {
+        "label": "వృద్ధాప్య పెన్షన్ నెలకు ₹4,000.",
+        "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/934-lakh-pensioners-under-nsap-in-ap-1989720",
+        "claims": "4000"
+      },
+      {
+        "label": "₹1.5 లక్షలు అంటే 3 ఏళ్ళ పెన్షన్ (మూడేళ్ళు, ÷ 12 నెలలు).",
+        "url": "",
+        "claims": "3"
+      }
+    ]
+  },
+  {
     "content_id": "long_nagarjuna_sagar_rajadhani",
     "format": "youtube_long_16x9",
     "title_te": "ఈ రాజధానిని మనమే ముంచేశాం | నాగార్జున సాగర్ కథ",

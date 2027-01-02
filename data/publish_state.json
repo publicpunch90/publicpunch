@@ -1,13 +1,13 @@
 {
-  "content_id": "avva_04_liquor",
+  "content_id": "avva_07_cashless",
   "platforms": {
     "telegram_reel": true,
     "instagram_reel": true,
     "youtube_short": true
   },
   "confirmations": {
-    "telegram_reel": "57",
-    "instagram_reel": "18209000566378221",
-    "youtube_short": "grN4wtkzyBQ"
+    "telegram_reel": "58",
+    "instagram_reel": "18094082150295620",
+    "youtube_short": "LXAu708d6ZU"
   }
 }
