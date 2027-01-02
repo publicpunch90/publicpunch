@@ -1,7 +1,11 @@
 {
   "districtIndex": 0,
   "deepDiveIndex": 1,
+  "formatIndex": 0,
+  "lastFormat": "explainer",
   "postedIds": [
-    "long_deep_dive:mp_mla_sarpanch_pay_gap"
-  ]
+    "long_deep_dive:mp_mla_sarpanch_pay_gap",
+    "long_nagarjuna_sagar_rajadhani"
+  ],
+  "postedRepIds": []
 }
